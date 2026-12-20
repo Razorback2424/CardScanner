@@ -1,0 +1,49 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "00429670-c439-4bd5-bd64-3ac7d352c68e": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kamahl, Pit Fighter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38411,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3dc5f957-c1e4-452d-a78b-8d772ea0b940": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Char",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38408,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    93,
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p15a",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

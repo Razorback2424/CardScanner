@@ -1,0 +1,123 @@
+{
+  "browseEnabled": false,
+  "cardCount": 7,
+  "cards": {
+    "08a63083-997b-4a72-af48-cd35e6e9599d": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Vanquisher",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96916,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1936aa23-3a5d-4386-bc4d-66841e0cab2c": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Explorer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96911,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "51726f8f-b63d-4e93-82b2-d63d361a3b70": {
+      "collectorNumber": "4b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Savant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96924,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "68a4653a-5063-4fa9-8cbe-21d3ddebe3df": {
+      "collectorNumber": "4a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The General",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96923,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be5044ab-5f7d-4109-8574-42306ca86b4c": {
+      "collectorNumber": "4c",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Tyrant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96925,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d9987b43-7f20-46ce-b7dd-f3126e5bc991": {
+      "collectorNumber": "4e",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Provider",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96927,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f02b5e79-5eea-4cbe-b087-241cf27f0580": {
+      "collectorNumber": "4d",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Warmonger",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96926,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1524
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "thp2",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

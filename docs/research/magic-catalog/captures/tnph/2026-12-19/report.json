@@ -1,0 +1,93 @@
+{
+  "browseEnabled": false,
+  "cardCount": 5,
+  "cards": {
+    "470618f6-f67f-44c6-a086-285632508915": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Poison Counter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 91395,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5c087beb-99c0-403e-bb44-33cfc549a831": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Myr",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 39553,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7b226475-c85c-4b78-9d6a-70cc9545bc31": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 39490,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fe9e8d3b-ebc0-448b-bd14-a9f418e196e7": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Golem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 39525,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "feeae905-e456-4598-b3de-b339397983bf": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 39524,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    79
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tnph",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,103 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "27d30285-7729-4130-a768-71867aefe9b3": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193279,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "36da00e3-3ef6-4ad5-a53d-e71cfdafc1e6": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193283,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "783616d6-e3ea-43fd-97eb-6e4c5a2c711f": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193282,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "893b309d-5e8f-47fa-9f54-eaf16a5f96e3": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193280,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cc101b90-3e17-4beb-a606-3e76088e362c": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 193281,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2477
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ppp1",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

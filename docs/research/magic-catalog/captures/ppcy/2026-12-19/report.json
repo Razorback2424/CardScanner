@@ -1,0 +1,33 @@
+{
+  "browseEnabled": true,
+  "cardCount": 1,
+  "cards": {
+    "f7246341-5a22-4857-b7ab-331843db0915": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Avatar of Hope",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38368,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ppcy",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

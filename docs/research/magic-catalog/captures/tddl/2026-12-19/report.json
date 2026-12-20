@@ -1,0 +1,48 @@
+{
+  "browseEnabled": false,
+  "cardCount": 2,
+  "cards": {
+    "6b28a5db-d095-4214-ba0c-14b1aeddb1eb": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78560,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e0e3a11d-c7a3-495b-add9-0503141b1cfe": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Griffin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78561,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1145
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tddl",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,123 @@
+{
+  "browseEnabled": true,
+  "cardCount": 7,
+  "cards": {
+    "0c6d4039-dc57-4c89-b02c-2f3147292127": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombify",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38346,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "236f46d9-276b-4418-a959-39b0963fc525": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Putrefy",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38331,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ec9e67b-1b4e-4e4e-9758-be697d308f16": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Lightning Helix",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38318,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "679d6226-7ec1-44f3-ac90-30b123501aa0": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hinder",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38313,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b433633-42a1-4474-a9b8-2ff5e541f6d1": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hypnotic Specter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38314,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df150832-0b2c-4811-a117-1f4a6f40eaa8": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Giant Growth",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38310,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e0581322-d901-465e-b22c-cd99ddbb4839": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Pyroclasm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38332,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    71
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p06",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

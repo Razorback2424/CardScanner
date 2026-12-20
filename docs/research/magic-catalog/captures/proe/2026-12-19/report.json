@@ -1,0 +1,65 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "72c0427d-4666-407d-b5f6-03836dff52ae": {
+      "collectorNumber": "156★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lord of Shatterskull Pass",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38289,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cbfc29b0-a72d-4f91-bc6c-86c79c626be8": {
+      "collectorNumber": "4★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Emrakul, the Aeons Torn",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38377,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ddcd7db0-11fc-4a92-b705-8cb70d7734df": {
+      "collectorNumber": "112★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Guul Draz Assassin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38354,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "proe",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

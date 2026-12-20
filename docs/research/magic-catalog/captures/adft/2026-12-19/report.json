@@ -1,0 +1,828 @@
+{
+  "browseEnabled": false,
+  "cardCount": 54,
+  "cards": {
+    "026c587b-5f65-4aa4-8689-1c84dccf49b5": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Captain Howler, Sea Scourge // Captain Howler, Sea Scourge",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616211,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "158f6874-5f94-4044-86f8-fb4a7b747e18": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Aetherspark // The Aetherspark",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616266,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "164acd33-ce71-4000-a843-7d21d3f95435": {
+      "collectorNumber": "38",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Midnight Mangler // Midnight Mangler",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616141,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "17b1b8a6-c6ea-456a-9000-2dede1278116": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Basri, Tomorrow's Champion // Basri, Tomorrow's Champion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616133,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1d024f94-9317-40d3-9819-ef339147c750": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kolodin, Triumph Caster // Kolodin, Triumph Caster",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616237,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1e7ef3b6-ad88-47e7-b766-712e8e156901": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Aatchik, Emerald Radian // Aatchik, Emerald Radian",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616200,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1fab11a9-abca-49a3-b25e-16ed72953036": {
+      "collectorNumber": "31",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Nissa, Worldsoul Speaker // Nissa, Worldsoul Speaker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616195,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "24732d08-e069-4093-85c3-0d1bb5263c86": {
+      "collectorNumber": "49",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rocketeer Boostbuggy // Rocketeer Boostbuggy",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616252,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2fd24637-e73e-49c4-9dfd-06888b7f3726": {
+      "collectorNumber": "37",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spotcycle Scouter // Spotcycle Scouter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616139,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "32dc0d6c-b9bd-421d-ba8c-fa10ff7e2011": {
+      "collectorNumber": "36",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Salvation Engine // Salvation Engine",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616135,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3902c89b-9d69-4826-8f1e-f63f909ab2a2": {
+      "collectorNumber": "27",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rangers' Refueler // Rangers' Refueler",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616144,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4d919d14-03d9-4de7-a62c-2e690f982ac9": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Far Fortune, End Boss // Far Fortune, End Boss",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616230,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4e8c4d0f-0977-48d9-8ed9-c42937a22416": {
+      "collectorNumber": "33",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sab-Sunen, Luxa Embodied // Sab-Sunen, Luxa Embodied",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616254,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "554cd1fd-144d-4b32-a6e9-42e66fd6224d": {
+      "collectorNumber": "40",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Demonic Junker // Demonic Junker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616152,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "58ad8953-d919-4df1-859f-4ae4b077bce5": {
+      "collectorNumber": "54",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Coalstoke Gearhulk // Coalstoke Gearhulk",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616223,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "58db73ad-8c05-4f17-ba72-23be4ce0e1c0": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zahur, Glory's Past // Zahur, Glory's Past",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616262,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5b0cec47-9d35-43a6-96dd-8724b2096cca": {
+      "collectorNumber": "45",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Debris Beetle // Debris Beetle",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616225,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5bcdab3a-fa9f-4a06-8024-7e8bf20ba05a": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Speed Demon // The Speed Demon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616161,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "625a41c8-0b5a-4738-afa6-db847d043c88": {
+      "collectorNumber": "53",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Brightglass Gearhulk // Brightglass Gearhulk",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616207,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6383342f-0559-4f03-81e0-294c9741df27": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Full Throttle // Full Throttle",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616176,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "69614fb1-97b7-44dc-b434-dfc31d285770": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vnwxt, Verbose Host // Vnwxt, Verbose Host",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616148,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6b181a92-e9b0-4b71-aadc-a0fd759cd62e": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Outpace Oblivion // Outpace Oblivion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616186,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6f8c9356-8c7d-4c20-8490-a2c3e717c42d": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mendicant Core, Guidelight // Mendicant Core, Guidelight",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616245,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "704425a2-fc6c-4fc6-ba3d-a04abce070d5": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Captain Howler, Sea Scourge // Captain Howler, Sea Scourge",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616209,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "71d50def-0b1f-453f-8a71-13798edeef67": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Loot, the Pathfinder // Loot, the Pathfinder",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616239,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "779083f8-e9b6-44ab-8e8c-755a81e7aff9": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Chandra, Spark Hunter // Chandra, Spark Hunter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616174,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "77b14ec4-27b0-4553-a2e2-9d34529b05f8": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Trade the Helm // Trade the Helm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616146,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a3cb34f-10f5-4c6b-b4ab-217d818d93e1": {
+      "collectorNumber": "52",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hazoret, Godseeker // Hazoret, Godseeker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616184,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a452799-a089-4173-bbfd-139960309061": {
+      "collectorNumber": "47",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Boosted Sloop // Boosted Sloop",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616204,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8fcdc904-66a4-4860-a523-0d99cd0c1882": {
+      "collectorNumber": "44",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cloudspire Skycycle // Cloudspire Skycycle",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616221,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ff581fc-f702-4b3f-a752-c340a2711a17": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Start Your Engines! // Start Your Engines!",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616264,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a3fc1996-8763-4ec9-a4ef-58b4b46b324c": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Winter, Cursed Rider // Winter, Cursed Rider",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616260,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a972c4fd-d622-4263-90c4-cb502e73bd51": {
+      "collectorNumber": "50",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "District Mascot // District Mascot",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616191,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a98311bd-31f3-4b36-91be-5e2ae83b757f": {
+      "collectorNumber": "26",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sita Varma, Masked Racer // Sita Varma, Masked Racer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616256,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab44b79d-d96b-4de9-92fc-f8a6c1d94a34": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Pactdoll Terror // Pactdoll Terror",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616157,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab8371c1-fa78-4aa0-964c-5fb124b70e3a": {
+      "collectorNumber": "51",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fearless Swashbuckler // Fearless Swashbuckler",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616232,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ad009526-0c4a-4ad2-9822-ccad4c14d59d": {
+      "collectorNumber": "43",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thunderous Velocipede // Thunderous Velocipede",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616197,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aded015e-e9b5-47c9-a88e-619515df0e85": {
+      "collectorNumber": "46",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Guidelight Pathmaker // Guidelight Pathmaker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616235,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b51c4255-adba-4aad-a0b5-3a3946d34cc9": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Caradora, Heart of Alacria // Caradora, Heart of Alacria",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616219,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b6a83177-d464-4e5e-91ad-5081c71f8a1d": {
+      "collectorNumber": "35",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Skyseer's Chariot // Skyseer's Chariot",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616137,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bf013740-7767-4bfb-93f2-1d4daef66232": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mendicant Core, Guidelight // Mendicant Core, Guidelight",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616241,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bf9c32f9-820e-4f3b-803c-4b6945383d15": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Caradora, Heart of Alacria // Caradora, Heart of Alacria",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616217,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c171872b-a44e-42f5-809f-fb0d561d40c2": {
+      "collectorNumber": "39",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Carrion Cruiser // Carrion Cruiser",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616150,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c314bd73-01b5-4c28-a4a6-fbea006e28d4": {
+      "collectorNumber": "34",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gilded Ghoda // Gilded Ghoda",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616182,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c5dcf5d9-9ac4-45f1-bda2-e671a6578632": {
+      "collectorNumber": "28",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mimeoplasm, Revered One // Mimeoplasm, Revered One",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616248,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cc8411ca-aaed-4e19-8c9e-e067100aff06": {
+      "collectorNumber": "41",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Burner Rocket // Burner Rocket",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616170,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cce854ba-01ed-48cc-9f85-d81925012ce6": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gastal Blockbuster // Gastal Blockbuster",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616179,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d87556a9-22d7-4337-b98f-82a681f764ac": {
+      "collectorNumber": "32",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gonti, Night Minister // Gonti, Night Minister",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616154,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dbd2e500-27f6-4da0-810a-3bae98e62424": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Aatchik, Emerald Radian // Aatchik, Emerald Radian",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616205,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dea221eb-5b28-472c-8e3f-f16ff80c4baa": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Far Fortune, End Boss // Far Fortune, End Boss",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616228,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e68d9973-00bf-48f6-ab2e-5f3eb1366fc8": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Redshift, Rocketeer Chief // Redshift, Rocketeer Chief",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616250,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e9188d48-fa24-4819-b55d-7b7f0fce03c0": {
+      "collectorNumber": "42",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Earthrumbler // Earthrumbler",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616193,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f8b83e90-fd48-4266-8443-6c601a43ca43": {
+      "collectorNumber": "30",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "District Mascot // District Mascot",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616188,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fdd2b305-069e-464e-9606-69e49b7c23db": {
+      "collectorNumber": "48",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thundering Broodwagon // Thundering Broodwagon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 616258,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    24097
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "adft",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,49 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "3b2866a9-9f44-410c-8132-9d9822253332": {
+      "collectorNumber": "139★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Figure of Destiny",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38287,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8d0972df-08da-4b4d-8139-09a0f5b7d170": {
+      "collectorNumber": "157★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Overbeing of Myth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38392,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "peve",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

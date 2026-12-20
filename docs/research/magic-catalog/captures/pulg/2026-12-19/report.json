@@ -1,0 +1,48 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "42db4cd3-6351-498e-944a-4b93e32e1494": {
+      "collectorNumber": "122",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Beast of Burden",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 21692,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "78caa5db-cfd2-4b59-bcea-ef1e2b899506": {
+      "collectorNumber": "122†",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Beast of Burden",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 250072,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pulg",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

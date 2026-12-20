@@ -1,0 +1,301 @@
+{
+  "browseEnabled": true,
+  "cardCount": 18,
+  "cards": {
+    "06711cfc-ddd6-4c86-838a-4caa6e5a924b": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lord of Atlantis",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 518816,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "225cbe61-8117-4ef4-b3a9-666d589b9300": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zombie Master",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 518817,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "26f64c98-ca65-4425-b4ac-5ad8d902c0a4": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Goblin King",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 518818,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "37a8409a-ef67-4d09-93c3-1a223df0e706": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chaos Warp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 534131,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "549fb475-4d69-48ae-9da1-f05c21b375d2": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Costly Plunder",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 548556,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "63ecaef8-3a3f-4027-9692-9dae6f718aef": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Oltec Matterweaver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544361,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7e777b3e-c632-4399-b62c-6e584bf1b1e8": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gaea's Liege",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 518819,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "81a1f5b8-84c0-4063-ba4a-08665ee01103": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Underworld Connections",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541020,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "85d3fd64-6420-4463-87c5-7e42cd9e4b9c": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ravenous Squirrel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 562101,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ea9612c-db1a-4858-816a-0f88d3080b4c": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Serra Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 518815,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "95fefd86-6c31-4666-a446-fff434cdc6db": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Heirloom Blade",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 562100,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "99598781-a15a-43ed-90d8-10c21400c97d": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Crippling Fear",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 596240,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9e0834f7-e7fc-4f47-9d45-d555b50990a0": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Transmutation Font",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 544362,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9f7675e6-bde2-4490-9f7a-809f3f49d6fd": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rogue's Passage",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 540136,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a81db6b2-3839-4ed1-86b6-7c8f4280a1e6": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Diabolic Tutor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 548543,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b0fcfd3b-2bd9-477d-897a-98aad9212b14": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Darksteel Colossus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 594546,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c95beda1-496e-4331-9a1b-a381cf44dea6": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Commander's Sphere",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 534130,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e93b0c9a-e8dc-4b08-a8cc-79c1c2c36441": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Night's Whisper",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 588207,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    53,
+    1163,
+    1874,
+    2045
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pw24",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

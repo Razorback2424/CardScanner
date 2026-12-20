@@ -1,0 +1,258 @@
+{
+  "browseEnabled": false,
+  "cardCount": 16,
+  "cards": {
+    "09921372-126f-4c81-b6d8-ea50b1d0eb44": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wasp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476185,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "147dd1c4-3f07-4e82-896d-08f182f436ac": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Human",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476158,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "157e0a8c-9674-4201-817a-d77e92e11032": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476188,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1db0ae89-74fb-4865-99d0-31e3e19f1480": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Demon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476172,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "39133387-9cd3-49f1-88e1-d23636e020b3": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476182,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3fadcf72-8ea2-40d8-af80-298fa61a573d": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Human Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476159,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "52f11140-732c-4087-848c-7850d3c11c2d": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Human Cleric",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476183,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "60ad059d-2003-4873-90fb-1737565c2f78": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476162,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "652b5682-520f-4f2d-a025-07c449204b0e": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476178,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72c22b76-3411-4ef3-8a3d-3931ff993b24": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Treasure",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476201,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "81f0677c-167c-46da-879f-d94e2dee5070": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Treasure",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476199,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "87f13921-0eba-40ee-a4d5-8c4cf8411fa9": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bird",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476167,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b3c14ab4-339b-4be2-a907-b3360bc73aee": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Human Wizard",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476170,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b63b11cd-4a96-49d5-aee1-b0ff02ef49bb": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Skeleton",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476175,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d6e2c479-5f88-4313-9fd9-87852891863b": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Clue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476187,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f924e6be-42a2-4d56-a925-9cf9294443cc": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Treasure",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 476198,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    17666
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "t30a",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

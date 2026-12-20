@@ -1,0 +1,198 @@
+{
+  "browseEnabled": true,
+  "cardCount": 12,
+  "cards": {
+    "334e3ffc-a4dc-405c-b6e4-7182f28241fe": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ultimate Price",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 94691,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3711f61d-6381-4c92-a3f5-6deed29aae47": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Disdainful Stroke",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 95916,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "419280e0-5d5d-4836-aa5d-c1ca581787eb": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hordeling Outburst",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 95917,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "43278276-e5d2-4d94-8baa-edb39f15af25": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Frost Walker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97936,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e8abee6-87e6-4d1a-a117-aeb8122c5199": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Abzan Beastmaster",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 96412,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7dede475-9597-4f8a-9cee-9bc86b283aa9": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Serum Visions",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 98941,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "87f7a3f3-517a-4f7a-bb28-94f11790b598": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Anticipate",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 110280,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b54da7ba-d596-4c2c-bb4e-a85d2f789102": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Frenzied Goblin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 94753,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c9eb6441-c463-4b1e-a084-063f4a1301fe": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Orator of Ojutai",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70910,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ccd50bd0-95a3-4480-8afb-ada8c4e806c9": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Path to Exile",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 98396,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dbeb9475-64d8-4c9a-98e6-c473075ee343": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Suspension Field",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 96067,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e34bbf48-a3e7-4e69-b060-73f1c4d5e402": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Roast",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 107991,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f15",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

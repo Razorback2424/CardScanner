@@ -1,0 +1,168 @@
+{
+  "browseEnabled": true,
+  "cardCount": 10,
+  "cards": {
+    "0a77fabf-481d-4fff-be8f-faf35af9160b": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nicol Bolas, the Ravager // Nicol Bolas, the Arisen",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 231291,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "10c9597a-abcf-4b88-9bb2-ce2d1fb68f5e": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Karlov of the Ghost Council",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240895,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72219be6-3806-4f9f-a414-78317cfd4e04": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Morophon, the Boundless",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 246269,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "83afa82f-e3e5-45e3-87e4-51f59b1a0688": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Grand Arbiter Augustin IV",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 240896,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8607993c-84b6-4625-926c-0e4191e9c60f": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ezuri, Claw of Progress",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 247902,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8c936967-b8eb-4d32-a6cc-c6bb006023d3": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Edgar Markov",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 247904,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2dc6a50-2a7e-4366-82a7-3c5b5aa2cca6": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "K'rrik, Son of Yawgmoth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 247903,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "debd0dfa-c20d-4886-a80e-26f800cfc17b": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Gitrog Monster",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 231290,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e566f373-ba8e-4dbc-ab96-deb271979fcd": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zacama, Primal Calamity",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 246270,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "edd5eedf-4065-4ed0-805a-de47e5d98ac9": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mizzix of the Izmagnus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 247901,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    62
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pj21",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

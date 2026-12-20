@@ -1,0 +1,303 @@
+{
+  "browseEnabled": false,
+  "cardCount": 19,
+  "cards": {
+    "12742d1f-eb2e-4262-88e2-403c9ae6c431": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie Army",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188124,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "243d7514-35a9-446b-be0d-a5b6b4001291": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188835,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e06aa97-1611-4af6-8bad-32051927fcfd": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188842,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2f4b7c63-8430-4ca4-baee-dc958d5bd22f": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie Army",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188122,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "39475e91-1e71-4546-ae4a-47ea66e47536": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Voja, Friend to Elves",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188121,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f3f2ad9-d362-4602-8e49-b44c0659c112": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie Army",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188123,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "551f3219-3e98-4354-abcd-db22c3253105": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188846,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "56b191fe-7a92-4d08-91a4-036699d08bc4": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Nissa, Who Shakes the World Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188849,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72dc3d65-1729-4541-9dc3-bd673e9bdc5d": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Devil",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188843,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "761507d5-d36a-4123-a074-95d7f6ffb4c5": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Servo",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188848,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7b0b95ce-4821-4955-a27c-93471240f54b": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wizard",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188839,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "935d1421-0d26-468f-aa86-488b0ba25e77": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188841,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a195b254-bc3c-4259-9219-5a9e085d7947": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188844,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b16b81e0-5525-4be3-96db-807146fdc5b3": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188836,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7e997ac-5a4a-4555-9b37-06c25a5db356": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Assassin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188840,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c0861b13-6cf8-4078-9178-e223a4041a8b": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188845,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca11c711-93fe-45ca-b393-3851148defc4": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188837,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "de7ba875-f77b-404f-8b75-4ba6f81da410": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Citizen",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188847,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e8ae8c31-70cb-44e1-a105-f4d29f1f9356": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wall",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 188838,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2418
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "twar",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

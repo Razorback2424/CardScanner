@@ -1,0 +1,168 @@
+{
+  "browseEnabled": true,
+  "cardCount": 10,
+  "cards": {
+    "1e10d03b-8070-446c-b282-c6972fe05b53": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Silkwrap",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 251645,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1fdabad5-7362-4663-8f70-c1bc4a00f0a4": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ethereal Armor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 251643,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7b76dafa-46ed-4b22-908a-8932505d4f4c": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Lurrus of the Dream-Den",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 251637,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8da3eeb2-c3bb-44dc-bbfe-a8178b86d3e1": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Searing Blood",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 251638,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a9136b0e-b003-43ae-a6bf-b01ec0a06ff6": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Isolate",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 251644,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ad60db28-d297-49c8-bb1a-dbce2736be55": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wild Slash",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 251639,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b4672009-465c-4b85-88d4-a90a1762e026": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hidden Strings",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 251640,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c7167648-7ef3-4e2e-ad32-72e8bcfa4b9f": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Approach of the Second Sun",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 251642,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e12283da-3b85-4d9f-af11-5ebc2bc5e6c8": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spell Queller",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 251636,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e885fd51-dba3-4ee5-acdd-b97238b6c678": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Chandra, Torch of Defiance",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 251641,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "q06",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

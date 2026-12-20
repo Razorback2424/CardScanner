@@ -1,0 +1,198 @@
+{
+  "browseEnabled": true,
+  "cardCount": 12,
+  "cards": {
+    "05934d59-7e98-4fff-8ccb-70cd1a61c6fd": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vampire // Treasure",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 147112,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "21f5880d-6272-4ba8-bdf8-f9a7e54a3336": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dinosaur // Treasure",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 149468,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "256f0b63-ff50-4b4b-9598-d76c4aa9ee4e": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Servo Exhibition",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129533,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3b4675c4-c8e7-4f11-9a51-7b9630753339": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Noose Constrictor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 126944,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "46bf5e2b-869f-480e-ac37-1bdb40a92f8c": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Pirate // Treasure",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 154004,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "74843584-d6b1-4ee6-bedb-999ab0a42bb9": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Unlicensed Disintegration",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129534,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "86d1119d-7585-4699-8649-e3743c02d7a9": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fatal Push",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 144780,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8d33e2f5-c2f5-4e69-924f-c8c9ed1ae1a7": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Renegade Rallier",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 139758,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9307ffe1-a24c-4a33-8948-a88cc1c7dc32": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Reverse Engineer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 137436,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a4a9c5ae-c6f2-4189-bf0e-2bd698caff0c": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aether Hub",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 129535,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ae93a313-c265-435f-b745-7b7a7ed6208e": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Incendiary Flow",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 127516,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4f96980-c40a-4ec0-adc5-116a8eb07fcb": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fortune's Favor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 127515,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f17",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

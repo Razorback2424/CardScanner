@@ -1,0 +1,65 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "34f5458f-1745-499e-90ee-4f81a0508c54": {
+      "collectorNumber": "70★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Knight of New Alara",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38274,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73d0be30-3c40-4428-844e-efe314d0b4de": {
+      "collectorNumber": "A4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Retaliator Griffin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38359,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "85a8404f-9e8d-484f-8377-48173b2dd08b": {
+      "collectorNumber": "53★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragon Broodmother",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38376,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72,
+    92,
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "parb",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

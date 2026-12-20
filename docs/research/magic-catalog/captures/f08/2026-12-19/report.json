@@ -1,0 +1,198 @@
+{
+  "browseEnabled": true,
+  "cardCount": 12,
+  "cards": {
+    "000619be-f2b4-407d-a76c-7245d8cab7bd": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wall of Roots",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38172,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "17dddc25-5ce2-4c7f-a4fc-1e6c8f94af0e": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thirst for Knowledge",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38167,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "22f00439-93b7-4ade-b8c9-9b7ca7e274fb": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tendrils of Agony",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38164,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5c53f2a4-105e-45b4-8bc0-a733f616c9b3": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tormod's Crypt",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38006,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a1115170-10a4-4b77-b6e6-35f4a10141a0": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Resurrection",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38146,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aba8afbf-0403-4d19-8602-d722ca9fa986": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Isochron Scepter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38112,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b94cad14-1324-4611-9024-3839d01a82d9": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Desert",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38087,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d19ad62d-580e-4453-ba03-e59e660f0069": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Eternal Witness",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38095,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d41e8cc0-4e05-412b-8ea3-d5b5c45da601": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Remand",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38145,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df09746c-25fa-46d4-98ae-f264dbabfdb1": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Serrated Arrows",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38152,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e8e362ed-4a3d-4b5e-848a-44c362095835": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Pendelhaven",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38138,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f8baa9d1-b45d-4947-9eb6-7f580c83a2c3": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Shrapnel Blast",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38154,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f08",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

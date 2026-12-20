@@ -1,0 +1,123 @@
+{
+  "browseEnabled": true,
+  "cardCount": 7,
+  "cards": {
+    "34a37e52-8722-49d0-b7a4-08d8929c1a88": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragonlord's Servant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 531481,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5eeddb97-3b50-4ba3-b48d-d1807e644b72": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 557902,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a4bfcde8-40fe-437d-8390-1ed8486c0d8c": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sarkhan Unbroken",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 531482,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bbdd4bda-f91e-4ba2-8f06-6aa96c16acf5": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Korvold, Fae-Cursed King",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 563308,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e23306ec-803e-4a37-b614-9adf2a0337a7": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Steel Hellkite",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 550539,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e6f0b040-3ce8-4d26-b585-85b6583e5ea3": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 531485,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eb864e38-61cb-42ec-bf41-3715eadc6cd4": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragon Tempest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 587219,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2067
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pl24",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

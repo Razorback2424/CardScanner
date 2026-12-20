@@ -1,0 +1,260 @@
+{
+  "browseEnabled": false,
+  "cardCount": 16,
+  "cards": {
+    "0645e544-e395-4ab5-add2-ba46f6c2ad51": {
+      "collectorNumber": "G2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 177065,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0aaa3cf1-b6ef-4067-aa25-e99cf3bd82a8": {
+      "collectorNumber": "W3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Garruk, Apex Predator Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 190581,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "18a2790c-0dcd-4564-bd5e-7d453d1c4edf": {
+      "collectorNumber": "G6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ral, Izzet Viceroy Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 177057,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "277c8c56-11a6-4aff-aaee-b9572cc7c6ef": {
+      "collectorNumber": "G3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Construct",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 177063,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2daf6591-606e-4a36-b279-02aad7e1110c": {
+      "collectorNumber": "W1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 190579,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3caeb24f-b4b3-4ede-9bee-4b4272b2bbcd": {
+      "collectorNumber": "G7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Teferi, Hero of Dominaria Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 177061,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4263a49c-82b7-4f36-899f-11914bf3275a": {
+      "collectorNumber": "R1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Construct",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 184417,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a23656c-3af3-49e3-ad15-aa1056027df7": {
+      "collectorNumber": "G5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Liliana, the Last Hope Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 177062,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5fb1fa28-7704-4b0b-a3d0-2d003e257b9a": {
+      "collectorNumber": "W2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 190580,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6a62619f-a432-4314-b018-7eacda9252a7": {
+      "collectorNumber": "G4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elspeth, Knight-Errant Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 177059,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "828f3798-a495-42f8-b989-97f0fe662326": {
+      "collectorNumber": "G8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vraska, Golgari Queen Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 177060,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a02ffa48-e414-493c-af51-1400913f8af4": {
+      "collectorNumber": "R4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Jaya Ballard Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 184416,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a23051f6-b2e6-42b2-86ea-ed8535ba0922": {
+      "collectorNumber": "R5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tamiyo, the Moon Sage Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 184415,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bdc404cd-d518-41f7-858c-f1928e44a88c": {
+      "collectorNumber": "R3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Domri, Chaos Bringer Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 184414,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c80136c2-7230-4fe5-b7dc-37ee32f1bd8e": {
+      "collectorNumber": "R2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dack Fayden Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 184412,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "de12b41f-abc6-4057-bda2-ea1d5e60321b": {
+      "collectorNumber": "G1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 177064,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2326,
+    2386,
+    2444
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tmed",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

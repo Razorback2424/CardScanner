@@ -1,0 +1,33 @@
+{
+  "browseEnabled": true,
+  "cardCount": 1,
+  "cards": {
+    "ded41d44-8233-4fc5-b2c7-e9f263512c1c": {
+      "collectorNumber": "185★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ryusei, the Falling Star",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38396,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pchk",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

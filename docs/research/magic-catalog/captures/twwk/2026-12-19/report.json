@@ -1,0 +1,108 @@
+{
+  "browseEnabled": false,
+  "cardCount": 6,
+  "cards": {
+    "04d6b47f-5c2a-4771-90ee-4aa8c1eda0be": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Construct",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78508,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "05abf2df-833f-4172-af74-6533b022dfa9": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier Ally",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78513,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1c5a05d3-7824-4570-b32d-91fe2dced952": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elephant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78510,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a99c10f3-9f11-42f1-9007-c0320a1929e0": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ogre",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78511,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b87835c7-4739-45c9-a15a-889aa6b6b7ab": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78509,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c1424e8d-1f96-44af-9382-c337b6695ddf": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78512,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    122
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "twwk",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

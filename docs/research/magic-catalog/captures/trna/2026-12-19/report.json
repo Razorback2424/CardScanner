@@ -1,0 +1,213 @@
+{
+  "browseEnabled": false,
+  "cardCount": 13,
+  "cards": {
+    "0260e0ae-bf09-430a-a449-c16219d84b63": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ooze",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183235,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0559f9f3-eff0-465d-93c1-e875a8afe87f": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Treasure",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183243,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "27b69e52-f394-4863-943b-239e96b5cc95": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183231,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "44717d19-d8c2-45ba-9904-00c0c79ee0c3": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Domri, Chaos Bringer Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183246,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "45b3bdd7-b093-4bfd-8a9a-965e72bfefb3": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183239,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "495d3391-6311-418e-b55a-10c0af751026": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Frog Lizard",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183234,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5f2a2483-d21f-4c31-9a36-ed7c5672894b": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Human",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183229,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5fc993a7-a1ce-4403-a0a0-2afc9f9eca42": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Centaur",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183233,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "87ec9ade-1e06-43c9-97df-55465cabdf32": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183236,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8dd768c3-f278-41f8-b329-8403391d6326": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thopter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183241,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "993613a6-09a9-45a5-b35f-5a5fdb6d14ec": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183232,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ccc3d8da-9005-44d9-bb10-18cdac7a32f5": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Illusion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183230,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f82ba894-7b10-45ae-9322-60ef85a2869d": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sphinx",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 183238,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2366
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "trna",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

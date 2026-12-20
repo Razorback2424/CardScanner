@@ -1,0 +1,258 @@
+{
+  "browseEnabled": false,
+  "cardCount": 16,
+  "cards": {
+    "039b8e44-b435-4e05-b94c-02c4dda11943": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181554,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "096e8ff7-3cb7-4ef9-a480-76d664924cff": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181551,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0f7cb791-ac35-4c69-aa85-23e14b821c6a": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181553,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "105e687e-7196-4010-a6b7-cfa42d998fa4": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Marit Lage",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181549,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "165164e7-5693-4d65-b789-8ed8a222365b": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Citizen",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181541,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2fd81e9a-69b5-4764-91a7-8b6cdddcaa40": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Drake",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181544,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31107acf-5969-42ff-a805-9152f439b7fa": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wurm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181550,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31830977-e096-4736-bb30-1d70008d7488": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181542,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "67457137-64f2-413d-b62e-658b3f1b1043": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Faerie Rogue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181548,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7ae1c136-7319-45d1-882a-3d838b344773": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181552,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b1270173-72fc-489a-beef-85e2d8096bd7": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spark Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181555,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c5ede910-a0cb-4cf1-82f4-69fce0076c4d": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spider",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181558,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c9a306c6-57e9-4c99-b2a9-ee27a557d69b": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181543,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d299e48d-fb74-49a1-b94a-29975056378a": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ooze",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181557,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f3c6ef29-b879-4813-87b0-0e3ba2b5cb29": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Homunculus",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181547,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fea0857b-0f9e-4a87-83d7-85723e33f26c": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 181556,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2360
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tuma",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

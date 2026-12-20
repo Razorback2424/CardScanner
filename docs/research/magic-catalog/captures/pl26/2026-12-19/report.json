@@ -1,0 +1,93 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "6624e111-8c1e-4a39-812e-3ca2dd9f0dc7": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 684583,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "68c98a4a-d4fa-47ed-9e80-a41fe841ef4e": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Calamity, Galloping Inferno",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 684582,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6d87174b-8474-4ad7-bf12-1d0f71607a40": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Caustic Bronco",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 684549,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ca42619-2f85-4bdd-acb8-a299a384b1c7": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Emiel the Blessed",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 684551,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bb8e8440-ebb4-4c03-89d6-0ff8e91e8d95": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Treasure",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 684550,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2067
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pl26",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

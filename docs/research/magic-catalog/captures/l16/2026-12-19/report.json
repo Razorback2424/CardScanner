@@ -1,0 +1,33 @@
+{
+  "browseEnabled": false,
+  "cardCount": 1,
+  "cards": {
+    "4e3690fa-627e-4b3b-b517-e2cd1b4bbdd0": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Servo // Thopter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 128795,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2087
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "l16",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

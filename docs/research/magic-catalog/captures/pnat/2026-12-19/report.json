@@ -1,0 +1,33 @@
+{
+  "browseEnabled": true,
+  "cardCount": 1,
+  "cards": {
+    "1843079f-4710-4e77-8259-6b0c67bdd09d": {
+      "collectorNumber": "2018",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Flooded Strand",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 169796,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pnat",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

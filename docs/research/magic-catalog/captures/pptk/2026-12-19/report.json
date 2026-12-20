@@ -1,0 +1,48 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "35e56360-6104-48f3-a54d-ad2d4fab900e": {
+      "collectorNumber": "115b",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Lu Bu, Master-at-Arms",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38389,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "634b794d-05d9-4c1a-8d90-4f8dc42f9e0c": {
+      "collectorNumber": "115a",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Lu Bu, Master-at-Arms",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 91346,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pptk",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

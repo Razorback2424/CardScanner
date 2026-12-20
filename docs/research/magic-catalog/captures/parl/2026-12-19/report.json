@@ -1,0 +1,123 @@
+{
+  "browseEnabled": true,
+  "cardCount": 7,
+  "cards": {
+    "19aee1cd-4314-44f4-8357-fc300a6fc046": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21661,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "22b85759-532d-4632-a2e0-c598597133a8": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21663,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "33e95953-0bd1-4bfc-b9e8-58cee092871a": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fireball",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21660,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "64da69b8-c9cf-4cca-bd15-36270242db41": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21664,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72519051-4cf0-4273-8679-e0c1cb9e0c95": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21665,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d1015077-3c6d-4c46-a240-26b74e453cd8": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Disenchant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21659,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd08f69b-4210-4f24-b038-9507f04f3214": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 21662,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    13
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "parl",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

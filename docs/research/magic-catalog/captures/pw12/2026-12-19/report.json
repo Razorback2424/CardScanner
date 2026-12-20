@@ -1,0 +1,63 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "2fa2b4ac-a62f-45c6-88fb-6ad44c6af28c": {
+      "collectorNumber": "81",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Curse of Thirst",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71288,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "41422a18-1c35-4dac-b159-a323ed5736de": {
+      "collectorNumber": "82",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nearheath Stalker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71272,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "da46c734-a37c-4eb3-bfa9-10cee00ab1d0": {
+      "collectorNumber": "79",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gather the Townsfolk",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71271,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    53
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pw12",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,138 @@
+{
+  "browseEnabled": false,
+  "cardCount": 8,
+  "cards": {
+    "0f63920d-18a0-4267-bb4e-a972ba86067d": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78533,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "160c268c-db2f-4105-8f40-0237b59ed333": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Avatar",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78527,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f8cdaea-32da-4c18-bcd0-18bbbda54afb": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78530,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4b935437-e097-466b-a9d5-6dc0dc6a10f3": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78528,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "67563770-a392-4f69-b93b-6029da639993": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Insect",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78531,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6dccd622-264e-4867-b34b-324c94861241": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78532,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "af3aa149-00fa-4932-b004-f64c8b5d3ca7": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gargoyle",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78529,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cd51a6b5-1165-4df6-a30d-d46c729633f7": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78534,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    68
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tm10",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,49 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "07a2d789-02ca-4d04-917d-b00a93126718": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chromatic Lantern",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 622641,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "643d0ee1-016c-4ea8-b469-3599ae7532e6": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wastes",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 629345,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163,
+    2899
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "plg25",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,93 @@
+{
+  "browseEnabled": false,
+  "cardCount": 5,
+  "cards": {
+    "0ff784a8-cad2-4e81-b3a8-cf8c13cbc101": {
+      "collectorNumber": "227",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Skullbriar, the Walking Grave",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 146129,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "926d6c8b-88c1-46f9-ba3c-5ddd8328e421": {
+      "collectorNumber": "234",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vish Kal, Blood Arbiter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 146642,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "992420a5-f6c4-4310-a2d0-fe6893765aa2": {
+      "collectorNumber": "213",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nin, the Pain Artist",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 146641,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7d24c68-b964-40e3-87f0-92e7bae05e75": {
+      "collectorNumber": "184",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Basandra, Battle Seraph",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 146639,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c982bc31-f100-4652-af39-18dd1998e621": {
+      "collectorNumber": "196",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Edric, Spymaster of Trest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 146640,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    82
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pcmd",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,258 @@
+{
+  "browseEnabled": false,
+  "cardCount": 16,
+  "cards": {
+    "070b2ce3-33a7-42a5-b4c2-6b0ed2bf926a": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161840,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1671013a-2c15-44f0-b4bc-057eb5f727db": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161838,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1abb1ab0-f8f4-44e8-b8a7-df37a8782e76": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Skeleton",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161847,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "227a4e23-ff87-486b-aba1-32f1d8c33592": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161839,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "43d7c6dc-4d0b-4a05-8b79-5dd728a74bb3": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Insect",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161853,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ff5727c-7001-45db-9e0c-771824e849b0": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161854,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "622397a1-6513-44b9-928a-388be06d4022": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kraken",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161844,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7913ab41-f5d1-43d3-85e3-451befc97753": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161849,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8ce300b8-ab50-4c96-ba05-30701a249230": {
+      "collectorNumber": "5★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fish // Kraken",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 162899,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "959ed4bf-b276-45ed-b44d-c757e9c25846": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elf Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161852,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9badcaa0-8abb-4654-b947-b5ff254a8d19": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fish",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161843,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ab3331a0-5840-439d-9553-d4489c343f21": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Whale",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161846,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cd0b42a0-5e08-406d-82b0-be5f72870c47": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Morph",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161857,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dfc03591-1114-4e36-a397-0bb3db8a153c": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kobolds of Kher Keep",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161850,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "eba90d37-d7ac-4097-a04d-1f27e4c9e5de": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Stangg Twin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161855,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ef264a95-afe4-4b8c-9648-e8f95bfaed2a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 161836,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2189
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ta25",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

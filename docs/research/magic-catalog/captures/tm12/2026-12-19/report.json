@@ -1,0 +1,123 @@
+{
+  "browseEnabled": false,
+  "cardCount": 7,
+  "cards": {
+    "3bb48d4f-e39f-4d51-9bb1-efca7dbfdc83": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78406,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c2a26d0-2687-41f6-99b9-6ed4e5e8a5e4": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78410,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "84dc847c-7a37-4c7f-b02c-30b3e4c91fb6": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wurm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78411,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8db7e3f4-0153-425a-8edc-2747bbb89638": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78412,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a1f88c3e-3532-489a-8f31-e07e8040f28e": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Pentavite",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78408,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b6311cc7-8431-43a3-83ec-b2a5f07acf56": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bird",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78407,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca2df53f-060d-464a-9c97-908e49e2dc2c": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Saproling",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78409,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    70
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tm12",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

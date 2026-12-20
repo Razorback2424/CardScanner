@@ -1,0 +1,793 @@
+{
+  "browseEnabled": true,
+  "cardCount": 51,
+  "cards": {
+    "06287e93-0da9-4526-88a9-7dda7662e777": {
+      "collectorNumber": "162",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thunderbreak Regent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 96442,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "07b311ec-fa6b-462c-a969-780726fb3d23": {
+      "collectorNumber": "223",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Harbinger of the Hunt",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 96444,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0a0b6be9-edea-4494-909d-34c7d6bcfffd": {
+      "collectorNumber": "218s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragonlord Kolaghan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97009,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0b0f5ee8-9ee3-45d6-8028-77d9a8c1a401": {
+      "collectorNumber": "162s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thunderbreak Regent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97017,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "12a942d3-fb86-48aa-91c1-1fe41fa95e67": {
+      "collectorNumber": "61s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Living Lore",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97028,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1c431d18-1d03-46e5-8407-37881d3bad6f": {
+      "collectorNumber": "227s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ojutai's Command",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97013,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ffba866-71e9-4fd6-a11c-d821ea2c6e1f": {
+      "collectorNumber": "232s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Silumgar's Command",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97015,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "200707eb-20c0-45f6-b357-9b65817375de": {
+      "collectorNumber": "2s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Anafenza, Kin-Tree Spirit",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97025,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2435ef2c-7c3d-4d79-a1e1-bb120a6f1b7a": {
+      "collectorNumber": "226s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Necromaster Dragon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97029,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "27fd84d7-8b8f-4fe8-a3bc-649f9ae50e8f": {
+      "collectorNumber": "219s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragonlord Ojutai",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97010,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "28fad224-4198-48cc-88cd-13bdc0ddcf8c": {
+      "collectorNumber": "217s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragonlord Dromoka",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97008,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3292fa0f-04dd-4491-82c6-9ca8a5a5e144": {
+      "collectorNumber": "226",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Necromaster Dragon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 96447,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "37c48dc1-973e-419e-8219-f9554827cfbb": {
+      "collectorNumber": "210s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Surrak, the Hunt Caller",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97038,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3d66be63-ed47-49aa-b006-1658095baeb1": {
+      "collectorNumber": "187s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Foe-Razer Regent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97019,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3f7e2a33-9b0f-4be3-a8d9-0fb36f9ac98a": {
+      "collectorNumber": "120s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sidisi, Undead Vizier",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97041,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4124da5c-b20b-42f3-b273-8c0a03003f53": {
+      "collectorNumber": "23s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hidden Dragonslayer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97024,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4520505c-161f-40c1-bb43-8b9dc5274447": {
+      "collectorNumber": "221s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dromoka's Command",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97016,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ed1c3c9-9471-423d-aff8-051cb2587b7b": {
+      "collectorNumber": "214",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Boltwing Marauder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 96446,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "60de919e-bb7d-473a-a5eb-b2343e5c35ba": {
+      "collectorNumber": "70s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Profaner of the Dead",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97031,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "66caece7-c04b-46c2-b49a-386e742ccb50": {
+      "collectorNumber": "223s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Harbinger of the Hunt",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97037,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6c01d109-f696-4e05-9a9d-0ffbb7861e4f": {
+      "collectorNumber": "41s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sunscorch Regent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97021,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6f17070a-9102-4bfd-86d1-78dff65f6ba2": {
+      "collectorNumber": "47s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blessed Reincarnation",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97045,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "74e11c5b-198a-4ce9-84c2-c1cda4ad2f3a": {
+      "collectorNumber": "212s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Arashin Sovereign",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97023,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "769c1e97-e9d9-4542-b09d-6cb8640604c4": {
+      "collectorNumber": "214s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Boltwing Marauder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97040,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "79fa9a13-56d4-4269-94c3-ae5a8832750a": {
+      "collectorNumber": "224s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kolaghan's Command",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97014,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7e921c01-3cd7-4ff1-a676-043ec4c2bdfd": {
+      "collectorNumber": "228",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Pristine Skywise",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 96445,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "84f8273b-dc19-4739-8c9c-e5d6500134cd": {
+      "collectorNumber": "96",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Deathbringer Regent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 96440,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "890cc1ad-703d-461c-8ae3-b0c1a293f912": {
+      "collectorNumber": "228s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Pristine Skywise",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97026,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8c5b4e3d-88e6-4f94-8674-e7a9960d5c29": {
+      "collectorNumber": "175s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Avatar of the Resolute",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97046,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8d6999c0-7823-45da-b37d-8013e42b5b36": {
+      "collectorNumber": "112s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Pitiless Horde",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97043,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "939778a2-a10d-4dd4-8f78-0c366b76bf81": {
+      "collectorNumber": "227",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ojutai's Command",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 96443,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "97dc5b48-5664-4e0e-90ce-c728beb9513c": {
+      "collectorNumber": "136p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dragon Tempest",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 232096,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a08bd9f0-f98d-471c-9c1a-0a548400ce61": {
+      "collectorNumber": "213s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Atarka's Command",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97012,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a3f3a2f5-12ac-45ef-9ff3-076b40643692": {
+      "collectorNumber": "93s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Damnable Pact",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97032,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a52ce799-90b1-42f2-b3f3-310c848ce28e": {
+      "collectorNumber": "88s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blood-Chin Fanatic",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97036,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a93fc78f-827f-439b-919a-e0d283bb5bef": {
+      "collectorNumber": "167s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Volcanic Vision",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97039,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b28139b0-8517-4674-b93b-93b6a9554e59": {
+      "collectorNumber": "141s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ire Shaman",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97034,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c03105c8-da23-4a59-b82b-f37805156e1e": {
+      "collectorNumber": "132s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crater Elemental",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97033,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c8b54ece-aec3-4314-b157-5bf8861ea0a0": {
+      "collectorNumber": "201",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Scaleguard Sentinels",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96441,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cc2a4741-d7fb-4c76-9aef-f0b90116cf50": {
+      "collectorNumber": "3s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Arashin Foremost",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97022,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4527056-69f4-45af-a6d7-6af731399f12": {
+      "collectorNumber": "181s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Den Protector",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97044,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d758033f-58d0-4ae6-9c31-58d7bd6e5856": {
+      "collectorNumber": "220s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragonlord Silumgar",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97011,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e1752991-c7b0-4397-913b-b93a7705bbcb": {
+      "collectorNumber": "58s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Icefall Regent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97020,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e1f97568-5543-43df-9155-63038d913451": {
+      "collectorNumber": "26s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Myth Realized",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97042,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e6a67a3e-4091-46a6-8526-3718cfb7b5b4": {
+      "collectorNumber": "120p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sidisi, Undead Vizier",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 207631,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e735ac3f-2aed-4354-ac7c-8129fe2715f2": {
+      "collectorNumber": "216s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dragonlord Atarka",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97007,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ef1a0f3a-0a6b-4005-8cf1-95e410fd9c6d": {
+      "collectorNumber": "96s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Deathbringer Regent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97018,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f763c36a-9d3d-4dc8-98eb-ed4b5e938731": {
+      "collectorNumber": "121s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Silumgar Assassin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97030,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fcad2eba-deca-4eaf-bed6-2d64d6690db9": {
+      "collectorNumber": "80s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Stratus Dancer",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97027,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fdf3f74c-1d3c-423c-8a21-ebf8193c95a0": {
+      "collectorNumber": "169s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zurgo Bellstriker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 97035,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ff954f7c-3778-4650-9d4f-48beb6e4fda0": {
+      "collectorNumber": "212",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Arashin Sovereign",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 96448,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    92,
+    1163,
+    1874,
+    2156,
+    2599,
+    2770
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pdtk",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

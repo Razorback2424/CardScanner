@@ -1,0 +1,108 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "32f4c02f-9a64-45b5-8c2e-d34b0ff3e54b": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sultai Ascendancy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 95333,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "64aa5cbd-98e9-46fc-8de4-64eab7afc90f": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hero's Downfall",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 95334,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a67b5770-3b52-4f43-9db3-71224c9bebd2": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Whip of Erebos",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 95337,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cdce5fb1-319b-4b70-aa75-a9434eb0cc4c": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Reaper of the Wilds",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 95335,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e8383d6a-0f26-4afe-88e0-9b14c8e9122d": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Courser of Kruphix",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 95336,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f27fb4a1-cf88-45e3-90bc-aa146f7c4ffa": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Necropolis Fiend",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 95332,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "cp2",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

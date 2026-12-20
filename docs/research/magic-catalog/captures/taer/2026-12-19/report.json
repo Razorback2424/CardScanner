@@ -1,0 +1,78 @@
+{
+  "browseEnabled": false,
+  "cardCount": 4,
+  "cards": {
+    "1ebc91a9-23e0-4ca1-bc6d-e710ad2efb31": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ragavan",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 126553,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5f136537-1ebe-4018-b406-44ef32ceef04": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tezzeret the Schemer Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 126555,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9616ca53-ea6a-4fc1-8e01-94e0fb47e5ed": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Etherium Cell",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 126554,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c6071fed-39c1-4f3b-a821-1611aedd8054": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gremlin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 126552,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1857
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "taer",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

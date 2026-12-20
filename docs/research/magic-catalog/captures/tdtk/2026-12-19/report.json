@@ -1,0 +1,138 @@
+{
+  "browseEnabled": false,
+  "cardCount": 8,
+  "cards": {
+    "1ee0725f-8562-49c2-83fa-11a702e5c78d": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96534,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a70dfe0-874c-473a-a26e-1f88a842df41": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Narset Transcendent Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96541,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "533c41ab-d9ee-4817-a982-41d4da6fa9ad": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie Horror",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96538,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5f29231c-dd21-4a45-a1f0-464d338128ed": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Morph",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96540,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "677a1d9d-86fd-49db-9573-8cd2cbc1a096": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96535,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e4de662d-374d-4dd7-908f-bcde7bdc5ae9": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96537,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e55d42ad-63b1-4468-8da0-c245db4d0ae3": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96539,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f2e8077e-4400-4923-afe6-6ff5a51b5e91": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Djinn Monk",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 96536,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1515
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tdtk",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

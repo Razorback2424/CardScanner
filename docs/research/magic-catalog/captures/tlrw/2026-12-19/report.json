@@ -1,0 +1,183 @@
+{
+  "browseEnabled": false,
+  "cardCount": 11,
+  "cards": {
+    "02a80dc2-0811-4df0-95f1-dd80ce9e24de": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78582,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1a7d89ca-8611-4bda-b5c8-0350ce091102": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Shapeshifter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78581,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1c791044-be86-47d8-8c1b-299f6ab254e6": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78576,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "27b171ac-b2ef-4a80-92d1-6d9e71f3e3ca": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elf Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78577,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "526da544-23dd-42b8-8c00-c3609eea4489": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Merfolk Wizard",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78580,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b4ef48d-a328-4eb9-a2e3-925c1cd38b1a": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78751,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a280aee2-e15a-4625-b429-4032eae08a41": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental Shaman",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 81330,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ad29eb21-7ee3-4a67-9601-a62ea0cbe4c0": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kithkin Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78579,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c3cbd01b-dbf5-424a-855d-f9a9d7e7e414": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78575,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f44d5271-5d10-46b2-9ba2-5788d99de2e6": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Rogue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78578,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f669cb99-be79-413b-8266-1dfd6a15cb41": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Avatar",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78574,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    67
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tlrw",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

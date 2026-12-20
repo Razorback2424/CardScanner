@@ -1,0 +1,63 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "2e20d047-0d43-4709-919c-0b0f714e9903": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Merfolk // Treasure",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 155815,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5cf70d25-9de9-4c3a-a52f-be17831e5695": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Illusion // Saproling",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 158253,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "60ca146d-4e88-4e87-a775-9cfbc9e6b9f2": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "City's Blessing // Elemental",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 158252,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f18",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

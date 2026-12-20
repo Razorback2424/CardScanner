@@ -1,0 +1,33 @@
+{
+  "browseEnabled": true,
+  "cardCount": 1,
+  "cards": {
+    "3853fde8-a7cf-402d-abe1-526d0f92dc32": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "False Prophet",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 21695,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "puds",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

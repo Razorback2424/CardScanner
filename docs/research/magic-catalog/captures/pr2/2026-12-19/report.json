@@ -1,0 +1,108 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "3dc13cf6-665a-4d92-836f-b2e10ca08ecd": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elephant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78622,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "56c0fa29-fbcb-41fe-94ab-a39b1154c99b": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dragon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78620,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5b953ca2-5be4-4c6a-a0fd-b53219ca6341": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78631,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "657fa00d-ddb5-49e6-a01e-82038cccfe30": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78636,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9fc04b19-e636-4868-8224-a5da75ea01c8": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wurm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78635,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "af7c2def-d20d-4670-8950-7042e9380844": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Squirrel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78634,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    71
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pr2",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

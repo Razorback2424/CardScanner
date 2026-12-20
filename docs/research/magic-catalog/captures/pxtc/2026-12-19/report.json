@@ -1,0 +1,168 @@
+{
+  "browseEnabled": true,
+  "cardCount": 10,
+  "cards": {
+    "1056ab38-416c-450b-9e99-1a3eefc39f32": {
+      "collectorNumber": "74",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Search for Azcanta // Azcanta, the Sunken Ruin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151710,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1f6213d9-c65d-48da-a501-279db5f31d6a": {
+      "collectorNumber": "250",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Treasure Map // Treasure Cove",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151718,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b31d323-a715-4085-a711-8f2a3f4d9942": {
+      "collectorNumber": "90",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Arguel's Blood Fast // Temple of Aclazotz",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151711,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4ca05921-d3bd-4c39-8b37-243658a2f23f": {
+      "collectorNumber": "191",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Growing Rites of Itlimoc // Itlimoc, Cradle of the Sun",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151713,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "560c1129-b375-4bb7-9595-9ca92945e5bd": {
+      "collectorNumber": "235",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dowsing Dagger // Lost Vale",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151715,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5f233ff1-5a4a-47d3-b3d5-6a00a7a00732": {
+      "collectorNumber": "234",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Conqueror's Galleon // Conqueror's Foothold",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151714,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9235dfc1-19bf-4923-84f7-721018514866": {
+      "collectorNumber": "243",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Primal Amulet // Primal Wellspring",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151716,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "af6a8b6f-344a-4a4f-8949-b3ab2465b74b": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Legion's Landing // Adanto, the First Fort",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151709,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b96daf2a-9065-484b-a078-c6ee5a0281ed": {
+      "collectorNumber": "173",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vance's Blasting Cannons // Spitfire Bastion",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151712,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e0123e46-77ab-400d-bac7-a0057e137fbb": {
+      "collectorNumber": "249",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thaumatic Compass // Spires of Orazca",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 151717,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pxtc",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

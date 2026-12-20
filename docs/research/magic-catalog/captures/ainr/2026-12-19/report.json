@@ -1,0 +1,393 @@
+{
+  "browseEnabled": false,
+  "cardCount": 25,
+  "cards": {
+    "0883a8dd-ba88-48fe-9b2f-f657d94129db": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sorin, Imperious Bloodlord // Sorin, Imperious Bloodlord",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610347,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0a898f98-267b-426b-a066-f051b9c01d0b": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Edgar Markov // Edgar Markov",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610353,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "132772ff-6eff-4de3-af68-ed338007538c": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ravager of the Fells // Ravager of the Fells",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610350,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1b4a4bb7-12f7-40eb-82b8-3f9ec465bba7": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Heartless Summoning // Heartless Summoning",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610338,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1fea638d-f955-4b16-8dac-5c64231de60e": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Conjurer's Closet // Conjurer's Closet",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610346,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "34e2cc5c-6c5c-4dc5-bf04-6a462dd3644b": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Abrade // Abrade",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610340,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "35eb1f1c-26a3-484e-b214-441b98905361": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mausoleum Wanderer // Mausoleum Wanderer",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610336,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "443f6319-f69e-426c-be91-521ef704df03": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Laboratory Maniac // Laboratory Maniac",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610335,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "499cc9d6-4275-48d7-b4e7-64483dbc1745": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Krallenhorde Howler // Krallenhorde Howler",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610348,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "56dffc4a-c361-4961-a497-f57d76265508": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thalia, Heretic Cathar // Thalia, Heretic Cathar",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610331,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "637a79f7-29d7-4d62-9df5-d934730efff8": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Arlinn, Embraced by the Moon // Arlinn, Embraced by the Moon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610349,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "95f6ec9d-bbdc-4461-b935-c18f3c12d2dc": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cryptolith Rite // Cryptolith Rite",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610343,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9ee1ba21-496a-46c9-9abb-c5f9e39b24c8": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Tireless Tracker // Tireless Tracker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610345,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a5dfc8dc-b2aa-4331-9757-b113eb467f51": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Infernal Grasp // Infernal Grasp",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610339,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a85e6c5e-3895-4b26-a6e6-e08c2bc00821": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bloodline Keeper // Bloodline Keeper",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610352,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ac2fc7e1-3e33-4e85-a7b1-376d7364db78": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Odric, Lunarch Marshal // Odric, Lunarch Marshal",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610330,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ca71a9fb-f169-4804-8275-985d941bbb97": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Blood Artist // Blood Artist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610351,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d1ac6e20-c32b-4bda-a53e-1656bc3d0087": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cultivator Colossus // Cultivator Colossus",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610344,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e2801ee0-d217-4df8-88a8-df967188fb20": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zealous Conscripts // Zealous Conscripts",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610341,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e36fffeb-f7d1-4128-a6d8-6b20bfc29db4": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hullbreaker Horror // Hullbreaker Horror",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610334,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e37a6777-6c93-4ea7-80e8-136326cb5e32": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thraben Inspector // Thraben Inspector",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610332,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e562cd3e-18f5-420a-a452-ea7e23d0a3e4": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rooftop Storm // Rooftop Storm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610337,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ee5ef37c-6960-4396-9647-be61ac244c0e": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vanquish the Horde // Vanquish the Horde",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610333,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f3a659f5-5d09-4095-9974-35277911f4ed": {
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "The Gitrog Monster // The Gitrog Monster",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610354,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f9987dad-cc10-42c6-a0f3-8755b32a3b21": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Abundant Growth // Abundant Growth",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 610342,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    24067
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ainr",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

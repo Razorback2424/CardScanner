@@ -1,0 +1,49 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "92d07c87-4f7e-48a4-949a-087dd391d1d4": {
+      "collectorNumber": "87★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Korlash, Heir to Blackblade",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38386,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dfd3d187-f894-4550-a444-fc29371f18b7": {
+      "collectorNumber": "122★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Storm Entity",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38424,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pfut",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

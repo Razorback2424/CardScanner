@@ -1,0 +1,123 @@
+{
+  "browseEnabled": false,
+  "cardCount": 7,
+  "cards": {
+    "66d0f626-eff9-4e2f-ac62-5bf190ea0aeb": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129715,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "844b811d-dfe1-4f93-89ad-800df97ac1b5": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wurm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129716,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b02c1fc4-0a90-4861-88ca-1f18c4517f8e": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Drake",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129711,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c22421d2-fb62-436b-bc2c-9d99e5fb684b": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elephant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129713,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cf9a289f-cd3f-42a0-9296-8c7cc7d01a91": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129712,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f11416ec-ab70-45ef-98e0-9b51506606c5": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elf Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129714,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd69689a-dfeb-4390-ae82-78193697fb18": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 129710,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1905
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tdds",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

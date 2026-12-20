@@ -1,0 +1,108 @@
+{
+  "browseEnabled": false,
+  "cardCount": 6,
+  "cards": {
+    "2d84926d-5892-4c62-a943-fac9f0ddc569": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Golem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78458,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "46769d11-a7ae-43ac-8c00-e1681955949b": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78461,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5a4c5954-da2b-498a-9e86-eb4d6dc95cb8": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Horror",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78459,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "760dcba4-c0f1-4843-9c39-393c629aae8e": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Germ",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 39196,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8f4e230e-f604-4803-9cbd-fd08d2863db4": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Thopter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78460,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "92fcdd2b-dd90-458d-9b8b-5b1b9a3f8bd3": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Poison Counter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 91394,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    76
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tmbs",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

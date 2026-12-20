@@ -752,7 +752,7 @@ def evaluate_printing(
     if held_reasons:
         emit("vendorHold", "; ".join(held_reasons), blocker="vendorHold")
 
-    # 3. Group witness tracking for reviewed group matches
+    # 3. Group witness tracking for reviewed group matches & card-ID group inference
     witness_pid = None
     if group_review and (set_code, descriptor["name"]) == (group_review["printed"], group_review["name"]):
         for pid in sorted(seen_pids):
@@ -760,6 +760,14 @@ def evaluate_printing(
             if product is not None and reviewed_group_witness(printing, product, group_review):
                 witness_pid = pid
                 break
+
+    resolved_group_ids: list[int] = []
+    if not held_reasons:
+        resolved_group_ids = sorted({
+            market.products[pid]["groupId"]
+            for pid in (ordinary_id, etched_id)
+            if pid is not None and pid in market.products and market.products[pid].get("groupId") is not None
+        })
 
     # 4. Marketplace ID presence
     if ordinary_id is None and etched_id is None:
@@ -773,7 +781,9 @@ def evaluate_printing(
 
     # 5. Price-lane parity
     missing_slots: list[str] = []
+    unpriced_serialized_slots: list[str] = []
     extra_lanes: list[str] = []
+    is_serialized = "serialized" in treatments
 
     ordinary_product = market.products.get(ordinary_id) if ordinary_id is not None else None
     ordinary_lanes_raw = market.lanes_for(ordinary_id) if ordinary_product is not None else []
@@ -785,11 +795,17 @@ def evaluate_printing(
     sibling_foil = None
     if ordinary_product is not None:
         if "nonfoil" in finish_set and "normal" not in ordinary_lanes_norm:
-            missing_slots.append("nonfoil")
+            if is_serialized and not ordinary_lanes_raw:
+                unpriced_serialized_slots.append("nonfoil")
+            else:
+                missing_slots.append("nonfoil")
         if "foil" in finish_set and "foil" not in ordinary_lanes_norm:
             sibling_foil = find_sibling_treatment_foil(printing, ordinary_product, treatments, market)
             if sibling_foil is None:
-                missing_slots.append("foil")
+                if is_serialized and not ordinary_lanes_raw:
+                    unpriced_serialized_slots.append("foil")
+                else:
+                    missing_slots.append("foil")
         # Extra lane checks on ordinary product (ignore etched-only products sharing the ID
         # and verified sharedProductTwin pairs whose partner printing covers the other lane)
         is_etched_only = finish_set == {"etched"}
@@ -805,7 +821,10 @@ def evaluate_printing(
 
     if "etched" in finish_set and etched_product is not None and etched_id != printing.get("tcgplayer_id"):
         if not etched_lanes_raw:
-            missing_slots.append("etched")
+            if is_serialized:
+                unpriced_serialized_slots.append("etched")
+            else:
+                missing_slots.append("etched")
 
     if missing_slots:
         emit(
@@ -832,9 +851,12 @@ def evaluate_printing(
         "ordinaryLanes": ordinary_lanes_raw,
         "etchedLanes": etched_lanes_raw,
         "witnessProductID": witness_pid,
+        "resolvedGroupIDs": resolved_group_ids,
     }
     if is_shared_twin:
         proposed_card["sharedProductTwin"] = True
+    if unpriced_serialized_slots:
+        proposed_card["unpricedSerialized"] = sorted(unpriced_serialized_slots)
     if sibling_foil is not None:
         proposed_card["foilSiblingProductID"] = sibling_foil["productId"]
         proposed_card["foilSiblingTitle"] = sibling_foil["name"]
@@ -877,6 +899,7 @@ def assess_all(
     cards_by_set: dict[str, dict[str, dict]] = defaultdict(dict)
     rows_by_set: dict[str, list[dict]] = defaultdict(list)
     witnesses: dict[str, set[int]] = defaultdict(set)
+    inferred_groups_by_set: dict[str, set[int]] = defaultdict(set)
     flags_by_set: dict[str, dict] = {}
 
     in_scope_printings: list[dict] = []
@@ -911,6 +934,7 @@ def assess_all(
         )
         if proposed_card.get("witnessProductID") is not None:
             witnesses[code].add(proposed_card["witnessProductID"])
+        inferred_groups_by_set[code].update(proposed_card.get("resolvedGroupIDs", ()))
         cards_by_set[code][printing["id"].lower()] = proposed_card
         rows_by_set[code].extend(card_rows)
 
@@ -923,11 +947,13 @@ def assess_all(
         flags = flags_by_set[code]
         tier = set_tier(flags)
         set_rows = list(rows_by_set[code])
-        if (
-            descriptor.get("tcgplayer_id") not in market.groups
-            and name_key(descriptor["name"]) not in visible_groups
-            and len(witnesses[code]) < 2
-        ):
+        has_direct_group = (
+            descriptor.get("tcgplayer_id") in market.groups
+            or name_key(descriptor["name"]) in visible_groups
+            or len(witnesses[code]) >= 2
+        )
+        inferred_groups = sorted(inferred_groups_by_set[code])
+        if not has_direct_group and not inferred_groups:
             set_rows.append(
                 catalog_exceptions.row(
                     "magic",
@@ -1014,6 +1040,7 @@ def assess_all(
         "setsByTier": dict(sets_by_tier),
         "certifiableByTier": dict(certifiable_by_tier),
         "tierBreakdown": {k: dict(v.most_common()) for k, v in tier_breakdown.items()},
+        "inferredGroupsBySet": {code: sorted(gids) for code, gids in inferred_groups_by_set.items() if gids},
         "marketProducts": market.products,
         "protected": protected,
     }
@@ -1022,7 +1049,8 @@ def assess_all(
 def build_set_report(code: str, assessment: dict, revision: str) -> dict:
     cards = assessment["cardsBySet"][code]
     flags = assessment["flagsBySet"][code]
-    return {
+    inferred_groups = assessment.get("inferredGroupsBySet", {}).get(code)
+    report_doc = {
         "version": REPORT_VERSION,
         "game": "magic",
         "setCode": code,
@@ -1047,6 +1075,11 @@ def build_set_report(code: str, assessment: dict, revision: str) -> dict:
                 "etchedLanes": entry["etchedLanes"],
                 **({"sharedProductTwin": True} if entry.get("sharedProductTwin") else {}),
                 **(
+                    {"unpricedSerialized": entry["unpricedSerialized"]}
+                    if entry.get("unpricedSerialized")
+                    else {}
+                ),
+                **(
                     {
                         "foilSiblingProductID": entry["foilSiblingProductID"],
                         "foilSiblingTitle": entry["foilSiblingTitle"],
@@ -1059,6 +1092,9 @@ def build_set_report(code: str, assessment: dict, revision: str) -> dict:
             for card_id, entry in sorted(cards.items())
         },
     }
+    if inferred_groups:
+        report_doc["resolvedGroupIDs"] = inferred_groups
+    return report_doc
 
 
 def certify_all(

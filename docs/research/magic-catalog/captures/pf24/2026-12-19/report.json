@@ -1,0 +1,51 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "8916e24f-9c74-4b6c-9894-d60669854f35": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Counterspell",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 540987,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c8eef19e-30a8-4e3d-abf7-a1435a6d6643": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Convention Maro",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 564116,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2376,
+    2570
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pf24",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

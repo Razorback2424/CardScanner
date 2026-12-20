@@ -1,0 +1,93 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "172b9ddc-53f1-4c8a-8e45-329d019f531b": {
+      "collectorNumber": "GP4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Immortal Phoenix",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 175208,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4232ef32-de63-49b1-8fbb-d080231c4bbd": {
+      "collectorNumber": "GP5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rampaging Brontodon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 175209,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7dbd00dc-0d61-4960-8bc4-1b6ba34fc599": {
+      "collectorNumber": "GP3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vengeant Vampire",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 175206,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "86caf85d-7fb3-4e28-b8ba-a8857f0268a4": {
+      "collectorNumber": "GP2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Angler Turtle",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 175207,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bc32b8ed-aebe-4985-a1ce-70ba12395a8e": {
+      "collectorNumber": "GP1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Angelic Guardian",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 175201,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2084
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "g18",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

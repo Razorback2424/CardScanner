@@ -1,0 +1,183 @@
+{
+  "browseEnabled": false,
+  "cardCount": 11,
+  "cards": {
+    "0e67efea-8a80-42ec-8e77-07d387d933d4": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78418,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1966d7e6-cd4a-47ff-bc3e-f8e0db8a3439": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78423,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2bd1b0b9-f1bb-4808-be3f-5b3faf185cf1": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Liliana of the Dark Realms Emblem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78392,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3b43b811-ec0f-4ad7-a152-f7f077bafaa4": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Hellion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78419,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "86272c08-c5f2-413f-87ea-b135aca2d9c5": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78421,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "93679bb9-ee1c-4eea-bcdd-72785d5788af": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Drake",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78415,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a4d87f38-c342-4186-8768-c3f1aceb680a": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wurm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78422,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c94010f1-cd4b-4f65-8a0e-2df6eec058ec": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78413,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd67de8a-3879-4d03-a716-6e907d597b25": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Saproling",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78420,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f97868f6-a9ce-4ce9-bc3f-b535f3202602": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78414,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fa0f1de9-464c-4f12-bd1d-a4a5b88fe803": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78416,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    364
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tm13",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

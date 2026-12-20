@@ -1,0 +1,63 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "2488aa06-1c79-49ed-aeb9-0c9374c28c10": {
+      "collectorNumber": "83",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bloodcrazed Neonate",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71287,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3342096a-24bf-4f66-911e-d8a0c856f722": {
+      "collectorNumber": "84",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Boneyard Wurm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57638,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bb4b500e-2616-4135-ae04-ca14a33fce59": {
+      "collectorNumber": "80",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Curse of the Bloody Tome",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57637,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    53
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pw11",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

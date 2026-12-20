@@ -301,6 +301,14 @@
     }
   },
   "game": "magic",
+  "resolvedGroupIDs": [
+    72,
+    1163,
+    2376,
+    2570,
+    23025,
+    23591
+  ],
   "revision": "2026-12-19",
   "scanEnabled": true,
   "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",

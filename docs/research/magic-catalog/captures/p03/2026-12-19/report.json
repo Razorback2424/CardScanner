@@ -1,0 +1,123 @@
+{
+  "browseEnabled": true,
+  "cardCount": 7,
+  "cards": {
+    "084c3292-c3ec-431e-b162-309b5cf6309e": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Demon",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78619,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "08ca3900-3845-40ac-8581-d4aebc2850a0": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78623,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4bdc1632-6824-4059-a6bd-bce9cd4a02f4": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Voidmage Prodigy",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38342,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6e1fc8db-f4a3-4f9c-bfab-64d5a3968435": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bear",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78615,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "aa47df37-f246-4f80-a944-008cdf347dad": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Insect",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78625,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b5489e26-6aec-4706-9c3e-8454878fa6c3": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rukh",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78628,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f3b8ae33-f0c3-4fe7-8121-41307d13bb4a": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sliver",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78630,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    71
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p03",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,161 @@
+{
+  "browseEnabled": true,
+  "cardCount": 9,
+  "cards": {
+    "1ab85094-710e-4529-a69c-a678af5389a9": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Pyroblast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 514263,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "297b09a4-0c09-4e99-b3b6-6136806526ea": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Drown in the Loch",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 514266,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4af9f237-f338-4335-843b-d352c01b73e5": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ice Out",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 514262,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8e10b721-7fb8-4d4b-b1ad-f9eef6e02250": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lifecrafter's Bestiary",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 509588,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "96701694-eeff-42de-b1c7-84420ba0c198": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cultivate",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 514272,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b047c75d-0a0e-4fa0-87b6-a961e0fa51ab": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Unclaimed Territory",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 531437,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e9d7e6fe-ed8b-442c-86f0-c84e9d333f62": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Syr Konrad, the Grim",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 514270,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd4c1ff9-fbbc-4e72-b695-58876a43ec99": {
+      "collectorNumber": "9",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 527838,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Rampant Growth",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ff398b17-27c2-4bd0-9187-5c3bf13b04e3": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ravenous Chupacabra",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 528031,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    53,
+    1163,
+    2045
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pw23",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

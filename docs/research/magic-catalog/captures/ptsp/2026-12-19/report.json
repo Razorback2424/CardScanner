@@ -1,0 +1,65 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "38869586-2d79-4b64-b5a9-a431665e1af2": {
+      "collectorNumber": "259★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lotus Bloom",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38388,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "84b8222a-eed5-4ded-a7c6-be03fcb11212": {
+      "collectorNumber": "A1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jaya Ballard, Task Mage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38355,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9fcc7ad0-1348-44e9-9782-e9b7fd032fa4": {
+      "collectorNumber": "179★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sudden Shock",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38425,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72,
+    92,
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ptsp",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,155 @@
+{
+  "browseEnabled": true,
+  "cardCount": 8,
+  "cards": {
+    "067eed30-8551-42b3-899a-03ffa71c5f11": {
+      "collectorNumber": "4p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Metropolis Reformer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541512,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "524ad98a-0cd1-49d4-b347-c5b87caceef8": {
+      "collectorNumber": "50p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Drannith Ruins",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 527711,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "95493490-7771-4b4c-8807-f28f643966c2": {
+      "collectorNumber": "43p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Rebuild the City",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 527709,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "997b1945-abd1-4a0b-8f85-960ae889a242": {
+      "collectorNumber": "9p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Training Grounds",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 543977,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a1c75484-8bd1-49cf-8261-0e420ca89bca": {
+      "collectorNumber": "22p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Nissa, Resurgent Animist",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 538836,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ba8fa461-4e9f-4c60-a89b-0bb7ef82ac8b": {
+      "collectorNumber": "23p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Open the Way",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541513,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd348b96-2555-4f8e-8e4d-fa8a80b48bc9": {
+      "collectorNumber": "34p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "The Kenriths' Royal Funeral",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 541514,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fdfd629b-d14d-4f8a-8392-0330289d6f39": {
+      "collectorNumber": "6p",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tazri, Stalwart Survivor",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 527707,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    23342,
+    23420
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pmat",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

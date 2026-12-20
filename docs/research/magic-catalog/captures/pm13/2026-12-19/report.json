@@ -1,0 +1,112 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "13517c52-76fd-469e-a2c5-d2779e9dc298": {
+      "collectorNumber": "A10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hamletback Goliath",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 77980,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1476d42e-6cf8-4612-ae75-b3044d1eebbe": {
+      "collectorNumber": "140★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Magmaquake",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 59824,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "49da045a-f91b-4130-9ae7-bfbabefe352f": {
+      "collectorNumber": "221★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cathedral of War",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 59820,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5be0ec9b-17ea-4503-b9c2-67a3ca2a2b13": {
+      "collectorNumber": "217★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Staff of Nin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 59819,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "abfeac83-84ef-41ab-b6ee-cc2bab6aa06d": {
+      "collectorNumber": "118★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Xathrid Gorgon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 59817,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "de33a403-c77f-4020-9a7d-d31d8a75ae3d": {
+      "collectorNumber": "177★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mwonvuli Beast Tracker",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 59822,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    72,
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pm13",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

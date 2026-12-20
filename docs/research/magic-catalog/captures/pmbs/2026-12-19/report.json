@@ -1,0 +1,80 @@
+{
+  "browseEnabled": true,
+  "cardCount": 4,
+  "cards": {
+    "8829efa0-498a-43ca-91aa-f9caeeafe298": {
+      "collectorNumber": "8★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hero of Bladehold",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 48140,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9e293b2d-5eae-43c3-bb1f-4c0ed2b0bd21": {
+      "collectorNumber": "96★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Glissa, the Traitor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 48141,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d9a8a187-c479-429c-b0ef-c98153ffa5e5": {
+      "collectorNumber": "14★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mirran Crusader",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 48145,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f1abeca7-0a9c-49ae-9042-9899829e74a3": {
+      "collectorNumber": "140★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Thopter Assembly",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 48136,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pmbs",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

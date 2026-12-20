@@ -1,0 +1,97 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "13ce3ecf-5dd6-4ab3-8e79-d3cd33f00ad5": {
+      "collectorNumber": "1P",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Arcane Signet",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 500856,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2a7a63b4-2946-4a25-acd4-742fec197ec0": {
+      "collectorNumber": "2",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 512500,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Lotus Petal",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7910ce6c-5cde-436e-8d28-62723f0fd592": {
+      "collectorNumber": "1F★",
+      "etchedLanes": [
+        "Foil"
+      ],
+      "etchedProductID": 282292,
+      "finishes": [
+        "etched"
+      ],
+      "name": "Arcane Signet",
+      "ordinaryLanes": [],
+      "ordinaryProductID": null,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "97720ff6-6209-4de1-9271-6b76ce4fbab3": {
+      "collectorNumber": "1★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Richard Garfield, Ph.D.",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 452744,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e96d398f-7393-4b8e-9972-2d7c394d23ad": {
+      "collectorNumber": "1F",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Arcane Signet",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 482666,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163,
+    2376,
+    3178
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p30m",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

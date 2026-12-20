@@ -1,0 +1,378 @@
+{
+  "browseEnabled": false,
+  "cardCount": 24,
+  "cards": {
+    "000225fc-9bc3-4eb3-905e-02c19c873b0b": {
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fell Beast's Shriek // Fell Beast's Shriek",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531559,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0f622ce6-b27e-45cf-8669-0ac244417e8c": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Fell Beast of Mordor // Fell Beast of Mordor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531567,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1149c841-0d24-496e-86d2-bde63e25a952": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mists of Lórien // Mists of Lórien",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531556,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ad95c7c-b77a-40f7-a458-5bcd8948a60f": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Arboreal Alliance // Arboreal Alliance",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531553,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1f6d9e08-839b-4b3f-94c8-dacc98827974": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Isengard Unleashed // Isengard Unleashed",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531550,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2e802b79-c467-4d3a-b7cd-9703cd95ac38": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Galadriel's Dismissal // Galadriel's Dismissal",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531555,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "39060d1a-d5aa-4998-ae46-74a88a465d81": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Olórin's Searing Light // Olórin's Searing Light",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531561,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3a58475f-f947-45ae-9e4d-788554625d9e": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rally the Galadhrim // Rally the Galadhrim",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531554,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "412dd954-e99c-40a2-b4d4-07e06eb33780": {
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Minas Morgul, Dark Fortress // Minas Morgul, Dark Fortress",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 530755,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "61e3d634-2b4b-459d-9ca1-1acbcb839827": {
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Nazgûl Battle-Mace // Nazgûl Battle-Mace",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531565,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6bcbd515-2329-407d-8cf9-69e31d13091f": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Galadriel, Light of Valinor // Galadriel, Light of Valinor",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531552,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7336dbd0-1346-4499-ad97-ee69f3af21ab": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gandalf of the Secret Fire // Gandalf of the Secret Fire",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531558,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "77b688b5-1754-4a37-ac04-ee468e4274da": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Galadhrim Brigade // Galadhrim Brigade",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531557,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7927598b-9561-43b2-a5b3-8d6e8437b60f": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Aragorn, Hornburg Hero // Aragorn, Hornburg Hero",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531546,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "81df0f86-4bd9-4897-af84-658a94bb5265": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Courageous Resolve // Courageous Resolve",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531560,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "846862d2-f4c2-46f8-b207-6972e27779a5": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rohirrim Chargers // Rohirrim Chargers",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531551,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9308da1d-08a6-4b1c-9b39-2461dcfa0f9f": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Andúril, Narsil Reforged // Andúril, Narsil Reforged",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531547,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9d959637-4d80-4445-9a78-ed931e9d1459": {
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Call Forth the Tempest // Call Forth the Tempest",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531564,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a525272b-69eb-429e-8cc7-610ed04a7a53": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Sorcerous Squall // Sorcerous Squall",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531562,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a78e4154-0092-4b1a-b7f9-1e999e0a56cd": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Legolas's Quick Reflexes // Legolas's Quick Reflexes",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531548,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b0a9dd3c-3f19-4bdb-b86b-a59e8e00a9d0": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mordor on the March // Mordor on the March",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531566,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "baa3ef5f-fbfd-4e96-b555-81f1c606e7ce": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rammas Echor, Ancient Shield // Rammas Echor, Ancient Shield",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531563,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c1967b7b-220f-4e62-8fe4-675768567cc1": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Witch-king, Sky Scourge // Witch-king, Sky Scourge",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 530754,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ef1a4b30-7ea1-4b42-acf4-2de72ca3278e": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Gimli's Reckless Might // Gimli's Reckless Might",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 531549,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    23223
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "altc",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,291 @@
+{
+  "browseEnabled": true,
+  "cardCount": 16,
+  "cards": {
+    "1eaccb5a-76f9-4250-9bf0-0baa2d905868": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Abiding Grace",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552339,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2099f819-d504-447a-a390-75267d8a7e55": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Strike It Rich",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552335,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3cf04e55-b266-46cd-a79a-d87f5ceba469": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tireless Provisioner",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552323,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5d7ddccd-75ea-4d72-9378-02b595b18c0e": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Grief",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552331,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b5a916f-a6f2-4e89-b38f-7e5bc0c2e032": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Esper Sentinel",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552319,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8d27e717-8bda-44dc-90b9-a6f7029c7b93": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Ragavan, Nimble Pilferer",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552310,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "909bb097-1f7c-4d5b-be83-426d84e382c3": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Unholy Heat",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552329,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9b0c8057-bac5-4160-9b30-bfe0cfc37602": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dress Down",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552316,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2971a0e-ea25-4b83-8f87-0aa5683ad9fc": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Munitions Expert",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552337,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "adc3f475-562e-4904-8dca-051c17f6b647": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fury",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552313,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b419c3d8-0ea5-4a78-a647-b7e16c7f7ec5": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Sling-Gang Lieutenant",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552340,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bbc46960-fdf1-4227-93b8-3fd778be896b": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Solitude",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552334,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c069406b-a34b-4b9a-831c-641e9d02927e": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Endurance",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552321,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c55901dc-3f5a-490d-8496-5b844530d410": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hard Evidence",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552326,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c75cc38d-aee6-44ab-be69-26491fb9b808": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dragon's Rage Channeler",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552328,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e565e8cd-3c8b-422c-8217-99d50e11908a": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Subtlety",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 552332,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2422,
+    2809
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "h2r",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

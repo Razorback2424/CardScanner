@@ -1,0 +1,168 @@
+{
+  "browseEnabled": true,
+  "cardCount": 10,
+  "cards": {
+    "24921817-36fe-4a2d-86e7-d3749bb8da32": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Smothering Tithe",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 279245,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "38b45fa7-ccbc-4fdc-9ba5-117f7671d056": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Growing Rites of Itlimoc // Itlimoc, Cradle of the Sun",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 279253,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4133fcbc-de7b-4270-b6c5-8246f290c8cf": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "No Mercy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 265233,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "53745403-f855-42a2-9767-0092c9f1f18b": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Stranglehold",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 267938,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "88826cb1-a31b-499f-bcac-e1a3de956db1": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Omniscience",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 265188,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "969a8b6d-3186-497f-87ae-68c21d06e2a2": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Training Grounds",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 279252,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b677f531-27e3-4bda-9670-6a1927ac307a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Greater Auramancy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 265191,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c532c697-2a66-4c69-a785-59822581b379": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Parallel Lives",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 267937,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d8969a3c-46eb-463a-b9e5-aaad912a5f15": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Purphoros, God of the Forge",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 448627,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f9e02314-bb21-48d0-b0c9-2824583b9c6f": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Animate Dead",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 448626,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    62
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p22",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,168 @@
+{
+  "browseEnabled": false,
+  "cardCount": 10,
+  "cards": {
+    "182308b3-86e0-46d8-9104-95576a3d3921": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Myr",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36368,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3e46e703-2157-41e5-9c21-c17af43e0d3f": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wurm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36367,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5252ab51-43e8-4b24-9830-de0ad9b9d3dc": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36374,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5cde8b3e-c006-41fd-a926-8746c794e149": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36370,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7a563df7-7b9d-4692-ab1b-578be1887b62": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36373,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "856e308d-6268-4311-9667-c2f761db8f99": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Poison Counter",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36375,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "85f9e977-f718-41b2-b30b-77a9a17e9733": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Insect",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36371,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b37f4fdb-1533-4c38-a654-f715fbef6abf": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36372,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c705b843-ca62-47bb-95dd-f303c60088bb": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Golem",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36369,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ee53b9a0-8e07-404d-87ae-ff8397a0ba29": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wurm",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 36366,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    100
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tsom",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

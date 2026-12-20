@@ -1,0 +1,183 @@
+{
+  "browseEnabled": false,
+  "cardCount": 11,
+  "cards": {
+    "1999ff2f-5797-496e-9917-ad19507ecec9": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Zombie Giant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78524,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1fc37484-b58b-4a42-9281-b4272dc7c872": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Angel",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78514,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5dcbf662-7263-414a-b64b-ccf9aab20faa": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Illusion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78518,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "76b5e455-053d-4a86-93b2-2436b554b638": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Beast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78517,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "83a6a142-f065-4a74-9a73-8105be29bc94": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Snake",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78521,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "969eff58-d91e-49e2-a1e1-8f32b4598810": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vampire",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78522,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "abbb3c16-a7ef-4b83-b1a9-637a905229d7": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bird",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78515,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d9623e74-3b94-4842-903f-ed52931bdf6a": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kor Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78519,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dcc9e4b4-c0fb-4627-92cf-69544e0c875d": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78523,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f9e12780-9c25-4cb0-b1ff-a36ca50b19d8": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78516,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fb1b292b-2da6-4601-9f93-5eb273ce3a50": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Merfolk",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78520,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    124
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tzen",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

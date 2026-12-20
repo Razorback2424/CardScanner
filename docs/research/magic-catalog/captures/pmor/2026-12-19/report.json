@@ -1,0 +1,49 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "3da973ea-3529-4f15-80cf-ec5024b677dd": {
+      "collectorNumber": "60★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Earwig Squad",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38286,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4ab817e-11d4-4444-b9e1-322624501619": {
+      "collectorNumber": "143★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Door of Destinies",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38373,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pmor",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

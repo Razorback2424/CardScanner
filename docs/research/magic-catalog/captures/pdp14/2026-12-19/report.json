@@ -1,0 +1,63 @@
+{
+  "browseEnabled": true,
+  "cardCount": 3,
+  "cards": {
+    "38eb6807-caed-46fe-8c44-0071158537bc": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Scavenging Ooze",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 70712,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73419af6-7df0-48d5-b6f4-e621c75a1acd": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bonescythe Sliver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 71415,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "743195b7-bfc6-4071-a713-cb0c0d54798d": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ogre Battledriver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 72353,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pdp14",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

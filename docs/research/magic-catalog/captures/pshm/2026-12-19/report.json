@@ -1,0 +1,49 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "b3b51743-6c7d-4ae9-9200-a87374d6d11b": {
+      "collectorNumber": "183★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Demigod of Revenge",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38371,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fbecaab0-e5d7-4bec-9fb5-c24b587eaa42": {
+      "collectorNumber": "222★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vexing Shusher",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38293,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92,
+    1874
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pshm",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

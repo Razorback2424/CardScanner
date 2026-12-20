@@ -1,0 +1,111 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "19b4dc6c-940e-478c-b87f-b3939a30efbd": {
+      "collectorNumber": "84",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Melek, Izzet Paragon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 68027,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2a50a999-8b16-4f0f-ba30-61e7d1114f1a": {
+      "collectorNumber": "110",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Trostani's Summoner",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 68026,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4514a13f-5eee-49a8-876c-6b4befff4592": {
+      "collectorNumber": "96★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Render Silent",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 68025,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "50e30e21-0bf7-4d10-b2cc-ed0c52b95955": {
+      "collectorNumber": "124★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Breaking // Entering",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 68024,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6966ecf0-6dab-4652-bf5b-6e766b8347d0": {
+      "collectorNumber": "152★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Maze's End",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 68022,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f4157fbc-76eb-457c-b952-06d3a68ab098": {
+      "collectorNumber": "157★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 68023,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pdgm",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

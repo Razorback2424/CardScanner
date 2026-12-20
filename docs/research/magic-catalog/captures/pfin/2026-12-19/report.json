@@ -1,0 +1,1428 @@
+{
+  "browseEnabled": true,
+  "cardCount": 94,
+  "cards": {
+    "010549ae-1289-47ee-a69b-135094f32607": {
+      "collectorNumber": "184s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Earth Crystal",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635803,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "01eee1b7-286c-4df7-aeaf-ada01882e662": {
+      "collectorNumber": "86s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Y'shtola Rhul",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635771,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "021d0abf-7c1a-4081-9686-fba578120249": {
+      "collectorNumber": "104s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jecht, Reluctant Guardian // Braska's Final Aeon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635777,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "093948e5-3036-42b4-8682-37b298248916": {
+      "collectorNumber": "85s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Water Crystal",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635770,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0b85e76c-6da8-46bc-b9ac-c89b72b5db00": {
+      "collectorNumber": "285s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lindblum, Industrial Regency // Mage Siege",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635850,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0f85cda8-f333-4b73-8005-34df32d3ed73": {
+      "collectorNumber": "51s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Edgar, King of Figaro",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635762,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "13e0ad67-35a6-48f3-83cb-5ffd07daf717": {
+      "collectorNumber": "121s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Summon: Primal Odin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635781,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "14154d2c-911a-433c-8f09-bddd41a2f65e": {
+      "collectorNumber": "151s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Raubahn, Bull of Ala Mhigo",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635792,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "157ca197-0e72-4f9c-9c65-d696232bc6f4": {
+      "collectorNumber": "20s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "From Father to Son",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635750,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1586fec8-08c5-4bd5-9167-cfae9ac8e2cb": {
+      "collectorNumber": "38s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ultima",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635756,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1eb2a447-e18e-4318-898d-bc12fdd16172": {
+      "collectorNumber": "204s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Summon: Titan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635808,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "22281ba1-d509-4039-83c7-d912a1ce5ac4": {
+      "collectorNumber": "77s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Summon: Leviathan",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635769,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "246c2602-a8fd-4e01-bf32-5a513ae3c056": {
+      "collectorNumber": "58s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jill, Shiva's Dominant // Shiva, Warden of Ice",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635764,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "284b33d2-aefd-41dd-867f-9106a3f89698": {
+      "collectorNumber": "170s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zell Dincht",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635798,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2b675f4f-e329-4110-828a-f4d3e1358e15": {
+      "collectorNumber": "248s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vivi Ornitier",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635830,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "329abaf9-b428-4e63-9433-558b384ba698": {
+      "collectorNumber": "54s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gogo, Master of Mimicry",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635763,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "360102fd-59a0-43a2-bbed-cc5e3b592696": {
+      "collectorNumber": "206s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tifa Lockhart",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635810,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "395e13e2-1884-4aee-971d-00692b429a88": {
+      "collectorNumber": "39s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Venat, Heart of Hydaelyn // Hydaelyn, the Mothercrystal",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635757,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3a27f9fd-d3d9-42c4-be59-9a5d9cfabf6d": {
+      "collectorNumber": "60s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Lunar Whale",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635766,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3e99c91c-7bcb-4405-8cd4-87290710f8c0": {
+      "collectorNumber": "275s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Clive's Hideaway",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635847,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "421d443c-bd4c-4768-b801-5241f6b2658b": {
+      "collectorNumber": "133s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Clive, Ifrit's Dominant // Ifrit, Warden of Inferno",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635787,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "42788e7f-6db5-4a62-882d-0f8f74a94e32": {
+      "collectorNumber": "293s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zanarkand, Ancient Metropolis // Lasting Fayth",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635853,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4287bbc3-df6b-453f-8d60-a929be013f30": {
+      "collectorNumber": "125s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vincent Valentine // Galian Beast",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635782,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "42ad2762-092b-4064-8fc0-be55da1916f8": {
+      "collectorNumber": "231s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kefka, Court Mage // Kefka, Ruler of Ruin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635820,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "47af882d-2036-4b66-bff0-31b7b8b89749": {
+      "collectorNumber": "89s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ardyn, the Usurper",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635773,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "48ea4aa3-6514-4518-87d7-4a26ee4d3d3f": {
+      "collectorNumber": "235s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Noctis, Prince of Lucis",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635823,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4cdc9ed5-afce-4d82-9b72-9c42f4031a7f": {
+      "collectorNumber": "240s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Serah Farron // Crystallized Serah",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635824,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4f461671-097a-4cd6-8114-4ec769e66904": {
+      "collectorNumber": "43s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Wind Crystal",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635758,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "50aa744e-61e8-44c9-817c-0dc6086d736f": {
+      "collectorNumber": "284s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jidoor, Aristocratic Capital // Overture",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635849,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "529ae7c1-320d-4625-ad64-c87678d51354": {
+      "collectorNumber": "105s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kain, Traitorous Dragoon",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635778,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5558304a-3d04-4549-b812-517667fc608a": {
+      "collectorNumber": "283s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ishgard, the Holy See // Faith & Grief",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635848,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5580fc6e-0192-4bd9-aace-ac2040fa729a": {
+      "collectorNumber": "218s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Emet-Selch, Unsundered // Hades, Sorcerer of Eld",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635815,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "579a2f93-6447-4b02-bbf7-b09ef91bd709": {
+      "collectorNumber": "91s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cecil, Dark Knight // Cecil, Redeemed Paladin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635774,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "59d7c696-0ffa-4327-9045-eaefefcf4fe0": {
+      "collectorNumber": "160s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Summon: Brynhildr",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635794,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5bb06121-b390-4e3d-8822-4389570b0e15": {
+      "collectorNumber": "162s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Summon: G.F. Cerberus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635795,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5c04ec8b-967e-4ad3-b11b-eebb09821d8f": {
+      "collectorNumber": "168s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Vaan, Street Thief",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635797,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5c0e08d1-ecec-4577-b16e-a8d8478472a0": {
+      "collectorNumber": "1s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Summon: Bahamut",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635836,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "610e4aad-f7d7-42af-81e3-408989f3f576": {
+      "collectorNumber": "196s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "A Realm Reborn",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635806,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "627a0899-e206-4dc0-bc07-6d04d63792df": {
+      "collectorNumber": "128s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zodiark, Umbral God",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635784,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "64634ded-8ff9-4f99-afa7-137fc307c0b6": {
+      "collectorNumber": "166s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Triple Triad",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635796,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "65290ee9-0fbe-49d5-af48-cfbcde82277f": {
+      "collectorNumber": "137s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Firion, Wild Rose Warrior",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635789,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6663e103-3356-46d3-80a0-32e28d6dfc95": {
+      "collectorNumber": "212s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Absolute Virtue",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635812,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "67bd0d2c-2fcf-46e2-a303-52e37e086f5d": {
+      "collectorNumber": "2s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ultima, Origin of Oblivion",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635837,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6c6f6035-32e0-4ea2-b281-79c8e00708a0": {
+      "collectorNumber": "127s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zenos yae Galvus // Shinryu, Transcendent Rival",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635783,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73c66867-8c4a-45dc-bbfd-53777bdc6c0a": {
+      "collectorNumber": "257s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Excalibur II",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635840,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "776062ed-94df-4b2e-a84b-91756b4223bc": {
+      "collectorNumber": "94s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dark Confidant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635775,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7797680e-c2f0-454a-813d-ea285b013d5c": {
+      "collectorNumber": "267s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Regalia",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635843,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "785640aa-047c-449f-8b25-e3ccc2ad06e8": {
+      "collectorNumber": "191s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jumbo Cactuar",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635805,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7976e5ae-f2c3-467e-a4d5-b6c609d8aa26": {
+      "collectorNumber": "172s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ancient Adamantoise",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635801,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7a948f96-fdd8-4f6c-a737-3d74b7daff71": {
+      "collectorNumber": "59s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Louisoix's Sacrifice",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635765,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c84eb88-2e8e-490f-8628-61e8efb8524c": {
+      "collectorNumber": "264s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Masamune",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635842,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7ceec16c-f536-447c-b62a-24873475fcf2": {
+      "collectorNumber": "250s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Yuna, Hope of Spira",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635832,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7cf8d52a-d503-4285-a909-380c3c619f91": {
+      "collectorNumber": "289s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Starting Town",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635852,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7f31721a-8fd4-46ca-bef9-d24ad4663a58": {
+      "collectorNumber": "115s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635780,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7fbcb624-3521-44ec-8bf8-0c628c2a14c7": {
+      "collectorNumber": "242s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sin, Spira's Punishment",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635825,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "86f7e3b4-959c-4820-9a7b-e5d178d42931": {
+      "collectorNumber": "139s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gilgamesh, Master-at-Arms",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635790,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "87c9a2a6-b755-45a1-a785-792c7f179f18": {
+      "collectorNumber": "146s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nibelheim Aflame",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635791,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "87d03dd2-afb8-48c8-a0f6-90f282c05d92": {
+      "collectorNumber": "185s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Esper Origins // Summon: Esper Maduin",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635804,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8952beec-fd8e-481c-aea7-e3105fb5bcc9": {
+      "collectorNumber": "244s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tellah, Great Sage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635828,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "89e3ef53-ccb6-4b8e-a512-c9debf87eecf": {
+      "collectorNumber": "46s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Astrologian's Planisphere",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635761,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8badb69b-27df-4572-ba76-dde6c8ba0279": {
+      "collectorNumber": "27s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Moogles' Valor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635753,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8e0122f1-2d6b-423e-ac62-ffa4822632ed": {
+      "collectorNumber": "156s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Seifer Almasy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635793,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "94a7d51d-76ab-4f19-885c-af337c057f81": {
+      "collectorNumber": "226s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Hope Estheim",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635817,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "995b373a-721f-4a52-83e6-bd94144bcb35": {
+      "collectorNumber": "26s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Minwu, White Mage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635752,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9e575906-0f1e-4f24-aa0b-832fe1bb9613": {
+      "collectorNumber": "233s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lightning, Army of One",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635822,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9eedb34d-9815-48d3-be1b-d08c0adb1448": {
+      "collectorNumber": "210s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Traveling Chocobo",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635811,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a245ebd2-606c-40dc-981b-d619b00d7a07": {
+      "collectorNumber": "16s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dion, Bahamut's Dominant // Bahamut, Warden of Light",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635749,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a33f6d61-ce5e-42b8-b407-10383cdae5b5": {
+      "collectorNumber": "245s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Terra, Magical Adept // Esper Terra",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635829,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a9b212fb-4666-40d5-bd81-ca4446561725": {
+      "collectorNumber": "23s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Machinist's Arsenal",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635751,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "acbb8887-03f7-47b0-9ab0-b887d1c253bc": {
+      "collectorNumber": "243s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Squall, SeeD Mercenary",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635827,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b894358d-b024-4cf5-a09b-bac8cde72258": {
+      "collectorNumber": "258s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Genji Glove",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635841,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b9be30cf-a49b-4358-836f-40441ee92519": {
+      "collectorNumber": "10s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Cloud, Midgar Mercenary",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635748,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bac7dbc9-3e3a-4933-98d1-4a0505c4b1da": {
+      "collectorNumber": "232s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kuja, Genome Sorcerer // Trance Kuja, Fate Defied",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635821,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bfa67320-b4cb-440b-b017-d7493ef8ad62": {
+      "collectorNumber": "255s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Buster Sword",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635839,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c3ffcf44-9cab-4ee0-a5db-4b6366e99863": {
+      "collectorNumber": "215s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Choco, Seeker of Paradise",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635814,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c7adec62-2093-4782-8d69-c5d60b561534": {
+      "collectorNumber": "286s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Midgar, City of Mako // Reactor Raid",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635851,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c90cb6f4-d5c7-41c2-91ae-9c864f240804": {
+      "collectorNumber": "96s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Darkness Crystal",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635776,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cc6f3187-0563-4843-a914-525446324411": {
+      "collectorNumber": "63s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Memories Returning",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635768,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d07ed4e3-8c45-4535-bb0b-3d3a6df673f4": {
+      "collectorNumber": "199s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sazh Katzroy",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635807,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d4ac428e-8819-475b-b7cf-41083e0448b5": {
+      "collectorNumber": "175s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Bartz and Boko",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635802,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d5cc0b50-5c09-4c74-b9dc-92bb95781e7f": {
+      "collectorNumber": "62s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Matoya, Archon Elder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635767,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d75917b1-0ffb-4bff-b75f-973e26e172df": {
+      "collectorNumber": "108s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ninja's Blades",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635779,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d77bcdaf-eef4-485a-bf45-40d56815b62e": {
+      "collectorNumber": "253s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aettir and Priwen",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635838,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d9120fd0-f958-4ce3-82cd-0500d4549654": {
+      "collectorNumber": "36s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Summon: Knights of Round",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635755,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "daceda7c-db1d-4847-9c80-13fdfe4d2135": {
+      "collectorNumber": "135s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Fire Crystal",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635788,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd08f30d-6bb8-45b9-a79c-81ff9578803e": {
+      "collectorNumber": "272s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Balamb Garden, SeeD Academy // Balamb Garden, Airborne",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635846,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dd4da0d3-29c0-4697-877a-a07e3dae3af6": {
+      "collectorNumber": "213s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Balthier and Fran",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635813,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "effc26cf-3e80-4e67-a703-5c3579abc9f4": {
+      "collectorNumber": "225s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Golbez, Crystal Collector",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635816,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f7bac30c-1401-4a3b-90ae-4ae1709a214a": {
+      "collectorNumber": "4s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Aerith Gainsborough",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635747,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f8613b13-fedd-45a9-bb47-0440a4a104e7": {
+      "collectorNumber": "229s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Joshua, Phoenix's Dominant // Phoenix, Warden of Fire",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635819,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f92b9318-68fb-40c5-88ab-a4139d1c5e42": {
+      "collectorNumber": "228s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jenova, Ancient Calamity",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635818,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f9b9c711-9525-4206-8582-d9f12cdaa876": {
+      "collectorNumber": "205s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Summoner's Grimoire",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635809,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fb059c1d-4fb5-4275-ae70-aec6b80b7535": {
+      "collectorNumber": "34s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Stiltzkin, Moogle Merchant",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635754,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fe0c1b06-30f2-42bd-bdcb-169fb6bc0b3f": {
+      "collectorNumber": "249s",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "The Wandering Minstrel",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 635831,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    92
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pfin",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

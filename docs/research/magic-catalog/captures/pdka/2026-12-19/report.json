@@ -1,0 +1,96 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "33df275d-bdad-4e4b-9f92-ec2bf98fcba7": {
+      "collectorNumber": "64★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gravecrawler",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57662,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "756119c5-f10e-431b-9f8b-5da5850a72fd": {
+      "collectorNumber": "80",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Zombie Apocalypse",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57661,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "98fc475a-809d-4278-be03-86eab62b46ce": {
+      "collectorNumber": "98★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mondronen Shaman // Tovolar's Magehunter",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57659,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "abbbb466-31ef-42dd-9993-124f7ec3d8ae": {
+      "collectorNumber": "71★",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ravenous Demon // Archdemon of Greed",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 57658,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c840aa15-6d54-41ee-b2e3-c049785ae10d": {
+      "collectorNumber": "127",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Strangleroot Geist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 57660,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    52,
+    92,
+    1874,
+    2156
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pdka",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

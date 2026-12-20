@@ -1,0 +1,93 @@
+{
+  "browseEnabled": true,
+  "cardCount": 5,
+  "cards": {
+    "40902291-96ad-410f-9ff9-bdd3d4cdea65": {
+      "collectorNumber": "69",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jace, Unraveler of Secrets",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 120961,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "539fcda3-158e-425d-9f00-b9f3420dba18": {
+      "collectorNumber": "138",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nissa, Voice of Zendikar",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 120962,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b5d66fdf-a5a6-48f2-a097-c389e37dc092": {
+      "collectorNumber": "29",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gideon, Ally of Zendikar",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 120963,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e8df73e7-c8a8-46bc-8448-f4d8179aeb4f": {
+      "collectorNumber": "104",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chandra, Flamecaller",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 120964,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fb6f35ba-d746-46bc-b68b-be5054c41042": {
+      "collectorNumber": "93",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Liliana, the Last Hope",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 120960,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ps16",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

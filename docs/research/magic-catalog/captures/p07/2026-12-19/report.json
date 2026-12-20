@@ -1,0 +1,123 @@
+{
+  "browseEnabled": true,
+  "cardCount": 7,
+  "cards": {
+    "07494030-c1a3-4135-be88-9f7ba68f814b": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Disenchant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38306,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "10c5810f-83f6-43bf-8ece-047be42d7d58": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Wrath of God",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38345,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1a380513-9eea-4ff9-bcc8-7a6b53c642c4": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Psionic Blast",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38329,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a36a42b0-8216-4c99-a85f-22a520f31fd4": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Mortify",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38321,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "be7ef1c2-a75e-47ef-8181-cb7933ac09d6": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Recollect",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38335,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c986d9d6-d274-4ba9-8695-bc7c2f8e8fed": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Condemn",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38300,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "fd3e0bb9-5a68-4164-9968-366299fca8ce": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Cruel Edict",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 38302,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    71
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "p07",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

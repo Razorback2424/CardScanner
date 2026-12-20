@@ -1,0 +1,183 @@
+{
+  "browseEnabled": false,
+  "cardCount": 11,
+  "cards": {
+    "09293ae7-0629-417b-9eda-9bd3f6d8e118": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Vampire",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 145812,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1ccee594-e1e6-4a82-bc17-93bcdeb36198": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Dinosaur",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 145816,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "21e89101-f1cf-4bbd-a1d5-c5d48512e0dd": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Treasure",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 145819,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2d7fc721-6b5b-4920-86fa-0fbfd90adaf5": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Pirate",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 145815,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a8b3030-5495-404b-938c-8c4a387a1341": {
+      "collectorNumber": "CH1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Ixalan Checklist",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 146587,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "56f06ec6-634d-454b-a46a-dfefe4600d27": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Treasure",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 145820,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "642d1d93-22d0-43f9-8691-6790876185a0": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Plant",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 145817,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "720f3e68-84c0-462e-a0d1-90236ccc494a": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Treasure",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 145818,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "90317f5e-d121-4c00-86cc-5bbee953f600": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Merfolk",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 145814,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a10729a5-061a-4daf-91d6-0f6ce813a992": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Illusion",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 145813,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "bbe8bced-9524-47f6-a600-bf4ddc072698": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Treasure",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 145821,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2043
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "txln",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,198 @@
+{
+  "browseEnabled": true,
+  "cardCount": 12,
+  "cards": {
+    "00c77bdd-6e82-4330-b4e4-aa147838e365": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Call the Bloodline",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 125796,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "10bf8dbf-ae2e-41cd-904c-84b9cca14c27": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Flaying Tendrils",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 119740,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "153abbb7-85e7-4d43-a62e-541aa6d9c8b2": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Goblin Warchief",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 118275,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1c67ab53-9489-4658-859e-9dd8a6e0f20d": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Clash of Wills",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 111837,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "265d3d67-37de-4461-86d0-0f398b5e4169": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Crumbling Vestige",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 121361,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "369661e8-aaef-42c2-931e-d5ded2dd2884": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sylvan Scrying",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 118778,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4598e556-e3e1-469c-8f1a-f4961796e775": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Blighted Fen",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 116843,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4daccff6-8395-4b11-a4ce-3576aa38bc09": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Smash to Smithereens",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 114846,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "73493d43-7952-4202-818d-a1a05788af6f": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fiery Temper",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 125191,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "85e32c7f-830b-41a3-9f7e-9b6016335cf1": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Rise from the Tides",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 123619,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "acaee41d-5f7c-481d-8591-f9dc47c784e4": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Spatial Contortion",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 119741,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b94f8fda-bb5f-48e3-afb8-ff0b7bf6a2ea": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nissa's Pilgrimage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 110816,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    45
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "f16",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

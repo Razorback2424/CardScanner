@@ -1,0 +1,48 @@
+{
+  "browseEnabled": true,
+  "cardCount": 2,
+  "cards": {
+    "0dd84369-b651-43c7-9390-ae8db5b4dad1": {
+      "collectorNumber": "2026-2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Unstoppable Slasher",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 707204,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dafe97ae-3ad0-456b-97c8-48feb24898c1": {
+      "collectorNumber": "2026-1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sheltered by Ghosts",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 707203,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    1163
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pjsc",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

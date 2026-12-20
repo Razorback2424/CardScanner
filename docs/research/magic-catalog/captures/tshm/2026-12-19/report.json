@@ -1,0 +1,198 @@
+{
+  "browseEnabled": false,
+  "cardCount": 12,
+  "cards": {
+    "061cb705-695a-4f65-adbf-869ebb4eb946": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Kithkin Soldier",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78592,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "0c5afb0a-a158-4995-881e-eae0f20805a6": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78585,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1a85fe9d-ef18-46c4-88b0-cf2e222e30e4": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Rat",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78593,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "49180301-f72f-48ca-8be1-df295e89cdd7": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elf Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78588,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "6f84b406-112d-4b01-8500-60391692a17e": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Giant Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78590,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7df0de51-8d05-475a-832e-de8a0f60849e": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spider",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78594,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "94c14f3d-1578-426b-b64b-07c7e88ab572": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78586,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9c138bf9-8be6-4f1a-a82c-a84938ab84f5": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Wolf",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78596,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a07b4786-1592-42c7-9d3e-d0d66abaed99": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Faerie Rogue",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78589,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b7663358-c85c-4ba4-ac9b-6be6105363a9": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Elf Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78587,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cba50f25-ad8c-4244-8dc1-f8656f4c8c0b": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Spirit",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78595,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e36334f1-afe3-497c-82d9-aaf149934b54": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Goblin Warrior",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 78591,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    102
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "tshm",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "other",
+  "verdict": "agree",
+  "version": 1
+}

@@ -1,0 +1,108 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "1032c8be-3de4-47e4-8885-38dba8d90de0": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Xyris, the Writhing Storm",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 622691,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "47a334c3-87e0-42db-b7ed-8e0644efb928": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Kaseto, Orochi Archmage",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 638933,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4bfc751d-af71-49ff-a8b2-0d3a20eb136a": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Snake",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 622692,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "d9e1e266-0605-4aff-bef7-9a98c39fdff1": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sakura-Tribe Elder",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 629885,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dda20909-6371-4f72-bbca-a69701b89a3f": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Lotus Cobra",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 629884,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ed22c591-19f4-4096-a08c-5523a26b307c": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 650231,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2067
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pl25",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

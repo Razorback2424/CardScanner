@@ -619,6 +619,174 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
             reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
             self.assertEqual(reasons, {(CARD_C, "finishNotListed"), (card_d, "finishNotListed")})
 
+    def test_inferred_groups_handle_shared_multi_and_zero_match_sets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            card_d = "44444444-4444-4444-8444-444444444444"
+            card_e = "55555555-5555-4555-8555-555555555555"
+            sets = [
+                # Shared promo group (no tcgplayer_id, non-matching name)
+                {"object": "set", "id": SET_UUID, "code": "f15", "name": "Friday Night Magic 2015",
+                 "set_type": "promo", "digital": False, "released_at": "2015-01-01"},
+                # Multi-group promo set (cards split across two groups)
+                {"object": "set", "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "code": "pme",
+                 "name": "Mixed Promos", "set_type": "promo", "digital": False, "released_at": "2020-01-01"},
+                # Zero-match set (no captured product IDs)
+                {"object": "set", "id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc", "code": "afic",
+                 "name": "Unmatched Scene Box", "set_type": "memorabilia", "digital": False,
+                 "released_at": "2025-01-01"},
+            ]
+            cards = [
+                _card(CARD_A, "f15", "Path to Exile", "7", ("foil",), tcgplayer_id=501),
+                _card(CARD_B, "pme", "Promo One", "1", ("foil",), tcgplayer_id=502),
+                _card(CARD_C, "pme", "Promo Two", "2", ("nonfoil",), tcgplayer_id=601),
+                _card(card_d, "afic", "Unmatched Art", "1", ("nonfoil",)),
+                # Held product must NOT confer group resolution
+                _card(card_e, "afic", "Held Card", "2", ("nonfoil",), tcgplayer_id=701),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [
+                {"groupId": 100, "categoryId": 1, "name": "FNM Promos"},
+                {"groupId": 200, "categoryId": 1, "name": "Prerelease Cards"},
+            ]
+            products = {
+                100: [
+                    {"productId": 501, "groupId": 100, "name": "Path to Exile",
+                     "extendedData": [{"name": "Number", "value": "7"}]},
+                    {"productId": 502, "groupId": 100, "name": "Promo One",
+                     "extendedData": [{"name": "Number", "value": "1"}]},
+                ],
+                200: [
+                    {"productId": 601, "groupId": 200, "name": "Promo Two",
+                     "extendedData": [{"name": "Number", "value": "2"}]},
+                    {"productId": 701, "groupId": 200, "name": "Held Card",
+                     "extendedData": [{"name": "Number", "value": "99"}]},
+                ],
+            }
+            prices = {
+                100: [
+                    {"productId": 501, "subTypeName": "Foil", "marketPrice": 5.0},
+                    {"productId": 502, "subTypeName": "Foil", "marketPrice": 2.0},
+                ],
+                200: [
+                    {"productId": 601, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 701, "subTypeName": "Normal", "marketPrice": 1.0},
+                ],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["source"]["certifiableSets"], ["f15", "pme"])
+            self.assertEqual(result["inferredGroupsBySet"]["f15"], [100])
+            self.assertEqual(result["inferredGroupsBySet"]["pme"], [100, 200])
+            self.assertNotIn("afic", result["inferredGroupsBySet"])
+            report_pme = cert.build_set_report("pme", result, "2026-12-19")
+            self.assertEqual(report_pme["resolvedGroupIDs"], [100, 200])
+            reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
+            self.assertIn(("set:afic", "noMarketplaceGroup"), reasons)
+            self.assertIn((card_d, "noMarketplaceID"), reasons)
+            self.assertIn((card_e, "vendorHold"), reasons)
+
+    def test_unpriced_serialized_certifies_only_bound_serialized_skus(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+            empty_tc_manifest = base / "tc-manifest.json"
+            empty_tc_manifest.write_text('{"entries":[]}', encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+
+            card_d = "44444444-4444-4444-8444-444444444444"
+            sets = [
+                {"object": "set", "id": SET_UUID, "code": "ser", "name": "Serialized Clean",
+                 "set_type": "expansion", "digital": False, "released_at": "2024-01-01", "tcgplayer_id": 50},
+                {"object": "set", "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "code": "opn",
+                 "name": "Open Cases", "set_type": "expansion", "digital": False,
+                 "released_at": "2024-01-01", "tcgplayer_id": 60},
+            ]
+            cards = [
+                # Bound serialized SKU with empty prices -> certifies as unpricedSerialized
+                _card(CARD_A, "ser", "Serial Ring", "100", ("foil",),
+                      promo_types=["serialized"], tcgplayer_id=901),
+                # Unbound serialized card -> stays open as noMarketplaceID
+                _card(CARD_B, "opn", "Unbound Serial", "101", ("foil",),
+                      promo_types=["serialized"]),
+                # Serialized card absent from capture -> stays open as vendorHold
+                _card(CARD_C, "opn", "Absent Serial", "102", ("foil",),
+                      promo_types=["serialized"], tcgplayer_id=999),
+                # Non-serialized card with empty prices -> stays open as finishNotListed
+                _card(card_d, "opn", "Normal Unpriced", "103", ("foil",), tcgplayer_id=902),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [
+                {"groupId": 50, "categoryId": 1, "name": "Serialized Clean"},
+                {"groupId": 60, "categoryId": 1, "name": "Open Cases"},
+            ]
+            products = {
+                50: [{"productId": 901, "groupId": 50, "name": "Serial Ring (Serial Numbered)",
+                      "extendedData": [{"name": "Number", "value": "100"}]}],
+                60: [{"productId": 902, "groupId": 60, "name": "Normal Unpriced",
+                      "extendedData": [{"name": "Number", "value": "103"}]}],
+            }
+            prices = {50: [], 60: []}
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["source"]["certifiableSets"], ["ser"])
+            self.assertEqual(result["cardsBySet"]["ser"][CARD_A]["unpricedSerialized"], ["foil"])
+            report_ser = cert.build_set_report("ser", result, "2026-12-19")
+            self.assertEqual(report_ser["cards"][CARD_A]["unpricedSerialized"], ["foil"])
+            reasons = {(r["identity"], r["reason"]) for r in result["rows"]}
+            self.assertEqual(reasons, {
+                (CARD_B, "noMarketplaceID"),
+                (CARD_C, "vendorHold"),
+                (card_d, "finishNotListed"),
+            })
+
     def test_export_vendor_holds_matches_swift_table(self):
         with tempfile.TemporaryDirectory() as tmp:
             out_csv = Path(tmp) / "holds.csv"

@@ -1,0 +1,198 @@
+{
+  "browseEnabled": true,
+  "cardCount": 12,
+  "cards": {
+    "115cfb4f-06d2-42c4-b94b-d0cbe44e2f8b": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Swamp",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38038,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "710876cc-5e09-4d0f-aafc-dc8b6f020d91": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dismiss",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37977,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "793bfd55-e7ff-46cd-ad29-7997c9fd521a": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Plains",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38024,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "84ba156e-09f4-415e-a7a2-95ba5d52f4a6": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fling",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37984,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "87f53a8f-a86d-47ad-ae5c-89b3135a34a5": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Creeping Mold",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37973,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8b09be15-1674-4ce7-a3fb-acf572cc25bf": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gaea's Blessing",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37993,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a67a595c-50fb-42c8-a15e-6ee40239ca23": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37988,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c20fe46c-f358-4974-adfb-86193c4857c1": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Island",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38001,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "c35b5aa9-0d84-45df-99da-21535f9d45c5": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Mountain",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 38015,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cf7acfaa-0fb7-4f2b-8607-3bfa877f8682": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Diabolic Edict",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37976,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "df5d894f-ead3-4077-94a0-765b1159a34a": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Forest",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37987,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e4d278c1-8610-435d-8cfa-dd268a74eb63": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Empyrial Armor",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 37980,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    13
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pal01",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}

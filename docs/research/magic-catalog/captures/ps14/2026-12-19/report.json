@@ -1,0 +1,108 @@
+{
+  "browseEnabled": true,
+  "cardCount": 6,
+  "cards": {
+    "0947a15a-957a-4858-8143-5fa3d286e6d9": {
+      "collectorNumber": "134",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Chandra, Pyromaster",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91633,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1fd44e8f-0494-42c6-b21a-0072e1b8c2f2": {
+      "collectorNumber": "187",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Nissa, Worldwaker",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91634,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "31477c26-2256-4c66-a15b-8a16431fffdb": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Ajani Steadfast",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91630,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4377cc8a-c987-4089-bee4-5f4e883dbead": {
+      "collectorNumber": "210",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Garruk, Apex Predator",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91635,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "58041a68-19f0-4343-9102-fb86fb817b07": {
+      "collectorNumber": "103",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Liliana Vess",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91632,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72504cc8-0ad4-48e6-8f51-12259121ae5c": {
+      "collectorNumber": "62",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Jace, the Living Guildpact",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 91631,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    72
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": false,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "ps14",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "browseEnabled",
+  "verdict": "agree",
+  "version": 1
+}
