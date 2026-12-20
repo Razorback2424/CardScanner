@@ -227,13 +227,14 @@ final class JustTCGContractTests: XCTestCase {
     }
 
     func testLifecycleSeparatesCurrentExpiredNeverPricedAndForeignHistory() throws {
+        let quoteDate = Date(timeIntervalSince1970: 1_795_000_000)
         for status in ["current", "expired", "unpriced"] {
             let body: [String: Any] = ["markets": [["currency": "EUR", "price": 999, "price_status": "current"],
                 ["currency": "USD", "price": status == "current" ? (40 as Any) : NSNull(),
                  "price_status": status, "last_price": 35,
                  "last_sale_at": 1_790_000_000, "price_expires_at": 1_797_776_000]]]
             let variant = try JSONDecoder().decode(JustTCGVariant.self, from: JSONSerialization.data(withJSONObject: body))
-            XCTAssertEqual(variant.marketPriceUSD, status == "current" ? 40 : nil)
+            XCTAssertEqual(variant.marketPriceUSD(at: quoteDate), status == "current" ? 40 : nil)
             let lifecycle = try XCTUnwrap(variant.quoteLifecycle)
             XCTAssertEqual(lifecycle.status, status)
             XCTAssertEqual(lifecycle.lastPrice, 35)
