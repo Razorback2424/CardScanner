@@ -5261,6 +5261,25 @@ final class BrowseCollectionTests: XCTestCase {
         XCTAssertEqual(plan.entries.first?.name, rows[0].name)
     }
 
+    func testCSVExportQuotesEmbeddedCRLFAndRoundTripsAsSingleRecord() throws {
+        let context = try makeContext()
+        let card = IdentifiedCard.pokemon(try decodePokemon(), setCode: "PRE")
+        _ = try CollectionStore(context: context).add(
+            card,
+            resolved: ResolvedVariant(variant: .reverse, resolution: .userConfirmed)
+        )
+        let rows = try context.fetch(FetchDescriptor<CollectedCard>())
+        XCTAssertEqual(rows.count, 1)
+        rows[0].name = "Line 1\r\nLine 2"
+        try context.save()
+
+        let exported = CollectionCSV.export(rows)
+        XCTAssertTrue(exported.text.contains("\"Line 1\r\nLine 2\""))
+        let plan = try CollectionCSV.parse(Data(exported.text.utf8))
+        XCTAssertEqual(plan.entries.count, 1)
+        XCTAssertEqual(plan.entries.first?.name, "Line 1\nLine 2")
+    }
+
     func testCatalogSelectionIncrementsNormalizedImportAlias() throws {
         let context = try makeContext()
         let imported = CollectedCard(
@@ -12630,6 +12649,21 @@ final class ActiveCatalogHealthExportTests: XCTestCase {
         await pacer.recordRateLimit(retryAfter: 90)
         let remaining = await pacer.lockoutRemaining
         XCTAssertEqual(try XCTUnwrap(remaining), 90, accuracy: 0.001)
+    }
+
+    func testScryfallRetryAfterBoundsHugeDelaysAndFormatsWithoutTrapping() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let parsedNumeric = ScryfallService.retryAfter(from: "1e30", now: now)
+        XCTAssertEqual(parsedNumeric, ScryfallService.maxRetryAfter)
+        let parsedFarDate = ScryfallService.retryAfter(from: "Fri, 01 Jan 9999 00:00:00 GMT", now: now)
+        XCTAssertEqual(parsedFarDate, ScryfallService.maxRetryAfter)
+        XCTAssertEqual(ScryfallService.retryAfter(from: "12.5", now: now), 12.5)
+        XCTAssertEqual(ScryfallError.rateLimited(retryAfter: 2.2).errorDescription,
+                       "Scryfall asked us to wait 3 seconds.")
+        for unsafe: TimeInterval in [1e30, .infinity, .nan, -5] {
+            XCTAssertEqual(ScryfallError.rateLimited(retryAfter: unsafe).errorDescription,
+                           "Scryfall asked us to wait before trying again.")
+        }
     }
 
     func testCancelledWaiterDoesNotDelayLaterSearch() async throws {

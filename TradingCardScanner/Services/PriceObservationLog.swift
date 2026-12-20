@@ -36,6 +36,7 @@ enum PriceObservationRules {
         /// none.
         var sourceUpdatedAt: Date?
         var receivedAt: Date
+        var priceExpiresAt: Date? = nil
 
         /// Whether `effectiveAt` will be a real provider claim rather than a
         /// stand-in for the fetch time.
@@ -250,7 +251,8 @@ struct PriceObservationLog {
                 ),
                 source: price.source,
                 sourceUpdatedAt: price.sourceUpdatedAt,
-                receivedAt: price.fetchedAt
+                receivedAt: price.fetchedAt,
+                priceExpiresAt: price.expiresAt
             )
             decision = PriceObservationRules.decide(
                 candidate: candidate,
@@ -607,7 +609,8 @@ struct PriceObservationLog {
                 marketVariantID: candidate.value.marketVariantID,
                 effectiveAt: candidate.effectiveAt,
                 receivedAt: candidate.receivedAt,
-                isSourceStamped: candidate.isSourceStamped
+                isSourceStamped: candidate.isSourceStamped,
+                priceExpiresAt: candidate.priceExpiresAt
             )
             recordSyncedQuoteReceipt(on: observation, from: record, learnedAt: localKnowledgeTime)
             context.insert(observation)
@@ -737,7 +740,8 @@ struct PriceObservationLog {
                 // originally fetched it. This device learned the inherited
                 // value now and must not fabricate history by copying that
                 // remote timestamp into local knowledge time.
-                receivedAt: localKnowledgeTime
+                receivedAt: localKnowledgeTime,
+                priceExpiresAt: record.priceExpiresAt
             )
             let decision = PriceObservationRules.decide(
                 candidate: candidate,
@@ -769,7 +773,8 @@ struct PriceObservationLog {
                 marketVariantID: candidate.value.marketVariantID,
                 effectiveAt: candidate.effectiveAt,
                 receivedAt: candidate.receivedAt,
-                isSourceStamped: candidate.isSourceStamped
+                isSourceStamped: candidate.isSourceStamped,
+                priceExpiresAt: candidate.priceExpiresAt
             )
             recordSyncedQuoteReceipt(on: observation, from: record, learnedAt: localKnowledgeTime)
             context.insert(observation)
@@ -969,7 +974,8 @@ struct PriceObservationLog {
             marketVariantID: candidate.value.marketVariantID,
             effectiveAt: candidate.effectiveAt,
             receivedAt: candidate.receivedAt,
-            isSourceStamped: candidate.isSourceStamped
+            isSourceStamped: candidate.isSourceStamped,
+            priceExpiresAt: candidate.priceExpiresAt
         )
         context.insert(observation)
         index?.insert(observation)

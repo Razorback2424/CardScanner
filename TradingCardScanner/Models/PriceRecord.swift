@@ -160,6 +160,10 @@ final class PriceRecord {
     /// guard that keeps collection/detail surfaces (which only receive
     /// `PriceRecord`s) from resurrecting the withdrawn amount.
     var invalidatedAt: Date?
+    /// Provider deadline carried by an adopted current quote (e.g. JustTCG
+    /// fallback). Nil for sources without a quote expiry deadline and older
+    /// records.
+    var priceExpiresAt: Date? = nil
 
     init(
         key: String,
@@ -266,6 +270,7 @@ final class PriceRecord {
         lastFailureReasonRaw = nil
         gradedMarketCoverageJSON = nil
         self.invalidatedAt = nil
+        priceExpiresAt = price.expiresAt
         catalogPriceIdentity = price.catalogIdentity
         return true
     }
@@ -293,6 +298,7 @@ final class PriceRecord {
         lastFailureReasonRaw = nil
         gradedMarketCoverageJSON = nil
         invalidatedAt = nil
+        priceExpiresAt = nil
         return true
     }
 
@@ -332,8 +338,15 @@ final class PriceRecord {
         return (lastSuccessfulCheckAt ?? lastCheckedAt).map { $0 <= date } ?? true
     }
 
+    var priceQuoteIsExpired: Bool { priceQuoteIsExpired(at: .now) }
+
+    func priceQuoteIsExpired(at date: Date) -> Bool {
+        priceExpiresAt.map { $0 <= date } ?? false
+    }
+
     func effectiveUnitMarketPriceUSD(at date: Date) -> Double? {
         guard !isInvalidated,
+              !priceQuoteIsExpired(at: date),
               !exactGradedQuoteIsWithdrawn(at: date),
               !exactGradedNullQuoteIsWithdrawn(at: date),
               !PokemonReviewedPhysicalObjects.requiresReview(priceKey: key),
@@ -352,6 +365,7 @@ final class PriceRecord {
             sourceVariantID = nil
             sourceUpdatedAt = nil
             fetchedAt = date
+            priceExpiresAt = nil
         }
         lastCheckedAt = date
         lastSuccessfulCheckAt = date
@@ -366,11 +380,13 @@ final class PriceRecord {
         lastFailureAt = date
     }
 
-    var display: PriceDisplay {
+    var display: PriceDisplay { display(at: .now) }
+
+    func display(at date: Date) -> PriceDisplay {
         return PriceDisplay(
             // Legacy native-currency observations remain in storage/history,
             // but a current card price must use the portfolio's USD contract.
-            amount: effectiveUnitMarketPriceUSD,
+            amount: effectiveUnitMarketPriceUSD(at: date),
             currencyCode: "USD",
             source: source,
             sourceUpdatedAt: sourceUpdatedAt,
@@ -378,10 +394,11 @@ final class PriceRecord {
             lastCheckedAt: lastCheckedAt,
             refreshFailed: lastFailureAt != nil,
             gradedMarketCoverage: gradedMarketCoverage,
-            lastKnownGradedAmount: exactGradedNullQuoteIsWithdrawn(at: .now)
+            lastKnownGradedAmount: exactGradedNullQuoteIsWithdrawn(at: date)
                 ? unitMarketPriceUSD : nil,
-            lastKnownGradedAsOf: exactGradedNullQuoteIsWithdrawn(at: .now)
-                ? sourceUpdatedAt ?? fetchedAt : nil
+            lastKnownGradedAsOf: exactGradedNullQuoteIsWithdrawn(at: date)
+                ? sourceUpdatedAt ?? fetchedAt : nil,
+            expiresAt: priceExpiresAt
         )
     }
 }
@@ -429,6 +446,11 @@ struct PriceDisplay: Equatable, Sendable {
     /// market quote. Never contributes to the headline or portfolio total.
     var lastKnownGradedAmount: Double? = nil
     var lastKnownGradedAsOf: Date? = nil
+    var expiresAt: Date? = nil
+
+    func isExpired(at date: Date = .now) -> Bool {
+        expiresAt.map { $0 <= date } ?? false
+    }
 
     static let unknown = PriceDisplay()
 
@@ -573,7 +595,7 @@ struct PriceDisplay: Equatable, Sendable {
 
     func availability(now: Date = .now) -> Availability {
         guard lastCheckedAt != nil || fetchedAt != nil else { return .unchecked }
-        guard amount != nil else { return refreshFailed ? .unchecked : .confirmedUnavailable }
+        guard amount != nil, !isExpired(at: now) else { return refreshFailed ? .unchecked : .confirmedUnavailable }
         guard let asOf = effectiveAsOf else { return .stale }
         switch Self.freshness(asOf: asOf, source: source, now: now) {
         case .current: return .current
@@ -593,10 +615,10 @@ struct PriceDisplay: Equatable, Sendable {
 }
 
 extension PriceDisplay {
-    init(_ price: NormalizedPrice) {
-        self.init(amount: price.isUsableUSD ? price.unitMarketPriceUSD : nil,
+    init(_ price: NormalizedPrice, now: Date = .now) {
+        self.init(amount: price.isUsableUSD(at: now) ? price.unitMarketPriceUSD : nil,
                   currencyCode: price.currencyCode, source: price.source,
                   sourceUpdatedAt: price.sourceUpdatedAt, fetchedAt: price.fetchedAt,
-                  lastCheckedAt: price.fetchedAt)
+                  lastCheckedAt: price.fetchedAt, expiresAt: price.expiresAt)
     }
 }

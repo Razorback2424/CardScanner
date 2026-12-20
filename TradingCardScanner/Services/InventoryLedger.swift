@@ -333,6 +333,18 @@ struct InventoryLedger {
             .contains(where: PokemonReviewedPhysicalObjects.requiresReview(priceKey:)) {
             return .unpriced
         }
+        if let record, record.priceQuoteIsExpired(at: date) {
+            guard let observation, !observation.kind.withdrawsValue, !observation.isExpired(at: date),
+                  observation.receivedAt > (record.fetchedAt ?? .distantPast),
+                  let amount = observation.effectiveUSDAmount else { return .unpriced }
+            return InventoryValuation(
+                unitPrice: amount,
+                source: observation.source,
+                effectiveAt: observation.effectiveAt,
+                receivedAt: observation.receivedAt,
+                observationID: observation.id
+            )
+        }
         if let record, record.exactGradedQuoteIsWithdrawn(at: date) {
             // A lifecycle describes the exact quote known at checkedAt. A
             // later validated price observation may arrive before its mutable
@@ -395,6 +407,7 @@ struct InventoryLedger {
                 return Self.valuation(for: record, at: date) ?? .unpriced
             }
             if let amount = observation.effectiveUSDAmount {
+                if observation.isExpired(at: date) { return .unpriced }
                 return InventoryValuation(
                     unitPrice: amount,
                     source: observation.source,

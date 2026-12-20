@@ -766,11 +766,12 @@ actor ScannerCollectionWriter: BackgroundModelActor {
     /// the serialized write and let an eligible price from another check win.
     func fillMissingMarketPrice(
         _ quote: CardMarketHistoryResult.Quote, request: CardMarketHistoryRequest,
-        collectionKey: String, shouldContinue: StorageGenerationContinuation
+        collectionKey: String, at date: Date = .now,
+        shouldContinue: StorageGenerationContinuation
     ) throws -> PriceDisplay? {
         try performOwnershipWrite { context in
             try Task.checkCancellation()
-            guard shouldContinue(), let price = quote.current() else { return nil }
+            guard shouldContinue(), let price = quote.current(at: date) else { return nil }
             let rows = try context.fetch(FetchDescriptor<CollectedCard>(
                 predicate: #Predicate { $0.collectionKey == collectionKey }))
             guard let card = rows.first, !request.exactQuotePrintings.isEmpty else { return nil }
@@ -793,11 +794,11 @@ actor ScannerCollectionWriter: BackgroundModelActor {
             let prices = PriceStore(context: context)
             let selected = try prices.selectedRecord(for: card)
             if let selected, PortfolioPriceEligibility.eligibleUnitPrice(
-                amount: selected.display.amount, currencyCode: selected.currencyCode) != nil {
-                return selected.display
+                amount: selected.display(at: date).amount, currencyCode: selected.currencyCode) != nil {
+                return selected.display(at: date)
             }
             guard prices.storeOwnedPrice(.price(price), collectionKey: collectionKey,
-                marketVariantID: price.sourceVariantID) else {
+                at: date, marketVariantID: price.sourceVariantID) else {
                 context.rollback()
                 throw PriceStore.CheckpointWriteError()
             }
@@ -806,23 +807,25 @@ actor ScannerCollectionWriter: BackgroundModelActor {
                 guard shouldContinue() else { return nil }
                 throw PriceStore.CheckpointWriteError()
             }
-            return try prices.selectedRecord(for: card)?.display
+            return try prices.selectedRecord(for: card)?.display(at: date)
         }
     }
 
     func addGradedSelection(
-        underlying card: IdentifiedCard, variant: GradedVariant, certificationNumber: String?,
-        setReleaseOrder: Int?, pokemonPrintRun: PokemonPrintRun?,
+        underlying card: IdentifiedCard, variant: GradedVariant, finish: PhysicalVariant? = nil,
+        certificationNumber: String?, setReleaseOrder: Int?, pokemonPrintRun: PokemonPrintRun?,
         shouldContinue: StorageGenerationContinuation
     ) throws -> CollectionMutation {
         try withoutActuallyEscaping(shouldContinue) { escapingShouldContinue in
             try performOwnershipWrite { context in
                 try Task.checkCancellation()
                 guard escapingShouldContinue() else { throw CancellationError() }
-                try validatePokemonAcquisition(card, finish: nil, printRun: pokemonPrintRun, in: context)
+                try validatePokemonAcquisition(card, finish: finish, printRun: pokemonPrintRun, in: context)
                 return try CollectionStore(context: context).addGraded(underlying: card, variant: variant,
                     certificationNumber: certificationNumber, setReleaseOrder: setReleaseOrder,
-                    pokemonPrintRun: pokemonPrintRun, shouldContinue: escapingShouldContinue)
+                    pokemonPrintRun: pokemonPrintRun,
+                    resolved: ResolvedVariant(variant: finish, resolution: .userConfirmed),
+                    shouldContinue: escapingShouldContinue)
             }
         }
     }
@@ -840,7 +843,7 @@ actor ScannerCollectionWriter: BackgroundModelActor {
             try performOwnershipWrite { context in
                 try Task.checkCancellation()
                 guard escapingShouldContinue() else { throw CancellationError() }
-                try validatePokemonAcquisition(card, finish: nil, printRun: pokemonPrintRun, in: context)
+                try validatePokemonAcquisition(card, finish: finish, printRun: pokemonPrintRun, in: context)
                 return try CollectionStore(context: context).addScannedGraded(underlying: card, company: company,
                     grade: grade, certificationNumber: certificationNumber, setReleaseOrder: setReleaseOrder,
                     pokemonPrintRun: pokemonPrintRun,

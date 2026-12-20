@@ -1108,6 +1108,7 @@ struct CatalogCardDetailView: View {
             magicTreatments: card.magicTreatments(for: variant), pokemonPrintRun: summary.pokemonPrintRun,
             at: details?.retrievedAt ?? .distantPast)
         if case let .price(quote) = lookup,
+           !quote.isExpired(),
            TCGCSVPriceMirror.hasValidCapture(source: quote.source, capturedAt: quote.fetchedAt) { return PriceDisplay(quote) }
         // Dated by the provider's capture, so its age shows as it is.
         if offlinePricesProviderID == card.providerID, case let .price(quote)? = offlinePrices[variant.id] {
@@ -1812,12 +1813,21 @@ struct CatalogCardDetailView: View {
 
 enum CatalogDetailPriceCheck: Equatable {
     case checking, priced, noQuote(PriceSource), unverified, mappingUnavailable, identityMismatch, offline, failed
-    case refreshFailed
+    case refreshFailed, noNewQuote
 
     /// A background check can fail after Browse has already supplied a current quote.
     /// Keep verification problems visible and always acknowledge an explicit retry.
     func retainedPriceNotice(for price: PriceDisplay, manual: Bool, now: Date = .now) -> Self? {
-        guard price.amount != nil, canRetry else { return nil }
+        guard price.amount != nil else { return nil }
+        if manual {
+            switch self {
+            case .noQuote, .unverified, .mappingUnavailable:
+                return .noNewQuote
+            default:
+                break
+            }
+        }
+        guard canRetry else { return nil }
         if self == .identityMismatch { return self }
         if !manual, price.state(now: now) == .current { return nil }
         return self == .offline ? .offline : .refreshFailed
@@ -1851,6 +1861,7 @@ enum CatalogDetailPriceCheck: Equatable {
         case .offline: "You’re offline. Connect to the internet to check prices."
         case .failed: "We couldn’t load a price for this card."
         case .refreshFailed: "We couldn’t refresh the price. Showing the last available price."
+        case .noNewQuote: "No newer market price available. Showing the last available price."
         }
     }
 

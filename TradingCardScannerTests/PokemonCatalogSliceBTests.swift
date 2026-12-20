@@ -830,7 +830,8 @@ final class PokemonCatalogCoordinatorTests: XCTestCase {
         let browse = BrowseCatalog(cache: CatalogCacheStore(root: root.appendingPathComponent("cache")),
             pokemonTransport: OfflinePokemonCatalogTransport(), checklistStore: reopened, catalogCoordinator: reopenedCoordinator)
         let search = try await browse.searchCards(named: "DLR 001/103", game: .pokemon, setIDs: [id], cursor: nil)
-        XCTAssertEqual(search.items.map(\.providerID), ["me06-001"])
+        XCTAssertEqual(Set(search.items.map(\.providerID)), ["me06-001"])
+        XCTAssertEqual(search.items.compactMap(\.masterSetVariant), [.normal, .reverse])
         await browse.refreshCatalogNow()
         XCTAssertEqual(requests, 2)
 

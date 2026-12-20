@@ -174,11 +174,12 @@ final class JustTCGContractTests: XCTestCase {
                 ProductSetDirectory(sets: [(id: setID, name: vendorName)])
             }
             let client = try gradedFixtureClient(directory: directory)
+            let expiresAt = Date(timeIntervalSince1970: Double(Int(Date.now.addingTimeInterval(3600).timeIntervalSince1970)))
             let body = """
             {"data":[{"id":"alias-card","name":"Audit card","number":"001","game":{"id":"\(vendorGame)"},
             "set":{"id":"\(setID)","name":"\(vendorName)"},"variants":[{"id":"alias-slab","type":"graded",
             "printing":"Normal","language":"\(language)","grading":{"company":"PSA","grade":10},
-            "markets":[{"currency":"USD","price":50,"price_status":"current","price_expires_at":2000000000}]}]}]}
+            "markets":[{"currency":"USD","price":50,"price_status":"current","price_expires_at":\(Int(expiresAt.timeIntervalSince1970))}]}]}]}
             """
             RecordingURLProtocol.reset(body: body)
             guard case let .matched(discovered) = try await client.lookup(identity: identity, game: game) else {
@@ -198,7 +199,7 @@ final class JustTCGContractTests: XCTestCase {
                 XCTAssertTrue(store.save())
                 let saved = try XCTUnwrap(PriceStore(context: ModelContext(container)).record(forKey: receipt.priceKey))
                 XCTAssertEqual(saved.effectiveUnitMarketPriceUSD, 50)
-                XCTAssertEqual(saved.exactGradedQuoteEvidence?.lifecycle.priceExpiresAt, Date(timeIntervalSince1970: 2_000_000_000))
+                XCTAssertEqual(saved.exactGradedQuoteEvidence?.lifecycle.priceExpiresAt, expiresAt)
                 let url = try XCTUnwrap(RecordingURLProtocol.recorded().last)
                 XCTAssertFalse(URLComponents(url: url, resolvingAgainstBaseURL: false)!.queryItems!.contains {
                     ["q", "set"].contains($0.name)
@@ -504,6 +505,26 @@ final class JustTCGContractTests: XCTestCase {
                     certificationNumber: nil, labelCardText: [], printedFinish: .holo)
                 XCTAssertEqual(ScannedGradedResolver.matchingVariant(in: variants, for: slab, isJapanese: true), variant)
                 XCTAssertNil(ScannedGradedResolver.matchingVariant(in: variants, for: slab, isJapanese: false))
+                let jpCard = IdentifiedCard.pokemon(TCGdexCard(
+                    id: "M2-001", localId: "001", name: "Pikachu", image: nil, rarity: nil,
+                    set: .init(id: "M2", name: "M2", cardCount: .init(total: 100, official: 100)),
+                    variants: nil, pricing: nil, variantsDetailed: nil
+                ), setCode: "M2")
+                let jpChoice = GradedGradeListView.choice(
+                    for: jpCard, company: .cgc, grade: .init(value: "10", label: "Gem Mint"),
+                    finish: .holo, pokemonPrintRun: nil, variants: variants
+                )
+                XCTAssertEqual(jpChoice.variant, variant)
+                let enCard = IdentifiedCard.pokemon(TCGdexCard(
+                    id: "sv08.5-001", localId: "001", name: "Pikachu", image: nil, rarity: nil,
+                    set: .init(id: "sv08.5", name: "M2", cardCount: .init(total: 100, official: 100)),
+                    variants: nil, pricing: nil, variantsDetailed: nil
+                ), setCode: "PRE")
+                let enChoice = GradedGradeListView.choice(
+                    for: enCard, company: .cgc, grade: .init(value: "10", label: "Gem Mint"),
+                    finish: .holo, pokemonPrintRun: nil, variants: variants
+                )
+                XCTAssertNil(enChoice.variant)
             } else {
                 XCTAssertEqual(result, .localIdentityUnresolved, "Foreign/missing language is not provider absence")
             }
@@ -1554,6 +1575,144 @@ final class JustTCGContractTests: XCTestCase {
         RecordingURLProtocol.laterPageBody = Data("malformed".utf8)
         let recovered = try await client.searchSealedProducts(game: .pokemon, query: "sams")
         XCTAssertEqual(recovered.items.map(\.id), [])
+
+        // Fallback search must walk past non-matching pages and retain the fallback anchor on load-more.
+        RecordingURLProtocol.reset()
+        RecordingURLProtocol.responder = { url in
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            let q = items.first { $0.name == "q" }?.value ?? ""
+            let offset = Int(items.first { $0.name == "offset" }?.value ?? "0") ?? 0
+            if q == "pikachu mini tin" {
+                return Data(#"{"data":[],"meta":{"total":0,"offset":0,"limit":20,"hasMore":false}}"#.utf8)
+            }
+            switch offset {
+            case 0:
+                return Data(#"{"data":[{"uuid":"boost","name":"Pikachu Booster","variants":[{"condition":"Sealed"}]}],"meta":{"total":40,"offset":0,"limit":20,"hasMore":true}}"#.utf8)
+            default:
+                return Data(#"{"data":[{"uuid":"bundle","name":"Pikachu, Mini Tin","variants":[{"condition":"Sealed"}]}],"meta":{"total":40,"offset":20,"limit":20,"hasMore":false}}"#.utf8)
+            }
+        }
+        let multiPage = try await client.searchSealedProducts(game: .pokemon, query: "pikachu mini tin", offset: 0, limit: 20)
+        XCTAssertEqual(multiPage.items.map(\.id), ["bundle"])
+        XCTAssertFalse(multiPage.hasMore)
+
+        RecordingURLProtocol.reset()
+        RecordingURLProtocol.responder = { url in
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            let q = items.first { $0.name == "q" }?.value ?? ""
+            let offset = Int(items.first { $0.name == "offset" }?.value ?? "0") ?? 0
+            if q == "pikachu mini tin" {
+                return Data(#"{"data":[],"meta":{"total":0,"offset":0,"limit":20,"hasMore":false}}"#.utf8)
+            }
+            switch offset {
+            case 0:
+                return Data(#"{"data":[{"uuid":"bundle-1","name":"Pikachu, Mini Tin Alpha","variants":[{"condition":"Sealed"}]}],"meta":{"total":60,"offset":0,"limit":20,"hasMore":true}}"#.utf8)
+            case 20:
+                return Data(#"{"data":[{"uuid":"noise","name":"Pikachu Booster","variants":[{"condition":"Sealed"}]}],"meta":{"total":60,"offset":20,"limit":20,"hasMore":true}}"#.utf8)
+            default:
+                return Data(#"{"data":[{"uuid":"bundle-2","name":"Pikachu, Mini Tin Beta","variants":[{"condition":"Sealed"}]}],"meta":{"total":60,"offset":40,"limit":20,"hasMore":false}}"#.utf8)
+            }
+        }
+        let firstFallback = try await client.searchSealedProducts(game: .pokemon, query: "pikachu mini tin", offset: 0, limit: 20)
+        XCTAssertEqual(firstFallback.items.map(\.id), ["bundle-1"])
+        XCTAssertTrue(firstFallback.hasMore)
+        XCTAssertEqual(firstFallback.nextOffset, 20)
+        let secondFallback = try await client.searchSealedProducts(game: .pokemon, query: "pikachu mini tin", offset: 20, limit: 20)
+        XCTAssertEqual(secondFallback.items.map(\.id), ["bundle-2"])
+        XCTAssertFalse(secondFallback.hasMore)
+        XCTAssertEqual(requestedQueries(), ["pikachu mini tin", "pikachu", "pikachu", "pikachu"])
+    }
+
+    @MainActor
+    func testAdoptedJustTCGFallbackQuoteExpiresAcrossDisplayPersistenceAndValuation() async throws {
+        let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+        let deadline = t0.addingTimeInterval(3600)
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+        )
+        let card = try ProductionRowFixtures.pokemonCard()
+        let collectionKey = try CollectionStore(context: container.mainContext).add(
+            card, resolved: .init(variant: .normal, resolution: .userConfirmed)
+        ).collectionKey
+        try container.mainContext.save()
+
+        var request = CardMarketHistoryRequest(card: card, variant: .normal, printRun: nil)
+        request.exactProductID = "610401"
+        request.lookups = [.tcgplayerID("610401")]
+        let price = NormalizedPrice(
+            unitMarketPriceUSD: 42.5, currencyCode: "USD", source: .justTCG,
+            sourceVariantID: "exact-normal-var", sourceUpdatedAt: t0, fetchedAt: t0,
+            expiresAt: deadline
+        )
+        let quote = CardMarketHistoryResult.Quote(price: price, expiresAt: deadline, providerConfirmedCurrent: true)
+        let writer = await ScannerCollectionWriter.makeBackground(modelContainer: container)
+        let adopted = try await writer.fillMissingMarketPrice(
+            quote, request: request, collectionKey: collectionKey, at: t0, shouldContinue: { true }
+        )
+        XCTAssertEqual(adopted?.amount, 42.5)
+        XCTAssertEqual(adopted?.expiresAt, deadline)
+        XCTAssertEqual(PriceDisplay(price, now: t0.addingTimeInterval(60)).amount, 42.5)
+        XCTAssertNil(PriceDisplay(price, now: deadline.addingTimeInterval(60)).amount)
+
+        let checkContext = ModelContext(container)
+        let records = try checkContext.fetch(FetchDescriptor<PriceRecord>())
+        let observations = try checkContext.fetch(FetchDescriptor<PriceObservation>())
+        let record = try XCTUnwrap(records.first)
+        XCTAssertEqual(record.priceExpiresAt, deadline)
+        XCTAssertEqual(record.effectiveUnitMarketPriceUSD(at: t0.addingTimeInterval(60)), 42.5)
+        XCTAssertEqual(record.display(at: t0.addingTimeInterval(60)).amount, 42.5)
+        XCTAssertNil(record.effectiveUnitMarketPriceUSD(at: deadline.addingTimeInterval(60)))
+        XCTAssertNil(record.display(at: deadline.addingTimeInterval(60)).amount)
+
+        let beforeIndex = PortfolioReplaySnapshotBuilder.valuationIndex(
+            observations: observations, records: records, asOf: t0.addingTimeInterval(60)
+        )
+        let afterIndex = PortfolioReplaySnapshotBuilder.valuationIndex(
+            observations: observations, records: records, asOf: deadline.addingTimeInterval(60)
+        )
+        XCTAssertEqual(beforeIndex.valuation(for: record.key).unitPrice, Money(rounding: 42.5))
+        XCTAssertNil(afterIndex.valuation(for: record.key).unitPrice)
+
+        let obs = try XCTUnwrap(observations.first)
+        XCTAssertEqual(obs.amount, Money(rounding: 42.5))
+        XCTAssertEqual(obs.priceExpiresAt, deadline)
+    }
+
+    @MainActor
+    func testAddGradedSelectionPreservesAndValidatesFinish() async throws {
+        let container = try ModelContainer(
+            for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
+        )
+        let card = try ProductionRowFixtures.pokemonCard()
+        let variant = GradedVariant(
+            id: "slab-normal-10", cardID: "card-1", company: .psa,
+            grade: .init(value: "10", label: "Gem Mint"),
+            printing: "Normal", language: "English",
+            marketPriceUSD: 100, updatedAt: .now
+        )
+        let writer = await ScannerCollectionWriter.makeBackground(modelContainer: container)
+        let saved = try await writer.addGradedSelection(
+            underlying: card, variant: variant, finish: .normal,
+            certificationNumber: "12345678", setReleaseOrder: 1,
+            pokemonPrintRun: nil, shouldContinue: { true }
+        )
+        let rows = try ModelContext(container).fetch(FetchDescriptor<CollectedCard>())
+        let stored = try XCTUnwrap(rows.first { $0.collectionKey == saved.collectionKey })
+        XCTAssertEqual(stored.variantID, PhysicalVariant.normal.id)
+        XCTAssertEqual(stored.justTCGVariantID, variant.id)
+
+        do {
+            _ = try await writer.addGradedSelection(
+                underlying: card, variant: variant, finish: .holo,
+                certificationNumber: "87654321", setReleaseOrder: 1,
+                pokemonPrintRun: nil, shouldContinue: { true }
+            )
+            XCTFail("Eevee sv08.5-074 excludes plain Holo in bundled certificate")
+        } catch let error as CollectionStoreError {
+            XCTAssertEqual(error, .unverifiedPokemonPrinting)
+        }
     }
 
     func testLorcanaSealedBrowseUsesV2SeedWhenLegacySeedIsAbsent() async throws {
@@ -4258,6 +4417,7 @@ final class JustTCGContractTests: XCTestCase {
         nonisolated(unsafe) static var requestedURLs: [URL] = []
         nonisolated(unsafe) static var body = Data(#"{"data":[]}"#.utf8)
         nonisolated(unsafe) static var laterPageBody: Data?
+        nonisolated(unsafe) static var responder: ((URL) -> Data)?
         nonisolated(unsafe) static var responseStatus = 200
         nonisolated(unsafe) static var responseHeaders: [String: String] = [
             "Content-Type": "application/json"
@@ -4272,6 +4432,7 @@ final class JustTCGContractTests: XCTestCase {
             lock.lock(); defer { lock.unlock() }
             requestedURLs = []
             laterPageBody = nil
+            responder = nil
             responseStatus = status
             body = Data(newBody.utf8)
             responseHeaders = newHeaders
@@ -4304,7 +4465,12 @@ final class JustTCGContractTests: XCTestCase {
             )!
             client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
             Self.lock.lock()
-            let payload = Self.requestedURLs.count > 1 ? (Self.laterPageBody ?? Self.body) : Self.body
+            let payload: Data
+            if let responder = Self.responder, let url = request.url {
+                payload = responder(url)
+            } else {
+                payload = Self.requestedURLs.count > 1 ? (Self.laterPageBody ?? Self.body) : Self.body
+            }
             Self.lock.unlock()
             client?.urlProtocol(self, didLoad: payload)
             client?.urlProtocolDidFinishLoading(self)
