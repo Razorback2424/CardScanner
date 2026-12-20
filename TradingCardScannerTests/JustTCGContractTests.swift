@@ -1498,6 +1498,63 @@ final class JustTCGContractTests: XCTestCase {
         XCTAssertEqual(RecordingURLProtocol.recorded().count, 1, "Paused requests must not reach the provider")
     }
 
+    func testSealedSearchRecoversPunctuationMissesAndKeepsPrimaryPagination() async throws {
+        let suite = "SealedSearchPunctuation-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [RecordingURLProtocol.self]
+        var settings = JustTCGTransport.Configuration()
+        settings.baseURL = URL(string: "https://justtcg.test")!
+        settings.minimumRequestInterval = 0
+        let client = JustTCGV1Client(transport: .init(configuration: settings, session: URLSession(configuration: config),
+            ledger: .init(defaults: defaults), pacer: .init(), apiKeyOverride: "fixture-key"))
+
+        func requestedQueries() -> [String] {
+            RecordingURLProtocol.recorded().compactMap { url in
+                URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "q" }?.value
+            }
+        }
+
+        // Non-empty primary hits must not spend a second paced request on plural words.
+        RecordingURLProtocol.reset(body: #"{"data":[{"uuid":"pf-1","name":"Phantasmal Flames Booster Box","variants":[{"condition":"Sealed"}]}]}"#)
+        let phantasmal = try await client.searchSealedProducts(game: .pokemon, query: "phantasmal flames")
+        XCTAssertEqual(requestedQueries(), ["phantasmal flames"])
+        XCTAssertEqual(phantasmal.items.map(\.id), ["pf-1"])
+
+        // Missing apostrophes on empty primary pages retry with the targeted possessive rewrite.
+        RecordingURLProtocol.reset()
+        RecordingURLProtocol.laterPageBody = Data(#"{"data":[{"uuid":"club","name":"Sam's Club 151","variants":[{"condition":"Sealed"}]},{"uuid":"unrelated","name":"Samurai Deck","variants":[{"condition":"Sealed"}]}]}"#.utf8)
+        let sams = try await client.searchSealedProducts(game: .pokemon, query: "sams")
+        XCTAssertEqual(requestedQueries(), ["sams", "sam's"])
+        XCTAssertEqual(sams.items.map(\.id), ["club"])
+
+        RecordingURLProtocol.reset()
+        RecordingURLProtocol.laterPageBody = Data(#"{"data":[{"uuid":"club","name":"Sam's Club 151","variants":[{"condition":"Sealed"}]},{"uuid":"unrelated","name":"Sam's Other Box","variants":[{"condition":"Sealed"}]}]}"#.utf8)
+        let samsClub = try await client.searchSealedProducts(game: .pokemon, query: "sams club")
+        XCTAssertEqual(requestedQueries(), ["sams club", "sam's club"])
+        XCTAssertEqual(samsClub.items.map(\.id), ["club"])
+
+        // Queries that already contain an apostrophe and match must not trigger a retry.
+        RecordingURLProtocol.reset(body: #"{"data":[{"uuid":"club","name":"Sam's Club 151","variants":[{"condition":"Sealed"}]}]}"#)
+        let apostrophe = try await client.searchSealedProducts(game: .pokemon, query: "sam's club")
+        XCTAssertEqual(requestedQueries(), ["sam's club"])
+        XCTAssertEqual(apostrophe.items.map(\.id), ["club"])
+
+        // Punctuation-separated multi-word misses retry with the longest alphabetic word.
+        RecordingURLProtocol.reset()
+        RecordingURLProtocol.laterPageBody = Data(#"{"data":[{"uuid":"bundle","name":"Pikachu, Mini Tin","variants":[{"condition":"Sealed"}]},{"uuid":"unrelated","name":"Pikachu Booster","variants":[{"condition":"Sealed"}]}]}"#.utf8)
+        let comma = try await client.searchSealedProducts(game: .pokemon, query: "pikachu mini tin")
+        XCTAssertEqual(requestedQueries(), ["pikachu mini tin", "pikachu"])
+        XCTAssertEqual(comma.items.map(\.id), ["bundle"])
+
+        // A malformed supplemental response returns the empty primary page without throwing.
+        RecordingURLProtocol.reset()
+        RecordingURLProtocol.laterPageBody = Data("malformed".utf8)
+        let recovered = try await client.searchSealedProducts(game: .pokemon, query: "sams")
+        XCTAssertEqual(recovered.items.map(\.id), [])
+    }
+
     func testLorcanaSealedBrowseUsesV2SeedWhenLegacySeedIsAbsent() async throws {
         let suite = "LorcanaV2Sealed-\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
