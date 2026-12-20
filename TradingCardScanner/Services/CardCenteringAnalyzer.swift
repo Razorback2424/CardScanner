@@ -1697,7 +1697,8 @@ enum CardCenteringAnalyzer {
                     quad: scaled($0.quad, x: scalar.outputScaleX, y: scalar.outputScaleY),
                     support: $0.support,
                     hasCurvedEdge: $0.hasCurvedEdge,
-                    inferredSide: $0.inferredSide
+                    inferredSide: $0.inferredSide,
+                    usedSegmentedRecovery: $0.usedSegmentedRecovery
                 )
             }
         } else {
@@ -1745,23 +1746,34 @@ enum CardCenteringAnalyzer {
         } else {
             scalarOuterAgreesWithVision = false
         }
+        let scalarMappedInner: CardCenteringQuad? = scalar.map {
+            innerQuad(
+                from: $0.inner,
+                relativeTo: $0.outer,
+                in: detectedOuterQuad
+            )
+        }
+        let preferProfileOverScalar: Bool = {
+            guard let profile = profileInnerResult, profile.inferredSide == nil else { return false }
+            if profile.usedSegmentedRecovery { return true }
+            guard let scalarMappedInner else { return false }
+            return hasAnomalousInteriorSnap(outer: detectedOuterQuad, inner: scalarMappedInner)
+                && !hasAnomalousInteriorSnap(outer: detectedOuterQuad, inner: profile.quad)
+        }()
         if let registeredBackTemplateResult {
             detectedInnerQuad = registeredBackTemplateResult.quad
             detectedInnerReference = .printedBorder
             detectedInnerSupport = registeredBackTemplateResult.support
             innerSource = .registeredBackTemplate
-        } else if let scalar, !scalar.pinned, outlineHasInner, scalarOuterAgreesWithVision {
+        } else if let scalar, !scalar.pinned, outlineHasInner, scalarOuterAgreesWithVision,
+                  let scalarMappedInner, !preferProfileOverScalar {
             // A complete scalar pass has an independently fitted colour edge
             // for every side. Prefer that evidence over a Vision rectangle
             // when the latter is merely a printed box or an artwork detail.
             // This is also the legacy recovery path for low-contrast synthetic
             // cards, where Vision's proposal is consistently a few pixels
             // inside the physical border.
-            detectedInnerQuad = innerQuad(
-                from: scalar.inner,
-                relativeTo: scalar.outer,
-                in: detectedOuterQuad
-            )
+            detectedInnerQuad = scalarMappedInner
             detectedInnerReference = .artWindow
             detectedInnerSupport = 0.5
             innerSource = .scalarInner
@@ -2222,6 +2234,41 @@ enum CardCenteringAnalyzer {
             && left > minimumX
             && right > minimumX
             && top <= minimumY + 1
+    }
+
+    private static func hasAnomalousInteriorSnap(
+        outer: CardCenteringQuad,
+        inner: CardCenteringQuad
+    ) -> Bool {
+        let aspect = inner.rectifiedAspectRatio
+        guard (0.60...0.85).contains(aspect) || (1.00...1.55).contains(aspect) else { return false }
+        let cardWidth = max(outer.topLength + outer.bottomLength, 2) / 2
+        let cardHeight = max(outer.leftLength + outer.rightLength, 2) / 2
+        let innerWidth = (inner.topLength + inner.bottomLength) / 2
+        let innerHeight = (inner.leftLength + inner.rightLength) / 2
+        guard innerWidth >= cardWidth * 0.80 && innerHeight >= cardHeight * 0.80 else { return false }
+        let border = outer.borderDistances(to: inner)
+        guard [border.left, border.right, border.top, border.bottom].allSatisfy({ $0 > 0 }) else { return false }
+        let horizontalIsShort = cardWidth <= cardHeight
+        let shortFirst = horizontalIsShort ? border.left : border.top
+        let shortSecond = horizontalIsShort ? border.right : border.bottom
+        let longFirst = horizontalIsShort ? border.top : border.left
+        let longSecond = horizontalIsShort ? border.bottom : border.right
+        let shortAxis = horizontalIsShort ? cardWidth : cardHeight
+        let longAxis = horizontalIsShort ? cardHeight : cardWidth
+        let shortSum = shortFirst + shortSecond
+        let longSum = longFirst + longSecond
+        if shortSum > longSum * 1.32 {
+            let deeper = max(shortFirst, shortSecond)
+            let shallower = min(shortFirst, shortSecond)
+            if deeper > shallower * 1.4, deeper / shortAxis > 0.055 { return true }
+        }
+        if longSum > shortSum * 1.55 {
+            let deeper = max(longFirst, longSecond)
+            let shallower = min(longFirst, longSecond)
+            if deeper > shallower * 1.4, deeper / longAxis > 0.055 { return true }
+        }
+        return false
     }
 
     /// Replaces a Vision region proposal with edge lines measured from the
@@ -4161,6 +4208,7 @@ enum CardCenteringAnalyzer {
         let support: Double
         var hasCurvedEdge = false
         var inferredSide: ProfileSide? = nil
+        var usedSegmentedRecovery = false
     }
 
     private struct ProfileEdgeFit {
@@ -5461,6 +5509,154 @@ enum CardCenteringAnalyzer {
                     observedFit?.isCurved ?? false)
         }
 
+        func segmentedProfileRecovery(
+            for side: ProfileSide,
+            maxNormalizedDepth: Double
+        ) -> (depth: Double, support: Double, line: GeometryLine)? {
+            guard maxNormalizedDepth > 0.025 else { return nil }
+            let depthCount = 120
+            let sampleCount = 96
+            let depthStart = 0.02
+            let normalizedDepths = (0..<depthCount).map { index in
+                depthStart + (maxNormalizedDepth - depthStart) * Double(index) / Double(depthCount - 1)
+            }
+            let progressSamples = (0..<sampleCount).map { index in
+                0.12 + 0.76 * Double(index) / Double(sampleCount - 1)
+            }
+            var p75Scores = [Double](repeating: 0, count: depthCount)
+            var strongFractions = [Double](repeating: 0, count: depthCount)
+            for index in normalizedDepths.indices {
+                let depth = normalizedDepths[index]
+                let previousDepth = max(0.015, depth - radiusNormalized)
+                let currentDepth = min(maxNormalizedDepth + radiusNormalized, depth + radiusNormalized)
+                var values: [Double] = []
+                values.reserveCapacity(sampleCount)
+                for progress in progressSamples {
+                    let previous = samplePixel(
+                        pixels,
+                        width: width,
+                        height: height,
+                        at: point(side: side, progress: progress, normalizedDepth: previousDepth)
+                    )
+                    let current = samplePixel(
+                        pixels,
+                        width: width,
+                        height: height,
+                        at: point(side: side, progress: progress, normalizedDepth: currentDepth)
+                    )
+                    values.append(Double(distance(previous, current)) * distanceScale)
+                }
+                values.sort()
+                let p75 = values[Int(Double(values.count - 1) * 0.75)]
+                let strongFloor = max(8.0, p75 * 0.60)
+                p75Scores[index] = p75
+                strongFractions[index] = Double(values.filter { $0 >= strongFloor }.count) / Double(values.count)
+            }
+            let p75Baseline = median(p75Scores)
+            let p75MAD = median(p75Scores.map { abs($0 - p75Baseline) })
+            let p75Threshold = max(p75Baseline + max(1.5, p75MAD), 7.5)
+            let peakIndices = (1..<(depthCount - 1)).filter { index in
+                p75Scores[index] >= p75Threshold
+                    && p75Scores[index] >= p75Scores[index - 1]
+                    && p75Scores[index] >= p75Scores[index + 1]
+                    && strongFractions[index] >= 0.25
+            }
+            guard !peakIndices.isEmpty else { return nil }
+
+            let axisLength = side == .left || side == .right ? cardWidth : cardHeight
+            let radiusPixels = radiusNormalized * axisLength
+            let residualLimit = max(radiusPixels, 0.5)
+            let localRadius = 4 * radiusNormalized
+            let progressValues = (0..<31).map { 0.12 + 0.76 * Double($0) / 30 }
+            typealias Observation = (point: CardCenteringPoint, strength: Double, bin: Int)
+
+            for peakIndex in peakIndices {
+                let anchor = normalizedDepths[peakIndex]
+                let peakStrengthFloor = max(8.0, p75Scores[peakIndex] * 0.45)
+                var observations: [Observation] = []
+                for (sampleIndex, along) in progressValues.enumerated() {
+                    var best: (point: CardCenteringPoint, strength: Double, score: Double)?
+                    for step in -12...12 {
+                        let depth = anchor + localRadius * Double(step) / 12
+                        guard depth >= 0.02,
+                              depth <= maxNormalizedDepth,
+                              depth - radiusNormalized >= 0.015 else { continue }
+                        let before = samplePixel(
+                            pixels,
+                            width: width,
+                            height: height,
+                            at: point(side: side, progress: along, normalizedDepth: depth - radiusNormalized)
+                        )
+                        let after = samplePixel(
+                            pixels,
+                            width: width,
+                            height: height,
+                            at: point(side: side, progress: along, normalizedDepth: depth + radiusNormalized)
+                        )
+                        let strength = Double(distance(before, after)) * distanceScale
+                        let proximity = exp(-pow((depth - anchor) / localRadius, 2))
+                        let score = strength * (0.5 + 0.5 * proximity)
+                        if best == nil || score > best!.score {
+                            best = (point(side: side, progress: along, normalizedDepth: depth), strength, score)
+                        }
+                    }
+                    if let best, best.strength >= peakStrengthFloor {
+                        observations.append((best.point, best.strength, min(4, sampleIndex * 5 / progressValues.count)))
+                    }
+                }
+                guard observations.count >= 10 else { continue }
+                var retained: [Observation] = []
+                var bestResidual = Double.infinity
+                for first in observations.indices {
+                    for second in observations.indices where second > first
+                        && abs(observations[first].bin - observations[second].bin) >= 2 {
+                        let a = observations[first].point
+                        let b = observations[second].point
+                        let length = hypot(b.x - a.x, b.y - a.y)
+                        guard length > 0 else { continue }
+                        let normalX = (b.y - a.y) / length
+                        let normalY = (a.x - b.x) / length
+                        let constant = normalX * a.x + normalY * a.y
+                        let consensus = observations.filter {
+                            abs(normalX * $0.point.x + normalY * $0.point.y - constant) <= residualLimit
+                        }
+                        let residual = consensus.reduce(0.0) {
+                            $0 + pow(normalX * $1.point.x + normalY * $1.point.y - constant, 2)
+                        }
+                        if consensus.count > retained.count
+                            || (consensus.count == retained.count && residual < bestResidual) {
+                            retained = consensus
+                            bestResidual = residual
+                        }
+                    }
+                }
+                guard retained.count >= 10 else { continue }
+                var refinementValid = true
+                for _ in 0..<2 {
+                    let fitted = fitGeometryLine(retained.map(\.point))
+                    let norm = max(hypot(fitted.a, fitted.b), .ulpOfOne)
+                    retained = retained.filter {
+                        abs(fitted.a * $0.point.x + fitted.b * $0.point.y - fitted.c) / norm <= residualLimit
+                    }
+                    if retained.count < 10 {
+                        refinementValid = false
+                        break
+                    }
+                }
+                guard refinementValid else { continue }
+                let bins = Set(retained.map(\.bin))
+                guard bins.count >= 2,
+                      bins.contains(0) || bins.contains(1),
+                      bins.contains(3) || bins.contains(4) else { continue }
+                return (
+                    depth: anchor,
+                    support: Double(retained.count) / 31.0,
+                    line: fitGeometryLine(retained.map(\.point))
+                )
+            }
+            return nil
+        }
+
         var depths: [ProfileSide: Double] = [:]
         var supports: [ProfileSide: Double] = [:]
         var observedLines: [ProfileSide: GeometryLine] = [:]
@@ -5474,6 +5670,80 @@ enum CardCenteringAnalyzer {
                 hasCurvedEdge = hasCurvedEdge || result.isCurved
             } else {
                 missingSides.append(side)
+            }
+        }
+#if DEBUG
+        let isReferenceWindowProbe = activeDiagnostics?.options.referenceWindowPlan != nil
+#else
+        let isReferenceWindowProbe = false
+#endif
+        var usedSegmentedRecovery = false
+        if missingSides.isEmpty && !isReferenceWindowProbe {
+            let leftPx = depths[.left]! * cardWidth
+            let rightPx = depths[.right]! * cardWidth
+            let topPx = depths[.top]! * cardHeight
+            let bottomPx = depths[.bottom]! * cardHeight
+            let horizontalIsShort = cardWidth <= cardHeight
+            let initialHorizontalCoverage = 1.0 - depths[.left]! - depths[.right]!
+            let initialVerticalCoverage = 1.0 - depths[.top]! - depths[.bottom]!
+            let initialShortCoverage = horizontalIsShort ? initialHorizontalCoverage : initialVerticalCoverage
+            let initialLongCoverage = horizontalIsShort ? initialVerticalCoverage : initialHorizontalCoverage
+            let initialMeetsGradeableCoverage = initialShortCoverage >= 0.78
+                && initialLongCoverage >= minimumPortraitHeightCoverage
+
+            if initialMeetsGradeableCoverage {
+                let shortSides: (ProfileSide, ProfileSide) = horizontalIsShort ? (.left, .right) : (.top, .bottom)
+                let longSides: (ProfileSide, ProfileSide) = horizontalIsShort ? (.top, .bottom) : (.left, .right)
+                let shortSum = horizontalIsShort ? (leftPx + rightPx) : (topPx + bottomPx)
+                let longSum = horizontalIsShort ? (topPx + bottomPx) : (leftPx + rightPx)
+
+                func borderPixels(_ side: ProfileSide) -> Double {
+                    switch side {
+                    case .left: leftPx
+                    case .right: rightPx
+                    case .top: topPx
+                    case .bottom: bottomPx
+                    }
+                }
+                func outlierCandidate(from pair: (ProfileSide, ProfileSide)) -> ProfileSide? {
+                    let firstPx = borderPixels(pair.0)
+                    let secondPx = borderPixels(pair.1)
+                    let deeper = firstPx >= secondPx ? pair.0 : pair.1
+                    let shallower = firstPx >= secondPx ? pair.1 : pair.0
+                    let deeperPx = borderPixels(deeper)
+                    let shallowerPx = borderPixels(shallower)
+                    guard deeperPx > shallowerPx * 1.4, depths[deeper]! > 0.055 else { return nil }
+                    return deeper
+                }
+
+                let outlierSide: ProfileSide?
+                if shortSum > longSum * 1.32 {
+                    outlierSide = outlierCandidate(from: shortSides)
+                } else if longSum > shortSum * 1.55 {
+                    outlierSide = outlierCandidate(from: longSides)
+                } else {
+                    outlierSide = nil
+                }
+
+                if let outlierSide {
+                    let maxRecoveryDepth = min(depths[outlierSide]! - 0.008, 0.09)
+                    if let recovered = segmentedProfileRecovery(for: outlierSide, maxNormalizedDepth: maxRecoveryDepth) {
+                        var candidateDepths = depths
+                        candidateDepths[outlierSide] = recovered.depth
+                        let newLeftPx = candidateDepths[.left]! * cardWidth
+                        let newRightPx = candidateDepths[.right]! * cardWidth
+                        let newTopPx = candidateDepths[.top]! * cardHeight
+                        let newBottomPx = candidateDepths[.bottom]! * cardHeight
+                        let newShortSum = horizontalIsShort ? (newLeftPx + newRightPx) : (newTopPx + newBottomPx)
+                        let newLongSum = horizontalIsShort ? (newTopPx + newBottomPx) : (newLeftPx + newRightPx)
+                        if newShortSum <= newLongSum * 1.32 && newLongSum <= newShortSum * 1.55 {
+                            depths[outlierSide] = recovered.depth
+                            supports[outlierSide] = recovered.support
+                            observedLines[outlierSide] = recovered.line
+                            usedSegmentedRecovery = true
+                        }
+                    }
+                }
             }
         }
         var inferredSide: ProfileSide?
@@ -5572,7 +5842,8 @@ enum CardCenteringAnalyzer {
             quad: inner,
             support: support,
             hasCurvedEdge: hasCurvedEdge,
-            inferredSide: inferredSide
+            inferredSide: inferredSide,
+            usedSegmentedRecovery: usedSegmentedRecovery
         )
     }
 

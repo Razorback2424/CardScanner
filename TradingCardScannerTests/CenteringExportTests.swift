@@ -4073,4 +4073,135 @@ final class CardCenteringAnalyzerTests: XCTestCase {
         XCTAssertEqual(measurement.topBorderDistance, 34, accuracy: 4)
         XCTAssertEqual(measurement.bottomBorderDistance, 34, accuracy: 4)
     }
+
+    func testPartiallyOccludedFullArtRightBorderRecoversTrueBorderNotInteriorTextEdge() throws {
+        let canvas = CGSize(width: 600, height: 840)
+        let card = CGRect(x: 40, y: 40, width: 520, height: 728)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let data = UIGraphicsImageRenderer(size: canvas, format: format).image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(origin: .zero, size: canvas))
+            // Dark gray/silver card border.
+            let borderColor = UIColor(white: 0.32, alpha: 1)
+            borderColor.setFill()
+            context.fill(card)
+            // Bright interior artwork field at 24/28/24/26 inset.
+            let inner = CGRect(
+                x: card.minX + 24,
+                y: card.minY + 28,
+                width: card.width - 48,
+                height: card.height - 54
+            )
+            UIColor(red: 0.94, green: 0.86, blue: 0.30, alpha: 1).setFill()
+            context.fill(inner)
+            // Interrupt the middle ~44% of the right border with art bleed
+            // matching the border color so the 50th-percentile median collapses.
+            let bleedStartY = card.minY + card.height * 0.28
+            let bleedHeight = card.height * 0.44
+            borderColor.setFill()
+            context.fill(CGRect(
+                x: card.maxX - 54,
+                y: bleedStartY,
+                width: 54,
+                height: bleedHeight
+            ))
+            // Strong vertical interior text-box edge at 54 px from the right edge.
+            UIColor(red: 0.14, green: 0.16, blue: 0.24, alpha: 1).setFill()
+            context.fill(CGRect(
+                x: card.maxX - 58,
+                y: card.minY + 60,
+                width: 4,
+                height: card.height - 120
+            ))
+        }.pngData()!
+
+        let measurement = try CardCenteringAnalyzer.analyze(data).measurement
+        XCTAssertNotNil(measurement.geometryInnerQuad)
+        XCTAssertTrue(measurement.hasValidFrameGeometry)
+        XCTAssertEqual(measurement.rightBorderDistance, 24, accuracy: 4)
+        let leftShare = 100 * measurement.leftBorderDistance
+            / max(measurement.leftBorderDistance + measurement.rightBorderDistance, .ulpOfOne)
+        XCTAssertEqual(leftShare, 50, accuracy: 3)
+    }
+
+    func testLegitimatelyOffCenterCardIsNotBiasedByTotalMarginCheck() throws {
+        let canvas = CGSize(width: 600, height: 840)
+        let card = CGRect(x: 40, y: 40, width: 520, height: 728)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let data = UIGraphicsImageRenderer(size: canvas, format: format).image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(origin: .zero, size: canvas))
+            UIColor(white: 0.28, alpha: 1).setFill()
+            context.fill(card)
+            // Genuine 25/75 horizontal off-centering with equal total margins:
+            // left = 12, right = 36 (sum = 48); top = 24, bottom = 24 (sum = 48).
+            UIColor(red: 0.92, green: 0.84, blue: 0.26, alpha: 1).setFill()
+            context.fill(CGRect(
+                x: card.minX + 12,
+                y: card.minY + 24,
+                width: card.width - 48,
+                height: card.height - 48
+            ))
+        }.pngData()!
+
+        let measurement = try CardCenteringAnalyzer.analyze(data).measurement
+        XCTAssertNotNil(measurement.geometryInnerQuad)
+        let leftShare = 100 * measurement.leftBorderDistance
+            / max(measurement.leftBorderDistance + measurement.rightBorderDistance, .ulpOfOne)
+        XCTAssertEqual(leftShare, 25, accuracy: 2.5)
+    }
+
+    func testPartiallyOccludedFullArtRightBorderIsNotPulledToward5050WhenOffCenter() throws {
+        let canvas = CGSize(width: 600, height: 840)
+        let card = CGRect(x: 40, y: 40, width: 520, height: 728)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let data = UIGraphicsImageRenderer(size: canvas, format: format).image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(origin: .zero, size: canvas))
+            let borderColor = UIColor(white: 0.32, alpha: 1)
+            borderColor.setFill()
+            context.fill(card)
+            // Genuine 35/65 off-centering: left = 18, right = 33, top = 26, bottom = 26.
+            let inner = CGRect(
+                x: card.minX + 18,
+                y: card.minY + 26,
+                width: card.width - 51,
+                height: card.height - 52
+            )
+            UIColor(red: 0.94, green: 0.86, blue: 0.30, alpha: 1).setFill()
+            context.fill(inner)
+            // Interrupt the middle ~44% of the right border with art bleed.
+            let bleedStartY = card.minY + card.height * 0.28
+            let bleedHeight = card.height * 0.44
+            borderColor.setFill()
+            context.fill(CGRect(
+                x: card.maxX - 58,
+                y: bleedStartY,
+                width: 58,
+                height: bleedHeight
+            ))
+            // Strong vertical interior text-box edge at 58 px inward from right edge.
+            UIColor(red: 0.14, green: 0.16, blue: 0.24, alpha: 1).setFill()
+            context.fill(CGRect(
+                x: card.maxX - 62,
+                y: card.minY + 60,
+                width: 4,
+                height: card.height - 120
+            ))
+        }.pngData()!
+
+        let measurement = try CardCenteringAnalyzer.analyze(data).measurement
+        XCTAssertNotNil(measurement.geometryInnerQuad)
+        XCTAssertTrue(measurement.hasValidFrameGeometry)
+        XCTAssertEqual(measurement.rightBorderDistance, 33, accuracy: 4)
+        let leftShare = 100 * measurement.leftBorderDistance
+            / max(measurement.leftBorderDistance + measurement.rightBorderDistance, .ulpOfOne)
+        XCTAssertEqual(leftShare, 100 * 18.0 / 51.0, accuracy: 3.5)
+    }
 }
