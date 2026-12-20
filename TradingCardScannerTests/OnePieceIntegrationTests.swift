@@ -4310,7 +4310,7 @@ final class OnePieceIntegrationTests: XCTestCase {
         let (model, container) = try model(registry: registry, fixtureWritesEnabled: true)
         defer { model.viewDisappeared() }
         model.setFinishLock(VariantLock(finish: .foil), for: .onePiece)
-        XCTAssertEqual(model.finishLocks[.onePiece]?.finish.id, "foil")
+        XCTAssertEqual(model.finishLocks[.onePiece], VariantLock(finish: .foil))
         guard case let .identified(subject) = OnePieceScanProfile(registry: registry)
             .identify([.init(text: "ST11-003")]) else { return XCTFail() }
         model.scanner.onConfirmedSubjectCandidate?(nil, UUID(), subject, nil)
