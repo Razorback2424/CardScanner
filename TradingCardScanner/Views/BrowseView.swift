@@ -821,7 +821,7 @@ struct BrowseView: View {
                 }
                 editorialSearchField(style: style)
                 if showsRootFilterBar {
-                    BrowseFilterBar(pills: rootFilterPills, onClearAll: hasActiveRootFilters ? clearRootFilters : nil)
+                    BrowseFilterBar(pills: visibleRootFilterPills, onClearAll: hasActiveRootFilters ? clearRootFilters : nil)
                         .padding(.top, 8)
                         .background(style.canvas)
                 }
@@ -999,6 +999,7 @@ struct BrowseView: View {
                     .accessibilityValue(rootSort.label)
                     .accessibilityIdentifier("catalog-browse-sort")
                 }
+                rootFilterMenu
                 Button {
                     settingsPresentation = SettingsPresentation(category: nil)
                 } label: {
@@ -1015,6 +1016,46 @@ struct BrowseView: View {
             .appPillGlass(interactive: true)
         }
         .frame(minHeight: 44)
+    }
+
+    /// The set page's filter button, holding the root's filters: game, set,
+    /// finish and the rest. Accent-coloured with a count once any is chosen.
+    private var rootFilterMenu: some View {
+        let activeCount = rootFilterPills.filter(\.isActive).count
+        return Menu {
+            Button(model.selectedGame.map { "Game: \($0.label)" } ?? "Game", systemImage: "square.grid.2x2") {
+                showsGamePicker = true
+            }
+            if model.selectedResultKind != .sealed {
+                Button("Set", systemImage: "square.stack") { showsSetFilter = true }
+                Button("Finish", systemImage: "sparkles") { showsFinishPicker = true }
+            }
+            Button("More Filters", systemImage: "slider.horizontal.3", action: openMoreFilters)
+            if hasActiveRootFilters {
+                Divider()
+                Button("Clear All Filters", systemImage: "xmark.circle", role: .destructive, action: clearRootFilters)
+            }
+        } label: {
+            Image(systemName: "line.3.horizontal.decrease")
+                .font(.system(size: gearIconSize, weight: .medium))
+                .foregroundStyle(activeCount > 0 ? Color("RefreshAccent") : Color.primary)
+                .overlay(alignment: .topTrailing) {
+                    if activeCount > 0 {
+                        Text("\(activeCount)")
+                            .font(.caption2.weight(.bold))
+                            .monospacedDigit()
+                            .foregroundStyle(.black)
+                            .padding(.horizontal, 4)
+                            .frame(minWidth: 16, minHeight: 16)
+                            .background(Color("RefreshAccent"), in: Capsule())
+                            .offset(x: 10, y: -8)
+                    }
+                }
+                .frame(width: 48, height: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(activeCount > 0 ? "Filters, \(activeCount) active" : "Filters")
+        .accessibilityIdentifier("catalog-browse-filter")
     }
 
     private func freezeGameOrderIfReady() {
@@ -1117,7 +1158,13 @@ struct BrowseView: View {
 
     private var usesRootGameCardSearch: Bool { rootFilterGame != nil && rootCardFilters.isActive }
 
-    private var showsRootFilterBar: Bool { true }
+    /// The filters live behind the header's filter button. The row under the
+    /// search field appears only to hold what was chosen, each removable.
+    private var showsRootFilterBar: Bool { recoveryGame != nil || hasActiveRootFilters }
+
+    private var visibleRootFilterPills: [BrowseFilterPill] {
+        recoveryGame != nil ? rootFilterPills : rootFilterPills.filter(\.isActive)
+    }
 
     /// With filters but no card name, there is nothing to search yet: offer
     /// the sets the filters point at, each opening with the filters applied.
