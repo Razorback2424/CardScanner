@@ -1,0 +1,358 @@
+{
+  "browseEnabled": true,
+  "cardCount": 19,
+  "cards": {
+    "054bc037-d998-4751-bb54-bbe879a62e71": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Dance of the Dead",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 722945,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "144f04ea-6a74-4021-848b-f4bc4dc5ee27": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tymna the Weaver",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 722947,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1dc86829-9885-462e-b9dc-709be7fdf128": {
+      "collectorNumber": "4",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Consecrated Sphinx",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 689924,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2647ed1a-53c0-4158-8de4-b8f99940a9c4": {
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Auspicious Aquarium",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 722948,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2f13f65f-7322-4716-8394-c2ab65713557": {
+      "boundProduct": {
+        "batch": "remaining-actionable-20261219",
+        "groupID": 2376,
+        "productID": 735422,
+        "reason": "promoProductBind",
+        "title": "Explore (Extended Art)"
+      },
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Explore",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 735422,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3789b4d8-f168-43a5-804a-7a99fdf75b37": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Tana, the Bloodsower",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 722946,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "3cd456d7-a4a1-46e4-bb3f-731debba260c": {
+      "boundProduct": {
+        "batch": "remaining-actionable-20261219",
+        "groupID": 2376,
+        "productID": 735423,
+        "reason": "promoProductBind",
+        "title": "Fact or Fiction (Extended Art)"
+      },
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Fact or Fiction",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 735423,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4c7d432c-fead-4ee1-8fdf-516e882c986f": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "In Residence",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 689926,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "586986d4-0782-4c73-a928-90d7e5519d05": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Fyndhorn Elves",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 688472,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "5c8c9efe-8a52-4323-a139-e9f722c2a2ad": {
+      "boundProduct": {
+        "batch": "remaining-actionable-20261219",
+        "groupID": 2376,
+        "productID": 730411,
+        "reason": "promoProductBind",
+        "title": "Encounter the Unknown (Extended Art)"
+      },
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Encounter the Unknown",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 730411,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedRealFinish": {
+        "acceptedFinishes": [
+          "foil"
+        ],
+        "batch": "remaining-actionable-20261219",
+        "productID": 730411,
+        "reason": "unpricedRealFinish"
+      }
+    },
+    "6cca7aa4-10b8-4618-b0f8-8a13d2c9e3fc": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Utopia Sprawl",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 704003,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "728dd4a4-e449-4c62-b8f2-d45f80421e72": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Wayfarer's Bauble",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 692402,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "7c989529-2aec-4635-b4aa-667bd22ef1f1": {
+      "boundProduct": {
+        "batch": "remaining-actionable-20261219",
+        "groupID": 2376,
+        "productID": 730434,
+        "reason": "promoProductBind",
+        "title": "Nyota Uhura, Communications (Extended Art)"
+      },
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Nyota Uhura, Communications",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 730434,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "86318db6-0d57-4cab-8a53-14ce519c1b1d": {
+      "boundProduct": {
+        "batch": "remaining-actionable-20261219",
+        "groupID": 2376,
+        "productID": 733563,
+        "reason": "promoProductBind",
+        "title": "Preordain"
+      },
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Preordain",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 733563,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8d047ce8-1efd-462a-88c3-db761fef7e16": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Prismatic Ending",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 708830,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "974900db-87c4-4d39-8687-90ca7a8b6dda": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Atraxa, Praetors' Voice",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 704004,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "9cb2478c-1672-44eb-a9a1-a103fcdf3701": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Counterspell",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 689925,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a3339ab7-ca25-48cf-89b8-20373237dda4": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "nonfoil"
+      ],
+      "name": "Bicycle Elemental",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 704005,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cb49d52e-85ce-4f79-bfc3-0e312e6e161f": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Llanowar Elves",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 704002,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    2376,
+    2570
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pf26",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

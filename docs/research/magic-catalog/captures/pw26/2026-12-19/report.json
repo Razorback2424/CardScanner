@@ -1,0 +1,471 @@
+{
+  "browseEnabled": true,
+  "cardCount": 24,
+  "cards": {
+    "007dc743-19e4-4086-8afe-364116b0c91c": {
+      "collectorNumber": "2",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Farhaven Elf",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 677177,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "09f8b967-96fa-4c2b-b331-85b3704770c0": {
+      "collectorNumber": "15",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Bilbo, Luckwearer // Burglar's Plot",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 693060,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "1750e98f-344d-4fdd-bc9f-2ef239781a24": {
+      "boundProduct": {
+        "batch": "remaining-actionable-20261219",
+        "groupID": 2067,
+        "productID": 730406,
+        "reason": "promoProductBind",
+        "title": "Munitions Enthusiast (Extended Art)"
+      },
+      "collectorNumber": "18",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Munitions Enthusiast",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 730406,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "2155537f-37b1-4121-9612-63781b461497": {
+      "collectorNumber": "6",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Courier of Comestibles",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679169,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "262d6907-f598-433a-8a11-cb8fd96a4adf": {
+      "collectorNumber": "14",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "An Unexpected Party // At the Door",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 693059,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "4a2552ae-a1ef-4558-860f-7b1c0e749f9c": {
+      "boundProduct": {
+        "batch": "remaining-actionable-20261219",
+        "groupID": 2067,
+        "productID": 730408,
+        "reason": "promoProductBind",
+        "title": "Burst Lightning (Extended Art)"
+      },
+      "collectorNumber": "20",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Burst Lightning",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 730408,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "64bf92e9-406d-4c73-a082-17b4c12bf666": {
+      "collectorNumber": "21",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Crystal Ball",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 716338,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "72ef7900-4c25-48f8-9651-1d251cb2e6cb": {
+      "collectorNumber": "13",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Hellcat, Undying Vigilante",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 696494,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "841d539f-4578-489f-b41a-55c884a7a9fe": {
+      "boundProduct": {
+        "batch": "remaining-actionable-20261219",
+        "groupID": 2067,
+        "productID": 730407,
+        "reason": "promoProductBind",
+        "title": "Highly Illogical (Extended Art)"
+      },
+      "collectorNumber": "17",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Highly Illogical",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 730407,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8737ee71-d1c1-4977-a509-c2c121f7ac4c": {
+      "collectorNumber": "3",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Gilded Lotus",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 688474,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "8a34a1f6-c0a7-419b-b40c-7ab0dc9ec857": {
+      "collectorNumber": "16",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Wood Elves",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 693062,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "92a26fea-d0e5-4e50-93c8-e1785be40f95": {
+      "collectorNumber": "11",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Echo, Perceptive Prodigy",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 696482,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "92d37929-fc8b-40a9-8c25-ca79ae750d58": {
+      "collectorNumber": "9",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Access Tunnel",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 688463,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a07db360-ccf5-451c-be5e-a9b43992dc4e": {
+      "collectorNumber": "10",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Mister Fantastic, Reed Richards",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 696483,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "a2625812-a7b5-4956-9a2b-9a783ead783e": {
+      "collectorNumber": "22",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Tragic Trajectory",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 716339,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "b6bc6ff3-f466-4cb0-8b4e-a20d8ed129c8": {
+      "collectorNumber": "5",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Lightning Bolt",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679140,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cbe07254-5a32-45d6-b0c0-d842640deb47": {
+      "collectorNumber": "7",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Spicy Oatmeal Pizza",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 679141,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "cfe1bf8d-3fa3-4f51-b937-ff1e2a8551af": {
+      "boundProduct": {
+        "batch": "remaining-actionable-20261219",
+        "groupID": 53,
+        "productID": 737280,
+        "reason": "promoProductBind",
+        "title": "Sol Ring (Retro Frame) (Love Your LGS 2026)"
+      },
+      "collectorNumber": "25",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Sol Ring",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 737280,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "dceabd88-d8e0-4e19-a625-e8c5b1a2a33a": {
+      "boundProduct": {
+        "batch": "remaining-actionable-20261219",
+        "groupID": 2067,
+        "productID": 730410,
+        "reason": "promoProductBind",
+        "title": "Solemn Simulacrum (Extended Art)"
+      },
+      "collectorNumber": "19",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Solemn Simulacrum",
+      "ordinaryLanes": [
+        "Normal"
+      ],
+      "ordinaryProductID": 730410,
+      "qualifiers": {},
+      "treatments": [],
+      "unpricedRealFinish": {
+        "acceptedFinishes": [
+          "foil"
+        ],
+        "batch": "remaining-actionable-20261219",
+        "productID": 730410,
+        "reason": "unpricedRealFinish"
+      }
+    },
+    "ded0147d-220f-411d-8950-fd8a47786f6f": {
+      "collectorNumber": "1",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Nowhere to Run",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 677176,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "e412870c-62bc-4ab7-a3e3-755b6228fa0a": {
+      "collectorNumber": "8",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Into the Flood Maw",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 688461,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "ee146904-a45b-4ecc-b2f6-3f72430e09e8": {
+      "collectorNumber": "23",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil"
+      ],
+      "name": "Leyline of Anticipation",
+      "ordinaryLanes": [
+        "Foil"
+      ],
+      "ordinaryProductID": 716361,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f1881823-524b-4cac-bf12-6053a1b6e3ab": {
+      "collectorNumber": "12",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Dark Deed",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 697481,
+      "qualifiers": {},
+      "treatments": []
+    },
+    "f4a5276a-cd4e-4e23-9490-5a3b7e086816": {
+      "boundProduct": {
+        "batch": "remaining-actionable-20261219",
+        "groupID": 2067,
+        "productID": 730409,
+        "reason": "promoProductBind",
+        "title": "Deep Space Scan (Extended Art)"
+      },
+      "collectorNumber": "24",
+      "etchedLanes": [],
+      "etchedProductID": null,
+      "finishes": [
+        "foil",
+        "nonfoil"
+      ],
+      "name": "Deep Space Scan",
+      "ordinaryLanes": [
+        "Foil",
+        "Normal"
+      ],
+      "ordinaryProductID": 730409,
+      "qualifiers": {},
+      "treatments": []
+    }
+  },
+  "game": "magic",
+  "resolvedGroupIDs": [
+    53,
+    1163,
+    2067
+  ],
+  "revision": "2026-12-19",
+  "scanEnabled": true,
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "setCode": "pw26",
+  "tcgcsvBuild": "2026-12-19T20:06:21+0000",
+  "tier": "scanEnabled",
+  "verdict": "agree",
+  "version": 1
+}

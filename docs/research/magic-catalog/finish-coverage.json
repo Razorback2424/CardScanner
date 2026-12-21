@@ -2,6 +2,1797 @@
   "game": "magic",
   "schemaVersion": 1,
   "sets": {
+    "10e": {
+      "cardCount": 508,
+      "cards": {
+        "009b1aff-a8c7-4032-ab29-a77c94c5af59": [
+          "foil",
+          "nonfoil"
+        ],
+        "00a80eae-6a58-4833-80fa-2c22d531b9d1": [
+          "foil"
+        ],
+        "00e990aa-5124-4e9d-ab4e-178bcda12abd": [
+          "foil",
+          "nonfoil"
+        ],
+        "01e71542-b9c1-4431-bfef-da629a3edc57": [
+          "nonfoil"
+        ],
+        "0221a713-2fdc-4ff0-abe3-1d340d272232": [
+          "foil",
+          "nonfoil"
+        ],
+        "0282b59e-78ef-412d-bb76-fb337f32a213": [
+          "foil",
+          "nonfoil"
+        ],
+        "037cbf71-1199-4457-9b09-f66e7cb294d5": [
+          "foil",
+          "nonfoil"
+        ],
+        "03993ba0-cdf1-4170-ab4e-7d1378aede12": [
+          "nonfoil"
+        ],
+        "03a8b556-6e18-46ee-80f8-cbd922e37432": [
+          "foil",
+          "nonfoil"
+        ],
+        "03b2ad93-8287-4b87-88ed-c627bd54fd49": [
+          "nonfoil"
+        ],
+        "0468f109-8020-4a74-8ffd-bba771362f76": [
+          "nonfoil"
+        ],
+        "04dfc32a-479b-4517-b7d5-808774516bb6": [
+          "foil",
+          "nonfoil"
+        ],
+        "074121e8-aecc-469f-b181-8e6a9e918826": [
+          "foil",
+          "nonfoil"
+        ],
+        "07631735-2024-4e7a-b8b3-b7743f4e4a86": [
+          "foil"
+        ],
+        "0782f78b-ff4d-4567-8606-d4f0ebb0a304": [
+          "foil",
+          "nonfoil"
+        ],
+        "07d65aee-242e-4255-b2a7-5a3a3b464b48": [
+          "foil",
+          "nonfoil"
+        ],
+        "09117d06-79e6-4f86-ba92-d1f8fe165147": [
+          "foil",
+          "nonfoil"
+        ],
+        "09179261-aa02-4144-9028-3b8d6420a860": [
+          "foil",
+          "nonfoil"
+        ],
+        "099ecf12-b750-4a95-85c8-8612d2a77a0a": [
+          "nonfoil"
+        ],
+        "09e7dfad-aca9-498d-bd1c-5503b411ca5f": [
+          "nonfoil"
+        ],
+        "0a03ba5a-ac27-4fce-9eaf-b029ab26f9e1": [
+          "foil",
+          "nonfoil"
+        ],
+        "0a4f58d5-1dc0-4824-a554-56adc1700d33": [
+          "nonfoil"
+        ],
+        "0c0e7131-db26-448d-afda-f48337a026f0": [
+          "foil",
+          "nonfoil"
+        ],
+        "0c3d9c1d-a984-4971-810c-e493d0a55e5c": [
+          "foil",
+          "nonfoil"
+        ],
+        "0dcdd2db-1a4b-48dd-94cf-bd719ff40da9": [
+          "nonfoil"
+        ],
+        "0e9358c3-d4a6-4c62-8484-0a12b79db178": [
+          "foil"
+        ],
+        "0ed53483-4bec-491b-9ae6-afc6faf122a2": [
+          "foil",
+          "nonfoil"
+        ],
+        "0eed3360-1634-4e60-b24d-4128c4896994": [
+          "foil",
+          "nonfoil"
+        ],
+        "0f4e2c82-cdb8-4745-9af6-804717c541d7": [
+          "foil",
+          "nonfoil"
+        ],
+        "0fc4de07-4a46-41d6-81b8-4d6299b88ee7": [
+          "foil"
+        ],
+        "102f139d-1baf-4ca6-a940-70b7efdc29f2": [
+          "nonfoil"
+        ],
+        "110b92c8-6bc3-4b2d-b71d-d04db8c3b465": [
+          "foil"
+        ],
+        "11417661-a53f-4392-abb3-b415fd939311": [
+          "foil"
+        ],
+        "114f37e0-0a00-4ab0-840c-8f02cea101b3": [
+          "nonfoil"
+        ],
+        "1224718a-e1a7-473d-ac9d-497e624376cd": [
+          "foil",
+          "nonfoil"
+        ],
+        "13604ba3-b238-4a63-80f7-9dc2d5d04ded": [
+          "foil",
+          "nonfoil"
+        ],
+        "14363cc7-ef76-41ad-9307-8ab3ed469a23": [
+          "foil",
+          "nonfoil"
+        ],
+        "1475f999-5a85-4177-aa30-15c51cf69812": [
+          "foil",
+          "nonfoil"
+        ],
+        "14792249-fadc-48a6-a4df-2034c576688f": [
+          "foil"
+        ],
+        "14c2be6a-9ca6-4d3a-8dd0-db4ea40799f8": [
+          "foil",
+          "nonfoil"
+        ],
+        "151643af-a8b7-4291-9ba1-839091eb342f": [
+          "foil"
+        ],
+        "1529ebe9-c809-4c84-9096-1fa05388b660": [
+          "foil",
+          "nonfoil"
+        ],
+        "158b0bb5-04c0-41aa-ac39-43bb0f274fd7": [
+          "foil",
+          "nonfoil"
+        ],
+        "15b3dd79-ac4c-4ffc-9442-1efa0082f60f": [
+          "foil",
+          "nonfoil"
+        ],
+        "15f4905c-9227-4f0f-a41a-d7509740c1ce": [
+          "foil"
+        ],
+        "15f573db-f4f8-4311-ba47-234e5171da3d": [
+          "nonfoil"
+        ],
+        "1773793a-31af-4a22-a4ac-90e4c3dc5090": [
+          "foil"
+        ],
+        "181ed588-5b9e-4160-967c-ed927b7e0048": [
+          "nonfoil"
+        ],
+        "1850d1d5-f506-4e50-9d51-408f987bbbbd": [
+          "foil",
+          "nonfoil"
+        ],
+        "185949ab-55d0-439f-b25b-1f525e3eddf7": [
+          "foil",
+          "nonfoil"
+        ],
+        "1864e25e-f940-47e5-9439-ab721049c690": [
+          "nonfoil"
+        ],
+        "18d4bbec-c20b-437f-88e2-d609fd7c6003": [
+          "foil"
+        ],
+        "18d9c85a-ba8e-40d4-ab09-1a22a7462030": [
+          "nonfoil"
+        ],
+        "18e023e4-7fb2-4452-894a-39b6e889deac": [
+          "foil"
+        ],
+        "197ac76c-34c0-4d3b-868b-aa395edb221e": [
+          "foil",
+          "nonfoil"
+        ],
+        "1a28a286-3ea0-4760-bcc4-c7e8299c298e": [
+          "foil",
+          "nonfoil"
+        ],
+        "1a2e41e3-919c-4bd3-9eea-adc0291f5f8a": [
+          "foil"
+        ],
+        "1adade15-5675-495b-a536-e531c4306d3e": [
+          "foil",
+          "nonfoil"
+        ],
+        "1bc1d6b5-ee32-4d62-848d-884da6376c63": [
+          "foil",
+          "nonfoil"
+        ],
+        "1c7be532-d353-4961-94bf-db3265515753": [
+          "foil",
+          "nonfoil"
+        ],
+        "1d1244ad-5b5f-41e8-bb0e-9cc854e663fb": [
+          "foil"
+        ],
+        "1da47bd4-58b6-4ef3-bd42-caf947e38645": [
+          "nonfoil"
+        ],
+        "1da84a3e-a8b2-4cb4-b9c9-1b5c2dca8c67": [
+          "nonfoil"
+        ],
+        "1e22d287-274e-4222-9ed7-3e609a84ac07": [
+          "nonfoil"
+        ],
+        "1e539af0-4390-482e-8bc9-25909d782b70": [
+          "nonfoil"
+        ],
+        "1ebb7ade-ebbb-49fb-b64f-fa247f9a9af6": [
+          "foil",
+          "nonfoil"
+        ],
+        "1ed89567-cb18-4e51-a978-eac81d112aa1": [
+          "nonfoil"
+        ],
+        "1ee97c64-39ab-4967-a7e4-3fc5e793d534": [
+          "foil",
+          "nonfoil"
+        ],
+        "1f39841d-b8f0-4265-a3bf-73901b24f2eb": [
+          "foil"
+        ],
+        "1f6b8f09-f021-4ac8-900f-daeac527477e": [
+          "nonfoil"
+        ],
+        "1fb98f0e-5fa0-497e-9061-85cf0b3a3eff": [
+          "foil",
+          "nonfoil"
+        ],
+        "20daa230-e72a-447a-a824-21f4433dbf97": [
+          "foil"
+        ],
+        "20f18447-2853-469b-b3b3-20d6bcafa6e7": [
+          "foil",
+          "nonfoil"
+        ],
+        "2110f97e-d9a2-4575-be70-8b13dc85d418": [
+          "foil"
+        ],
+        "213035f9-40f5-4b4e-88b3-e262ad684294": [
+          "foil",
+          "nonfoil"
+        ],
+        "21991934-378a-49e0-8678-0c444f8f94ee": [
+          "foil"
+        ],
+        "21b462ff-a130-4c0f-97e9-b096511d7abb": [
+          "foil"
+        ],
+        "22d0e011-b0e3-461d-bbf2-bb1ca77b94bd": [
+          "nonfoil"
+        ],
+        "237da964-df20-4bb1-bb87-c3a9582b54ab": [
+          "foil"
+        ],
+        "2509a386-0c11-425c-9946-ab4add1abfee": [
+          "foil",
+          "nonfoil"
+        ],
+        "253c7d53-e34b-493b-8d46-da946245bebb": [
+          "foil",
+          "nonfoil"
+        ],
+        "2602f046-5e79-4a8a-a5b1-b7c3cbb307fc": [
+          "nonfoil"
+        ],
+        "261b73f8-1d48-40d1-8273-d2a8854cace8": [
+          "foil"
+        ],
+        "270ec8a0-71c0-45dc-b79b-6272216eceb3": [
+          "foil"
+        ],
+        "286e436d-5c46-4a39-b773-99548befb9fa": [
+          "foil",
+          "nonfoil"
+        ],
+        "28bac7a8-d3bb-4032-b30b-db7328e4d2fc": [
+          "foil",
+          "nonfoil"
+        ],
+        "28e4e99d-5834-4f6c-b915-4f95edc1337f": [
+          "foil",
+          "nonfoil"
+        ],
+        "29e8460b-cf14-40cc-8adc-c8650c6a02d1": [
+          "foil"
+        ],
+        "2ba6c4f3-59cf-4eb8-97fb-c9138005e19c": [
+          "nonfoil"
+        ],
+        "2c4a6ac2-bec1-4d01-8d7c-e8fd43bd9e4d": [
+          "nonfoil"
+        ],
+        "2cb86063-6a79-491c-9949-ca458aaed03e": [
+          "foil"
+        ],
+        "2cd81534-79cb-4fde-bfa5-11c510ac6e11": [
+          "foil",
+          "nonfoil"
+        ],
+        "2d6fe257-b1bd-4eaf-9941-e8819f3bc89a": [
+          "foil",
+          "nonfoil"
+        ],
+        "2ea44c0c-722f-4b91-bc56-54f61e4d7df9": [
+          "foil"
+        ],
+        "2ec07b33-5d11-4bab-a01a-f6531e0b8a2a": [
+          "foil"
+        ],
+        "2efbc588-019e-416a-938c-4ccbe7121335": [
+          "foil",
+          "nonfoil"
+        ],
+        "2f61a381-7945-4535-b707-5ebd050d7fc5": [
+          "foil"
+        ],
+        "307bef28-eb1d-4f43-bc76-304e027ba453": [
+          "foil"
+        ],
+        "3233db3e-ec30-4be5-867d-81855652a8b0": [
+          "foil",
+          "nonfoil"
+        ],
+        "327d38a9-e631-4f5e-a7c3-b99794a40954": [
+          "foil",
+          "nonfoil"
+        ],
+        "334ad39a-4088-4530-8f3c-d34e7cc99fae": [
+          "foil",
+          "nonfoil"
+        ],
+        "33a39caf-85af-466e-bf07-16ff4cc0d5c2": [
+          "foil"
+        ],
+        "34919e82-fded-4652-beaa-a2b2927e9dea": [
+          "foil"
+        ],
+        "354aa649-0261-4fb3-ac83-babc0e957be2": [
+          "foil"
+        ],
+        "35673701-684c-4ba6-99f5-74364bc6fec2": [
+          "foil",
+          "nonfoil"
+        ],
+        "36d6c0f1-7479-4f15-8d85-e8dfface190d": [
+          "foil"
+        ],
+        "371d83e8-f514-433c-bc6a-e0eeef3fab2a": [
+          "foil",
+          "nonfoil"
+        ],
+        "37eb6ca3-0d7f-45ba-99d2-283d517f1463": [
+          "foil",
+          "nonfoil"
+        ],
+        "3809b4c6-79b4-4a06-8fc9-beabc278cbf8": [
+          "foil",
+          "nonfoil"
+        ],
+        "384ff8ca-068d-4115-9139-df00b63e2912": [
+          "foil",
+          "nonfoil"
+        ],
+        "38c1e97b-4d7a-4a76-8999-5c76b4bae9cb": [
+          "foil",
+          "nonfoil"
+        ],
+        "39195bf4-896a-4a58-a7de-b9110216333b": [
+          "foil",
+          "nonfoil"
+        ],
+        "3927cd85-9ee9-4f3c-b92e-8c860136283b": [
+          "foil",
+          "nonfoil"
+        ],
+        "3a67d7ae-3117-433f-ad82-44a4f015fecf": [
+          "nonfoil"
+        ],
+        "3ab3611c-b0ab-48ea-8c64-e7c500e95fc5": [
+          "foil"
+        ],
+        "3adaaa1f-4a56-4f41-9d91-7b6dfdafd4dd": [
+          "foil"
+        ],
+        "3bf7e928-511c-4a31-b1fb-8c28bd41182a": [
+          "foil",
+          "nonfoil"
+        ],
+        "3c1f1431-b324-4915-89e8-2697cf755441": [
+          "foil",
+          "nonfoil"
+        ],
+        "3c67344c-2066-4e19-88a2-52b272d7d216": [
+          "foil",
+          "nonfoil"
+        ],
+        "3c878780-f666-44ab-a60e-c9985f628fc3": [
+          "foil",
+          "nonfoil"
+        ],
+        "3caf69d0-58bd-4cd1-9108-56e6cbf882e4": [
+          "foil",
+          "nonfoil"
+        ],
+        "3d1ccc3b-a6bd-4dc8-b7ba-99172d612106": [
+          "foil",
+          "nonfoil"
+        ],
+        "3d460b79-f1a5-41c4-a5b3-61f703fd97df": [
+          "foil",
+          "nonfoil"
+        ],
+        "3d946df5-f206-4241-bb55-97db67dc793c": [
+          "foil",
+          "nonfoil"
+        ],
+        "3ed23582-3260-44c6-9884-904d294442ad": [
+          "nonfoil"
+        ],
+        "4050c0a3-a318-4283-ae72-8fffcf8d45e9": [
+          "foil",
+          "nonfoil"
+        ],
+        "40595366-8601-40e0-a070-fc218723270d": [
+          "nonfoil"
+        ],
+        "406f7fef-00f0-4ca5-ada4-c4a760e68467": [
+          "foil",
+          "nonfoil"
+        ],
+        "407110e9-19af-4ff5-97b2-c03225031a73": [
+          "nonfoil"
+        ],
+        "409f9b88-f03e-40b6-9883-68c14c37c0de": [
+          "foil",
+          "nonfoil"
+        ],
+        "40c39852-efd3-4a25-b33b-3c13dad96e7d": [
+          "foil",
+          "nonfoil"
+        ],
+        "40d4cf1d-6101-40e7-8e0a-a6ad5bd5d3fc": [
+          "foil",
+          "nonfoil"
+        ],
+        "41368983-14f8-4efa-bb60-b0a7ceb3d021": [
+          "foil",
+          "nonfoil"
+        ],
+        "4141e02a-d42c-4272-833d-98e2614ab371": [
+          "nonfoil"
+        ],
+        "41764237-fa31-4b27-92ff-712a42d350b9": [
+          "nonfoil"
+        ],
+        "4239c4e8-41f3-47fd-bd01-fa0b28976e29": [
+          "foil",
+          "nonfoil"
+        ],
+        "42a5c12b-c947-4a71-b54f-e310150858a3": [
+          "nonfoil"
+        ],
+        "433ca5fe-2b38-4b37-98eb-4f2860990f87": [
+          "foil"
+        ],
+        "44060205-8a5c-4f6d-8190-e65d5250935a": [
+          "nonfoil"
+        ],
+        "4414ad73-146e-47a6-926a-ec148194bb50": [
+          "nonfoil"
+        ],
+        "45aa4b29-ce6b-4579-bee6-06a9ccfda55c": [
+          "nonfoil"
+        ],
+        "46184f97-d5c9-4a98-9fd9-e19057ce9b7e": [
+          "foil",
+          "nonfoil"
+        ],
+        "475294e2-792c-400b-b5ff-d4bf9e70718e": [
+          "foil",
+          "nonfoil"
+        ],
+        "48484372-325a-4bef-ae86-a7f61816fd65": [
+          "nonfoil"
+        ],
+        "495bec8c-20d1-4133-92eb-a1e405026e4f": [
+          "foil"
+        ],
+        "49dc08b0-491f-470c-b920-2ca961d0d569": [
+          "nonfoil"
+        ],
+        "4a85419a-7ebb-4fe1-891f-b5295e18878f": [
+          "foil",
+          "nonfoil"
+        ],
+        "4ac20a92-9650-4cb1-bf7a-752a5db31b39": [
+          "foil"
+        ],
+        "4b266935-25ea-49c5-a1da-57c22a4362fd": [
+          "nonfoil"
+        ],
+        "4b81ef83-41c2-46dc-aff9-41bb3a32637a": [
+          "nonfoil"
+        ],
+        "4b848c69-0f64-4631-84b9-6597c359f3ba": [
+          "nonfoil"
+        ],
+        "4c00aa95-3ef3-4639-bda2-6593515f68ae": [
+          "nonfoil"
+        ],
+        "4cec2a66-0725-4933-8651-e2ba41a8f434": [
+          "foil"
+        ],
+        "4ed6122e-670f-4b02-a774-2c230f369147": [
+          "foil",
+          "nonfoil"
+        ],
+        "4fe5e3ea-fcca-42c2-b3af-bfcd3a81dfff": [
+          "foil",
+          "nonfoil"
+        ],
+        "5095e0e4-d077-46a5-850c-68399fd16da6": [
+          "nonfoil"
+        ],
+        "521d1b29-c25b-443b-ae5f-07c11786947e": [
+          "nonfoil"
+        ],
+        "52284689-f2e0-442d-80d0-9e766759e2bc": [
+          "foil",
+          "nonfoil"
+        ],
+        "52aa4af5-f0cb-4512-bef5-2e46a43aa27b": [
+          "nonfoil"
+        ],
+        "53ebb96f-185b-4aa5-ad4b-9c02ce44d387": [
+          "foil",
+          "nonfoil"
+        ],
+        "55552a2b-1861-4235-a60d-ccabb4839d54": [
+          "foil",
+          "nonfoil"
+        ],
+        "56ea363c-ec09-4d79-aaf9-f8ff2e2a34c0": [
+          "nonfoil"
+        ],
+        "57cec628-5f6a-4b42-9044-3f9a80cac3e6": [
+          "nonfoil"
+        ],
+        "57d467d4-f7d2-403c-9b70-1b054b2c82bc": [
+          "nonfoil"
+        ],
+        "57fa7444-25c4-4524-931a-f65446d132f6": [
+          "foil"
+        ],
+        "5811f4ee-f352-4b41-8f56-da0cb7f3f11b": [
+          "foil",
+          "nonfoil"
+        ],
+        "594f850f-dab1-40e0-828c-c200bbac060f": [
+          "foil"
+        ],
+        "5a49daec-5f0f-497b-a88e-fa62bf48ca23": [
+          "foil",
+          "nonfoil"
+        ],
+        "5a95fb2c-3d6b-4b12-8bf3-f869dd2c2a17": [
+          "foil"
+        ],
+        "5d0001a4-18f9-460c-b26f-476ce55e6294": [
+          "foil"
+        ],
+        "5d0a8d6d-8cd0-4dfe-9894-77eb60620884": [
+          "foil",
+          "nonfoil"
+        ],
+        "5da1ef98-b6d5-406f-956b-7107550889d8": [
+          "foil",
+          "nonfoil"
+        ],
+        "5da4136b-ad5b-4234-a476-90e1dcae00c6": [
+          "foil"
+        ],
+        "5e250967-ce3f-49e1-abdd-e9d356cadae8": [
+          "foil"
+        ],
+        "5e3e0dff-d9f0-4222-a308-e86581c440cc": [
+          "foil",
+          "nonfoil"
+        ],
+        "5e54b10e-5307-4138-8f80-28406170f2c6": [
+          "foil",
+          "nonfoil"
+        ],
+        "5efb8c9c-3108-4a06-8ad9-a0dbe3cc5c02": [
+          "foil",
+          "nonfoil"
+        ],
+        "5f9271cc-6525-4a44-af24-915f0ba5afa9": [
+          "foil",
+          "nonfoil"
+        ],
+        "5fab4a7e-ef8a-4f38-b659-5598a2ead833": [
+          "foil",
+          "nonfoil"
+        ],
+        "5fe5fe13-b57d-4514-89e6-79909474f7e8": [
+          "foil",
+          "nonfoil"
+        ],
+        "60096938-d520-424a-afe4-0c5ee8b90aa1": [
+          "foil",
+          "nonfoil"
+        ],
+        "606fca10-0eb8-4f70-80bb-dd9aee50a018": [
+          "foil",
+          "nonfoil"
+        ],
+        "60bfdf43-8d4c-4415-bf19-34aa481cd91c": [
+          "foil"
+        ],
+        "6172980e-5464-4a9a-8919-9da86261d0c4": [
+          "nonfoil"
+        ],
+        "61751365-3acf-4eb8-b1f9-358ebccccf94": [
+          "foil",
+          "nonfoil"
+        ],
+        "6194fab1-c185-4df5-8900-37d28ffae545": [
+          "foil",
+          "nonfoil"
+        ],
+        "6197c672-dfa1-4d1e-97ea-af916864d23c": [
+          "foil",
+          "nonfoil"
+        ],
+        "61df49d2-1324-460b-8c72-6b6fe8b03c15": [
+          "foil",
+          "nonfoil"
+        ],
+        "621f9a58-0bc8-40dd-aef1-43618274d6fe": [
+          "foil",
+          "nonfoil"
+        ],
+        "626ea51c-1ef0-49ed-93de-52f8f6a9d595": [
+          "foil",
+          "nonfoil"
+        ],
+        "6288d296-a8d5-43b5-b281-ba7063407724": [
+          "foil"
+        ],
+        "658b2f11-7420-4fa7-98f0-4f4be2093355": [
+          "nonfoil"
+        ],
+        "65cfd454-5bc3-456c-9ca2-151af99f69ce": [
+          "foil",
+          "nonfoil"
+        ],
+        "66c9aa9f-acd5-4908-9e11-1a152363ef42": [
+          "nonfoil"
+        ],
+        "66d39834-a8d4-4ac4-b64b-dab1e9d472ac": [
+          "nonfoil"
+        ],
+        "671cbd0e-b9d8-403a-ad12-f2ddb275b08a": [
+          "foil"
+        ],
+        "67f5ba76-b6dd-46cb-8b5f-415da19986e0": [
+          "foil"
+        ],
+        "6830b73b-1def-4d34-902d-966ecdbc7717": [
+          "foil",
+          "nonfoil"
+        ],
+        "6858542c-b8f9-449b-b7da-65c96a67636a": [
+          "foil",
+          "nonfoil"
+        ],
+        "686352f6-d8e7-4d31-83bd-3d087c103e75": [
+          "nonfoil"
+        ],
+        "688bd367-9f6c-42d2-ab67-54d6e3b61d7b": [
+          "foil"
+        ],
+        "68996f6d-0f19-4ec1-9616-be8af06ae86b": [
+          "foil"
+        ],
+        "692a5bfa-9a50-4610-acd7-19fc0a53f798": [
+          "nonfoil"
+        ],
+        "696ca38e-3035-492f-8f1b-258f60b8788c": [
+          "foil"
+        ],
+        "698f66ac-dae6-4b42-ae6f-d468b69b25be": [
+          "nonfoil"
+        ],
+        "69df4707-09c5-48e7-9681-0cf7960aeeb1": [
+          "nonfoil"
+        ],
+        "69e461bb-5d51-4f9c-a753-9fb090f564e8": [
+          "nonfoil"
+        ],
+        "6a00d0ea-f08c-446a-8537-80a1df6702ad": [
+          "foil",
+          "nonfoil"
+        ],
+        "6aa50126-f6ec-4917-ac45-4b1f8f23ca09": [
+          "nonfoil"
+        ],
+        "6acf7453-1229-4758-bb17-8afc7dffa9a0": [
+          "foil"
+        ],
+        "6b1db895-5e14-48c7-b464-4e36be432579": [
+          "foil"
+        ],
+        "6d3e5fd8-2542-4fc9-a806-d9af287dd734": [
+          "foil",
+          "nonfoil"
+        ],
+        "6e212d55-c98d-4df6-ab5a-389f38099070": [
+          "foil",
+          "nonfoil"
+        ],
+        "6fa1f42f-1729-46ea-99c6-015d66c627d4": [
+          "nonfoil"
+        ],
+        "6faa876b-d6d4-4108-83e5-c06e9a786bcd": [
+          "foil",
+          "nonfoil"
+        ],
+        "6fdd01bd-ab41-4005-8807-46db0cfc4da4": [
+          "nonfoil"
+        ],
+        "70afcfca-c065-4a33-95b1-ec2b08bcb493": [
+          "foil",
+          "nonfoil"
+        ],
+        "71f8c040-b6da-42f4-9140-7cd5eceb51c7": [
+          "foil",
+          "nonfoil"
+        ],
+        "723fb62e-735a-4ca6-9d38-f1c3944fe69a": [
+          "foil",
+          "nonfoil"
+        ],
+        "72741f22-ee30-4478-8706-d0b64b5e7e3c": [
+          "foil"
+        ],
+        "727c757a-2ae5-45fd-9832-646a355a5710": [
+          "foil",
+          "nonfoil"
+        ],
+        "72b34009-9398-476d-85b1-ad2f397199c0": [
+          "foil"
+        ],
+        "73957035-c02f-4de6-9258-ef339565bd1d": [
+          "foil",
+          "nonfoil"
+        ],
+        "73ab3037-7e62-46a7-800e-8bfa7d33f237": [
+          "foil",
+          "nonfoil"
+        ],
+        "74adb3f7-2453-4133-a08b-4a2b1dc714b9": [
+          "foil",
+          "nonfoil"
+        ],
+        "762d12cd-a517-4604-97ac-b93d1a94a757": [
+          "foil",
+          "nonfoil"
+        ],
+        "76d01445-ada9-452e-a6c0-d9dff59755f9": [
+          "foil",
+          "nonfoil"
+        ],
+        "777633d7-e31c-4ea3-a085-2858d6ee6040": [
+          "foil",
+          "nonfoil"
+        ],
+        "792e773b-5feb-407f-a162-f35d6e693cca": [
+          "foil",
+          "nonfoil"
+        ],
+        "79d8adbf-37b8-4d69-b25a-57ebd777b53d": [
+          "foil",
+          "nonfoil"
+        ],
+        "7a5cd03c-4227-4551-aa4b-7d119f0468b5": [
+          "nonfoil"
+        ],
+        "7a79bb42-a4c4-46c6-a5ed-43bbf028a7f0": [
+          "nonfoil"
+        ],
+        "7a8f8f83-65bb-4da3-8263-e58162ebb24b": [
+          "foil",
+          "nonfoil"
+        ],
+        "7b879e83-07f7-4d9f-a144-04d81d9f700e": [
+          "nonfoil"
+        ],
+        "7c623048-8c87-46d8-bf77-9fe1b38f494f": [
+          "nonfoil"
+        ],
+        "7cfd53b2-3991-4a57-81b5-46618aecce4a": [
+          "foil",
+          "nonfoil"
+        ],
+        "7d1d58ea-39f2-4bdb-a960-b610c39e35e3": [
+          "foil",
+          "nonfoil"
+        ],
+        "7ec7d032-72df-49ad-9f59-41bf468ba850": [
+          "foil"
+        ],
+        "7f084952-991b-459f-b347-e7d2f2f04b31": [
+          "foil"
+        ],
+        "7f2db9b8-648f-4c7f-bd58-1069a1417a22": [
+          "foil",
+          "nonfoil"
+        ],
+        "80eec9aa-3058-4746-9a7d-0e880b0ce3ad": [
+          "foil"
+        ],
+        "82072a1d-c1ab-4b4f-875f-d0591447e0a4": [
+          "foil"
+        ],
+        "82419eea-a397-41df-b526-f3bea857bbbd": [
+          "nonfoil"
+        ],
+        "82633f38-5af1-429e-8c9d-db536af85309": [
+          "nonfoil"
+        ],
+        "82c5272d-df5b-4c21-9bff-4d6245b8d2a6": [
+          "foil",
+          "nonfoil"
+        ],
+        "82e4e1b9-d93e-443e-91a4-69d4c9dac517": [
+          "foil",
+          "nonfoil"
+        ],
+        "83a70926-a99b-4e73-9c2a-8120b085abd0": [
+          "foil"
+        ],
+        "83bf030b-4e20-49b0-837f-935f96b5d1fe": [
+          "foil",
+          "nonfoil"
+        ],
+        "84817323-785e-4f8c-b0ce-6b9e36bebaf1": [
+          "foil"
+        ],
+        "8515a993-0f9d-4ac8-8452-889f23d9d9a9": [
+          "foil",
+          "nonfoil"
+        ],
+        "85a78413-17e3-4652-91b4-708aa66a50ca": [
+          "foil",
+          "nonfoil"
+        ],
+        "85a9c5c4-47d1-4b87-8cbd-2212ee6c5887": [
+          "nonfoil"
+        ],
+        "86111211-b3d9-42eb-bab7-ee2cf9acda5d": [
+          "nonfoil"
+        ],
+        "869a6c06-eae5-418e-9a5c-26598a929416": [
+          "foil",
+          "nonfoil"
+        ],
+        "8701858c-38ac-4c50-aa8f-84abb445eb96": [
+          "foil"
+        ],
+        "8741d0e8-2e4c-49f1-96ad-d3903d29a6fd": [
+          "foil",
+          "nonfoil"
+        ],
+        "8785edc4-2ec5-4eb3-a130-1277088ebf83": [
+          "foil"
+        ],
+        "87bfcc61-80fe-4d21-8219-d31420a28989": [
+          "foil"
+        ],
+        "88111e2b-84ff-48bf-9a64-b4e9022b6dae": [
+          "nonfoil"
+        ],
+        "881386b4-fc85-49f7-b2a5-3b41f6a6c920": [
+          "foil",
+          "nonfoil"
+        ],
+        "88d9b1ae-755d-49e4-b012-db95019491c6": [
+          "foil",
+          "nonfoil"
+        ],
+        "89a60271-edfc-4bb1-83d5-4d6fa0403b19": [
+          "foil",
+          "nonfoil"
+        ],
+        "8a5328db-c55a-488d-b085-fcfa7be184ca": [
+          "foil",
+          "nonfoil"
+        ],
+        "8a8042ec-5306-4851-9854-f05ed7e1acf6": [
+          "foil",
+          "nonfoil"
+        ],
+        "8aa862a0-388d-43b8-973f-3a00ebf53952": [
+          "foil",
+          "nonfoil"
+        ],
+        "8adc48d8-7ff9-46d4-921a-03e63ca41a66": [
+          "nonfoil"
+        ],
+        "8af61c18-a7ac-42c8-a942-d2f546c1ef57": [
+          "foil",
+          "nonfoil"
+        ],
+        "8ba4e513-a8a7-4338-99de-b9303813d086": [
+          "foil",
+          "nonfoil"
+        ],
+        "8bee0d51-f4a1-4a3a-9ccd-540c3afe62d0": [
+          "foil",
+          "nonfoil"
+        ],
+        "8c110365-493f-4995-b919-59d0f4e2092c": [
+          "foil"
+        ],
+        "8c298bf7-2514-43d4-a285-1386d6ba0835": [
+          "foil",
+          "nonfoil"
+        ],
+        "8c46536d-05a3-43d6-8ae3-549a49b332e4": [
+          "foil"
+        ],
+        "8c9c213d-9262-4cba-8bde-161baf8cc0c0": [
+          "foil"
+        ],
+        "8d0586e0-5e93-4742-a5ae-893edd49117d": [
+          "nonfoil"
+        ],
+        "8d784214-dc69-42d4-b897-995ca5751e13": [
+          "nonfoil"
+        ],
+        "8e098d9e-3e1f-4421-aa41-6f0dc095eb96": [
+          "foil"
+        ],
+        "8f1e75e1-a827-46c1-896f-cd8fbdf79fa8": [
+          "nonfoil"
+        ],
+        "8f3495d3-fcf8-411f-995f-4cd32967f5cd": [
+          "foil"
+        ],
+        "8f5d3dac-98df-433f-a417-bcb9c91722fb": [
+          "nonfoil"
+        ],
+        "8f7980d4-da43-4d6d-ad16-14b8a34ae91d": [
+          "nonfoil"
+        ],
+        "902c9b72-170c-4c25-a966-a55d689daae8": [
+          "foil",
+          "nonfoil"
+        ],
+        "90624323-97aa-4ce7-8003-40773a0bc58b": [
+          "foil"
+        ],
+        "907b49ff-2020-4203-b93e-4b3306afc337": [
+          "nonfoil"
+        ],
+        "917a5c02-89b1-4d06-8d65-8db8c9c485a9": [
+          "foil",
+          "nonfoil"
+        ],
+        "91df0ada-4828-41ca-9000-5132fcb29e6b": [
+          "foil",
+          "nonfoil"
+        ],
+        "94bea6a3-a8eb-42c5-9224-89cdac7e8523": [
+          "nonfoil"
+        ],
+        "95534175-0bf8-4460-8182-117dc1487dcb": [
+          "nonfoil"
+        ],
+        "96395d53-5eaa-4d17-a473-f685ad925eaf": [
+          "nonfoil"
+        ],
+        "983874b1-3179-4ac6-a4f3-efa133331c6f": [
+          "foil",
+          "nonfoil"
+        ],
+        "9948fcc3-6e95-4b39-accd-a4083fff1244": [
+          "nonfoil"
+        ],
+        "9a2fd9e5-1986-4998-b08c-80897b9b27e7": [
+          "foil",
+          "nonfoil"
+        ],
+        "9a557c16-2b58-45c4-9e97-cf6047a83d17": [
+          "nonfoil"
+        ],
+        "9b8a232d-7289-48c2-9160-54c1c4154721": [
+          "foil",
+          "nonfoil"
+        ],
+        "9bf3bac0-6e63-4bd3-bbd6-547f46c2d126": [
+          "foil",
+          "nonfoil"
+        ],
+        "9c8a5add-87af-447d-9fd7-c4aeec3685fb": [
+          "foil",
+          "nonfoil"
+        ],
+        "9ca0425d-f41c-4ba5-ac06-9ce5bab2a4b9": [
+          "foil",
+          "nonfoil"
+        ],
+        "9dad8247-1970-4dfb-aad5-d683160ab1b9": [
+          "foil",
+          "nonfoil"
+        ],
+        "9e7fdfc2-782c-4a3f-8761-ace19c479b07": [
+          "foil"
+        ],
+        "9eaedaf2-a9a3-44c6-84c1-4cc2da1da459": [
+          "foil",
+          "nonfoil"
+        ],
+        "9fc29dea-b48c-4363-8f17-da0413a49a92": [
+          "foil",
+          "nonfoil"
+        ],
+        "a07260aa-96f4-440f-b448-72482a5643b1": [
+          "foil"
+        ],
+        "a1570397-0efa-4b31-a7fd-bdf4dcf690a1": [
+          "nonfoil"
+        ],
+        "a285aa3f-bcfb-4fc3-8441-85a56c72a3e4": [
+          "nonfoil"
+        ],
+        "a32862f4-53ed-41c7-b90f-5df2c01dd447": [
+          "foil",
+          "nonfoil"
+        ],
+        "a4bf2a88-2771-4ea8-b448-35642e034965": [
+          "foil",
+          "nonfoil"
+        ],
+        "a4d17394-b9c4-43f6-9a6d-2c7c7ecb1d74": [
+          "foil",
+          "nonfoil"
+        ],
+        "a56b6552-367e-4b0b-9095-42322843b1b2": [
+          "nonfoil"
+        ],
+        "a56df2ec-a0e3-4b45-bb44-a8ea8c03eac3": [
+          "foil",
+          "nonfoil"
+        ],
+        "a6560bb7-28d4-4b5c-bdfa-986a5c114349": [
+          "foil",
+          "nonfoil"
+        ],
+        "a7a42c38-6129-4e6e-9e27-e2c812ce6f45": [
+          "foil",
+          "nonfoil"
+        ],
+        "a7aae748-27d8-48f8-beb2-8e0192d7cc5c": [
+          "foil",
+          "nonfoil"
+        ],
+        "a8cceb7b-7166-491f-b471-8e0bc42f611e": [
+          "nonfoil"
+        ],
+        "a8f4736f-e19e-4e7b-9846-4d0806e46ce9": [
+          "foil",
+          "nonfoil"
+        ],
+        "a94aadbd-625c-4bfc-8e31-00a680094332": [
+          "foil"
+        ],
+        "a978fa0a-a52b-4464-afe3-d9f7bc202e63": [
+          "foil",
+          "nonfoil"
+        ],
+        "a9cda455-34dc-45b6-aafc-825c1c42b67b": [
+          "nonfoil"
+        ],
+        "a9eebf59-25ec-448f-b7a6-df9a1ecad3a2": [
+          "foil",
+          "nonfoil"
+        ],
+        "aa052041-14db-4a3f-86ad-683c1f162cd7": [
+          "foil",
+          "nonfoil"
+        ],
+        "aafd4637-737d-4913-80e3-ab4bf3428680": [
+          "foil",
+          "nonfoil"
+        ],
+        "aba629ab-a322-4a7c-b6e5-477ca1b709bf": [
+          "foil",
+          "nonfoil"
+        ],
+        "abdf4360-ba2f-464f-86f0-1620532e6a0a": [
+          "foil",
+          "nonfoil"
+        ],
+        "abf0027a-4a1f-4403-bd7d-bc56ad5746cb": [
+          "foil"
+        ],
+        "ac3c4e31-673e-4148-bd2e-de569906ce7d": [
+          "foil",
+          "nonfoil"
+        ],
+        "ad3ca697-bdf4-41df-973d-22a0ce89ad35": [
+          "nonfoil"
+        ],
+        "ad42a3fd-21ae-49cf-b11d-3700835f2f96": [
+          "nonfoil"
+        ],
+        "ae2c0439-aed2-4ed5-b38a-d2b321811ccc": [
+          "foil"
+        ],
+        "ae2ef7bf-6e5b-40a0-8b25-478323b64bdc": [
+          "foil",
+          "nonfoil"
+        ],
+        "ae635d18-5d22-494c-8bc7-5d52f3021cbb": [
+          "foil",
+          "nonfoil"
+        ],
+        "aea1a8e1-35f4-4b4a-aa68-21b5219527a9": [
+          "nonfoil"
+        ],
+        "af7cc984-1378-4b01-8115-d3c5b4f68a2a": [
+          "foil",
+          "nonfoil"
+        ],
+        "afe62264-058d-4337-a793-a66eb42551f7": [
+          "foil",
+          "nonfoil"
+        ],
+        "b0157252-6949-4f03-a15c-c168512123a8": [
+          "foil"
+        ],
+        "b0720105-eb26-42a0-a12e-1f05e8af0f3d": [
+          "foil"
+        ],
+        "b0814958-2fec-443e-b27e-cd2416ccbf95": [
+          "foil",
+          "nonfoil"
+        ],
+        "b0912be9-afa5-4ca9-940a-682df7f993fd": [
+          "nonfoil"
+        ],
+        "b0ad89ad-03ee-4227-b2a6-5d5002eecead": [
+          "nonfoil"
+        ],
+        "b261067f-b5de-41cc-ba9e-6ef4c061e170": [
+          "foil",
+          "nonfoil"
+        ],
+        "b343c2ba-e646-4614-aace-9f8772974069": [
+          "foil",
+          "nonfoil"
+        ],
+        "b36501d5-4f45-4191-b8ec-6ab435b61bc1": [
+          "foil",
+          "nonfoil"
+        ],
+        "b404659c-7354-419c-b6bb-7f2fe21af958": [
+          "foil"
+        ],
+        "b4886566-af41-4d14-8ae1-ce2952db8e42": [
+          "nonfoil"
+        ],
+        "b4b0f2a2-464d-41c1-a78a-49a4c1f0db69": [
+          "foil"
+        ],
+        "b4b6d10c-89eb-42a9-beda-129dbc5c79af": [
+          "nonfoil"
+        ],
+        "b5b3c413-96ca-42c5-b263-f2da195c1854": [
+          "foil",
+          "nonfoil"
+        ],
+        "b60e2daa-3740-40f0-a333-8b7f4c2da34a": [
+          "foil",
+          "nonfoil"
+        ],
+        "b6293b9d-5454-4fb2-8351-b545b3187430": [
+          "foil"
+        ],
+        "b62ca800-ec24-476e-b56f-834eef9622a9": [
+          "foil",
+          "nonfoil"
+        ],
+        "b6f529ea-3dd2-4e74-8b64-b31905a4544d": [
+          "foil"
+        ],
+        "b70e30de-fc01-4512-b218-a1411cb50789": [
+          "foil",
+          "nonfoil"
+        ],
+        "b74648fc-587c-4d20-9432-58465bd7dca9": [
+          "foil",
+          "nonfoil"
+        ],
+        "b760d616-b73a-4c7f-8a38-5606a9a321e3": [
+          "foil",
+          "nonfoil"
+        ],
+        "b79b3153-8874-458d-8e7e-cf97c6c1887c": [
+          "foil",
+          "nonfoil"
+        ],
+        "b7f264f6-832c-42fe-8642-00ee0f009c08": [
+          "nonfoil"
+        ],
+        "b8117171-08a7-44f6-9c14-12e8b96c7632": [
+          "foil",
+          "nonfoil"
+        ],
+        "b84185d8-c058-4fe7-b46e-f5ca90e70f12": [
+          "nonfoil"
+        ],
+        "b8afceba-d9f6-4a98-8dbd-f6922492a296": [
+          "foil"
+        ],
+        "b8c1cfde-c08e-4fda-8b3c-7e7a0121f87b": [
+          "foil"
+        ],
+        "b957dd74-d6c0-4da1-a7e8-86459f23d090": [
+          "foil"
+        ],
+        "b969f680-b176-4bfa-a160-714de8e03c25": [
+          "foil",
+          "nonfoil"
+        ],
+        "b9d4d095-664e-4704-b922-f868d0d454d3": [
+          "foil",
+          "nonfoil"
+        ],
+        "baf37153-ec4c-4c2f-89f7-450f0a157311": [
+          "foil",
+          "nonfoil"
+        ],
+        "bba2cd91-84a7-4d05-9a0c-55440491be1e": [
+          "nonfoil"
+        ],
+        "bbd3ac60-aae0-45e6-8592-32be316d2f14": [
+          "foil",
+          "nonfoil"
+        ],
+        "bc4673ac-4305-4fb2-9ba2-1c72f04574c3": [
+          "nonfoil"
+        ],
+        "bccc50a9-2cd0-4ee0-b4c9-a181b6b0cc7f": [
+          "nonfoil"
+        ],
+        "bccebfdd-85cb-4549-93a4-c0dcd667ee04": [
+          "foil"
+        ],
+        "bd92bcec-ddfa-41bf-97e4-983d850fe32e": [
+          "foil",
+          "nonfoil"
+        ],
+        "bda18561-4767-4f8e-bc6d-9117d1a480b1": [
+          "foil",
+          "nonfoil"
+        ],
+        "bda6c9d5-113f-44f1-bfaf-c40001ba9f60": [
+          "foil",
+          "nonfoil"
+        ],
+        "be2326dd-78c9-46bb-a459-306602939a41": [
+          "nonfoil"
+        ],
+        "bec5e56a-5bab-4965-9035-128c3f1ae175": [
+          "foil",
+          "nonfoil"
+        ],
+        "bf02b5fa-8589-462e-90f5-552c8f28a22f": [
+          "foil",
+          "nonfoil"
+        ],
+        "bf92ae01-9d1e-4b41-b068-096648daadf6": [
+          "foil",
+          "nonfoil"
+        ],
+        "bfd23186-6796-4430-86c5-f0d5337bbc91": [
+          "foil",
+          "nonfoil"
+        ],
+        "c0df0a08-7f62-4b8a-a37d-c778c07076c6": [
+          "foil",
+          "nonfoil"
+        ],
+        "c1f71c4d-9390-4cf4-b307-0c73ac9ce023": [
+          "foil"
+        ],
+        "c38fd8f5-6e12-4675-99bb-b493af6a9e52": [
+          "nonfoil"
+        ],
+        "c3a0942b-3a63-43e8-806e-2471fdebf72e": [
+          "foil"
+        ],
+        "c3a0b1fb-9c4b-4f54-9f98-13832c1beec2": [
+          "foil"
+        ],
+        "c58d58cf-3023-43cd-8aec-61e32510471a": [
+          "foil"
+        ],
+        "c64ce111-91c4-4ae2-91ed-6c69a91fb2bb": [
+          "foil"
+        ],
+        "c68d2204-e771-427a-a840-98f6150f648c": [
+          "foil",
+          "nonfoil"
+        ],
+        "c6bc3025-704f-476b-bcb3-74b905755dc9": [
+          "nonfoil"
+        ],
+        "c6d9be02-935e-4428-863b-95e84c88834a": [
+          "foil",
+          "nonfoil"
+        ],
+        "c7a7fe6e-aa5a-4be6-a730-5cfff4fb89e3": [
+          "foil",
+          "nonfoil"
+        ],
+        "c82082bf-5b15-4835-93ad-2263f0b0a62c": [
+          "foil",
+          "nonfoil"
+        ],
+        "c8d19d71-3ae2-4c48-aa7e-406b2c188b99": [
+          "foil"
+        ],
+        "c95e9696-6e9d-462a-a40e-117df77e3909": [
+          "foil",
+          "nonfoil"
+        ],
+        "c9c17e3b-4d7f-4472-afe1-8e9358b82f2c": [
+          "foil",
+          "nonfoil"
+        ],
+        "c9d83722-f7c7-445e-ae45-748021f17bec": [
+          "foil"
+        ],
+        "ca3d403b-9b86-46f6-8a82-a69c754984e0": [
+          "nonfoil"
+        ],
+        "ca570876-23b2-4915-a5b9-20f1fa976fab": [
+          "nonfoil"
+        ],
+        "ca7f2426-5a56-4dca-a059-65aa7266ac83": [
+          "foil",
+          "nonfoil"
+        ],
+        "caa91c8a-0838-4c12-8f7a-c038ff6d6e69": [
+          "foil"
+        ],
+        "cbef1bfa-eb85-4f64-bd11-8af53bf4c3d4": [
+          "foil"
+        ],
+        "ccc5c785-a51d-4c43-8cda-57005ae566a8": [
+          "foil"
+        ],
+        "ceae72d6-f2a2-4345-822d-6a7c2409a237": [
+          "foil",
+          "nonfoil"
+        ],
+        "cf0bf2fd-0341-461b-b19b-c79016f0d890": [
+          "foil"
+        ],
+        "cf386439-0f68-454f-993b-d55dcc989d81": [
+          "foil",
+          "nonfoil"
+        ],
+        "cfa1bf2d-a4b4-44f6-9126-195c602605e0": [
+          "foil",
+          "nonfoil"
+        ],
+        "d00c810c-7d92-484b-9bed-deae5f29582b": [
+          "foil",
+          "nonfoil"
+        ],
+        "d08978a4-1c3a-4abf-9991-fe36220e1f4f": [
+          "nonfoil"
+        ],
+        "d0ae60d0-20d3-452c-9953-e229567c06f5": [
+          "nonfoil"
+        ],
+        "d1b39f2d-96f2-4cac-9f6d-a061dbef749b": [
+          "nonfoil"
+        ],
+        "d24721dc-7473-4a7b-b42e-8ddcf027c7e2": [
+          "foil"
+        ],
+        "d447186e-62a7-4767-bb85-6439fd795350": [
+          "nonfoil"
+        ],
+        "d4db271b-b7f2-4a12-b606-2215bab4ac17": [
+          "foil",
+          "nonfoil"
+        ],
+        "d56ad1cb-c1b9-4856-8d46-55012aee4d47": [
+          "foil",
+          "nonfoil"
+        ],
+        "d59ae2f8-1e19-495a-86a9-8391e1e14ac5": [
+          "foil",
+          "nonfoil"
+        ],
+        "d5c47cac-679f-4b48-977f-2fa149a6c3c3": [
+          "nonfoil"
+        ],
+        "d62ea973-7799-4179-9d36-60e2287feae7": [
+          "foil",
+          "nonfoil"
+        ],
+        "d665187f-a8d3-40b6-bfaf-cf25d84484b4": [
+          "foil",
+          "nonfoil"
+        ],
+        "d6f56b2c-f4e4-42ea-a31a-bd929d2d2ebc": [
+          "foil"
+        ],
+        "d72aa721-c20c-4306-aca9-dbf2e36d5ba7": [
+          "foil",
+          "nonfoil"
+        ],
+        "d79599f4-7038-4b8f-9a44-e58b650f21a7": [
+          "foil",
+          "nonfoil"
+        ],
+        "d7dbb437-9c76-4b87-99ba-1e24047dc3a6": [
+          "nonfoil"
+        ],
+        "d7e36efa-266f-48f1-b352-862920487f58": [
+          "nonfoil"
+        ],
+        "d8ca1865-a7cb-4107-b2dc-0ead1cd7e6e7": [
+          "foil",
+          "nonfoil"
+        ],
+        "d8d2139e-76ea-49e2-ac43-6d9cc51ca09f": [
+          "foil",
+          "nonfoil"
+        ],
+        "d8fa57eb-e307-4104-a291-c6cbfa235816": [
+          "nonfoil"
+        ],
+        "d9038925-7acf-42b7-abec-c8eec9f591b6": [
+          "foil"
+        ],
+        "d913e4d2-3502-41f3-871e-59b3b13df58a": [
+          "foil",
+          "nonfoil"
+        ],
+        "d99d5685-538d-4e6a-809b-3ebeab634363": [
+          "foil",
+          "nonfoil"
+        ],
+        "d9b1d6b0-a13a-4bb2-ba07-1a7742953b15": [
+          "foil"
+        ],
+        "d9fefe43-144a-4f47-80ce-c627efed9ac6": [
+          "nonfoil"
+        ],
+        "da57d35a-ca0b-4f93-867c-d0a9fb5108f1": [
+          "foil",
+          "nonfoil"
+        ],
+        "da6b8e11-b799-4235-bd8f-c4b55946c769": [
+          "foil",
+          "nonfoil"
+        ],
+        "da70e601-ec60-434e-af9e-eb0bf2a580e2": [
+          "foil",
+          "nonfoil"
+        ],
+        "db17edd1-e9ed-4fd5-a304-f9a34983d138": [
+          "nonfoil"
+        ],
+        "db289ae0-b36a-43de-9e1b-56aaf6bf6ad8": [
+          "foil"
+        ],
+        "dbb5c0f0-fa65-4868-b0da-e4e7b4c9a2f3": [
+          "foil"
+        ],
+        "dbd09923-4a4b-4ac6-a487-6e00d17183cb": [
+          "nonfoil"
+        ],
+        "dc3640ff-3935-4904-881a-a87abd444023": [
+          "foil"
+        ],
+        "dd07ac98-f705-485e-8336-86f7cafd9055": [
+          "nonfoil"
+        ],
+        "de15f8fd-499c-4fa0-9a10-425f81c61579": [
+          "nonfoil"
+        ],
+        "de4e697d-8fef-4db9-ac8c-c5e940a9ab07": [
+          "foil",
+          "nonfoil"
+        ],
+        "dead95f5-2e72-4591-be1e-bce6726e1c5e": [
+          "foil",
+          "nonfoil"
+        ],
+        "df8cb591-e1e5-42d5-abdb-12a6fa39683a": [
+          "foil"
+        ],
+        "e0df1e5f-8cef-4e13-babf-4254a85ac46b": [
+          "foil",
+          "nonfoil"
+        ],
+        "e21264cb-d915-4431-92fd-b0aa32a715fc": [
+          "nonfoil"
+        ],
+        "e2bcb6ac-b27f-4da3-9f68-40b3c59cda88": [
+          "foil"
+        ],
+        "e34fc636-439f-4ce0-8189-5d00b0cf6b1a": [
+          "foil",
+          "nonfoil"
+        ],
+        "e3a830f8-b508-431e-aadc-36330dcfe5db": [
+          "foil",
+          "nonfoil"
+        ],
+        "e3a8c29d-a950-4c17-9e67-394cfe431c09": [
+          "foil"
+        ],
+        "e5535cb2-8cda-4eb7-b201-6528c686815c": [
+          "foil",
+          "nonfoil"
+        ],
+        "e6023c95-8cd8-4f12-960a-6557fbefd628": [
+          "foil",
+          "nonfoil"
+        ],
+        "e6938602-d531-4ff1-abb3-c7982864c2e0": [
+          "nonfoil"
+        ],
+        "e72e26cb-c77a-4ba1-ba3d-e649bfab3d24": [
+          "foil"
+        ],
+        "e77cb309-1fb2-451e-a96d-b02b8c99932c": [
+          "foil",
+          "nonfoil"
+        ],
+        "e786d55b-42e5-431d-aa27-d68c2a2ebcea": [
+          "foil"
+        ],
+        "e855e965-e01c-4203-bc5b-84646e99ac11": [
+          "foil",
+          "nonfoil"
+        ],
+        "e864efca-d7c8-4ec7-8cda-ba89f9df7722": [
+          "foil",
+          "nonfoil"
+        ],
+        "e8e7f007-2fe3-47c2-aaa3-b8d084053bae": [
+          "foil"
+        ],
+        "e957fab3-7a79-4b8f-813a-daaabb0ccbea": [
+          "nonfoil"
+        ],
+        "e963237e-cb33-4833-a725-4196cfdd87ef": [
+          "foil",
+          "nonfoil"
+        ],
+        "e9de5450-030e-4347-a852-1380527b3219": [
+          "foil"
+        ],
+        "ea34a540-486b-42dc-993c-93698988d024": [
+          "foil",
+          "nonfoil"
+        ],
+        "ea3d742a-52a1-45c8-961a-85b6ff120c44": [
+          "foil",
+          "nonfoil"
+        ],
+        "ea9edff0-58a8-405d-9f2e-39f8269bbcb2": [
+          "foil",
+          "nonfoil"
+        ],
+        "eb29ae78-39ba-4249-a95f-a7c64330bc0a": [
+          "foil"
+        ],
+        "eb3f7e4f-57d1-4b8b-85d7-ef62ceccce93": [
+          "nonfoil"
+        ],
+        "ebbd596b-56c2-475c-93e4-c72f9f29281b": [
+          "nonfoil"
+        ],
+        "ebcc163a-6041-45a0-befb-b1174cfd6da4": [
+          "foil"
+        ],
+        "ebe16e3c-9cf5-4b5a-8ec9-8a2d60f3fcc9": [
+          "foil",
+          "nonfoil"
+        ],
+        "ebe3b738-703d-465c-bc76-2b66f1e0aff2": [
+          "nonfoil"
+        ],
+        "ec7b9336-5aa3-4992-b04b-4786150c6074": [
+          "nonfoil"
+        ],
+        "ecf1dc69-4a91-4788-8f35-9a9bc7170250": [
+          "foil"
+        ],
+        "edba12b8-1418-4122-8e8a-ebbdb654e801": [
+          "foil",
+          "nonfoil"
+        ],
+        "ee662f0a-f874-464c-8206-d4ff427daf2b": [
+          "foil",
+          "nonfoil"
+        ],
+        "efd5c07e-4ece-4c8b-93c8-6abd7dd3a39a": [
+          "foil",
+          "nonfoil"
+        ],
+        "f0b68c00-59ed-410f-87fe-b411f07662e3": [
+          "foil",
+          "nonfoil"
+        ],
+        "f0b9b5da-d3fa-4d70-a71a-a2342dbfd527": [
+          "foil",
+          "nonfoil"
+        ],
+        "f1292402-312b-422c-abad-f59ba0715f87": [
+          "foil"
+        ],
+        "f136c6af-fda0-4c4a-a67b-f431e4e51385": [
+          "foil",
+          "nonfoil"
+        ],
+        "f171f5f3-6457-4a1b-84ef-f532748f804b": [
+          "foil"
+        ],
+        "f186271c-2b03-4e0c-b922-27e23787d865": [
+          "foil",
+          "nonfoil"
+        ],
+        "f1d9cfce-1507-4cdf-9d58-6ebaf44e72e3": [
+          "foil",
+          "nonfoil"
+        ],
+        "f259e4e8-d50e-41ef-86d2-0046f55089a6": [
+          "foil"
+        ],
+        "f31cf014-7ac9-428b-9ce9-8ba5ebfdd252": [
+          "foil",
+          "nonfoil"
+        ],
+        "f3558503-5124-44cb-8343-6dec0130f8f7": [
+          "foil",
+          "nonfoil"
+        ],
+        "f3895c0c-0db8-4962-b386-57887fb60701": [
+          "foil",
+          "nonfoil"
+        ],
+        "f3d3de4f-dfef-4c04-a297-4fd90884087e": [
+          "foil",
+          "nonfoil"
+        ],
+        "f4095675-1e3f-4d3c-b565-5c434d2e5cc0": [
+          "foil",
+          "nonfoil"
+        ],
+        "f49a8b0d-f130-4a16-a79c-607618cc40bd": [
+          "foil",
+          "nonfoil"
+        ],
+        "f4ac9d57-a724-4ad1-b6a7-805381c21bb3": [
+          "foil",
+          "nonfoil"
+        ],
+        "f4ff7fed-93ab-4e80-8548-744a7da9be0d": [
+          "foil"
+        ],
+        "f599cc6e-1ecb-407c-98fc-06e903f8b72f": [
+          "foil"
+        ],
+        "f5f3f215-389b-4d86-8393-65e5af4ab981": [
+          "nonfoil"
+        ],
+        "f6497c73-4bbb-4923-8151-8234c98ca6d4": [
+          "foil",
+          "nonfoil"
+        ],
+        "f698125f-3961-4295-8dcf-3227ec9f4694": [
+          "foil",
+          "nonfoil"
+        ],
+        "f752fb0c-31c4-4338-91c5-f2471c38d345": [
+          "foil",
+          "nonfoil"
+        ],
+        "f7a1aa93-26d1-40b0-82d8-414f56a36337": [
+          "foil",
+          "nonfoil"
+        ],
+        "f835ff5d-e03d-4a93-98bb-704eaa1e2b64": [
+          "foil",
+          "nonfoil"
+        ],
+        "f9349fdc-3d9c-4fa9-88b6-a7bc782bfd44": [
+          "foil"
+        ],
+        "f9989475-fba5-4043-98bd-a4eb106eb487": [
+          "foil"
+        ],
+        "fa9d9e2d-6176-4593-b34a-c892a7b34695": [
+          "foil",
+          "nonfoil"
+        ],
+        "fae3b1f4-54d3-40b5-8696-1d0e1989e931": [
+          "foil"
+        ],
+        "fafa5aac-d4b6-47c8-b148-3077e2077e53": [
+          "foil",
+          "nonfoil"
+        ],
+        "fb681091-331f-40d7-bc32-56899f3e6885": [
+          "foil"
+        ],
+        "fc9c0a27-eefc-46f6-88ad-ab0846e802ef": [
+          "foil"
+        ],
+        "fca42df8-a9a2-4391-8dec-7097f788c250": [
+          "nonfoil"
+        ],
+        "fcc887b1-299e-49f2-94ab-7c3fb24b1432": [
+          "foil",
+          "nonfoil"
+        ],
+        "fce1a3a3-f0b8-4088-85f6-8cbdd1f29e65": [
+          "foil",
+          "nonfoil"
+        ],
+        "fd164011-7a8e-44a2-8599-0a1c0878b5b5": [
+          "nonfoil"
+        ],
+        "fd8820a0-b07c-4595-b391-28b47cf48d9d": [
+          "foil"
+        ],
+        "fe04dfe7-6376-4c12-9404-0e1ae0942917": [
+          "foil",
+          "nonfoil"
+        ],
+        "feacf831-a6e4-456b-b8f2-d7ec554281a1": [
+          "nonfoil"
+        ],
+        "fed40871-63a9-4ae2-8df8-8229e12fa252": [
+          "foil"
+        ]
+      },
+      "evidence": "docs/research/magic-catalog/captures/10e/2026-12-19/report.json",
+      "revision": "2026-12-19",
+      "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+      "tcgcsvBuild": "2026-12-19T20:06:21+0000"
+    },
     "2x2": {
       "cardCount": 579,
       "cards": {
@@ -6162,6 +7953,2115 @@
       "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
       "tcgcsvBuild": "2026-12-19T20:06:21+0000"
     },
+    "7ed": {
+      "cardCount": 700,
+      "cards": {
+        "0030407c-9aa0-49ad-b2d6-cde0adbd9d09": [
+          "nonfoil"
+        ],
+        "009c1788-a3ab-41cb-8f9a-d220c376953b": [
+          "foil"
+        ],
+        "00b65a4b-d0d9-4439-96f9-0e0dd532c824": [
+          "nonfoil"
+        ],
+        "011b9836-fee4-4e83-add7-5e13cb1275d6": [
+          "nonfoil"
+        ],
+        "014b7a72-135e-4ed0-9b1c-0b836aaa260f": [
+          "foil"
+        ],
+        "01534212-5a65-4088-b45b-0823736a8fd5": [
+          "nonfoil"
+        ],
+        "02f76c5c-f445-4c02-98d1-d7376a76d612": [
+          "nonfoil"
+        ],
+        "03dc7a7b-ec69-406f-82c5-9af54ac1e9a3": [
+          "nonfoil"
+        ],
+        "044785ad-0f05-4944-aab3-49236727078d": [
+          "nonfoil"
+        ],
+        "045e9ca4-ece8-49c2-b022-fb61f4b8b635": [
+          "nonfoil"
+        ],
+        "05381dc1-50e1-4ac4-8f35-46d0b2d0b42d": [
+          "foil"
+        ],
+        "054ae635-1cc5-4367-9dd9-95acf8bfd937": [
+          "foil"
+        ],
+        "05f91d14-b409-44b6-bdfd-44427855373a": [
+          "foil"
+        ],
+        "062f3566-ff6a-4f2a-9896-9547e46e6bac": [
+          "foil"
+        ],
+        "06573466-dd60-4cab-acdc-9287daf232cf": [
+          "foil"
+        ],
+        "06a1d373-f619-4855-9154-aee6deeacb59": [
+          "nonfoil"
+        ],
+        "0752f333-002c-4c77-bb96-a7bd2dd4ff5e": [
+          "foil"
+        ],
+        "0770cc34-0f38-4773-8633-6907f44436c4": [
+          "nonfoil"
+        ],
+        "07724b6b-73e6-43b9-980f-149047c8e786": [
+          "foil"
+        ],
+        "079b8e9b-74ac-48c0-8c65-82d70911dd9e": [
+          "nonfoil"
+        ],
+        "07d63d66-5e59-4302-8b74-db1aa67f50c5": [
+          "nonfoil"
+        ],
+        "08298bdd-38a4-43ef-a2b6-4d9b69b0d417": [
+          "foil"
+        ],
+        "09c1995f-a22e-4b3d-9d3e-f6ed6e75a3ea": [
+          "foil"
+        ],
+        "0a4fc2a6-02ff-406c-8a8e-c97ea54b3f8b": [
+          "foil"
+        ],
+        "0a691664-9275-4b89-a8e3-b99c88717ffb": [
+          "nonfoil"
+        ],
+        "0a7e6a58-eda0-4224-b517-ad6dfb721c88": [
+          "foil"
+        ],
+        "0a8bfc4f-ba82-462a-a5e6-5717de69414b": [
+          "foil"
+        ],
+        "0bb5bdd3-6ecd-49cd-bfa2-e7da1ee85d88": [
+          "nonfoil"
+        ],
+        "0c091d07-5813-47b9-b1da-d749e3f4e5aa": [
+          "nonfoil"
+        ],
+        "0c39fb5f-9eb7-4a4c-9382-80b5a9459afc": [
+          "foil"
+        ],
+        "0c77029a-7f00-490e-bf8b-dce192d72e2f": [
+          "nonfoil"
+        ],
+        "0cd2145f-298b-4c27-b8b2-18f6975087dd": [
+          "foil"
+        ],
+        "0cfb77ea-6776-4bb4-886d-9a60f56e1fa7": [
+          "nonfoil"
+        ],
+        "0d223e83-0d3c-459e-96f5-ba9227fe49dd": [
+          "nonfoil"
+        ],
+        "0d2b1255-d917-4884-aa9e-4b1f92e88f79": [
+          "foil"
+        ],
+        "0d911589-f2e8-4d9a-b339-5a5597a783fd": [
+          "foil"
+        ],
+        "0db01746-2734-4686-b443-52de8e379bbe": [
+          "nonfoil"
+        ],
+        "0e8411c9-4f6f-4301-ac36-386016a32852": [
+          "nonfoil"
+        ],
+        "0e8dbea9-25ef-4048-999f-d62ec7e1a13f": [
+          "foil"
+        ],
+        "0f1f6dea-3554-4649-966c-5f33229132d4": [
+          "foil"
+        ],
+        "100f0ca8-a66a-452f-be5f-17f631ba0ee0": [
+          "nonfoil"
+        ],
+        "11443908-358f-4886-a2da-9b98002a3a3a": [
+          "nonfoil"
+        ],
+        "11c59ed1-ecc2-4f0b-a49a-473e797059e7": [
+          "foil"
+        ],
+        "1205388c-dd0d-48c0-809f-420312e54cca": [
+          "foil"
+        ],
+        "138658d9-368e-46c6-b957-8bdb0699457d": [
+          "foil"
+        ],
+        "142a7f05-df30-4bac-801d-06f125e7365f": [
+          "foil"
+        ],
+        "14525e5c-3e50-4478-8149-7e9c012a85bf": [
+          "foil"
+        ],
+        "14a83031-8b57-41d2-b586-bb4dcf16136a": [
+          "nonfoil"
+        ],
+        "14e67191-0195-4af7-9566-59df8a24cb82": [
+          "foil"
+        ],
+        "15005ab0-da4e-415e-99fe-34c112819c45": [
+          "nonfoil"
+        ],
+        "15c8d82e-6e65-4d36-bf09-b24dde016581": [
+          "nonfoil"
+        ],
+        "15fd1202-ad8b-4526-ba6b-0460f56d91a6": [
+          "foil"
+        ],
+        "160e5d9e-b390-4a77-9435-f6cdc95ca728": [
+          "foil"
+        ],
+        "16328444-5657-4f35-99c5-340d61472770": [
+          "foil"
+        ],
+        "1673b038-97b6-4139-8468-9cbbd01dd239": [
+          "foil"
+        ],
+        "172e55c6-b797-4b49-94f1-cc93e4f5b939": [
+          "nonfoil"
+        ],
+        "17a98f74-1b59-47ce-b5ab-dda5aefd9f78": [
+          "foil"
+        ],
+        "181fff80-4dea-47ee-a020-d8dc9ea7acdf": [
+          "nonfoil"
+        ],
+        "184befc7-be32-47b2-a634-a6d474daa553": [
+          "foil"
+        ],
+        "1867777d-000d-48b9-99da-1c2194722dde": [
+          "foil"
+        ],
+        "188b3863-fa7d-4fbb-b061-97580d394017": [
+          "nonfoil"
+        ],
+        "19577bda-2728-40c8-a262-26051e6c226b": [
+          "nonfoil"
+        ],
+        "19d997ce-6b08-4058-a7f8-82cc74b9974d": [
+          "nonfoil"
+        ],
+        "19f1540e-58c4-4bec-abc8-e3e2760fcb1f": [
+          "foil"
+        ],
+        "1a89ca2b-0cc9-421e-8dc0-1105879380a0": [
+          "nonfoil"
+        ],
+        "1a94805d-9f71-4968-a297-7d93859fe79f": [
+          "foil"
+        ],
+        "1abb3ffc-9471-42c7-a1f4-66b6a8f9672c": [
+          "nonfoil"
+        ],
+        "1ae27220-2b62-4214-81b5-612dd770612b": [
+          "nonfoil"
+        ],
+        "1aeb39c9-7853-4032-882a-83d4863dcbc5": [
+          "nonfoil"
+        ],
+        "1b496660-5a5d-4dec-93ca-60e6b1286221": [
+          "nonfoil"
+        ],
+        "1c498cb2-02f7-487d-8561-974f3e516aac": [
+          "foil"
+        ],
+        "1ce46b67-e0a2-47d6-b3b8-6acedfd7b40f": [
+          "foil"
+        ],
+        "1cf477ae-fc28-4c50-a41c-be6bfab489e4": [
+          "foil"
+        ],
+        "1d03d73f-0530-4125-8689-1c43e502e331": [
+          "nonfoil"
+        ],
+        "1d13dbd6-6c6e-4120-a05a-e77f1e863b35": [
+          "nonfoil"
+        ],
+        "1d28b0f2-ea67-41ff-a187-356eef227bc0": [
+          "foil"
+        ],
+        "1da21381-38bf-49d0-98d3-81eb9c99ce82": [
+          "nonfoil"
+        ],
+        "1da88c0a-255d-4484-b464-bd742d66e3fe": [
+          "nonfoil"
+        ],
+        "1db520e2-9926-45d2-a140-37b119b88106": [
+          "foil"
+        ],
+        "1dc8c769-f2d1-4ef3-bbcc-277f39a10dbd": [
+          "nonfoil"
+        ],
+        "1def1ac1-652c-4160-9092-46549e577570": [
+          "nonfoil"
+        ],
+        "1e1144eb-701d-4716-9051-e8b77480e72d": [
+          "nonfoil"
+        ],
+        "1e3f2a56-ec54-4983-9f09-aea67becec68": [
+          "foil"
+        ],
+        "1e6a2b31-2601-4fdf-afc9-cceccf1b3379": [
+          "nonfoil"
+        ],
+        "1f05d654-f3d1-4965-9d89-9848d6fc2123": [
+          "foil"
+        ],
+        "2017cded-4157-4ccb-80f0-e298aa89d17d": [
+          "nonfoil"
+        ],
+        "20fe41ad-722f-4330-b1ee-c6ca3f81ce86": [
+          "foil"
+        ],
+        "21138eb5-4eaa-4143-91a6-989fb0c39e40": [
+          "foil"
+        ],
+        "22a80d36-349d-4b49-9a0c-7e0a400abb67": [
+          "foil"
+        ],
+        "22b3f289-7999-4e47-82c6-a7c96293d4f8": [
+          "nonfoil"
+        ],
+        "22e59c8b-735d-4796-b37c-619ee1782f65": [
+          "nonfoil"
+        ],
+        "2385b6f1-e75c-41d3-9cab-39ae6c315b93": [
+          "foil"
+        ],
+        "242d25fe-e03a-4fa9-8049-d1bb0aef3d07": [
+          "foil"
+        ],
+        "249ecab6-e145-4dfd-9e9e-56492db30b4c": [
+          "foil"
+        ],
+        "24b70f97-441c-41ae-ab10-22ddd7bff28d": [
+          "nonfoil"
+        ],
+        "258c8829-80f5-49d3-9887-e6ed276440c9": [
+          "nonfoil"
+        ],
+        "25b57e53-220c-4181-80d3-8063864aefc2": [
+          "nonfoil"
+        ],
+        "263feecf-a657-4892-a2bb-cd7080d283c2": [
+          "nonfoil"
+        ],
+        "269193a9-2647-4b7a-a51b-6e2eae160020": [
+          "foil"
+        ],
+        "26b02969-1959-4422-8e10-63ffb23192a2": [
+          "foil"
+        ],
+        "26f8c6ab-ae62-4e2e-a5ba-2ec5bbe22445": [
+          "nonfoil"
+        ],
+        "273a8178-bae8-4668-9827-abcf9485554e": [
+          "foil"
+        ],
+        "2788ec1a-930e-4a19-ad69-ea456c1390fd": [
+          "nonfoil"
+        ],
+        "2793f9ea-6a3d-4c02-92d2-0eb62a4dedb2": [
+          "foil"
+        ],
+        "27ade9a7-2a2e-4ec9-aa9c-20bc8caaf8a3": [
+          "foil"
+        ],
+        "286955b5-c866-44f4-a76b-54632192918d": [
+          "foil"
+        ],
+        "287f9f55-829d-4b29-b1d2-34d20d23b3d5": [
+          "nonfoil"
+        ],
+        "28a0a9ae-a1ae-41da-8308-d49e4afca3c1": [
+          "nonfoil"
+        ],
+        "297d1cef-c181-481b-912c-385b81efd972": [
+          "foil"
+        ],
+        "29bb1b85-9444-4bfa-b622-092a6873631c": [
+          "nonfoil"
+        ],
+        "2ac29c5c-3c55-4778-9bcd-642d38a0d3f9": [
+          "nonfoil"
+        ],
+        "2ad13e04-f099-40c8-a25d-fe2329b47170": [
+          "foil"
+        ],
+        "2b0962d7-d797-4f07-bd73-9cd7a11ffad8": [
+          "nonfoil"
+        ],
+        "2b354cf4-ca4f-400c-ab74-ac80fe240b74": [
+          "foil"
+        ],
+        "2c3283f4-1228-4fb4-9b97-8a9a90929cb2": [
+          "foil"
+        ],
+        "2c4f01f9-a673-43df-a263-7c2269c2235e": [
+          "nonfoil"
+        ],
+        "2d85cc30-ccae-4af8-834a-f7870dace679": [
+          "nonfoil"
+        ],
+        "2da50eb5-e559-4d67-8568-d5be80ff62de": [
+          "nonfoil"
+        ],
+        "2dccffce-5ebd-4aaa-be05-1c6537d211f4": [
+          "foil"
+        ],
+        "2e5c5acf-efcb-4df9-b956-b7bce336a5cb": [
+          "nonfoil"
+        ],
+        "2e8e367b-329f-4ee6-be1e-6263ccc0f06d": [
+          "foil"
+        ],
+        "2f1d76a2-4f74-4d96-841a-3246922df92e": [
+          "foil"
+        ],
+        "2fab1f2d-445e-4feb-93de-c59e2655fa1d": [
+          "foil"
+        ],
+        "2fedf1b4-a3ee-410e-8b2b-ff848a8f60c4": [
+          "nonfoil"
+        ],
+        "301a6a9b-c91d-4337-bc8c-411a50793385": [
+          "foil"
+        ],
+        "311dce7e-1de9-43c9-a29a-144c189873da": [
+          "nonfoil"
+        ],
+        "314b5efa-c16f-4bcf-beed-bd0d77511a25": [
+          "nonfoil"
+        ],
+        "31abc4a5-25b5-4f05-9278-a557fb268114": [
+          "foil"
+        ],
+        "31fc008a-99cc-4f11-a47c-b7391249bdab": [
+          "foil"
+        ],
+        "32037f20-7443-464c-917f-b062f05f58c3": [
+          "foil"
+        ],
+        "3315d75d-08dc-456c-a8e7-fe3136bf1a6b": [
+          "nonfoil"
+        ],
+        "3417c159-f524-42fe-93c4-f729cea41341": [
+          "foil"
+        ],
+        "342fd427-baec-435f-9dc7-339c93f43f89": [
+          "nonfoil"
+        ],
+        "34a0ed0c-7092-4c5e-9b06-66ab4de157c6": [
+          "foil"
+        ],
+        "34b57b5e-134e-45a7-92d6-670d762d68b4": [
+          "foil"
+        ],
+        "34f345c8-1c0f-4ad0-bb56-0caf2bbc158f": [
+          "foil"
+        ],
+        "35113d19-0d4a-4513-82f3-c8deaa1e4324": [
+          "nonfoil"
+        ],
+        "3531a023-b37c-472c-9697-8b2c018139c5": [
+          "foil"
+        ],
+        "35971a15-7d8f-4b05-918e-605a26a11f4c": [
+          "nonfoil"
+        ],
+        "37aa76c5-0391-496a-8f34-d966813fe4e5": [
+          "foil"
+        ],
+        "38082344-f739-495d-947a-74e247b17433": [
+          "foil"
+        ],
+        "3868f7ff-8a84-4153-bf5a-ff001d34e0f0": [
+          "nonfoil"
+        ],
+        "387dd482-c67d-43da-a4d0-582241431ffd": [
+          "nonfoil"
+        ],
+        "3a398d30-2db9-4530-9f68-fb4dd6ebcbd2": [
+          "foil"
+        ],
+        "3abcd7f6-ce34-4c1f-8250-3e262ef0bc05": [
+          "nonfoil"
+        ],
+        "3b59eeaf-5629-4216-8d97-1dbd1927b8fe": [
+          "nonfoil"
+        ],
+        "3b89b134-f3b7-490a-ba79-d4cd5d82aadc": [
+          "foil"
+        ],
+        "3bed9644-5dc1-4d1c-b60d-4bcf305f2d0b": [
+          "nonfoil"
+        ],
+        "3c2c491a-1f86-4e44-8dc3-b8ba65f4017c": [
+          "foil"
+        ],
+        "3ddcb7af-1f99-427f-971d-dd16b42d1914": [
+          "foil"
+        ],
+        "3df722ab-3302-4158-a9fb-f0f9608f0cec": [
+          "foil"
+        ],
+        "3e90f7cf-efcb-48cc-b725-2f5fb6e37da9": [
+          "nonfoil"
+        ],
+        "3eaac30c-9ae6-4788-b065-ae4095ee3097": [
+          "foil"
+        ],
+        "3f2f8a99-b01d-4d0a-bf1c-a3cf08fbc469": [
+          "nonfoil"
+        ],
+        "3f5b7dfe-f24b-4d73-813f-f63c926f3672": [
+          "nonfoil"
+        ],
+        "3f73b0f4-cf49-4ae3-8117-0e2e37c7ab31": [
+          "foil"
+        ],
+        "3fdd9981-bb5e-450d-90c3-4405a7097939": [
+          "nonfoil"
+        ],
+        "3ff78a37-c321-4f02-bd10-e73823b954cf": [
+          "nonfoil"
+        ],
+        "401f8b6a-415a-4b73-bfd9-5081c5fcefb3": [
+          "foil"
+        ],
+        "402f71fc-807c-4718-956b-7ffe66c646d4": [
+          "nonfoil"
+        ],
+        "40705a25-2de4-4a54-9fc4-02899085da27": [
+          "foil"
+        ],
+        "40a9f738-3988-4c60-854d-fb6f9b82ee0b": [
+          "foil"
+        ],
+        "40bab3e7-f2c8-4025-8463-9e4de10091e7": [
+          "nonfoil"
+        ],
+        "413c5a7e-e19d-4cbd-9279-88391b75c6c5": [
+          "foil"
+        ],
+        "413f10fe-0e53-46ca-bd64-0d66dee8882d": [
+          "foil"
+        ],
+        "41ad057e-4314-47b3-ace8-e784635740db": [
+          "foil"
+        ],
+        "42101792-83a7-492d-a5b0-34aab7db56d1": [
+          "foil"
+        ],
+        "4283a695-57fd-442c-906b-f88b039de79d": [
+          "foil"
+        ],
+        "42ac035e-06dc-4b37-9b84-26ff0d671564": [
+          "foil"
+        ],
+        "42e01129-254c-4a16-9f11-21a7a9c66f32": [
+          "nonfoil"
+        ],
+        "42eeef0a-599d-455b-b482-83426f5fdc67": [
+          "foil"
+        ],
+        "4337eed4-c219-4844-9620-980d2430a9bf": [
+          "foil"
+        ],
+        "43559560-354d-4147-977f-766b58bca9fa": [
+          "nonfoil"
+        ],
+        "4405ab25-c001-4da8-ac72-2afcb01db200": [
+          "nonfoil"
+        ],
+        "4470eb5d-a968-4e08-a96a-4e92ecc6d56c": [
+          "nonfoil"
+        ],
+        "45467389-980b-4eaf-9b4b-38fefb307a7c": [
+          "nonfoil"
+        ],
+        "4569ca10-6c5e-44ea-810e-62082e589d5a": [
+          "foil"
+        ],
+        "45e2c8c5-b039-42ed-90f8-95c80d124564": [
+          "foil"
+        ],
+        "46460e5f-2756-486b-99a6-c3a9a209bfaa": [
+          "nonfoil"
+        ],
+        "46b89ce6-8a73-4e27-8696-e65ea0c16925": [
+          "nonfoil"
+        ],
+        "4715aacd-ca2f-4dbf-b1a1-c171dea7305f": [
+          "foil"
+        ],
+        "48494f33-34b5-4c76-bb24-23a78b856e3c": [
+          "nonfoil"
+        ],
+        "492699b8-0d03-474b-9b0f-569440387fb6": [
+          "foil"
+        ],
+        "49430d37-03af-4088-a92b-9e0ff3defe29": [
+          "nonfoil"
+        ],
+        "494dd66f-44af-4a10-94bb-9447af645512": [
+          "foil"
+        ],
+        "4a0d589d-d539-453b-b401-14a74e3da4ea": [
+          "foil"
+        ],
+        "4a1b9eb1-fd88-48f9-bd06-d0b5578d7f82": [
+          "foil"
+        ],
+        "4ac3fb9a-f4c8-421b-994f-418bb340e84b": [
+          "foil"
+        ],
+        "4aee4a17-49da-446f-a134-1261980a249f": [
+          "nonfoil"
+        ],
+        "4b3da66a-ac81-4300-80a1-f70cdb104a90": [
+          "foil"
+        ],
+        "4b51b23a-d67d-4ede-a1b2-1ba6dad9883e": [
+          "foil"
+        ],
+        "4b7604bd-b3b0-4e55-91c4-3717bae7e457": [
+          "foil"
+        ],
+        "4c275bdc-e960-4b6f-a8d3-b662739113c1": [
+          "nonfoil"
+        ],
+        "4c279c5b-70c3-426a-86ad-2de1a8771ae4": [
+          "foil"
+        ],
+        "4c393b6f-2421-4d77-9025-dac9dfaaae36": [
+          "nonfoil"
+        ],
+        "4c5d0adf-9368-4d7f-8bd0-76d0db95ba16": [
+          "nonfoil"
+        ],
+        "4d12b851-9b48-45ab-93fb-4236a63d59c9": [
+          "foil"
+        ],
+        "4dd270d3-da58-4195-80f4-ade6ae32d092": [
+          "nonfoil"
+        ],
+        "4e138f24-73ca-4040-b9cc-7ebcf605372e": [
+          "foil"
+        ],
+        "4ec07b20-9768-4c21-90d5-70d57959c698": [
+          "nonfoil"
+        ],
+        "4ecf796a-8d10-4c37-8fe3-789f99eb526b": [
+          "foil"
+        ],
+        "4edb482d-6279-48d6-baa3-047b48c3e5df": [
+          "nonfoil"
+        ],
+        "4f46ee43-9706-41cf-b413-3b5fec762194": [
+          "foil"
+        ],
+        "51487402-2a52-4117-ba88-327e863e5f56": [
+          "foil"
+        ],
+        "515daaba-c063-41d5-9539-25b8c8cb639c": [
+          "nonfoil"
+        ],
+        "5200f395-4bb9-4d70-9473-a131b46b60ce": [
+          "foil"
+        ],
+        "5279acd2-7d73-4f42-8696-654326d64bba": [
+          "foil"
+        ],
+        "52969d36-f392-4920-b998-589c8356b898": [
+          "nonfoil"
+        ],
+        "537af4fa-001c-4943-be6f-780d15b0584f": [
+          "foil"
+        ],
+        "53834370-845c-4677-b665-e556eae8f9de": [
+          "nonfoil"
+        ],
+        "53f92d6f-1d3a-495f-841d-75c6a046e27c": [
+          "foil"
+        ],
+        "5451e44f-8dd2-48c6-ba67-5c62a04819ef": [
+          "nonfoil"
+        ],
+        "54b05f47-f86b-46e8-912f-b1273005d46d": [
+          "foil"
+        ],
+        "54cee0af-29a3-48cc-8a81-c3dac65271d6": [
+          "foil"
+        ],
+        "55672640-d58f-4e00-a0ac-00916c8375b1": [
+          "foil"
+        ],
+        "5644b8a9-8777-49da-813a-61ce75324d48": [
+          "nonfoil"
+        ],
+        "5681e85c-79d5-4300-bda6-4ae40bb7d5d4": [
+          "nonfoil"
+        ],
+        "57dc4337-86fd-49b4-8331-fcf44f9e7a74": [
+          "nonfoil"
+        ],
+        "57eab2ef-6c3c-4f0e-8566-113070604a1d": [
+          "foil"
+        ],
+        "58fba666-9648-44d8-9cbd-f98bca90fccb": [
+          "foil"
+        ],
+        "590a3850-c59e-4357-9f34-f7a57c4486e0": [
+          "foil"
+        ],
+        "594550a7-9d75-4bae-9295-14249f60cc7f": [
+          "nonfoil"
+        ],
+        "5a458f9a-bde3-40ee-847d-aca216d215d4": [
+          "foil"
+        ],
+        "5a5cce5e-3af9-4f51-8d65-35be576df236": [
+          "foil"
+        ],
+        "5a784cae-4c1e-4813-8d13-3c435698f446": [
+          "foil"
+        ],
+        "5a7cacaf-6dd9-4ed3-b589-30854a501021": [
+          "nonfoil"
+        ],
+        "5af90ad7-25e9-4a5c-9169-38f33d7640a6": [
+          "foil"
+        ],
+        "5b14c738-93cc-4c3a-8d59-6ef7fa22fb1c": [
+          "foil"
+        ],
+        "5b18ce34-2ff4-4662-aab3-24c10e9657cc": [
+          "nonfoil"
+        ],
+        "5b6e66f3-8a2e-4b68-b483-7cb6923bd9f9": [
+          "foil"
+        ],
+        "5b707b2d-63e1-4c2c-ba42-9e027f02b1ff": [
+          "nonfoil"
+        ],
+        "5b8dadf2-d31a-4b24-a9a7-f7f511ba2867": [
+          "nonfoil"
+        ],
+        "5bb4be1f-3e5b-4881-9fae-9ed022f8eeac": [
+          "nonfoil"
+        ],
+        "5bcc5ed6-41ff-4f8a-b47a-fc9390c2aa81": [
+          "foil"
+        ],
+        "5bf8b0e9-a420-4066-b423-90eec1f27eb0": [
+          "foil"
+        ],
+        "5c73efe3-e3ab-4161-88cc-82d3ac7d6a4a": [
+          "foil"
+        ],
+        "5c94f13f-6e7a-4bb1-a9a0-5c885e231d5c": [
+          "nonfoil"
+        ],
+        "5d464226-5607-4db2-bd43-7855efb92628": [
+          "nonfoil"
+        ],
+        "5e5be6df-f35e-4696-a08e-fd725ee9b13c": [
+          "foil"
+        ],
+        "5e8cf7c4-f217-42c8-a1ea-0866576b9524": [
+          "foil"
+        ],
+        "5eb01c40-8fd7-483f-a0da-e1a3db6c93ef": [
+          "nonfoil"
+        ],
+        "5eb49655-ba5c-4a62-881d-669593a398c8": [
+          "foil"
+        ],
+        "5ed1fb50-b7c3-43e9-a0ef-a33135a12300": [
+          "nonfoil"
+        ],
+        "5ed8a169-1f32-486c-9dfb-aa13fcf3c984": [
+          "nonfoil"
+        ],
+        "607ddd6d-db70-4db0-a3ac-caaa911c8fe4": [
+          "foil"
+        ],
+        "612ecb2c-e732-40cc-9e92-d18b80a26c4c": [
+          "nonfoil"
+        ],
+        "61d00f31-d8fd-4272-87ba-6bcb65c609c6": [
+          "nonfoil"
+        ],
+        "6213c038-d231-4e61-b0ec-d1e39637e5c3": [
+          "nonfoil"
+        ],
+        "625e0586-dce6-47b5-adad-22d369d4c021": [
+          "foil"
+        ],
+        "62e267df-22e1-422e-973b-d192b40d5f19": [
+          "nonfoil"
+        ],
+        "6376a82b-ca41-4a75-9d8c-396477b2f340": [
+          "foil"
+        ],
+        "657190fe-9c18-4134-a556-e081daff73cd": [
+          "nonfoil"
+        ],
+        "65c3274b-3eb0-450a-88bf-fb378e6cf94a": [
+          "nonfoil"
+        ],
+        "660cc594-63f5-4819-a556-7a9484145f72": [
+          "nonfoil"
+        ],
+        "66166a6c-3127-4f17-99fb-f469c3da92fb": [
+          "foil"
+        ],
+        "66e3de06-572e-48c5-888b-2dac7fa9d0d0": [
+          "foil"
+        ],
+        "677c3b59-bd04-4376-aec1-a77404c6072d": [
+          "nonfoil"
+        ],
+        "67f885c7-4947-4041-ab82-b5e8dc167f0d": [
+          "nonfoil"
+        ],
+        "67ffaacf-bf53-49ca-8003-795773477ad3": [
+          "foil"
+        ],
+        "68064995-c1e4-4ea7-b6b7-246ce49e2cf4": [
+          "nonfoil"
+        ],
+        "6812ca1e-10d0-43ae-a6fc-5ab801539ec9": [
+          "foil"
+        ],
+        "68498f5c-4924-4a56-b6a7-40c5fb2d31c1": [
+          "nonfoil"
+        ],
+        "68cb254e-137f-4920-9e2b-d4fbe7861101": [
+          "foil"
+        ],
+        "6a2b2206-1c9a-4a08-ae13-61e2b5a10727": [
+          "foil"
+        ],
+        "6a65a2a3-ee40-4a00-aa66-f64b04ccdaa8": [
+          "foil"
+        ],
+        "6a96600d-9592-4bf7-aea2-5ebf0660b915": [
+          "foil"
+        ],
+        "6a994998-11b1-46fd-a877-d0b67fa8f777": [
+          "foil"
+        ],
+        "6b2229fe-5b8f-42c0-bfe6-2c0c3d84624a": [
+          "nonfoil"
+        ],
+        "6cfae795-d3d2-4758-9717-ed33cd0f3bfb": [
+          "nonfoil"
+        ],
+        "6cfdc12c-fd1f-4053-8a1a-63f440ef0102": [
+          "nonfoil"
+        ],
+        "6d8b8d33-4b80-4ed6-95ce-b672d495be4e": [
+          "foil"
+        ],
+        "6d9ea671-f3e9-4e17-b98a-51fac48f875e": [
+          "nonfoil"
+        ],
+        "6da72ad2-1cdd-4505-b0f8-f036ac684776": [
+          "nonfoil"
+        ],
+        "6df538e3-84c9-4580-85e9-8ac2f9a1294b": [
+          "nonfoil"
+        ],
+        "6f05d944-1800-4542-a496-62504efc5292": [
+          "nonfoil"
+        ],
+        "6f3d80a8-ac70-4847-b406-321af24de47c": [
+          "foil"
+        ],
+        "6fca5b76-2e0b-4557-91c6-283000d17849": [
+          "foil"
+        ],
+        "700bb560-5a4a-4422-9158-1c2edad1913f": [
+          "nonfoil"
+        ],
+        "705c1d1d-e6e0-47fe-b642-b1ff0201bbf9": [
+          "nonfoil"
+        ],
+        "70ebbf7d-30b6-4d57-a168-3b35c54fa8db": [
+          "foil"
+        ],
+        "71123df7-1a4d-47cd-a72e-44c431860e88": [
+          "foil"
+        ],
+        "713698c2-fd5a-4763-b699-00fe73fa6641": [
+          "foil"
+        ],
+        "71618fb4-22ab-4ef5-932d-69bf596a69d0": [
+          "foil"
+        ],
+        "717ad85b-162e-4dfb-99e5-97ef038cc69d": [
+          "foil"
+        ],
+        "724682ef-d591-4d99-8557-0c970a043bf7": [
+          "foil"
+        ],
+        "724b7896-74d0-491a-8aa6-183324660634": [
+          "foil"
+        ],
+        "7364e2f8-df18-4710-a588-00f1f00f22da": [
+          "foil"
+        ],
+        "740b85ff-61a3-4de0-a055-60daad13ac2a": [
+          "nonfoil"
+        ],
+        "74c092c3-1fbe-4319-aefe-d5b819ee953f": [
+          "foil"
+        ],
+        "754d90bd-d08d-4510-ad3c-f6ed52a92d6c": [
+          "foil"
+        ],
+        "75da20cc-2737-4a03-a75c-ed4f7b63cf95": [
+          "foil"
+        ],
+        "76952add-6ca8-4db0-97bd-4a85432be997": [
+          "nonfoil"
+        ],
+        "76c49d4b-cb89-4f63-ac94-a2075f79f628": [
+          "nonfoil"
+        ],
+        "76f30404-4d66-4aa0-81d3-351820854eda": [
+          "foil"
+        ],
+        "77419949-7e62-48fe-b952-56d943ddd39f": [
+          "nonfoil"
+        ],
+        "77d7ca08-92c3-42bb-98e3-d6d959d865d0": [
+          "foil"
+        ],
+        "780f9197-e910-4c7a-bb4b-2c4a94903c39": [
+          "nonfoil"
+        ],
+        "782c0a35-09b5-449f-be30-d837e330cb6b": [
+          "foil"
+        ],
+        "783435f7-5fb1-49bb-98a3-b8da8f76ce25": [
+          "foil"
+        ],
+        "78b87a7f-41d0-4dd7-b479-f6bcccda54be": [
+          "foil"
+        ],
+        "7a0437fd-070a-4679-b1c9-6cb22820d181": [
+          "foil"
+        ],
+        "7a487411-ef89-4500-be3c-8e191bd7ddc4": [
+          "nonfoil"
+        ],
+        "7ade80fd-813e-4823-a7ac-2989c440a4d8": [
+          "nonfoil"
+        ],
+        "7afce33f-2ead-4943-9655-bff6eaa9fe6b": [
+          "nonfoil"
+        ],
+        "7b1c3e8c-da95-4d27-9c60-5a2cdcff0b71": [
+          "nonfoil"
+        ],
+        "7ba63d1d-6170-4ccd-afd9-987e549fa58e": [
+          "nonfoil"
+        ],
+        "7c53b808-c2c5-4941-bead-1cb94adc5a2f": [
+          "nonfoil"
+        ],
+        "7c5db137-33b9-4cea-9193-4e637d2966f1": [
+          "nonfoil"
+        ],
+        "7c5f0cbe-aba9-4f20-909e-c4692a5ad899": [
+          "nonfoil"
+        ],
+        "7dcbd047-7757-45ea-abe3-1064881ec90b": [
+          "nonfoil"
+        ],
+        "7e5463b9-2088-4ecb-acc3-c00ef54648af": [
+          "nonfoil"
+        ],
+        "7e573308-40d0-43ce-be04-dbab6bc1ed35": [
+          "nonfoil"
+        ],
+        "7edcc350-ab84-4aff-a9f0-2cc05c7c43bb": [
+          "nonfoil"
+        ],
+        "7f0368c8-8021-40c3-b42d-7320d956a84f": [
+          "nonfoil"
+        ],
+        "7f1e2c65-d2b0-4bf7-b302-d755e9259ce2": [
+          "nonfoil"
+        ],
+        "7fec2b71-8fa9-4818-9c4f-5d2dcd2af495": [
+          "nonfoil"
+        ],
+        "7ff2dd57-9d8c-44ec-9705-70ed02bf0799": [
+          "nonfoil"
+        ],
+        "7ff6b8fa-3546-415f-89f1-1176d22ad15e": [
+          "foil"
+        ],
+        "8000425a-4761-4370-95eb-6fe3df628482": [
+          "nonfoil"
+        ],
+        "807e5102-1fab-4ff4-aad8-94defbbb8a6b": [
+          "nonfoil"
+        ],
+        "809e9c79-4acc-4933-8da5-993fd71164c4": [
+          "foil"
+        ],
+        "80ea1af2-f944-4ee1-88bd-2f3ea09bf9e6": [
+          "nonfoil"
+        ],
+        "812171e0-bc15-4eb3-924a-1c779414469b": [
+          "foil"
+        ],
+        "81cd5854-56ef-48ec-ad12-1690fa45b4a5": [
+          "nonfoil"
+        ],
+        "8239e492-0946-4278-add2-9bc6a8b3661d": [
+          "foil"
+        ],
+        "826fd527-9356-4eec-8542-781116f23eb7": [
+          "nonfoil"
+        ],
+        "838cffb6-8099-44d7-a127-b2ab3b53ea44": [
+          "nonfoil"
+        ],
+        "839a7e39-8d98-4e84-8a5c-2b067c8654d5": [
+          "nonfoil"
+        ],
+        "83e3c502-9e3c-41db-806c-538243dc0453": [
+          "nonfoil"
+        ],
+        "8466271c-0d9b-4680-a856-efabc7dbc1ef": [
+          "nonfoil"
+        ],
+        "8534792b-96a7-45a6-b854-81066a2e5d90": [
+          "nonfoil"
+        ],
+        "862409e1-33e0-474c-8627-b03d25b654b9": [
+          "nonfoil"
+        ],
+        "86272ecc-33bd-4144-996a-9e0c9d0a9e20": [
+          "foil"
+        ],
+        "86bf43b1-8d4e-4759-bb2d-0b2e03ba7012": [
+          "nonfoil"
+        ],
+        "870b65a1-314b-4c22-b942-38f60ba2c392": [
+          "foil"
+        ],
+        "8769b55a-a0a1-4b6f-8c80-669385a34425": [
+          "nonfoil"
+        ],
+        "877b79c1-71ee-483d-be6d-07a4a6320200": [
+          "foil"
+        ],
+        "87e5c89d-5f26-420e-b490-3d94239a6280": [
+          "foil"
+        ],
+        "8817ef5f-39f0-4358-bc98-f512f9cce8f0": [
+          "foil"
+        ],
+        "8838fb77-a484-4323-aa62-c944f3fefa95": [
+          "foil"
+        ],
+        "885c07aa-beae-4818-9424-6dbfb30a428d": [
+          "foil"
+        ],
+        "887b377f-4080-4cfa-a5a7-bab32b6891f9": [
+          "nonfoil"
+        ],
+        "88af4784-e126-4628-b228-6c0a95f00a25": [
+          "foil"
+        ],
+        "88bddc0b-f000-4679-bbfd-ab7674e30343": [
+          "foil"
+        ],
+        "88c90704-063c-4774-b675-cb5727afa656": [
+          "foil"
+        ],
+        "892f0980-eb6b-4454-88b8-e2e79983d065": [
+          "foil"
+        ],
+        "89476260-19b1-495c-b23e-6f206483e84a": [
+          "nonfoil"
+        ],
+        "8980e292-1384-4662-aa72-bc4f6ca30d51": [
+          "nonfoil"
+        ],
+        "89dd4a6d-271d-4997-8c61-bc6129bf26da": [
+          "foil"
+        ],
+        "8ac3672e-ebab-4bb1-bf4d-5020047296d8": [
+          "nonfoil"
+        ],
+        "8b38c335-5a85-4d39-8d58-2b284758de53": [
+          "nonfoil"
+        ],
+        "8b665186-7ee5-47dd-b849-cb9c318f31e6": [
+          "nonfoil"
+        ],
+        "8b983b45-e8be-49e1-84c1-cec204395264": [
+          "nonfoil"
+        ],
+        "8bc5314f-bfc1-4960-8a1f-80291e81b7b9": [
+          "foil"
+        ],
+        "8bed211e-f3ec-4e9e-b9a7-0989930dd049": [
+          "foil"
+        ],
+        "8c0c1ee9-5ebc-466d-a163-74d207ef8fd5": [
+          "foil"
+        ],
+        "8c2437b9-22ed-4835-9ac4-e9625bf8464a": [
+          "foil"
+        ],
+        "8c955ff9-0615-4872-8a05-770558ff81dd": [
+          "foil"
+        ],
+        "8c95d068-e153-4ac9-bce6-c79ef4fe101d": [
+          "foil"
+        ],
+        "8ccb299f-5601-4852-9fea-3c375b4851e8": [
+          "nonfoil"
+        ],
+        "8d4b8de0-0bb5-40fb-8b73-d00d38a582d5": [
+          "foil"
+        ],
+        "8da1bfc3-de07-4600-ae01-b22057ba59d1": [
+          "foil"
+        ],
+        "8dcfb1fb-8e04-4312-9a06-ed3fc2e86c22": [
+          "foil"
+        ],
+        "8dfea5f9-500e-45e8-80b0-9ff9bd09e07a": [
+          "foil"
+        ],
+        "8e04657c-9a09-4e69-a884-39e083ad22b8": [
+          "nonfoil"
+        ],
+        "8e3809e6-41ac-47e8-80dc-9e9c8be1ed7a": [
+          "nonfoil"
+        ],
+        "8e44374d-b327-4193-ad3b-628191461d05": [
+          "nonfoil"
+        ],
+        "8f04dc5c-2764-42d0-974e-6d902222c138": [
+          "nonfoil"
+        ],
+        "8f5993ed-5ed6-4712-9f69-62d140a0bba5": [
+          "foil"
+        ],
+        "8f617305-8043-4576-bc79-67303b91bb69": [
+          "foil"
+        ],
+        "8fc5092f-a248-471e-87e0-8394d5e2d3fe": [
+          "nonfoil"
+        ],
+        "9004140e-0369-44ae-84eb-5208a7ef4ced": [
+          "foil"
+        ],
+        "9036d3b2-f13d-4cfd-aab3-2dd1f0dd3479": [
+          "nonfoil"
+        ],
+        "90583dcc-6e0e-45e6-9209-8ad3a6c94555": [
+          "nonfoil"
+        ],
+        "908c8414-5eff-4887-9007-43050058c2d0": [
+          "nonfoil"
+        ],
+        "90c75244-68b3-463d-aad3-2b22f1eaf717": [
+          "nonfoil"
+        ],
+        "90d03d69-2f6f-4c72-93b5-10bb8a278e24": [
+          "foil"
+        ],
+        "90e8ff87-22e8-4c04-84bc-f0ea2c12a86c": [
+          "nonfoil"
+        ],
+        "90f3896d-f54f-44fc-a619-ea3a71a513c0": [
+          "foil"
+        ],
+        "90f6d42a-85fc-4a25-aedc-719b938661e5": [
+          "nonfoil"
+        ],
+        "91350320-6a51-42f0-b644-bc5ce2a80505": [
+          "foil"
+        ],
+        "91ed1fde-817d-4e0a-8268-461a680aed96": [
+          "foil"
+        ],
+        "91fc8eca-7549-45b5-b3db-89a58d7d2a4a": [
+          "nonfoil"
+        ],
+        "922636e6-9e4e-4aa8-9030-6e1417d241a1": [
+          "nonfoil"
+        ],
+        "929cdbb4-d8b3-4e01-918c-2f46d74bb455": [
+          "nonfoil"
+        ],
+        "93e6ed54-a72c-413a-8038-a3ed571571bd": [
+          "nonfoil"
+        ],
+        "93f79962-ca0f-4df1-9dc8-d7ea1025cab1": [
+          "nonfoil"
+        ],
+        "945956d4-ffd6-4fbc-ae2d-32f981337dd4": [
+          "foil"
+        ],
+        "94cf9d05-153f-42c5-b48a-ad06da0ef4d5": [
+          "foil"
+        ],
+        "94dd33f6-2b7b-483a-b38e-bcf8e69a935c": [
+          "foil"
+        ],
+        "94ec6cdd-11ba-4acd-9bbc-87f01f703642": [
+          "foil"
+        ],
+        "95dad56c-7f9a-4f11-920a-5a9d8eee45ce": [
+          "foil"
+        ],
+        "95e214df-93a2-4d21-8818-cc00bff1b318": [
+          "nonfoil"
+        ],
+        "95f083a1-664f-46d7-a54d-95f5c10217f2": [
+          "foil"
+        ],
+        "96005f68-1712-4818-ad31-a0e629c54d36": [
+          "foil"
+        ],
+        "961dec46-b96e-486c-939f-9c11aa75bd04": [
+          "nonfoil"
+        ],
+        "9642852b-8736-4fce-9f91-37594cbc3f71": [
+          "nonfoil"
+        ],
+        "964b8482-9154-4f26-9ae7-641d0c00ca99": [
+          "foil"
+        ],
+        "9670a69a-bd68-4de9-bf83-c912564012f6": [
+          "nonfoil"
+        ],
+        "967e7ead-72a5-4f11-87a9-d9498e0d1a6c": [
+          "nonfoil"
+        ],
+        "9730c936-a1fc-484d-a9ce-a91804a84609": [
+          "foil"
+        ],
+        "9792efaa-1f73-48de-8c10-5d20c2856f3d": [
+          "nonfoil"
+        ],
+        "97d4fb56-7f63-4087-9ab3-a0df66655886": [
+          "nonfoil"
+        ],
+        "97ee5083-078f-4e76-a172-8f2edf98aa80": [
+          "nonfoil"
+        ],
+        "9840d08e-cc99-4fe5-ad60-43833bf7d9eb": [
+          "foil"
+        ],
+        "98cb3579-1a75-4ff4-a007-5d65969b887c": [
+          "foil"
+        ],
+        "997a6901-31f5-48d3-aa8d-44b34d5098ee": [
+          "foil"
+        ],
+        "9993e9c6-2e30-4bf4-838d-751cbd153390": [
+          "nonfoil"
+        ],
+        "9ac8374f-abdf-495e-a11d-6dd7c30a21f7": [
+          "foil"
+        ],
+        "9ad47859-0756-4aae-b21f-7689da1077bb": [
+          "foil"
+        ],
+        "9ade9b45-a1f5-4680-8d26-d2ae5879b1b6": [
+          "nonfoil"
+        ],
+        "9b4833ce-5e7b-402e-97a9-4411aa62a46c": [
+          "nonfoil"
+        ],
+        "9b4de9d3-56b2-40d9-adca-4fd2dadaaad9": [
+          "nonfoil"
+        ],
+        "9bd991b2-8c18-4c5f-9b70-461012fee61e": [
+          "nonfoil"
+        ],
+        "9c92a967-ed52-44a8-a07b-04e643fb2e78": [
+          "foil"
+        ],
+        "9cc6d29d-2915-418d-856f-13b05430dfda": [
+          "nonfoil"
+        ],
+        "9cc8791c-3d7a-4e61-ac5f-8aec5f44b12c": [
+          "foil"
+        ],
+        "9d03720d-b0ca-4892-9ad1-52189f4a30a1": [
+          "nonfoil"
+        ],
+        "9d7a985b-d57a-4409-9ec4-fabd31afc461": [
+          "foil"
+        ],
+        "9d923644-3137-4e72-93d3-231066314d9b": [
+          "foil"
+        ],
+        "9da145ff-8989-4457-b408-792d7ad10df9": [
+          "nonfoil"
+        ],
+        "9e76185a-519f-4bec-b399-989ebddbab71": [
+          "nonfoil"
+        ],
+        "9ee1aa45-1cee-4710-8b61-a80b393d597d": [
+          "foil"
+        ],
+        "9eff9691-f3e0-4622-ae8f-b884763bbcd6": [
+          "foil"
+        ],
+        "9f5b02af-140e-404d-bf8a-6a706b323a13": [
+          "nonfoil"
+        ],
+        "9f9ef338-1a74-433c-a7d9-f667246e6622": [
+          "nonfoil"
+        ],
+        "9facc1bf-b088-4be0-acce-be95c0a3e9e6": [
+          "foil"
+        ],
+        "9fd239e3-dbe5-4a30-973d-9707de425a33": [
+          "foil"
+        ],
+        "9ff08225-82a5-4636-be6a-d38d32f5663f": [
+          "nonfoil"
+        ],
+        "a0017ebd-d672-4933-8136-d929737e5ecd": [
+          "nonfoil"
+        ],
+        "a02cb174-60eb-47fa-8870-684629c084c4": [
+          "foil"
+        ],
+        "a0486784-de03-47a7-949d-550fd23492bc": [
+          "nonfoil"
+        ],
+        "a0c48308-12e8-4b85-a5ef-1e0643bd814c": [
+          "nonfoil"
+        ],
+        "a0c76784-c4b2-48c8-9513-dd7196d27360": [
+          "nonfoil"
+        ],
+        "a23ff360-3f4c-40e7-acb0-273cb35a903d": [
+          "foil"
+        ],
+        "a26e990d-726c-4b3b-84b4-9c15a5c4be8c": [
+          "nonfoil"
+        ],
+        "a273c4f4-b156-4bf5-a33d-656a4e49a0ff": [
+          "nonfoil"
+        ],
+        "a2985857-fee5-42a6-9b5d-e157ada52a03": [
+          "nonfoil"
+        ],
+        "a2e7d1a5-b8ad-48e8-9b54-3663310eca33": [
+          "nonfoil"
+        ],
+        "a3207ed8-a7b5-490e-bf7e-602937e4408d": [
+          "nonfoil"
+        ],
+        "a38c5b83-449e-4503-a34e-94a302370606": [
+          "foil"
+        ],
+        "a3c4dfc6-8b3f-45fb-a1e2-b773f74cd9c2": [
+          "nonfoil"
+        ],
+        "a411716d-aff1-4b8f-961d-a873707b9f2a": [
+          "nonfoil"
+        ],
+        "a41aec1d-d86f-4a52-a446-5cef71d1ebd4": [
+          "nonfoil"
+        ],
+        "a45610b3-9e9b-4ef9-aab2-426f85a6cce3": [
+          "nonfoil"
+        ],
+        "a4a9a4ba-98ef-4eb1-a650-a77b84226701": [
+          "foil"
+        ],
+        "a51f15d4-e0e9-416b-9fe8-66c86160ff1a": [
+          "nonfoil"
+        ],
+        "a55b4d06-43de-438a-8e75-736243b188e4": [
+          "foil"
+        ],
+        "a610860b-cc2f-4f7e-99f4-481d15c7cd90": [
+          "foil"
+        ],
+        "a68367ab-cf67-4e0d-a446-676b2734141c": [
+          "foil"
+        ],
+        "a69545e9-7219-43f1-8a31-5035d87dca68": [
+          "nonfoil"
+        ],
+        "a7e6582d-e569-4131-b212-3ef1767be107": [
+          "nonfoil"
+        ],
+        "a8ba6d68-19da-4b85-9852-681c0fc1e400": [
+          "nonfoil"
+        ],
+        "a8cf5760-5da1-4c17-859e-baddd0ec62ae": [
+          "foil"
+        ],
+        "a8f22de9-7cdb-464f-9354-61c5aa858c7a": [
+          "foil"
+        ],
+        "a8f7d826-ec78-48dd-bed1-e3768e8fa324": [
+          "nonfoil"
+        ],
+        "a90b2450-c814-47ee-8e85-d16e64d08af8": [
+          "nonfoil"
+        ],
+        "a91546e2-3384-40c0-a7b9-d83a7a642083": [
+          "foil"
+        ],
+        "aa4d19d4-a29b-4b1f-b29b-adcad557c3c7": [
+          "nonfoil"
+        ],
+        "aa53fb37-d746-491b-830f-46bd60bc2817": [
+          "foil"
+        ],
+        "aa6dbd6e-c51f-427b-91ab-2d0988fb9966": [
+          "nonfoil"
+        ],
+        "aa88ff5b-44df-40eb-b0bb-37936ae0d854": [
+          "nonfoil"
+        ],
+        "ab0e4d5a-079c-429f-b4f7-aa12fded1dce": [
+          "foil"
+        ],
+        "ab43fba7-699e-4bb5-ab3e-b5b1c290340c": [
+          "nonfoil"
+        ],
+        "abdaffcc-59f6-4489-88bf-1061ad6b0512": [
+          "nonfoil"
+        ],
+        "ac327f80-983e-4e28-96e8-91ff5377f5a3": [
+          "nonfoil"
+        ],
+        "ac8346c3-8e36-45de-97ec-dfad12ac980c": [
+          "foil"
+        ],
+        "acb24340-0c10-485c-a9a8-3ac65d494a57": [
+          "foil"
+        ],
+        "ad4b43e8-23d7-4df6-822b-ae3b57c6f1dc": [
+          "nonfoil"
+        ],
+        "ad6a0916-c077-427f-983d-c595e8256507": [
+          "foil"
+        ],
+        "adc7ec32-96ca-472f-9a2c-4b4b30cdcc98": [
+          "foil"
+        ],
+        "ade86194-9b77-4175-8088-da784cbcfd49": [
+          "foil"
+        ],
+        "ae0e5ea0-46f5-4a6c-8fa7-f851c97cb075": [
+          "foil"
+        ],
+        "ae1e116a-370d-494f-8fbb-d964c34f49b4": [
+          "foil"
+        ],
+        "ae41792d-4aa0-42ae-a9e1-9261cf9181a8": [
+          "nonfoil"
+        ],
+        "ae76fd66-e91d-4f31-b393-465e9a7b795b": [
+          "foil"
+        ],
+        "ae941462-9086-47e5-8c04-01e53195584f": [
+          "nonfoil"
+        ],
+        "aeeb0f91-2084-448a-8226-95d7c87dd6bb": [
+          "nonfoil"
+        ],
+        "af458eaa-ee16-4b2b-9a55-259458357224": [
+          "nonfoil"
+        ],
+        "afae9668-4131-4cf7-acf0-6e5684165896": [
+          "foil"
+        ],
+        "afb685db-bb38-4b78-ae1e-80817c852096": [
+          "foil"
+        ],
+        "afb83a18-4efd-4e4e-99ad-bc6f09ddce6e": [
+          "foil"
+        ],
+        "aff788a3-3182-4bf5-897e-521d977e6aaf": [
+          "nonfoil"
+        ],
+        "b09b9aae-0f87-4b0e-b4b2-7961f1e7f2e0": [
+          "foil"
+        ],
+        "b0f75ed4-b96c-444b-ac91-8aaa02f32f2d": [
+          "nonfoil"
+        ],
+        "b10c2e08-c18a-4fc6-9e8b-120fb87c4f26": [
+          "foil"
+        ],
+        "b1bab68d-da36-43b9-9778-d385d81a0bc5": [
+          "nonfoil"
+        ],
+        "b226987d-e271-483c-9d18-09c461ebbf36": [
+          "nonfoil"
+        ],
+        "b23d1a8c-01cb-4dd3-8562-c3ce7bc88d77": [
+          "foil"
+        ],
+        "b281c013-b35a-4c4a-aaee-b6f93968485c": [
+          "nonfoil"
+        ],
+        "b2de28d4-ab1d-4e4d-a8b9-6faa19f9d283": [
+          "foil"
+        ],
+        "b2fa1570-3103-494c-8316-8f0bf484f22d": [
+          "nonfoil"
+        ],
+        "b38ecdea-c269-4f0a-b297-e16a22410802": [
+          "foil"
+        ],
+        "b3aebe60-bbd4-4591-bf3c-6cec67e41cf6": [
+          "nonfoil"
+        ],
+        "b426b86d-b1d9-4aee-ac17-4eae7a3b69a3": [
+          "nonfoil"
+        ],
+        "b4321609-4f11-4066-9820-cbb483e9214a": [
+          "foil"
+        ],
+        "b4c3853c-8b41-4bce-b4e0-3824fc5888c4": [
+          "nonfoil"
+        ],
+        "b4e1d888-43e5-4476-98be-e251090cf662": [
+          "foil"
+        ],
+        "b5cab871-5783-40e1-a065-0607a842998b": [
+          "nonfoil"
+        ],
+        "b669e43e-3b11-42c9-8f20-0acce129e63c": [
+          "nonfoil"
+        ],
+        "b67e4e64-adf5-480c-b47b-c8eb03cb74c4": [
+          "foil"
+        ],
+        "b69e0877-c792-45f2-9cc3-d86eaa90d85c": [
+          "foil"
+        ],
+        "b6d11422-60a9-4386-8e7f-dd7dcdac58d8": [
+          "nonfoil"
+        ],
+        "b6fc051a-df87-46d9-bc45-8b7b2721b374": [
+          "nonfoil"
+        ],
+        "b71315e3-14c1-433b-97be-2cdf99213bba": [
+          "nonfoil"
+        ],
+        "b7967ce4-6688-40d0-bedb-4e0f38502f09": [
+          "nonfoil"
+        ],
+        "b7b4e357-de48-4461-8109-bbb07fff5171": [
+          "nonfoil"
+        ],
+        "b7f92671-5023-4cf1-bc06-58e8c094c6a2": [
+          "nonfoil"
+        ],
+        "b8f84bff-a9e7-4bc4-9dc9-b5eb34166d40": [
+          "foil"
+        ],
+        "ba2b3869-7305-49f9-9d21-795c94cc83f5": [
+          "foil"
+        ],
+        "ba496182-b249-40fa-8fdf-9823d521fcd9": [
+          "nonfoil"
+        ],
+        "ba8383ff-76e5-43b3-99ac-8bdae9830aca": [
+          "foil"
+        ],
+        "babb5c99-6cb1-4b13-8aac-e495d508a61c": [
+          "nonfoil"
+        ],
+        "bbc536ff-3e12-4e1b-b96f-b0c32dcb6734": [
+          "nonfoil"
+        ],
+        "bc7c1774-908f-43ab-b589-e46606267381": [
+          "nonfoil"
+        ],
+        "be76e8d0-70d3-4fc7-9320-e78ad93bd362": [
+          "nonfoil"
+        ],
+        "bedaa217-8dbd-4d2c-961a-a7cff2398832": [
+          "foil"
+        ],
+        "bee37df6-ca09-44f2-b4a4-ad21be4b2a4d": [
+          "nonfoil"
+        ],
+        "bef1c9bb-fa05-4947-9e03-6fe397157265": [
+          "foil"
+        ],
+        "bef600ab-dca3-4853-88b8-5f3bd7ec0a68": [
+          "foil"
+        ],
+        "c036abf0-9da3-4cc4-8aa1-92293fad77b2": [
+          "foil"
+        ],
+        "c1bcde1e-d379-4b0c-8e59-01fbb3217f04": [
+          "nonfoil"
+        ],
+        "c201ace3-4d99-467e-a558-7d22ad004cf2": [
+          "foil"
+        ],
+        "c2c681e3-fc54-4da1-80ff-13507688dbc3": [
+          "nonfoil"
+        ],
+        "c305376d-fcfb-48a1-947f-a9eec0dbc610": [
+          "nonfoil"
+        ],
+        "c3779fda-5de0-4d80-8af0-95956e87d9e1": [
+          "nonfoil"
+        ],
+        "c388f490-ee8d-495b-b400-9f83916f0fed": [
+          "foil"
+        ],
+        "c40221db-f36f-40e4-9029-5c18422cc172": [
+          "nonfoil"
+        ],
+        "c5c4223d-8846-489d-abfc-8330dc58d12b": [
+          "nonfoil"
+        ],
+        "c66582c6-2eaa-43a8-a0cd-43dab0abc656": [
+          "foil"
+        ],
+        "c67252f6-0265-4f4e-8db8-2d1853262f91": [
+          "nonfoil"
+        ],
+        "c6976444-a076-4e67-80f7-014a1c955eed": [
+          "foil"
+        ],
+        "c6ad0711-a36d-4a3f-bbc5-00c9d8f7c448": [
+          "foil"
+        ],
+        "c75b7404-ae5a-4921-b70b-775deeb2c984": [
+          "foil"
+        ],
+        "c79ed17b-2a71-4146-8dd7-75faefdfa4fa": [
+          "foil"
+        ],
+        "c8646aef-f926-4e04-9a6d-c10bea1dd992": [
+          "foil"
+        ],
+        "c86a6f29-6fbf-4fd9-a923-1fdf33abbe16": [
+          "foil"
+        ],
+        "c9454461-c2b4-45e0-8c99-ac8ea506e267": [
+          "foil"
+        ],
+        "c956611e-5748-42ff-b8ea-bca0c3d94de4": [
+          "nonfoil"
+        ],
+        "c979ec16-65f4-4afa-8e03-c05ce46337b0": [
+          "foil"
+        ],
+        "c987fd13-c690-46f9-b3ed-d2fc052c45ff": [
+          "foil"
+        ],
+        "c9a02887-beb9-454b-8592-f551f48cd93c": [
+          "foil"
+        ],
+        "cb5a9e47-57a1-45f8-978c-48ef90703832": [
+          "foil"
+        ],
+        "cb6fd6e1-58b0-4c98-b0ca-58409d3b2383": [
+          "foil"
+        ],
+        "cb8a8bb2-e876-4e62-a437-96cc4dd6be89": [
+          "foil"
+        ],
+        "cc73761c-6d1a-4466-9be1-b350a1dcc48a": [
+          "nonfoil"
+        ],
+        "ccb42943-f599-4068-a364-a023e70c4ed2": [
+          "nonfoil"
+        ],
+        "cd0a61c9-8b14-4255-8453-4b74d90fe0a3": [
+          "nonfoil"
+        ],
+        "cdabca37-9099-41ca-a169-33332c82d76f": [
+          "nonfoil"
+        ],
+        "ce20ca0f-8747-43a6-9723-bca7669badb7": [
+          "foil"
+        ],
+        "ce20daf7-9cdd-4694-8ed4-4c5dc9f9e7b3": [
+          "nonfoil"
+        ],
+        "ce87747f-4565-43f2-b966-8bef41ebbe03": [
+          "foil"
+        ],
+        "cebdd6db-9434-4e60-bdf2-234e21ccbb10": [
+          "nonfoil"
+        ],
+        "cedbed40-f29f-4d5a-adea-8e13680ae671": [
+          "foil"
+        ],
+        "cf01d4d9-c9e9-4826-a155-4527f9be758e": [
+          "nonfoil"
+        ],
+        "cfb23039-0f38-44f9-845d-b76ca85e4761": [
+          "foil"
+        ],
+        "cfb83039-9a06-4d79-abcc-6f36eec6f29e": [
+          "nonfoil"
+        ],
+        "d014dcd8-7132-48e2-b632-00fb0b5c372e": [
+          "foil"
+        ],
+        "d1aaa618-ebe9-43ff-90dd-7ab1429f2c58": [
+          "foil"
+        ],
+        "d1f20175-8bfa-417a-912b-d6d472f091ab": [
+          "nonfoil"
+        ],
+        "d2d361c3-8aa7-4b3c-ae68-15910cc341ca": [
+          "foil"
+        ],
+        "d30a846e-a5b1-4603-af4f-6494f3c4fbb3": [
+          "nonfoil"
+        ],
+        "d3131a2d-05b3-494c-9373-e1a7913615f9": [
+          "foil"
+        ],
+        "d31327f6-f076-4366-9c7a-b084516ba215": [
+          "nonfoil"
+        ],
+        "d32b3637-ffc8-4bda-bfc1-912f5789b5ed": [
+          "foil"
+        ],
+        "d35fd53a-08ed-4f7c-937d-3dc6e834a481": [
+          "foil"
+        ],
+        "d37ba325-5a14-473b-9def-6a4660a50d7a": [
+          "nonfoil"
+        ],
+        "d399a9ac-01da-44a4-8f81-084d41dfada8": [
+          "nonfoil"
+        ],
+        "d3a6a4db-045d-48f7-8f82-4486231d755a": [
+          "foil"
+        ],
+        "d3f70e3a-b094-45f9-8e34-02db116292ce": [
+          "foil"
+        ],
+        "d43ccab9-c059-4f25-b27c-3f2d506251bd": [
+          "nonfoil"
+        ],
+        "d452f2c4-1500-4301-8278-19922026fcaa": [
+          "foil"
+        ],
+        "d4b70c30-dbc9-4d30-81d8-b0bde9b626df": [
+          "nonfoil"
+        ],
+        "d4f849df-8a20-4490-a573-1ad3af65e540": [
+          "foil"
+        ],
+        "d4f8d1ec-a55c-409f-be42-ae1c0f8c66e1": [
+          "nonfoil"
+        ],
+        "d5616986-970c-45d3-878e-403434b35988": [
+          "foil"
+        ],
+        "d5d55297-9049-4627-8154-bafdef63c66d": [
+          "foil"
+        ],
+        "d5e87e73-b999-4d57-98ee-1c9f33baca74": [
+          "foil"
+        ],
+        "d61cc896-1da5-419c-87db-01321522c40b": [
+          "nonfoil"
+        ],
+        "d6343d49-1336-445d-ac7a-83e436953332": [
+          "foil"
+        ],
+        "d6fed5a2-807c-45c0-8692-c9781bee2da9": [
+          "nonfoil"
+        ],
+        "d7628b7e-7da8-4ef8-8be2-1865605a7589": [
+          "foil"
+        ],
+        "d83d48a7-c6d3-4aa9-8416-88eece34a158": [
+          "foil"
+        ],
+        "d8440565-8359-4283-aad1-6b594a5a96eb": [
+          "nonfoil"
+        ],
+        "d8b718ad-1ca3-4587-994d-6a9df47db1e0": [
+          "foil"
+        ],
+        "d8d1d55b-6be0-4bb5-b452-ba4994b21774": [
+          "nonfoil"
+        ],
+        "d8f6685d-eb5d-403f-b89a-b8b67900b602": [
+          "nonfoil"
+        ],
+        "d9483fed-0fc8-4aff-b1b4-8470166fdb9b": [
+          "nonfoil"
+        ],
+        "d9637b1e-3a78-4946-afd9-29d0d90df282": [
+          "foil"
+        ],
+        "da3f99fe-8d5f-4efe-af86-72031dfe562a": [
+          "nonfoil"
+        ],
+        "dbad5469-0b78-476f-8573-22fb117392ab": [
+          "foil"
+        ],
+        "dbc908d9-2a08-4465-81cd-11199685c660": [
+          "foil"
+        ],
+        "dc81dc1a-6560-479b-8c6f-54d04b1853f7": [
+          "foil"
+        ],
+        "dd40ef12-d3fd-4bb9-8990-aa967d8df2dd": [
+          "foil"
+        ],
+        "ddb7af98-1fba-488b-9e92-2f6a35eb4866": [
+          "nonfoil"
+        ],
+        "ddfd1de7-60d3-4bf3-8909-8f4fa5045479": [
+          "foil"
+        ],
+        "de18b04b-16d2-4f92-8b06-35e195ec7b58": [
+          "foil"
+        ],
+        "de21334b-f06c-4525-89e1-dc3f148210ef": [
+          "nonfoil"
+        ],
+        "de6cb158-f66f-429b-ac73-bfea87f51def": [
+          "nonfoil"
+        ],
+        "de7b6238-752d-49b7-8cdc-56587676e52d": [
+          "nonfoil"
+        ],
+        "de98d9ad-d011-43de-92c8-f97037b42803": [
+          "foil"
+        ],
+        "dfbe8836-88c3-4f5d-88a0-73e54673960e": [
+          "nonfoil"
+        ],
+        "e0067413-338a-4a24-afe2-010a9915e73e": [
+          "foil"
+        ],
+        "e02ee53c-74dc-487d-88dc-e62a533c63b3": [
+          "foil"
+        ],
+        "e0331818-208c-460a-b15d-81c8fd54669d": [
+          "nonfoil"
+        ],
+        "e06bea52-3db1-4b61-8418-77ace9cd70b5": [
+          "nonfoil"
+        ],
+        "e0c9b948-63f9-458d-82ae-69ebe2ac9fe0": [
+          "nonfoil"
+        ],
+        "e0ebfea3-e671-4c75-b0a2-c310d07351a6": [
+          "nonfoil"
+        ],
+        "e1736d01-1bd0-444c-9d7a-3846441bd409": [
+          "foil"
+        ],
+        "e2507e14-96d1-40e6-9379-4d4749d74e1d": [
+          "nonfoil"
+        ],
+        "e27a54e2-ac65-479a-adfc-8a2edad61e81": [
+          "nonfoil"
+        ],
+        "e27f5299-696a-4e00-8221-f349f9b1d461": [
+          "foil"
+        ],
+        "e2b589a6-46d7-45a2-8352-dd04338192df": [
+          "nonfoil"
+        ],
+        "e36a7eff-89c8-4799-b264-38892912ba05": [
+          "nonfoil"
+        ],
+        "e3d47309-9595-4b19-bd9c-4973b87651eb": [
+          "foil"
+        ],
+        "e411b7b5-ab91-410a-af6d-b3a21a8e3b70": [
+          "nonfoil"
+        ],
+        "e41f45f1-9ed1-4ef2-8c2b-bab513d6a721": [
+          "nonfoil"
+        ],
+        "e42afac9-b9a4-4d02-b026-3d03c41d15c6": [
+          "foil"
+        ],
+        "e43378f0-b518-499e-9950-c583bc2f11f8": [
+          "nonfoil"
+        ],
+        "e4d37d29-b667-4124-907d-5636a6db044f": [
+          "nonfoil"
+        ],
+        "e5b13fc4-e26a-4a7c-bde2-ea3626da6aa8": [
+          "nonfoil"
+        ],
+        "e5be1074-fd40-46ba-b3bb-fb3207d2d41b": [
+          "foil"
+        ],
+        "e6f18de6-a99b-49ce-812b-bca8b0aaec38": [
+          "nonfoil"
+        ],
+        "e6fdb8e2-76d6-4471-8fe3-c83872f0c198": [
+          "foil"
+        ],
+        "e7ea1719-2bed-46f4-bb14-e3a4c87ce50a": [
+          "nonfoil"
+        ],
+        "e8c73e58-e906-4c67-9f84-b20456629cb0": [
+          "nonfoil"
+        ],
+        "ea653772-a5fe-4416-bef3-fd41133371db": [
+          "nonfoil"
+        ],
+        "eb18ebfa-9a70-48c6-a906-149f0e7cd474": [
+          "foil"
+        ],
+        "eb501ad8-d2b2-454b-bda3-c28c618f2d4f": [
+          "foil"
+        ],
+        "eb56633e-692c-41bc-9253-ebd1528f4e99": [
+          "nonfoil"
+        ],
+        "eb7d6594-a57d-4557-880a-d65f46bb6033": [
+          "foil"
+        ],
+        "eb84e6b4-2f87-4662-843d-27d2eada54aa": [
+          "foil"
+        ],
+        "ec1292a1-3d0e-47a3-97ef-e4ffcdfb492e": [
+          "foil"
+        ],
+        "ec5c04b2-ec1c-4954-8551-5421c0843e2b": [
+          "foil"
+        ],
+        "ec9a3aba-25ae-4b5e-b356-9745e7236f35": [
+          "nonfoil"
+        ],
+        "ec9d720e-68f9-464a-8b11-0f243f184ccf": [
+          "foil"
+        ],
+        "eca62508-4f7f-4dac-82ae-b978acb32c67": [
+          "foil"
+        ],
+        "ecf9a759-13aa-4a8e-bb53-3706c8c69bd0": [
+          "foil"
+        ],
+        "ed511375-e445-4d81-818d-92a793d7deee": [
+          "nonfoil"
+        ],
+        "ed515f6f-432e-4455-a871-5cefdd15a37c": [
+          "nonfoil"
+        ],
+        "ed8a8cfd-baef-4198-b1f3-4926139588b2": [
+          "nonfoil"
+        ],
+        "edfe6027-1e97-45b1-949b-73e6cf25bc82": [
+          "foil"
+        ],
+        "ee6758f0-86da-4812-bbe0-ebbb8c67937a": [
+          "nonfoil"
+        ],
+        "ee7e31b5-fe27-44ad-a1d8-7263c3edbc7d": [
+          "nonfoil"
+        ],
+        "eef6d283-a966-4ee9-ab23-5485ccceaf5c": [
+          "nonfoil"
+        ],
+        "ef178ad2-f0e1-4fbb-aada-dccc40463ece": [
+          "nonfoil"
+        ],
+        "ef3725d9-b58a-4632-b542-26fa94b3ba6b": [
+          "foil"
+        ],
+        "ef7106d8-ec4f-4bc2-aa39-9a605b04cf88": [
+          "foil"
+        ],
+        "f0526077-79b6-40ae-8178-8b97c33a53fb": [
+          "nonfoil"
+        ],
+        "f06db06b-0780-41c7-9b6c-a688b0f5fa2c": [
+          "nonfoil"
+        ],
+        "f0f9ad3e-f392-48ed-9f31-3a997a3b7358": [
+          "foil"
+        ],
+        "f19f7690-87bf-4259-adc1-7e69cc3081a9": [
+          "foil"
+        ],
+        "f23b716f-51b2-402a-9a69-de190d3f6411": [
+          "foil"
+        ],
+        "f25f4f0e-bbf4-46b1-97fd-e796ff9e138f": [
+          "nonfoil"
+        ],
+        "f298a56d-8a33-46b1-aca0-acb68cdb3e29": [
+          "nonfoil"
+        ],
+        "f3524e49-93df-4a3d-808e-7a2d31c3a12d": [
+          "foil"
+        ],
+        "f388ad92-fa79-4a1a-b75c-e340dba016f4": [
+          "nonfoil"
+        ],
+        "f3c7c034-f70e-47c1-b4e9-ec34194bf0b6": [
+          "foil"
+        ],
+        "f40c8da0-0201-41ab-be98-8ed3a899cd3d": [
+          "foil"
+        ],
+        "f451a70f-1f1c-4fd6-ab0c-4b77a043c324": [
+          "nonfoil"
+        ],
+        "f544e171-c26b-4c14-96ff-3d3ddce7e785": [
+          "foil"
+        ],
+        "f54a9970-cffa-43a4-8eeb-4330a3ea2e82": [
+          "foil"
+        ],
+        "f60b7014-3e29-4308-976c-0d92df5cec3a": [
+          "foil"
+        ],
+        "f64b45d0-4387-4187-8511-12c8a323a772": [
+          "foil"
+        ],
+        "f6cc6b4e-a4a0-4658-ad96-1c70d0dd1297": [
+          "foil"
+        ],
+        "f72ed0e5-37a0-4909-a37e-ba4745bfae3b": [
+          "nonfoil"
+        ],
+        "f7335452-36cc-4d76-bde5-4ca8761dc94d": [
+          "foil"
+        ],
+        "f7571801-c1df-4387-ae61-1fefd449ebf9": [
+          "nonfoil"
+        ],
+        "f7e0b146-4241-436b-b8b0-45a9be21ead7": [
+          "nonfoil"
+        ],
+        "f8067421-8481-449e-9c97-6aa1c4610c71": [
+          "foil"
+        ],
+        "f84fea71-0018-43b2-ba74-1612cca4ae96": [
+          "foil"
+        ],
+        "f8d93606-4864-4a5f-bcbf-8638211e979d": [
+          "nonfoil"
+        ],
+        "f8e50b64-3527-4d28-92a0-a832436b6c81": [
+          "foil"
+        ],
+        "f94d6842-0b35-4493-8800-cf2b2138d656": [
+          "nonfoil"
+        ],
+        "f9b2f697-01cc-4610-b4aa-cae83b38647a": [
+          "nonfoil"
+        ],
+        "f9e3bcd7-60f8-472a-ada0-c3147cf06588": [
+          "nonfoil"
+        ],
+        "faca0f0d-c47c-4c29-a47d-d44e2083c3d1": [
+          "foil"
+        ],
+        "fb172a6d-0f4f-42bf-8add-bec0e00e8a66": [
+          "foil"
+        ],
+        "fb1b6da4-89f8-442e-9c7a-2f60c180ef87": [
+          "nonfoil"
+        ],
+        "fb58da0d-4f11-4973-ac9c-d541031ff728": [
+          "foil"
+        ],
+        "fb762ef0-59e9-4c64-b3cb-0f2596059307": [
+          "foil"
+        ],
+        "fb80afc3-4887-42a0-afb2-7fa997981fb2": [
+          "nonfoil"
+        ],
+        "fb901bc0-e544-4e3a-b447-0eabe8710d73": [
+          "foil"
+        ],
+        "fbd471f7-4d06-4a86-bb24-564b88344cdc": [
+          "foil"
+        ],
+        "fc642f16-049f-499b-a300-5f5a7372b98f": [
+          "foil"
+        ],
+        "fd279366-8de2-47c5-9ac0-f41f8f81c643": [
+          "nonfoil"
+        ],
+        "fd43f654-081f-4ebb-b82e-02a2a8d959fa": [
+          "foil"
+        ],
+        "fdbcb398-85be-4923-9888-9dcca89a0b59": [
+          "foil"
+        ],
+        "fdc8ce35-589b-4903-8d52-8ccbea7b767b": [
+          "nonfoil"
+        ],
+        "fde1096b-96b5-47c3-93ad-f36bdceb326e": [
+          "foil"
+        ],
+        "fdf0d1da-7c16-4a9a-a71e-4805bd0c0995": [
+          "foil"
+        ],
+        "fe14fc96-f33a-4bd2-8b04-c339936d3c24": [
+          "nonfoil"
+        ],
+        "fea43ef7-99c5-40b6-9a59-9661b3b710cf": [
+          "foil"
+        ],
+        "fee1bad3-85e0-4c65-916c-d744e6e6ec61": [
+          "nonfoil"
+        ],
+        "fee79771-6bb8-4575-b9f4-bd1107a676c0": [
+          "foil"
+        ],
+        "ff41d966-5c11-4732-99e1-ada41a6020a7": [
+          "nonfoil"
+        ],
+        "ff68b640-e194-4894-b9c0-76ed619c764d": [
+          "nonfoil"
+        ],
+        "ff951c38-6e02-40f0-9f54-13ac0915332b": [
+          "nonfoil"
+        ],
+        "ffb10101-cbd5-4d79-9161-f518f34add11": [
+          "foil"
+        ],
+        "ffe82e29-e781-48bf-8673-7954553f7cf0": [
+          "nonfoil"
+        ]
+      },
+      "evidence": "docs/research/magic-catalog/captures/7ed/2026-12-19/report.json",
+      "revision": "2026-12-19",
+      "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+      "tcgcsvBuild": "2026-12-19T20:06:21+0000"
+    },
     "8ed": {
       "cardCount": 707,
       "cards": {
@@ -8288,6 +12188,2142 @@
         ]
       },
       "evidence": "docs/research/magic-catalog/captures/8ed/2026-12-19/report.json",
+      "revision": "2026-12-19",
+      "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+      "tcgcsvBuild": "2026-12-19T20:06:21+0000"
+    },
+    "9ed": {
+      "cardCount": 709,
+      "cards": {
+        "0020bf27-8160-4aaa-a321-29c8f43d2624": [
+          "foil"
+        ],
+        "00223901-d462-41b0-9749-b093058f682f": [
+          "nonfoil"
+        ],
+        "002b75fc-c4ba-40fa-9758-8a550e68043b": [
+          "foil"
+        ],
+        "00444e40-7436-48c3-9cbb-e6d8b96c1a3a": [
+          "nonfoil"
+        ],
+        "004909d8-b362-44c4-ae6f-96b28546fb72": [
+          "foil"
+        ],
+        "010c3ded-9df5-4880-b178-80f0e3c54731": [
+          "nonfoil"
+        ],
+        "01326c97-d1f0-46cf-a84b-2a3d3420aa3d": [
+          "foil"
+        ],
+        "013de212-bb3c-4499-8a14-e8f764dedca3": [
+          "foil"
+        ],
+        "01491b39-283b-438f-8c7c-8df1285e9a83": [
+          "nonfoil"
+        ],
+        "02edaa79-2c99-4d37-a54f-0258476cd81c": [
+          "nonfoil"
+        ],
+        "0313ea00-6c9f-4579-b322-4e37c093774c": [
+          "nonfoil"
+        ],
+        "036ef8c9-72ac-46ce-af07-83b79d736538": [
+          "nonfoil"
+        ],
+        "03882614-589a-4814-a8f7-f962a70d6bb2": [
+          "foil"
+        ],
+        "03f733dc-41de-42f6-abdb-e27e369b6f3c": [
+          "foil"
+        ],
+        "0415fb9e-fe47-435d-b47d-b0e62f51d327": [
+          "nonfoil"
+        ],
+        "04337aee-6282-4d68-a12a-f71e7013f4c0": [
+          "foil"
+        ],
+        "0453fac7-10b9-49d7-8219-78faf9d92d0c": [
+          "nonfoil"
+        ],
+        "047b93ed-c6d4-4ecc-8a25-e7b371f599c6": [
+          "foil"
+        ],
+        "04e5739e-caef-46f4-a083-25da30bf69f4": [
+          "foil"
+        ],
+        "053e7c76-16b7-44eb-9612-a6800ffb35f8": [
+          "nonfoil"
+        ],
+        "05825222-8f73-460b-8066-1b77961325e0": [
+          "foil"
+        ],
+        "059227f9-f6d7-45ab-8398-35e97b677a08": [
+          "nonfoil"
+        ],
+        "05a74bec-ba6c-45f3-bc25-60cda8fa908b": [
+          "nonfoil"
+        ],
+        "05d6b307-c648-4351-bcbd-afadf192ca6f": [
+          "foil"
+        ],
+        "06823e98-e0ea-490d-8a32-8e657d766f06": [
+          "nonfoil"
+        ],
+        "071cc37c-5fad-4e92-a563-0f5a400f0d1c": [
+          "foil"
+        ],
+        "072bcf42-6e13-4388-ac47-f91aaa7029d1": [
+          "nonfoil"
+        ],
+        "0732d372-1000-435e-905b-4a6c852ba427": [
+          "nonfoil"
+        ],
+        "074bf953-9a48-4768-b47f-9c9bb9d42874": [
+          "foil"
+        ],
+        "07e79ce1-29d6-48d3-b7d5-8cd95cef3234": [
+          "nonfoil"
+        ],
+        "08433b6b-f2af-4a52-abf8-3968d62d41fb": [
+          "foil"
+        ],
+        "08436832-2aab-47b0-b0da-b1b153e4b200": [
+          "nonfoil"
+        ],
+        "095d77fd-c1d1-49e6-89f8-a272522e09fe": [
+          "nonfoil"
+        ],
+        "0963dbd8-6d02-4c84-8a4f-efe584c87f54": [
+          "foil"
+        ],
+        "098fca68-9ce1-4530-9a06-65a5adc16618": [
+          "foil"
+        ],
+        "09b23321-861f-4afa-904f-7c63e356f10b": [
+          "foil"
+        ],
+        "09dd1ab7-e11d-4206-8aad-c3de4e2da5ec": [
+          "foil"
+        ],
+        "0a58dddb-bcb9-444d-80a9-eb1fda23efa2": [
+          "foil"
+        ],
+        "0aa5efb5-d893-4126-af86-28a29e029ea8": [
+          "foil"
+        ],
+        "0ab27f51-230c-469d-9b8a-a21b9d0fccf5": [
+          "foil"
+        ],
+        "0ab759df-5120-45a9-897e-4729fcbf6eb9": [
+          "foil"
+        ],
+        "0ad55756-15c6-4c07-8b1c-1b8327c40f14": [
+          "foil"
+        ],
+        "0b4e67cf-3c49-480c-b960-128b1ab2a716": [
+          "foil"
+        ],
+        "0bd3ea6a-84f7-41d0-8e4d-222809f1d484": [
+          "nonfoil"
+        ],
+        "0c25e492-2862-405b-ba1d-f58cb63294dd": [
+          "foil"
+        ],
+        "0cb737b9-e526-47f7-806a-794cad54b23f": [
+          "nonfoil"
+        ],
+        "0d0dee73-4df3-4b2f-9420-b23e6ced65c0": [
+          "nonfoil"
+        ],
+        "0ded13d7-ef04-4fe5-b4df-4ea7c08ab208": [
+          "foil"
+        ],
+        "0eb40337-4bcc-457a-ada7-df93616ff74f": [
+          "foil"
+        ],
+        "0ee84f5c-130b-4f44-a045-3e5728ce0950": [
+          "nonfoil"
+        ],
+        "0f278246-fd11-48ba-8ec0-1a4511dfa6f4": [
+          "foil"
+        ],
+        "0f2ab7db-467f-483e-9bcd-3a484e1d0df6": [
+          "foil"
+        ],
+        "0ff2dfe6-dbc0-46c3-9d5c-9f0ba6f511ec": [
+          "nonfoil"
+        ],
+        "1008307f-ca02-4c49-ad99-36bb0cb8775e": [
+          "foil"
+        ],
+        "10418027-7b05-49e7-8ff4-6a03e3fb656b": [
+          "nonfoil"
+        ],
+        "10dfa3bd-4f08-43c7-9ed3-314bc46a357e": [
+          "foil"
+        ],
+        "10ea3aa0-7766-4edc-9dea-c234c49edee3": [
+          "foil"
+        ],
+        "118b1df0-1838-40df-af62-08a73c3d8033": [
+          "nonfoil"
+        ],
+        "11a180a4-bffc-4f4f-ae34-3afa4a565960": [
+          "nonfoil"
+        ],
+        "122852fa-e28d-4ed7-9bdf-7bd0f40450af": [
+          "foil"
+        ],
+        "12a9ece9-3805-401a-bc83-7245342a42e5": [
+          "foil"
+        ],
+        "12dab6a1-0f20-4e87-9cb1-8f97eb860999": [
+          "nonfoil"
+        ],
+        "136a15cb-9591-4521-a142-af766dd7eeef": [
+          "nonfoil"
+        ],
+        "139d9770-4316-4ac1-b235-5a1d6e15cece": [
+          "nonfoil"
+        ],
+        "14121a8b-a41c-4213-82fc-c839b711f8f3": [
+          "foil"
+        ],
+        "14addda6-7f7c-4c7f-abfe-e647e0282936": [
+          "nonfoil"
+        ],
+        "15221c5b-543c-4f43-a02e-d07e84069f50": [
+          "foil"
+        ],
+        "153d7669-9063-4fc2-b53b-480b0e741f3f": [
+          "nonfoil"
+        ],
+        "155e3f97-531a-4336-af16-e0f738ebb85e": [
+          "foil"
+        ],
+        "158aaaad-a217-490a-8a90-31ce592ad742": [
+          "nonfoil"
+        ],
+        "159af678-36cc-496e-8ca4-600f0ff629f7": [
+          "foil"
+        ],
+        "166cd9d3-7750-4f41-bffd-8f6739204d2e": [
+          "nonfoil"
+        ],
+        "1670108c-c3c8-4052-8f19-30dcb2266774": [
+          "nonfoil"
+        ],
+        "16a5ae9a-a0be-4b33-97f1-d38346560966": [
+          "foil"
+        ],
+        "171fa545-724c-465e-96f6-dc738c0be59d": [
+          "nonfoil"
+        ],
+        "17d1a10f-ce21-4914-9984-c7c559161230": [
+          "nonfoil"
+        ],
+        "18637e89-4794-46a8-bb80-b35211648d4f": [
+          "nonfoil"
+        ],
+        "18af6af6-c661-4d54-a8c3-cb67faec6708": [
+          "foil"
+        ],
+        "18f3d99d-f6e7-4633-948b-21dd64d918fa": [
+          "nonfoil"
+        ],
+        "18fec1a2-20b0-4412-9392-8a5004f9027e": [
+          "nonfoil"
+        ],
+        "1954d2eb-c1d0-4b99-a89c-357beb710055": [
+          "nonfoil"
+        ],
+        "19a6e8cc-3989-40c4-a49c-cd30ccaba0d5": [
+          "nonfoil"
+        ],
+        "19eee2f9-676d-4d98-a19e-ff5d841c636f": [
+          "nonfoil"
+        ],
+        "1aeb6a03-36cf-4368-831e-a33748dffd1b": [
+          "foil"
+        ],
+        "1af0c9a0-0dfa-4245-8b29-7bd37982b7d2": [
+          "nonfoil"
+        ],
+        "1b0fb13b-60f0-4b96-b63c-8a9df745bfca": [
+          "nonfoil"
+        ],
+        "1b238f33-bab3-4f30-9ed8-01589e77fa27": [
+          "nonfoil"
+        ],
+        "1b29df17-235c-408f-9e4b-2f18554e2154": [
+          "foil"
+        ],
+        "1b3d34d2-d060-4690-aa67-af41117e7333": [
+          "nonfoil"
+        ],
+        "1c5bb17f-e44a-4e2c-880e-733b6496576e": [
+          "nonfoil"
+        ],
+        "1c9d2542-501d-4dfe-8642-962d0299ca45": [
+          "nonfoil"
+        ],
+        "1c9ea7cf-90f6-4426-88b2-9e33fcb81669": [
+          "foil"
+        ],
+        "1cb1a41b-bdac-4164-ad6a-ade034a4f1bf": [
+          "foil"
+        ],
+        "1cfc77f1-290a-4394-bc16-76f3659810f0": [
+          "nonfoil"
+        ],
+        "1e017119-4040-4277-849f-3ed961c992c6": [
+          "nonfoil"
+        ],
+        "1e0ab433-35ab-4e7d-a78e-e4b11fee773d": [
+          "foil"
+        ],
+        "1f4083ed-e258-41df-b9e0-82435c185653": [
+          "foil"
+        ],
+        "201f5e98-fd8e-410a-be94-c0fa1dc382e1": [
+          "foil"
+        ],
+        "205b6734-0205-4a57-ba55-2fd7ab40b8fa": [
+          "nonfoil"
+        ],
+        "205c1481-e29d-4f39-a9c1-cdfa16a6a377": [
+          "foil"
+        ],
+        "20d02a18-7ebe-49ea-90c1-f4f11ef19592": [
+          "foil"
+        ],
+        "20f208a8-115a-4734-b56a-9330018cb269": [
+          "nonfoil"
+        ],
+        "212459a3-0183-4346-8372-5b4d61bc7869": [
+          "foil"
+        ],
+        "215a9098-e181-4052-83e6-fcf1b209120f": [
+          "foil"
+        ],
+        "217da74b-f139-4e62-8d91-34cadb678535": [
+          "foil"
+        ],
+        "21971049-f988-40ec-b5ae-0ac0575f1939": [
+          "nonfoil"
+        ],
+        "21a8b83f-b7c8-4a8b-9c5c-31c793c6d9f0": [
+          "foil"
+        ],
+        "21b6d545-2bef-4230-99ac-ee9bc3e9a53d": [
+          "nonfoil"
+        ],
+        "22113d08-ecc9-4efd-90f1-00d699582ec3": [
+          "nonfoil"
+        ],
+        "22e558f1-74ef-4d16-8135-2a8dc0c58fe9": [
+          "nonfoil"
+        ],
+        "23657b59-fbe9-4d88-8ba4-24776a0d6da3": [
+          "foil"
+        ],
+        "23917a2c-e56c-461d-ba14-300015a54034": [
+          "foil"
+        ],
+        "23ab2cb6-856c-4696-a17b-8f0002bd48ee": [
+          "nonfoil"
+        ],
+        "243a739b-a942-4c75-9be9-1c8d2b99a486": [
+          "foil"
+        ],
+        "249c1078-6c7b-41c6-9eca-eb2509ea7253": [
+          "foil"
+        ],
+        "24a4fffa-e21f-4470-9db8-1e7e218b02a2": [
+          "foil"
+        ],
+        "24cc73b9-4a24-4a24-8a0e-76126605a3e6": [
+          "nonfoil"
+        ],
+        "24e37991-8f7a-4c24-9f94-45bb59dd30b6": [
+          "nonfoil"
+        ],
+        "25b5887e-ac30-4552-8457-01ae5a196c1c": [
+          "foil"
+        ],
+        "25ca0c01-2e9f-4f1c-9078-f7a68559296d": [
+          "nonfoil"
+        ],
+        "25fc12d6-eb2b-467d-87e6-29ae54a7dc6a": [
+          "foil"
+        ],
+        "26a423b3-2e3a-4af0-a2bd-5f5dfdb055ca": [
+          "foil"
+        ],
+        "274175ba-d079-49f6-83a3-d83f6650e903": [
+          "foil"
+        ],
+        "27423c7b-d1fd-471b-9648-8ea5ed9ebaf2": [
+          "nonfoil"
+        ],
+        "277e0846-237e-4117-bdd4-d2e4ae450d43": [
+          "nonfoil"
+        ],
+        "286e7d0a-b01f-479b-9bfb-c3e31ade1b28": [
+          "foil"
+        ],
+        "289d5f79-2346-4150-9be9-ca49efa2652b": [
+          "nonfoil"
+        ],
+        "291af6dc-9f71-4e8e-9ecc-24fa90aacb23": [
+          "nonfoil"
+        ],
+        "298be076-2c92-4299-a3b1-0ec68c59ef80": [
+          "foil"
+        ],
+        "29a23bff-6d5a-4020-afec-874ca48765d6": [
+          "nonfoil"
+        ],
+        "29ee9135-401c-4906-a844-d4b28ddfb029": [
+          "foil"
+        ],
+        "2a41bb43-0328-4093-88c6-4dc00dfdfb7e": [
+          "nonfoil"
+        ],
+        "2aa41221-ee75-4713-99bd-683013ba64de": [
+          "nonfoil"
+        ],
+        "2af2b107-1938-4d42-9bfa-0c88fd1e822a": [
+          "foil"
+        ],
+        "2bbc9c84-348b-40f5-ab3d-bbe8c27529a4": [
+          "nonfoil"
+        ],
+        "2d045ba0-86e9-444a-86df-6f1e5611429d": [
+          "nonfoil"
+        ],
+        "2d7f12d6-5612-42c8-809c-86a620ea8824": [
+          "foil"
+        ],
+        "2e8ad821-853b-47d6-8ae1-c317460a646f": [
+          "nonfoil"
+        ],
+        "2ede9d6b-3c7c-4a5f-a09b-80ec471692b6": [
+          "nonfoil"
+        ],
+        "2f025c11-feeb-429b-9518-f24d70596601": [
+          "nonfoil"
+        ],
+        "2f10e9f0-32c6-40cc-b16d-5590662cdb33": [
+          "nonfoil"
+        ],
+        "2f6b0bf1-0506-4d55-8e78-22d50a6edec4": [
+          "nonfoil"
+        ],
+        "2fa5758d-665f-4585-887d-4bffaf2785a0": [
+          "nonfoil"
+        ],
+        "2ffc323f-ac91-46fe-a762-39dbe62c6662": [
+          "foil"
+        ],
+        "310500b2-8539-441e-af89-81ddfa8ef080": [
+          "nonfoil"
+        ],
+        "31072355-0b20-4830-9d46-ca71783af84b": [
+          "nonfoil"
+        ],
+        "3115c04a-ac26-4361-aecd-c6fb5f03a96f": [
+          "nonfoil"
+        ],
+        "314d6875-f17d-49cc-87b0-4308b0ee63e4": [
+          "foil"
+        ],
+        "314e7a88-d721-490f-8b62-23ce58092be8": [
+          "nonfoil"
+        ],
+        "31694de6-567f-449e-a5e5-54d2f62be205": [
+          "nonfoil"
+        ],
+        "327ddcfc-1e3e-4bf4-a464-1763bec4df35": [
+          "nonfoil"
+        ],
+        "32801a11-4605-46d3-8bb2-5cf5337b3f14": [
+          "foil"
+        ],
+        "328cadf0-001f-47bd-9319-c74f8cc688c2": [
+          "foil"
+        ],
+        "32c86887-678a-4ba5-b0bb-243f4015ad80": [
+          "nonfoil"
+        ],
+        "32cf3074-da3b-47e1-9a2c-88cfb1918a98": [
+          "nonfoil"
+        ],
+        "33b2288c-e60e-48c3-8e53-62a47af6da92": [
+          "nonfoil"
+        ],
+        "33e1098d-6d6e-444d-8307-508ffb2a9b4a": [
+          "foil"
+        ],
+        "341aa1b2-e600-4580-b0cd-e1582b75dc81": [
+          "nonfoil"
+        ],
+        "34c68f83-5471-40b5-a673-84032ce24ba2": [
+          "nonfoil"
+        ],
+        "34fd1962-1d11-4d4c-a273-73a1384a88f1": [
+          "foil"
+        ],
+        "35119276-d461-4eb2-8b1b-fa73639fe1de": [
+          "foil"
+        ],
+        "354a94e8-baba-42e1-8577-03bbaa8f5707": [
+          "nonfoil"
+        ],
+        "3569f5bd-4afc-455d-90e6-bfa08d505efe": [
+          "nonfoil"
+        ],
+        "363dee3f-48d0-454d-81d3-9def5476a029": [
+          "foil"
+        ],
+        "371cd55b-9f40-4730-83c1-5fee54d0d7f5": [
+          "foil"
+        ],
+        "379777a4-5704-4b5a-9916-7bab4d82eeab": [
+          "foil"
+        ],
+        "38906047-d692-46e4-a42d-08293b42f29c": [
+          "nonfoil"
+        ],
+        "389aec36-0b94-407e-bcbb-94adcdc96e1a": [
+          "foil"
+        ],
+        "39b390d5-ae5a-4ed7-b9af-01d504d0551a": [
+          "nonfoil"
+        ],
+        "39e11c98-e19f-4b38-acda-504d291c7f42": [
+          "nonfoil"
+        ],
+        "3a3df8ed-ff36-478e-a4f4-bee041b77d15": [
+          "foil"
+        ],
+        "3b2a3193-8ef0-4c4d-b12c-06a5ef5bf95e": [
+          "nonfoil"
+        ],
+        "3b2f38d7-1b47-4440-a310-3a0eb8326363": [
+          "foil"
+        ],
+        "3b31ad9d-823b-4e74-a996-91f200ec72f7": [
+          "foil"
+        ],
+        "3c5855f7-b100-4338-bb30-203fa275cba3": [
+          "nonfoil"
+        ],
+        "3c657c97-e8be-4798-b020-15e9e4acfc84": [
+          "foil"
+        ],
+        "3dacf711-2cf7-4545-aea6-95b5f8aaa121": [
+          "nonfoil"
+        ],
+        "3df65c5f-1ee7-4c64-b417-20ba238e1432": [
+          "foil"
+        ],
+        "3ecf0be7-abf8-4681-bb7d-280a7dc5f761": [
+          "nonfoil"
+        ],
+        "3eff70f2-780b-43a1-8618-66a9a298371f": [
+          "foil"
+        ],
+        "3f2b04aa-6643-4eae-9197-4acd7d3e3535": [
+          "nonfoil"
+        ],
+        "3f8a7833-9420-4228-82ea-537e96c015fa": [
+          "foil"
+        ],
+        "3f8d98e6-3ec8-46a2-b1ae-aa164905d675": [
+          "foil"
+        ],
+        "3ff9c46b-51d3-44d7-8f27-1a466fa8ba3d": [
+          "nonfoil"
+        ],
+        "40b7370d-8ab4-4506-b7dd-d02c1ba92032": [
+          "nonfoil"
+        ],
+        "40f61de1-4e49-4640-a495-5abefd96babf": [
+          "nonfoil"
+        ],
+        "412103f2-fdc1-4205-8f96-831186b58513": [
+          "foil"
+        ],
+        "415e81e9-ca65-4bc0-8aab-d905d58fe6cc": [
+          "nonfoil"
+        ],
+        "41bc2496-786d-4647-aa96-b49027b7e13d": [
+          "foil"
+        ],
+        "42171ada-b287-4471-b5e1-4ebdf955c819": [
+          "foil"
+        ],
+        "422fe3bd-d92e-4c91-8c30-3b5aec00201a": [
+          "nonfoil"
+        ],
+        "4230f7aa-abc5-406f-99b5-093615981bc7": [
+          "foil"
+        ],
+        "424d7132-0f7a-48c7-beb6-37fc114113da": [
+          "nonfoil"
+        ],
+        "425b9e34-1ffb-4e46-b08c-d6587f350391": [
+          "nonfoil"
+        ],
+        "432d8827-e46d-4c0d-bde3-305594f20f19": [
+          "nonfoil"
+        ],
+        "434dc08b-0f4f-4230-bd39-7dc1c9d9cd1e": [
+          "foil"
+        ],
+        "438a54b0-49e6-4f79-8379-ccb30d06fb60": [
+          "nonfoil"
+        ],
+        "43b9efbc-ab04-4438-81e2-a558a67cafd0": [
+          "foil"
+        ],
+        "43c3e220-00c8-4afc-a8a3-e95e7c8c1629": [
+          "nonfoil"
+        ],
+        "43c97d63-d0f9-402d-948a-b73f73bed919": [
+          "nonfoil"
+        ],
+        "43ce5e37-41dc-4479-8c0d-9d17240739ed": [
+          "foil"
+        ],
+        "43f445aa-0e8c-4852-8d07-d9a2819a14a6": [
+          "foil"
+        ],
+        "4401a2be-cddb-4ebd-9679-eb7145d3d848": [
+          "foil"
+        ],
+        "440d40ce-868d-4825-b3a8-37798b062916": [
+          "foil"
+        ],
+        "44381391-4a15-45a9-bb73-8b3553223ca1": [
+          "foil"
+        ],
+        "45304a48-f2a3-4a3c-b6ba-22d318fb0d8c": [
+          "nonfoil"
+        ],
+        "45919fc2-da64-4bfd-ba15-e61ed268b422": [
+          "foil"
+        ],
+        "46626917-d46a-42a5-b79c-5e2eaa6ca94b": [
+          "foil"
+        ],
+        "4724d00a-b93b-43fd-9c86-56f127db450b": [
+          "nonfoil"
+        ],
+        "476f1233-7474-4c01-8e8b-be642a638a61": [
+          "nonfoil"
+        ],
+        "47a7176f-0e35-406b-819a-e91b42d07172": [
+          "nonfoil"
+        ],
+        "480f85b2-79bd-4f1c-a815-d101a678cf27": [
+          "nonfoil"
+        ],
+        "481e8dac-8292-4e8f-89a1-b396ce98d3ab": [
+          "nonfoil"
+        ],
+        "4847f8e8-9979-427e-999a-26711e542f82": [
+          "nonfoil"
+        ],
+        "490d714e-1ccb-4ad0-9854-f14da2e90f7c": [
+          "nonfoil"
+        ],
+        "49472cb8-e497-4070-8070-796b4f6f76b8": [
+          "foil"
+        ],
+        "494d4f46-4cf7-40f6-9988-5103146f3ff2": [
+          "nonfoil"
+        ],
+        "4979748a-4820-4c6a-b4b0-1bfb46e2817a": [
+          "nonfoil"
+        ],
+        "49a3ca28-8b65-419f-9d37-4854ee92c6d2": [
+          "foil"
+        ],
+        "49bed540-da8d-4148-8794-8e8d01ed5387": [
+          "nonfoil"
+        ],
+        "4aca4e94-3e7f-462b-a900-84e1f3609ed8": [
+          "foil"
+        ],
+        "4ad20044-8ed8-49ae-9a07-d4cb18527cc7": [
+          "nonfoil"
+        ],
+        "4adaf0bf-b26d-4166-8809-431283690de7": [
+          "nonfoil"
+        ],
+        "4b593775-5900-44f3-98e9-1298ce07a1f1": [
+          "foil"
+        ],
+        "4b67b451-b2b6-4c3b-9578-3492bd85586e": [
+          "foil"
+        ],
+        "4cf0228b-43f5-492a-b3c4-10c9a58a2b6d": [
+          "foil"
+        ],
+        "4dac78d2-dd1b-412a-b1b4-4fef1a4fd583": [
+          "nonfoil"
+        ],
+        "4e20c289-2bfa-4e2f-9cb3-37642e9a4a88": [
+          "foil"
+        ],
+        "4e964e2e-8bc5-423c-ac85-4f0c860afb8a": [
+          "nonfoil"
+        ],
+        "4ebf3a7c-e065-468b-a73c-6f986cde3a3d": [
+          "nonfoil"
+        ],
+        "4ee13f28-2b0e-4939-b602-1be1552432a5": [
+          "foil"
+        ],
+        "4f1598d7-3c2f-406e-8e60-18b00233c7c0": [
+          "foil"
+        ],
+        "4f15b112-500e-42ad-bdaa-5dadcd4351e1": [
+          "foil"
+        ],
+        "4fc9d935-2a33-4928-b4b2-25c48544bf24": [
+          "nonfoil"
+        ],
+        "5029a818-e076-4ae3-a246-693ec7615e15": [
+          "nonfoil"
+        ],
+        "50700965-7fac-4351-8967-8eafe5d68aff": [
+          "nonfoil"
+        ],
+        "513e063c-b328-4e5f-8806-b232c38645f5": [
+          "nonfoil"
+        ],
+        "518bf281-80bc-4e85-9b8e-15577dfcdec7": [
+          "nonfoil"
+        ],
+        "520fcafe-0c4a-49ca-8138-57a60506b0cd": [
+          "nonfoil"
+        ],
+        "52705f54-f921-417f-9f56-53e6175aaf69": [
+          "foil"
+        ],
+        "52900300-dc28-4c2e-adfe-94c4de81ab02": [
+          "foil"
+        ],
+        "5312742c-0f35-4abc-97ec-fceda2658cec": [
+          "nonfoil"
+        ],
+        "533ed679-d66b-4f3c-83e4-e59ea106b00a": [
+          "nonfoil"
+        ],
+        "53611e65-4ca2-48e4-8fc1-19098c70894e": [
+          "foil"
+        ],
+        "53709642-9d61-425f-9bcf-0c579404b521": [
+          "nonfoil"
+        ],
+        "542370dc-0166-45b9-84bb-000cd97e80b9": [
+          "nonfoil"
+        ],
+        "54360cdf-ecbb-4a52-96a3-fd5d8f9b30bf": [
+          "nonfoil"
+        ],
+        "54af13f6-7a7b-431d-9dda-6492d135563f": [
+          "nonfoil"
+        ],
+        "54b74e2c-9a79-4551-a433-e5393ccb4f49": [
+          "foil"
+        ],
+        "557d8283-596d-4480-8a9a-c026c2f68cc2": [
+          "foil"
+        ],
+        "55be5981-5bbc-4621-9f53-fc4edd4fde7e": [
+          "nonfoil"
+        ],
+        "560b9fd9-f78d-4e2f-84cc-ed9c7575b8df": [
+          "foil"
+        ],
+        "56100dd7-250d-4a3a-b719-b25fc73873dc": [
+          "nonfoil"
+        ],
+        "562a6a76-7242-4a22-9545-e6aa2dbd5564": [
+          "nonfoil"
+        ],
+        "564b8cc4-3392-4307-a5e4-5f04e52da3ab": [
+          "nonfoil"
+        ],
+        "569d1014-e04a-4f8d-a2b2-699b5be08d5d": [
+          "nonfoil"
+        ],
+        "5715ac13-453c-48ae-8c31-80b053e2cab3": [
+          "foil"
+        ],
+        "57982c7f-e306-426a-ac90-c2ee488b018e": [
+          "nonfoil"
+        ],
+        "57e5d7c9-36f7-4312-ada0-b6c2757487c8": [
+          "nonfoil"
+        ],
+        "586e5a04-9edb-4d27-8018-256db22dc524": [
+          "foil"
+        ],
+        "58968ba0-77a4-49fe-aa1d-0dc8a1db4923": [
+          "foil"
+        ],
+        "58a188c7-bfda-4fc0-83dd-f3e47433fefd": [
+          "foil"
+        ],
+        "58c62bbe-aa06-4d1b-8338-ab270ab617e5": [
+          "nonfoil"
+        ],
+        "58fc321f-739a-42fe-bb51-d27511d2493b": [
+          "foil"
+        ],
+        "595f1019-2608-4d00-8b9b-7f22e87acd0d": [
+          "nonfoil"
+        ],
+        "59923706-2110-4d71-92a2-4d0c4aeeff3c": [
+          "foil"
+        ],
+        "59fb78e2-cb62-43dc-8f5b-bf81d2f02eea": [
+          "nonfoil"
+        ],
+        "5a0df6e1-1945-49e0-8960-e7022d81cc4f": [
+          "foil"
+        ],
+        "5a8fd20a-d26e-417f-b1b7-e7257cc5b22b": [
+          "nonfoil"
+        ],
+        "5adefbeb-c9fc-48b7-9030-cd0d367dd19e": [
+          "nonfoil"
+        ],
+        "5b1cbd83-c997-4c95-86a0-fe3c83d14975": [
+          "nonfoil"
+        ],
+        "5b340426-b852-43a5-8868-d5dacfdaf031": [
+          "foil"
+        ],
+        "5b3a91a5-b897-413e-8fd1-482448a92d83": [
+          "foil"
+        ],
+        "5bb5923b-f2c1-47c4-af1f-af24ac7cb56b": [
+          "nonfoil"
+        ],
+        "5c74aa6b-6f35-420e-87eb-3f21f2259869": [
+          "foil"
+        ],
+        "5cbf9dde-e396-43dc-8288-b39e63a23164": [
+          "nonfoil"
+        ],
+        "5d30356b-ab7b-4366-9f90-15703d5c3d10": [
+          "nonfoil"
+        ],
+        "5dbc3e2c-f6a6-4e4a-adfe-97fbc1596ac3": [
+          "nonfoil"
+        ],
+        "5e3e5f9e-0693-415a-aad6-339581334e66": [
+          "foil"
+        ],
+        "5e4bf39b-32c4-4eb5-bc48-579fea72049b": [
+          "foil"
+        ],
+        "5e8ca1b6-f022-4172-942c-9be4d619c675": [
+          "foil"
+        ],
+        "5e9718a0-4e8d-4633-ab18-03ed51b9980c": [
+          "nonfoil"
+        ],
+        "5ec7dd91-fc60-46f7-9dc4-fd3f00fb1f29": [
+          "foil"
+        ],
+        "5f4b4d36-b084-4fbc-abcc-d0e9c0ae4650": [
+          "foil"
+        ],
+        "5f938c52-c7f6-41a4-b480-632b43b60b67": [
+          "nonfoil"
+        ],
+        "609b7c3d-bad2-495e-a568-ce79b019a188": [
+          "foil"
+        ],
+        "60ce8bbf-a487-4fe1-b378-440c20403544": [
+          "foil"
+        ],
+        "60e6486c-644f-4b32-b4e9-3ca29bbdb400": [
+          "nonfoil"
+        ],
+        "612fe88c-9c6e-42b4-8936-a9431c1808ea": [
+          "nonfoil"
+        ],
+        "617547a7-087e-49b0-8c28-5aae457bec99": [
+          "nonfoil"
+        ],
+        "61a49276-fb02-4b8b-8b63-7477835fb809": [
+          "nonfoil"
+        ],
+        "62c31c75-f961-40a8-83ba-3ee5997b2b52": [
+          "foil"
+        ],
+        "62d3d4fe-0f94-4989-892d-210ae0be67d8": [
+          "nonfoil"
+        ],
+        "6450a333-9776-4cda-a369-f9342e5b0278": [
+          "foil"
+        ],
+        "6475cfaa-2258-48e7-be21-a7d86a94dcf1": [
+          "foil"
+        ],
+        "64a14c14-7773-4cc5-be8e-505585496a7d": [
+          "foil"
+        ],
+        "64d6e1ac-8346-464f-91ac-efc45d0c7294": [
+          "nonfoil"
+        ],
+        "64f9c524-89ae-4776-a94d-ee89d57d3e36": [
+          "nonfoil"
+        ],
+        "65669460-54e6-4358-83de-d7a576f9eea3": [
+          "nonfoil"
+        ],
+        "65c36a55-a010-4661-af85-9f1344c108d3": [
+          "foil"
+        ],
+        "65d25807-75e1-41cf-b3e7-f9e42f06c5d3": [
+          "nonfoil"
+        ],
+        "66496fd3-6f2e-4d94-a60f-16f5691c3f55": [
+          "nonfoil"
+        ],
+        "6662873b-2c10-442f-9ab5-6f47a4cdb0ce": [
+          "nonfoil"
+        ],
+        "6692c670-d33c-4e6f-87db-4e9dcbc18ab8": [
+          "foil"
+        ],
+        "66b1fa5f-c7b6-4747-a4ef-f6bb4dc8ba53": [
+          "foil"
+        ],
+        "66b98751-20bc-4c71-a51e-35503b072044": [
+          "foil"
+        ],
+        "66c39ff7-6234-4cc8-be5c-dd8ff9284a07": [
+          "foil"
+        ],
+        "67c3cf8f-c2f6-4ad0-83f9-960e5d74fc3e": [
+          "nonfoil"
+        ],
+        "67ef2e44-e2e1-42b7-8f9f-0ce430af2359": [
+          "nonfoil"
+        ],
+        "681faafe-68ce-4b71-bf23-a8028614ede5": [
+          "nonfoil"
+        ],
+        "6867dd0d-4dca-43a1-b9ca-f52a610d083d": [
+          "foil"
+        ],
+        "688712e6-c17a-45e6-ab52-12ae7e68712b": [
+          "foil"
+        ],
+        "68ac9b50-eb87-484b-bc80-a11d8e76e6f0": [
+          "foil"
+        ],
+        "68ad3cfe-5bae-4eb7-81a3-744315093ae1": [
+          "nonfoil"
+        ],
+        "68f38700-502f-4442-8563-6f47fc71b272": [
+          "nonfoil"
+        ],
+        "692ac387-be1f-48e0-945e-cbb1254d395c": [
+          "nonfoil"
+        ],
+        "696a9fe1-ce63-4638-8793-5187fc726731": [
+          "nonfoil"
+        ],
+        "6a2f98f8-f345-4cd4-90c5-43bc4c4c165d": [
+          "nonfoil"
+        ],
+        "6ad95118-104c-41d4-a393-941e7b97fd8e": [
+          "nonfoil"
+        ],
+        "6b15a1d5-a892-4d3b-a373-3a43424894c3": [
+          "foil"
+        ],
+        "6b5b3e79-6cec-4f2f-adaf-c368f099d7a5": [
+          "nonfoil"
+        ],
+        "6b7a810f-de22-410a-aa08-333920ffdd1f": [
+          "nonfoil"
+        ],
+        "6c044857-2124-44f4-aafb-495511f26b3b": [
+          "nonfoil"
+        ],
+        "6c5becbf-77ac-4bd2-912d-7f7c944c2a0b": [
+          "nonfoil"
+        ],
+        "6d304a85-3129-4230-9e3b-14a2b5bc81d9": [
+          "foil"
+        ],
+        "6ee7c3e0-e016-445f-ab3a-3e2d5c26bdac": [
+          "nonfoil"
+        ],
+        "6ef4a34e-f1f0-480f-86b8-f2776c824261": [
+          "foil"
+        ],
+        "6f5ff284-8212-4382-b66e-339dacd1f32f": [
+          "foil"
+        ],
+        "6fed594b-9aa5-4bab-8066-58c3f795d940": [
+          "nonfoil"
+        ],
+        "7068c0c3-4ec9-4c02-84db-42b609df545f": [
+          "nonfoil"
+        ],
+        "70871e34-5659-4f08-ba43-765de400f262": [
+          "foil"
+        ],
+        "71567cb0-f4f3-4e86-a9d3-c207119a3185": [
+          "nonfoil"
+        ],
+        "7249904d-f917-4607-9dc3-82415e44cc91": [
+          "foil"
+        ],
+        "72df60bb-3309-43e0-ab4a-cec1390fc7cf": [
+          "nonfoil"
+        ],
+        "73838f5c-ee6c-4645-bbdb-5e3c8a61537c": [
+          "foil"
+        ],
+        "73e480ca-1417-407d-b506-763fd489c11d": [
+          "foil"
+        ],
+        "741612e3-fe3a-4099-9d2b-4a654c4ce949": [
+          "nonfoil"
+        ],
+        "749d16ac-cb54-42a4-ab26-1172e1465b41": [
+          "foil"
+        ],
+        "74aae970-d66c-424e-8a23-577711af6eab": [
+          "nonfoil"
+        ],
+        "757645fa-5f76-4300-b46c-7cd84e9304f8": [
+          "foil"
+        ],
+        "759d87cf-4596-4a21-aa9d-48b426eda24c": [
+          "foil"
+        ],
+        "75e639a9-6010-4453-9c25-4ab03664b9b2": [
+          "nonfoil"
+        ],
+        "75eea828-1a88-4470-aa04-8003343cb92e": [
+          "foil"
+        ],
+        "7621b1af-fdbd-4604-b37c-04fb8f68c3b6": [
+          "nonfoil"
+        ],
+        "76502ffc-a26b-4207-a565-044898875f43": [
+          "nonfoil"
+        ],
+        "77249403-7dd4-4696-aa26-b061a2a19bee": [
+          "foil"
+        ],
+        "773ff8d2-29e0-49b3-b45e-673886a03f88": [
+          "foil"
+        ],
+        "7741c976-000d-476c-9b53-34ef1ee701e1": [
+          "nonfoil"
+        ],
+        "77d8c030-f549-4361-981c-db476b85a26d": [
+          "foil"
+        ],
+        "7848f996-ea89-43fd-b0b3-4437f397531a": [
+          "nonfoil"
+        ],
+        "78e0d3d9-8c28-46d7-9fab-c115e6c8682f": [
+          "nonfoil"
+        ],
+        "78f3103a-24e9-4462-bf52-8fa5e6214d6d": [
+          "nonfoil"
+        ],
+        "79500942-8581-4114-99d3-317f77a2cdea": [
+          "foil"
+        ],
+        "7a235785-b720-483b-bb28-6de440be2129": [
+          "nonfoil"
+        ],
+        "7a47cbcb-7245-47d8-aa55-d6a5923f077a": [
+          "foil"
+        ],
+        "7a7babe0-0fa8-4224-af41-2f1e0c7315a3": [
+          "foil"
+        ],
+        "7ac80159-e302-40d2-997e-44749053b162": [
+          "foil"
+        ],
+        "7b2a24ad-8c67-4078-b110-0a198bcab29e": [
+          "foil"
+        ],
+        "7b5bfc1d-1aef-4aef-afd7-05dab8553613": [
+          "foil"
+        ],
+        "7b6cf4b8-875e-4bc8-bf57-24b7d2c6438e": [
+          "foil"
+        ],
+        "7b6d93a9-9cff-4e7c-9cf7-7e5167ac4d91": [
+          "foil"
+        ],
+        "7cae202e-63f1-4d8b-bf85-2bf1a03c054c": [
+          "nonfoil"
+        ],
+        "7d9c226b-0201-4af8-b164-5ca0fbdf52a9": [
+          "nonfoil"
+        ],
+        "7df10856-6e72-4225-8185-abe359768575": [
+          "nonfoil"
+        ],
+        "7e966df7-83a3-41fe-a37e-66f73e6aaa36": [
+          "foil"
+        ],
+        "7f1b672b-1e2b-4969-9b7e-ea44ef766113": [
+          "nonfoil"
+        ],
+        "7f1ef140-9198-4aed-a0cb-2946a87c93c5": [
+          "nonfoil"
+        ],
+        "7f771905-27e2-4607-bfed-c40d2f3f9e46": [
+          "foil"
+        ],
+        "7fe6283a-95da-4425-93db-e00e8e972ec0": [
+          "foil"
+        ],
+        "80eccbe9-f197-4ec0-b8c1-45a36a063e30": [
+          "nonfoil"
+        ],
+        "818a0944-3534-49e4-8d93-274244043696": [
+          "nonfoil"
+        ],
+        "81c96115-3728-4f3c-9438-d53550974363": [
+          "nonfoil"
+        ],
+        "81db2609-b02f-4b46-8467-eac4c7022d5c": [
+          "nonfoil"
+        ],
+        "82e836c8-4371-402f-8f90-81325a9879b8": [
+          "nonfoil"
+        ],
+        "82fc34b5-7558-41b1-97e4-1ee13527dec4": [
+          "nonfoil"
+        ],
+        "8325ebb1-7b3b-4380-90cb-e7158de23841": [
+          "foil"
+        ],
+        "8358766f-7501-435e-a10d-ff1be4acd7f0": [
+          "foil"
+        ],
+        "83c5afdf-f45f-44a6-821a-25f2903ce0c1": [
+          "foil"
+        ],
+        "83d85b52-4bd9-495b-9027-2bbd87309e6e": [
+          "foil"
+        ],
+        "846f5cda-3d93-4dfd-b1c3-1dff7b814d98": [
+          "nonfoil"
+        ],
+        "847d8686-bed4-4f90-af4d-bdfc6195ed42": [
+          "foil"
+        ],
+        "85dac325-73d7-4377-8f56-14342e7dacd7": [
+          "nonfoil"
+        ],
+        "85fa6280-5620-47d3-93c5-eaed1e5351d2": [
+          "nonfoil"
+        ],
+        "862a481a-f236-4e99-b4b9-086e6cb8f4de": [
+          "nonfoil"
+        ],
+        "8651d50d-be71-4445-94f6-f1877d22816f": [
+          "foil"
+        ],
+        "869f64b0-14ca-4171-8fde-1528bf7b9846": [
+          "nonfoil"
+        ],
+        "8703ecd3-1ffa-489c-b8e1-f4d9b5ba2c12": [
+          "nonfoil"
+        ],
+        "8754592a-2f9b-477c-a049-d9a3eed271e5": [
+          "nonfoil"
+        ],
+        "875500ff-bb15-4634-be05-0171cb0ac412": [
+          "nonfoil"
+        ],
+        "896389ba-a509-4a9c-b35b-c2b122df3fa4": [
+          "foil"
+        ],
+        "89bd2c25-049a-4df2-bf8f-198d1b41b01e": [
+          "nonfoil"
+        ],
+        "8a5af13a-317e-4daa-9655-9f2d6d5c234f": [
+          "foil"
+        ],
+        "8c4bf2db-b282-4c9d-8afe-053204271996": [
+          "nonfoil"
+        ],
+        "8d49083e-f4e0-4b31-8e65-273a62fab2f2": [
+          "foil"
+        ],
+        "8def00d9-2e93-4d65-bba5-09c45258bf5e": [
+          "foil"
+        ],
+        "8e565859-fb56-4287-a1c5-c50cfff4e8e6": [
+          "nonfoil"
+        ],
+        "903c05c6-dca4-4094-ac59-0a7cb4d690f6": [
+          "nonfoil"
+        ],
+        "90c7841a-360c-4094-84e4-3b5bf17c5c1c": [
+          "foil"
+        ],
+        "90fffa95-95c8-47b5-a196-431f731781e6": [
+          "foil"
+        ],
+        "91173ce1-62a9-4d0e-8b2a-9bc33858c4fc": [
+          "nonfoil"
+        ],
+        "913907e2-28dd-4080-b725-52a43868e060": [
+          "nonfoil"
+        ],
+        "9159e250-4eec-4ec4-80e1-42259331b3b9": [
+          "nonfoil"
+        ],
+        "919bc14b-603d-42fa-91fe-58c4d4b3b27f": [
+          "nonfoil"
+        ],
+        "92688a63-ae5d-48ee-87ce-a8f163ee8650": [
+          "nonfoil"
+        ],
+        "92750247-eba4-4810-a758-f943cd8a16b1": [
+          "nonfoil"
+        ],
+        "92b1a8a1-6777-4a00-ad3a-defc82bbac27": [
+          "nonfoil"
+        ],
+        "947a6ddd-6684-49b1-8e2f-1516ca7a2a34": [
+          "nonfoil"
+        ],
+        "94844334-4ec2-4e24-a39f-414f3f35d3a4": [
+          "foil"
+        ],
+        "94dbcf6c-d947-4d02-acfa-f14763785615": [
+          "nonfoil"
+        ],
+        "94e704e8-1cb3-4c24-bdaa-e2528ffc7a8a": [
+          "foil"
+        ],
+        "950d422f-8c76-423b-8cc2-3e597184d58c": [
+          "foil"
+        ],
+        "950f6ca6-31cc-44f0-a471-38f979f60a6d": [
+          "foil"
+        ],
+        "95b4b42e-8efd-4b30-932d-c49049e9aff7": [
+          "foil"
+        ],
+        "95bd218f-0e39-4456-a452-a4abfcb61450": [
+          "foil"
+        ],
+        "9639a0f1-12d3-4a37-890a-5fc48c56537d": [
+          "foil"
+        ],
+        "968a39ec-a66d-42aa-be3a-62551ad33f73": [
+          "foil"
+        ],
+        "96c08378-7344-4f11-8206-bec2a72f0570": [
+          "nonfoil"
+        ],
+        "97a698a1-fcd6-407c-a63c-02c54f8f8e11": [
+          "foil"
+        ],
+        "97f94743-c228-410a-9cb9-d00a1e55dfcf": [
+          "nonfoil"
+        ],
+        "980f75a4-7145-43c0-867a-cafbfaa2944e": [
+          "foil"
+        ],
+        "98135714-7422-4b1f-94c4-f4ee980c94a8": [
+          "nonfoil"
+        ],
+        "98746ce2-aa9d-4099-b25b-14f9f809d7ed": [
+          "foil"
+        ],
+        "98d7c880-17a4-4127-bbc6-072adbb17c40": [
+          "foil"
+        ],
+        "98f703c1-29c3-49f1-aa3e-bb1bab0ea040": [
+          "foil"
+        ],
+        "9a282618-c229-4f82-815e-a2db0d0aef58": [
+          "foil"
+        ],
+        "9a82ffff-e02a-4ecb-a92d-8ed571beac46": [
+          "nonfoil"
+        ],
+        "9aec9409-1812-4f85-b396-39bd9783b65e": [
+          "foil"
+        ],
+        "9b109388-7988-4092-8cf4-c56668a4c66b": [
+          "nonfoil"
+        ],
+        "9b13182c-0529-4da2-b5ae-9d61fe0a0f5f": [
+          "foil"
+        ],
+        "9b32504d-4032-4da1-8187-fd2637e3f76e": [
+          "foil"
+        ],
+        "9b983cc1-d631-419b-96e5-02934dcb95f1": [
+          "foil"
+        ],
+        "9bb46346-d0e8-4e37-96b1-416c966f7a32": [
+          "foil"
+        ],
+        "9d182c97-2879-4f20-86e8-8e369dbb437e": [
+          "foil"
+        ],
+        "9d409378-ae02-4421-a866-df442d67032b": [
+          "nonfoil"
+        ],
+        "9d512d6d-e92f-48a0-8182-b2936b321c91": [
+          "foil"
+        ],
+        "9d5ab443-b415-45e5-a9f7-539a5299bf27": [
+          "nonfoil"
+        ],
+        "9db3f454-4aeb-4e48-b961-bea760ea8ddf": [
+          "nonfoil"
+        ],
+        "9dc0450a-c0e5-4609-9873-6ae08e8b8545": [
+          "foil"
+        ],
+        "9e0d673b-cd7d-4d8f-8c62-63c79531ff85": [
+          "foil"
+        ],
+        "9e2eff74-8dcc-4c4b-8d74-c93b12966e88": [
+          "nonfoil"
+        ],
+        "9eb06f76-cbf0-42bb-adc0-0811d077b3e0": [
+          "foil"
+        ],
+        "9ec5af70-10f3-41fe-9548-e65da6ba852b": [
+          "nonfoil"
+        ],
+        "9edfd311-c8dd-4b54-b5f4-7020970adf1a": [
+          "foil"
+        ],
+        "9eeaf2fa-2f74-46f8-99fc-0e911cfc51dd": [
+          "foil"
+        ],
+        "9f57f8bf-228b-4da2-823c-67bce8b574cd": [
+          "nonfoil"
+        ],
+        "9f764702-05db-4d27-91a1-7ec2cbd69861": [
+          "foil"
+        ],
+        "9fab1e55-6621-48a7-b2c6-1ef844362279": [
+          "nonfoil"
+        ],
+        "a0035a78-44ff-4e3a-b297-20cac926c2fb": [
+          "nonfoil"
+        ],
+        "a0264440-2325-4143-87a7-2af5a6b2a2f9": [
+          "nonfoil"
+        ],
+        "a0daa93a-8cc3-4fa3-944b-5b0b41e88fa3": [
+          "foil"
+        ],
+        "a0ddc456-9e31-423d-b2a1-7d48c02660a4": [
+          "foil"
+        ],
+        "a0f59a79-47ac-4e50-b1db-8562fbfe0938": [
+          "foil"
+        ],
+        "a1d7b478-b54f-4409-bca9-68cc98951699": [
+          "foil"
+        ],
+        "a2257f28-0d42-4e83-a389-25efa1dc257b": [
+          "foil"
+        ],
+        "a2a0f125-041e-4a5d-b100-3dbb6bf729a1": [
+          "foil"
+        ],
+        "a3171f29-96f6-44cc-b246-fbb9e3ba833d": [
+          "foil"
+        ],
+        "a327e66f-0cd7-46f7-b20f-35c5084b158c": [
+          "foil"
+        ],
+        "a391d681-3530-4f6a-b421-12025e7c3b89": [
+          "nonfoil"
+        ],
+        "a429a983-d28e-46e7-816f-0398428db11a": [
+          "nonfoil"
+        ],
+        "a5f50433-9eea-4159-bf89-82258f04ab53": [
+          "foil"
+        ],
+        "a681a355-a5e8-4ed2-8983-9c29ab34819b": [
+          "nonfoil"
+        ],
+        "a7218c70-b170-4d23-b98f-f8fa29312994": [
+          "nonfoil"
+        ],
+        "a785f977-0635-4a20-ab8f-eab79659d16e": [
+          "foil"
+        ],
+        "a7952ea1-a574-4e0e-a3af-0977022c2dfb": [
+          "nonfoil"
+        ],
+        "a7aded85-750e-4d28-9834-fc2e02fcecb2": [
+          "foil"
+        ],
+        "a7b09e94-9504-444c-b002-7418962bf0f9": [
+          "nonfoil"
+        ],
+        "a7b0a060-8ab4-41d9-921d-db5a67fbfaa1": [
+          "nonfoil"
+        ],
+        "a894efb2-7773-4b69-8289-e32d02f679ff": [
+          "nonfoil"
+        ],
+        "a9af694a-6a96-494a-ab16-5c7c7e8e17a9": [
+          "nonfoil"
+        ],
+        "a9b22395-e0da-4d7e-b5fe-e233ceadc9b2": [
+          "foil"
+        ],
+        "aa9094c7-0033-494e-ae3b-37ee27be8968": [
+          "foil"
+        ],
+        "ab077f67-09c3-43d0-ad27-d1e6255c4d55": [
+          "nonfoil"
+        ],
+        "abc612c4-5af0-441a-bc21-5aa13cc13a9b": [
+          "foil"
+        ],
+        "ace337fe-900b-4582-9cbe-1b0473d2734c": [
+          "nonfoil"
+        ],
+        "ad5590a7-dca5-40e3-b760-4d68d99b8740": [
+          "foil"
+        ],
+        "ae084007-69ba-4857-9b0c-28455897f25c": [
+          "nonfoil"
+        ],
+        "ae593a2e-42d9-47e3-b6cb-f2e2133944d5": [
+          "nonfoil"
+        ],
+        "aea4f90b-f21b-4acd-934f-406eae274bcf": [
+          "foil"
+        ],
+        "aeeb9e6f-3c04-4b87-9d51-33516d0e9102": [
+          "foil"
+        ],
+        "af0495f8-4f18-4860-b1b4-58fa67414c8e": [
+          "nonfoil"
+        ],
+        "af71e998-0ce3-4533-84cd-91cc6f288986": [
+          "nonfoil"
+        ],
+        "afa460f4-9ae2-4c3a-aa1d-7e8bec9b313d": [
+          "nonfoil"
+        ],
+        "b02422f7-728b-481b-9eb1-34d17c696ce6": [
+          "nonfoil"
+        ],
+        "b0df72c6-4f54-43ec-a4e0-5733003f4fd7": [
+          "nonfoil"
+        ],
+        "b12f7bb0-d7cf-44e7-9ee3-c44daf87b0d8": [
+          "foil"
+        ],
+        "b14bc5cc-2bff-4fb8-af13-143fee558a8c": [
+          "foil"
+        ],
+        "b16cb23f-52d2-49b2-b07b-39679d695fc1": [
+          "foil"
+        ],
+        "b1986db3-dd6c-44f2-8d7a-a6b42d55a7c1": [
+          "nonfoil"
+        ],
+        "b1ae6722-cf51-4997-bfba-72dac1f33030": [
+          "nonfoil"
+        ],
+        "b2762550-6c20-4e76-9d6a-b7085e5baebd": [
+          "nonfoil"
+        ],
+        "b3391b88-ec48-4d1f-bb68-23af792a67d0": [
+          "foil"
+        ],
+        "b3a8dc0b-4144-40d0-a898-d04669628cb1": [
+          "foil"
+        ],
+        "b3b0e2ce-6168-456c-b960-83a21e968504": [
+          "nonfoil"
+        ],
+        "b3e2ee4c-5548-4a17-bf27-e906d2825867": [
+          "nonfoil"
+        ],
+        "b4145d8e-40cc-49ab-83c6-394d4595a1a4": [
+          "foil"
+        ],
+        "b43f6241-c629-4fd3-8781-30ed1903c1fe": [
+          "foil"
+        ],
+        "b47a96df-dce7-495b-acc0-5551641f5a57": [
+          "nonfoil"
+        ],
+        "b604e2b2-2b8a-482a-9d2d-a7d171002016": [
+          "foil"
+        ],
+        "b6269968-0f58-4e20-94d0-678d39207988": [
+          "nonfoil"
+        ],
+        "b645a86e-2fca-451e-8bda-9f4bd0c5db04": [
+          "foil"
+        ],
+        "b64b1fae-6e5a-46b4-8966-7e39c777604e": [
+          "foil"
+        ],
+        "b6c1e9e3-c947-47cc-ac60-dc032d984a67": [
+          "nonfoil"
+        ],
+        "b6d225c1-22f7-4c98-bba0-216724f2d587": [
+          "nonfoil"
+        ],
+        "b6d51bff-d11a-41ab-933e-943d111a9550": [
+          "foil"
+        ],
+        "b8f20b12-63a2-427e-b735-b114d3a4c297": [
+          "foil"
+        ],
+        "b900c68f-4e10-459b-b28f-fea9a32e563b": [
+          "nonfoil"
+        ],
+        "b9b760d5-60a3-4399-b1ae-faf68fd122c6": [
+          "foil"
+        ],
+        "ba1a92e2-6a8f-45fe-84cc-08fde6210077": [
+          "nonfoil"
+        ],
+        "ba6ef10a-4bbc-40ce-883d-f4aa471052fc": [
+          "foil"
+        ],
+        "baff03f3-a8ca-4c35-ae71-43b5d237b519": [
+          "nonfoil"
+        ],
+        "bc27d11e-b731-41cf-a756-fd6aca3643f5": [
+          "foil"
+        ],
+        "bc53b0dc-1243-46e6-8cd9-eab3498a7102": [
+          "foil"
+        ],
+        "bcdd5e1c-47db-4960-860c-2af14b734b59": [
+          "nonfoil"
+        ],
+        "bd41352f-617f-40f6-b612-11022180c18b": [
+          "nonfoil"
+        ],
+        "be0f90df-826c-422e-bfbf-4eb14f609c22": [
+          "foil"
+        ],
+        "be9395fc-ad8a-494a-a5bc-fea3f55b0e2c": [
+          "nonfoil"
+        ],
+        "bee95dc2-ef83-4a2d-80d8-ab25ceb8739a": [
+          "foil"
+        ],
+        "beea9dbe-6f5f-4e6a-a9c7-e732ab8a77d0": [
+          "foil"
+        ],
+        "bf1efc01-8dca-4e90-b5c4-14937d154fe4": [
+          "nonfoil"
+        ],
+        "bfb4a027-3d07-420a-b191-2172fe871c13": [
+          "foil"
+        ],
+        "c0f9cee2-c60e-4971-a69f-8af5c81ed5d2": [
+          "foil"
+        ],
+        "c18e79e9-39fc-426b-b64f-f20f6077a532": [
+          "nonfoil"
+        ],
+        "c1cf7cd5-3c25-4760-b783-36e7827154e2": [
+          "nonfoil"
+        ],
+        "c1d5437b-158f-4a50-9397-bbde1c4a98d5": [
+          "nonfoil"
+        ],
+        "c23c6bba-fdf2-4d8b-bd39-3b0cc071f880": [
+          "foil"
+        ],
+        "c33b00cb-81c8-4c0b-8361-279967a7ce3c": [
+          "foil"
+        ],
+        "c3c4a1f4-0a8e-4e70-a2a8-ceebbca63b6c": [
+          "nonfoil"
+        ],
+        "c3ddcce6-2f0f-4450-9aac-58b89ddc2e50": [
+          "foil"
+        ],
+        "c3eb5c44-3a6f-49b9-a36a-63d0398a34a0": [
+          "nonfoil"
+        ],
+        "c40b8460-30ae-4390-8bc6-ef69ff048572": [
+          "foil"
+        ],
+        "c431fff3-2189-42c8-b136-2d903c1e7f1b": [
+          "foil"
+        ],
+        "c478aad9-f876-4c1f-9f04-851e6f0de58c": [
+          "foil"
+        ],
+        "c5a8b339-2d1b-4f18-b9cb-08c4102df038": [
+          "foil"
+        ],
+        "c5d7fd07-cce7-4c5d-a86d-5e68361e52d2": [
+          "foil"
+        ],
+        "c5f9c8b8-4c32-4e87-a148-70d226eb9fb7": [
+          "foil"
+        ],
+        "c6659c13-1858-4a66-a11f-e37416855951": [
+          "nonfoil"
+        ],
+        "c6768616-a677-4d0d-bab6-652968a32e2b": [
+          "foil"
+        ],
+        "c6a4a15d-9f16-4aa1-adc0-5d4c85991062": [
+          "nonfoil"
+        ],
+        "c8c70b89-9b06-42fe-ba63-99f70642eaf4": [
+          "nonfoil"
+        ],
+        "c92ee758-cbf8-4b1a-acb1-1090d0b2b31b": [
+          "foil"
+        ],
+        "c9669b82-c461-4249-b906-09baa6d21925": [
+          "foil"
+        ],
+        "c9b56b6c-1372-4e4b-afe0-6030777efc68": [
+          "nonfoil"
+        ],
+        "c9d5f1c2-9f9c-416e-a0a2-6534b243e799": [
+          "nonfoil"
+        ],
+        "ca0359e3-1b8e-4db7-8dec-2d50278e4b00": [
+          "nonfoil"
+        ],
+        "ca583969-51f1-489e-ae34-8bb997ee8a6c": [
+          "foil"
+        ],
+        "caa75eaf-948f-4503-962d-95b0321b36d9": [
+          "nonfoil"
+        ],
+        "cab415e3-2503-484e-bbe9-024db39f4a34": [
+          "foil"
+        ],
+        "caba00ff-df58-456e-8aeb-fc8b632018a6": [
+          "nonfoil"
+        ],
+        "caccacb7-7d17-4b37-aee9-ba8ed8b90955": [
+          "nonfoil"
+        ],
+        "cb1d0254-985c-4d44-9cce-1d563e11f0a4": [
+          "nonfoil"
+        ],
+        "cb31487e-72c6-4d11-a80d-1ff3a81e9cd6": [
+          "nonfoil"
+        ],
+        "cb459fb2-b0d3-4be9-99cb-fcff4518abc2": [
+          "nonfoil"
+        ],
+        "cc6da1dd-4172-48df-a3b2-c6d383053f4f": [
+          "nonfoil"
+        ],
+        "cd62ce2f-bf20-427a-9dbc-40732ff639ab": [
+          "nonfoil"
+        ],
+        "ce0498b4-8c36-4463-a7d9-6b943a71b1b1": [
+          "foil"
+        ],
+        "ce194b3b-a3e1-4a63-91c9-6454e5b41963": [
+          "nonfoil"
+        ],
+        "ce511578-8857-45a8-98fe-c8b0bfc54fcb": [
+          "foil"
+        ],
+        "ce7ed9d7-012c-43d0-a8c0-e208b58cad6f": [
+          "nonfoil"
+        ],
+        "cf506981-7f50-46e6-b84c-014637567b74": [
+          "foil"
+        ],
+        "d04fd23b-71f3-4035-a754-26ba6d14c2e7": [
+          "foil"
+        ],
+        "d08ff26e-c561-4b55-9745-50f896689d0d": [
+          "nonfoil"
+        ],
+        "d0961eff-e5a9-45cb-8394-c9c3717b9021": [
+          "foil"
+        ],
+        "d16fc87c-ec62-4b62-9fb1-0fa5a73d1640": [
+          "nonfoil"
+        ],
+        "d1b72631-d537-46e1-b9b3-618fba8a4c46": [
+          "nonfoil"
+        ],
+        "d2213001-44cf-4f54-8502-58865c1eb7b1": [
+          "foil"
+        ],
+        "d2334c10-fa96-4f8e-8187-c7ecc00cbac8": [
+          "nonfoil"
+        ],
+        "d2655e7b-ae35-45f0-b86d-c2f74ef3ee04": [
+          "nonfoil"
+        ],
+        "d2cd1ef7-e89f-444d-81a6-ead16462febc": [
+          "nonfoil"
+        ],
+        "d30e8bea-37f2-47da-baaa-d78fa342ea29": [
+          "foil"
+        ],
+        "d33f9573-3ca2-4d5f-82e1-ff3144e5803c": [
+          "foil"
+        ],
+        "d3455682-6f46-4dc9-ae31-c12aa7633b2a": [
+          "foil"
+        ],
+        "d366fd4c-e416-402b-aac9-6b5bd1feff2e": [
+          "foil"
+        ],
+        "d5064361-a8c7-4002-908a-992252641572": [
+          "nonfoil"
+        ],
+        "d515c5f2-d591-4a81-be38-604a0accac46": [
+          "foil"
+        ],
+        "d5a5533f-d24d-4cca-a47e-0676c6061a35": [
+          "nonfoil"
+        ],
+        "d5da34c3-53c7-401a-8f7e-f3cc8a42c888": [
+          "nonfoil"
+        ],
+        "d6190620-f88c-4eaf-853f-bfa0ea8f96d3": [
+          "nonfoil"
+        ],
+        "d7269485-ea4e-4560-994d-3788f89194dd": [
+          "foil"
+        ],
+        "d72dc68a-d6f9-4a18-8282-0f104999591f": [
+          "nonfoil"
+        ],
+        "d73ecac8-2061-4e4f-b178-6cfd2f429855": [
+          "foil"
+        ],
+        "d740abd3-e264-49c6-aacd-ca192c388e54": [
+          "foil"
+        ],
+        "d742b1a5-d1f4-4249-80b0-01c4b37c35f6": [
+          "foil"
+        ],
+        "d7920b6d-ff71-4802-9589-e1df0c58b9ff": [
+          "nonfoil"
+        ],
+        "d7d20b8a-0aa7-45f6-8c87-01d85beb2771": [
+          "foil"
+        ],
+        "d7d7f6bf-051c-45a4-b19e-2a50bbd6398e": [
+          "nonfoil"
+        ],
+        "d7fc33dd-0ad6-482c-b29f-71dad8b4166b": [
+          "nonfoil"
+        ],
+        "d805701a-f98d-4b0c-97a1-901864d677c5": [
+          "foil"
+        ],
+        "d807c179-ca5e-4f8d-983f-b1d92eeef40f": [
+          "nonfoil"
+        ],
+        "d81f75da-f37e-461b-9c3a-fffe759bc4df": [
+          "foil"
+        ],
+        "d921b2ea-8df3-40b2-8016-dbf5a0ec51a8": [
+          "foil"
+        ],
+        "d962926a-e415-4075-b5dd-3db68526bdb9": [
+          "nonfoil"
+        ],
+        "da7bf82d-437a-4c28-98a4-4d092ba8d063": [
+          "foil"
+        ],
+        "db9f9f3c-d024-4529-bffb-c7a5a3085e58": [
+          "nonfoil"
+        ],
+        "dc401172-a1dd-408e-8cf5-7a07ea8d6603": [
+          "foil"
+        ],
+        "dc4af28e-246f-4660-9c29-406d880b128d": [
+          "foil"
+        ],
+        "dcb64c5b-06c9-4fc6-b08d-ca7078101cdb": [
+          "foil"
+        ],
+        "de29133d-74e5-4631-a283-22aa3c848d96": [
+          "nonfoil"
+        ],
+        "de49e393-aba4-4f04-b30c-89a195bc340e": [
+          "foil"
+        ],
+        "deb1b9f8-7a15-4bcb-bcf4-015fe4f035d0": [
+          "foil"
+        ],
+        "dec12624-348e-45b9-aab0-91c9f86614d5": [
+          "foil"
+        ],
+        "def083a3-b292-44c1-83e4-0d03205b45ea": [
+          "foil"
+        ],
+        "df27923c-de30-4adf-821d-3edec4d3ba63": [
+          "foil"
+        ],
+        "e04256f8-c275-4a24-8a95-371d424f7a01": [
+          "nonfoil"
+        ],
+        "e06bc456-41a1-471f-ab13-7d0575b0b295": [
+          "foil"
+        ],
+        "e0eac72f-915b-41a2-a9cf-1707b65d9ac9": [
+          "nonfoil"
+        ],
+        "e0febc86-eb10-4975-b70c-f2f0fc3dc741": [
+          "foil"
+        ],
+        "e1310a1e-8cb9-4f43-a627-c8d96d600c36": [
+          "nonfoil"
+        ],
+        "e139a085-d8fe-40a0-984d-4ce9378c48f7": [
+          "nonfoil"
+        ],
+        "e13bea02-835e-421d-a38b-8129ad916059": [
+          "foil"
+        ],
+        "e17844d4-6316-4045-8fd3-194640b10bbe": [
+          "nonfoil"
+        ],
+        "e1a19f6d-4fab-4be6-af9e-c66acc16e4f8": [
+          "nonfoil"
+        ],
+        "e1c40220-5cf8-49cf-8aa4-610dd2b12e3f": [
+          "foil"
+        ],
+        "e27375bf-2492-4cbd-8b4b-96ed4c8533c2": [
+          "foil"
+        ],
+        "e2845b54-7929-4407-9389-4a1e4dead4b8": [
+          "foil"
+        ],
+        "e28e96c6-4c48-466a-81a0-1137269db529": [
+          "nonfoil"
+        ],
+        "e2bf7266-bac5-47ab-8d35-24d19473c11b": [
+          "foil"
+        ],
+        "e2fda362-63ee-4f0b-8faf-a9073e0d5fa0": [
+          "nonfoil"
+        ],
+        "e3c469cc-1835-4913-8582-63e0fdbc6fce": [
+          "foil"
+        ],
+        "e3d4945b-59fc-47aa-8f41-41d5afdf5775": [
+          "foil"
+        ],
+        "e3dec5eb-c391-4152-860d-68b2f09b8459": [
+          "nonfoil"
+        ],
+        "e400e92e-6cc0-4e96-95f2-10ac610f8203": [
+          "foil"
+        ],
+        "e420cd31-51db-479b-8b47-ed7b804d3ae6": [
+          "foil"
+        ],
+        "e4816f18-9f66-4539-9764-2f65f2826812": [
+          "nonfoil"
+        ],
+        "e49dc8bb-6fde-426e-9779-813af21367ef": [
+          "foil"
+        ],
+        "e4bfc662-edfb-43ff-8022-1db971b1de22": [
+          "nonfoil"
+        ],
+        "e4d02731-bcdb-4447-adc8-06eea08725ba": [
+          "nonfoil"
+        ],
+        "e5cd52df-c78b-48e9-85b1-1e2fef6f9dc0": [
+          "foil"
+        ],
+        "e63c8900-28c3-4fd5-8159-5b362819ae9a": [
+          "foil"
+        ],
+        "e6729d75-adc2-430c-a0f9-f2991a65bf83": [
+          "foil"
+        ],
+        "e693fbc6-78b0-4203-83f4-5352a997371e": [
+          "nonfoil"
+        ],
+        "e73bd2a6-676c-47cd-8608-1128cbd0c7cb": [
+          "foil"
+        ],
+        "e768e82c-82d8-4869-9284-7a9ec9d90967": [
+          "nonfoil"
+        ],
+        "e797e006-7379-45c2-a4b7-d0ef133379df": [
+          "nonfoil"
+        ],
+        "e80930e8-d2b4-4778-a958-9bf080cba1c9": [
+          "nonfoil"
+        ],
+        "e993480b-5a9e-485e-9d21-d8d9ccfc0884": [
+          "foil"
+        ],
+        "e9bd15ff-c52e-4caf-8146-e61469ad94a2": [
+          "foil"
+        ],
+        "ea5d275a-28fc-4c06-bd4d-a4f2e03574f6": [
+          "foil"
+        ],
+        "ea6520a7-2a8e-4536-a124-9980d22c7756": [
+          "foil"
+        ],
+        "ea6df956-0dc0-41f4-bf37-c88bcd80cc95": [
+          "nonfoil"
+        ],
+        "eac61a76-80a5-4bde-9ff3-c8971a218d60": [
+          "nonfoil"
+        ],
+        "eb12ce05-cfc9-4628-a2a3-f207fd9b149a": [
+          "nonfoil"
+        ],
+        "eb3327ff-89d4-40f5-8751-c6669d04fede": [
+          "nonfoil"
+        ],
+        "eb89572c-9c1b-4d90-a378-d65cc6770ffa": [
+          "foil"
+        ],
+        "eb8ff237-dac6-4c79-9d8c-b047d60083e8": [
+          "nonfoil"
+        ],
+        "eb9995de-7829-4940-b534-cdac215b4826": [
+          "foil"
+        ],
+        "ebb165f1-41ff-42c5-9789-234897373455": [
+          "foil"
+        ],
+        "ebe04e55-14b1-4d45-b265-68efdefb1c19": [
+          "nonfoil"
+        ],
+        "ec2aa85c-e34e-4747-82ed-7715c5dbb1e7": [
+          "foil"
+        ],
+        "ec8b241a-a58e-440a-8591-91dce118bd95": [
+          "nonfoil"
+        ],
+        "edab2933-5970-4a17-ac00-abcd2c048fdc": [
+          "nonfoil"
+        ],
+        "ede26e9e-95b6-4dbc-9263-59f370c4f6a3": [
+          "nonfoil"
+        ],
+        "ede7b9ad-9c88-4319-a7f7-c9bee4be3c1c": [
+          "foil"
+        ],
+        "edf40927-5d47-434d-a5a7-d4e5dcb611b2": [
+          "foil"
+        ],
+        "eea38777-e67d-40a5-9301-d4e6d3819899": [
+          "nonfoil"
+        ],
+        "eee325a6-0f87-4e14-89e2-2aba7cf0f441": [
+          "foil"
+        ],
+        "efcea609-4a24-468d-a4fe-0524f53a7a01": [
+          "foil"
+        ],
+        "f0267612-fd15-497f-b6be-9e2797e6895d": [
+          "nonfoil"
+        ],
+        "f026d65f-c365-475b-9454-e9935af00ec4": [
+          "nonfoil"
+        ],
+        "f09c6616-91d8-4257-9fb7-09ec9e52de78": [
+          "foil"
+        ],
+        "f0a24463-9228-4ec4-8c35-98b4d83721b1": [
+          "foil"
+        ],
+        "f0ee39b3-80ef-4a48-8de2-57c8c6101775": [
+          "foil"
+        ],
+        "f128936c-e46d-46fb-993f-6df172f9bb7d": [
+          "foil"
+        ],
+        "f145a7d4-151b-41dd-94f9-eda406080222": [
+          "nonfoil"
+        ],
+        "f17c33bd-cda4-4014-ae75-8eab8e8701e9": [
+          "foil"
+        ],
+        "f25580a6-e687-4da5-85f4-07d940acda95": [
+          "nonfoil"
+        ],
+        "f2a0535c-36d0-4e77-bf59-9c7a6c9b2ddb": [
+          "foil"
+        ],
+        "f2f13470-78c5-48e5-8ad2-23bf20843ebe": [
+          "foil"
+        ],
+        "f31bc178-f5ec-4e90-b8cf-2c7b00386c98": [
+          "nonfoil"
+        ],
+        "f3234588-d421-4548-879e-32574b613707": [
+          "nonfoil"
+        ],
+        "f3ef53aa-e923-42c0-ac9b-4b712da6ce99": [
+          "foil"
+        ],
+        "f462b3f1-3e40-47a4-b1f6-7ab5b5dafbee": [
+          "foil"
+        ],
+        "f47054d9-ab6c-4d66-8744-b458721a6c98": [
+          "nonfoil"
+        ],
+        "f4a989b0-4305-418c-a326-f89958f0c306": [
+          "nonfoil"
+        ],
+        "f5a5371e-6881-41be-8ed2-718dcf0446fe": [
+          "foil"
+        ],
+        "f5ec860b-d8b4-4074-a6d9-eff31c856d22": [
+          "foil"
+        ],
+        "f68c8c6a-500e-4ec8-8c28-76c47126ed53": [
+          "foil"
+        ],
+        "f6cea55e-f85a-4f0f-b845-386d5c3fd9db": [
+          "nonfoil"
+        ],
+        "f6d825dc-c56b-4f59-aae0-ed960e18dfab": [
+          "nonfoil"
+        ],
+        "f6de68d6-9dad-4306-830a-2aab2e3dac7a": [
+          "foil"
+        ],
+        "f720431d-dbb6-42ed-ac4d-13e2b51c1ddf": [
+          "foil"
+        ],
+        "f79d673f-89de-49c5-8391-dac8ae8ec45c": [
+          "foil"
+        ],
+        "f7b4f7e7-31fa-4009-9b23-cdc2060be8b8": [
+          "nonfoil"
+        ],
+        "f7cb5f66-d9f0-4af5-8d6b-14e1f3eef351": [
+          "foil"
+        ],
+        "f8314410-53e1-4264-87f1-5c6484670693": [
+          "foil"
+        ],
+        "f844dc35-f063-4514-8d4b-82559ab0603f": [
+          "foil"
+        ],
+        "f84f34ff-de33-4091-90b6-9de5336987f0": [
+          "nonfoil"
+        ],
+        "f862a6fb-2aae-4b2a-86e1-4563de788d7f": [
+          "foil"
+        ],
+        "f9112433-ae29-4f6a-9798-234c58ff5920": [
+          "nonfoil"
+        ],
+        "f939dac5-ad71-4163-adde-4f435412477c": [
+          "nonfoil"
+        ],
+        "fa01c252-37f4-41af-b1a0-f30cdbdacf01": [
+          "foil"
+        ],
+        "fab3a79f-354f-49b9-b3c9-44880369ced4": [
+          "nonfoil"
+        ],
+        "fac100fb-b43c-4557-adae-484d2706d577": [
+          "foil"
+        ],
+        "fb3adae5-0cdc-404c-bb4f-fdf1bc0332cc": [
+          "foil"
+        ],
+        "fb734fd1-7e4a-4d56-b85e-6638012cbda9": [
+          "foil"
+        ],
+        "fb82100d-cd49-420f-9aed-89db255d494b": [
+          "foil"
+        ],
+        "fba0a7ab-715f-431f-824b-d6a3950e4b0d": [
+          "foil"
+        ],
+        "fbb0181e-dc38-40f1-9266-821f01c851a3": [
+          "foil"
+        ],
+        "fbba7702-6970-4501-918b-b262e0fa8b28": [
+          "foil"
+        ],
+        "fbcc027a-55c9-4baf-a801-8db805129d5b": [
+          "nonfoil"
+        ],
+        "fc7d0ee9-3053-430a-a6a9-1202316f0648": [
+          "nonfoil"
+        ],
+        "fc91f16f-5022-4481-9578-3c3944b50f5b": [
+          "foil"
+        ],
+        "fcae6a15-733d-44ae-ab23-a202ed071f28": [
+          "nonfoil"
+        ],
+        "fd6c46d6-aec8-420b-8018-7b2c3908e5a0": [
+          "foil"
+        ],
+        "fd83d056-05cd-4d57-9bfc-c9f006ee7d89": [
+          "foil"
+        ],
+        "fd861b1c-8d91-4595-9fcd-b324234f2264": [
+          "nonfoil"
+        ],
+        "fd8fe3ff-535b-42d4-807f-0d458ebc8f54": [
+          "nonfoil"
+        ],
+        "fe4be040-27b1-4501-b3d4-f12976e568c9": [
+          "nonfoil"
+        ],
+        "fe4d8327-49ed-40d0-ade3-459c9f9c4832": [
+          "foil"
+        ],
+        "fe622c34-7b41-4855-a07f-a2ff773a2745": [
+          "foil"
+        ]
+      },
+      "evidence": "docs/research/magic-catalog/captures/9ed/2026-12-19/report.json",
       "revision": "2026-12-19",
       "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
       "tcgcsvBuild": "2026-12-19T20:06:21+0000"
@@ -213571,6 +219607,78 @@
       "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
       "tcgcsvBuild": "2026-12-19T20:06:21+0000"
     },
+    "pf26": {
+      "cardCount": 19,
+      "cards": {
+        "054bc037-d998-4751-bb54-bbe879a62e71": [
+          "foil"
+        ],
+        "144f04ea-6a74-4021-848b-f4bc4dc5ee27": [
+          "foil"
+        ],
+        "1dc86829-9885-462e-b9dc-709be7fdf128": [
+          "foil"
+        ],
+        "2647ed1a-53c0-4158-8de4-b8f99940a9c4": [
+          "nonfoil"
+        ],
+        "2f13f65f-7322-4716-8394-c2ab65713557": [
+          "foil"
+        ],
+        "3789b4d8-f168-43a5-804a-7a99fdf75b37": [
+          "foil"
+        ],
+        "3cd456d7-a4a1-46e4-bb3f-731debba260c": [
+          "foil"
+        ],
+        "4c7d432c-fead-4ee1-8fdf-516e882c986f": [
+          "nonfoil"
+        ],
+        "586986d4-0782-4c73-a928-90d7e5519d05": [
+          "foil",
+          "nonfoil"
+        ],
+        "5c8c9efe-8a52-4323-a139-e9f722c2a2ad": [
+          "foil",
+          "nonfoil"
+        ],
+        "6cca7aa4-10b8-4618-b0f8-8a13d2c9e3fc": [
+          "foil"
+        ],
+        "728dd4a4-e449-4c62-b8f2-d45f80421e72": [
+          "foil",
+          "nonfoil"
+        ],
+        "7c989529-2aec-4635-b4aa-667bd22ef1f1": [
+          "foil",
+          "nonfoil"
+        ],
+        "86318db6-0d57-4cab-8a53-14ce519c1b1d": [
+          "foil",
+          "nonfoil"
+        ],
+        "8d047ce8-1efd-462a-88c3-db761fef7e16": [
+          "foil",
+          "nonfoil"
+        ],
+        "974900db-87c4-4d39-8687-90ca7a8b6dda": [
+          "foil"
+        ],
+        "9cb2478c-1672-44eb-a9a1-a103fcdf3701": [
+          "foil"
+        ],
+        "a3339ab7-ca25-48cf-89b8-20373237dda4": [
+          "nonfoil"
+        ],
+        "cb49d52e-85ce-4f79-bfc3-0e312e6e161f": [
+          "foil"
+        ]
+      },
+      "evidence": "docs/research/magic-catalog/captures/pf26/2026-12-19/report.json",
+      "revision": "2026-12-19",
+      "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+      "tcgcsvBuild": "2026-12-19T20:06:21+0000"
+    },
     "pfdn": {
       "cardCount": 106,
       "cards": {
@@ -236289,6 +242397,108 @@
         ]
       },
       "evidence": "docs/research/magic-catalog/captures/pw25/2026-12-19/report.json",
+      "revision": "2026-12-19",
+      "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+      "tcgcsvBuild": "2026-12-19T20:06:21+0000"
+    },
+    "pw26": {
+      "cardCount": 24,
+      "cards": {
+        "007dc743-19e4-4086-8afe-364116b0c91c": [
+          "foil",
+          "nonfoil"
+        ],
+        "09f8b967-96fa-4c2b-b331-85b3704770c0": [
+          "foil",
+          "nonfoil"
+        ],
+        "1750e98f-344d-4fdd-bc9f-2ef239781a24": [
+          "foil",
+          "nonfoil"
+        ],
+        "2155537f-37b1-4121-9612-63781b461497": [
+          "foil",
+          "nonfoil"
+        ],
+        "262d6907-f598-433a-8a11-cb8fd96a4adf": [
+          "foil",
+          "nonfoil"
+        ],
+        "4a2552ae-a1ef-4558-860f-7b1c0e749f9c": [
+          "foil",
+          "nonfoil"
+        ],
+        "64bf92e9-406d-4c73-a082-17b4c12bf666": [
+          "foil",
+          "nonfoil"
+        ],
+        "72ef7900-4c25-48f8-9651-1d251cb2e6cb": [
+          "foil",
+          "nonfoil"
+        ],
+        "841d539f-4578-489f-b41a-55c884a7a9fe": [
+          "foil",
+          "nonfoil"
+        ],
+        "8737ee71-d1c1-4977-a509-c2c121f7ac4c": [
+          "foil"
+        ],
+        "8a34a1f6-c0a7-419b-b40c-7ab0dc9ec857": [
+          "foil",
+          "nonfoil"
+        ],
+        "92a26fea-d0e5-4e50-93c8-e1785be40f95": [
+          "foil",
+          "nonfoil"
+        ],
+        "92d37929-fc8b-40a9-8c25-ca79ae750d58": [
+          "foil",
+          "nonfoil"
+        ],
+        "a07db360-ccf5-451c-be5e-a9b43992dc4e": [
+          "foil",
+          "nonfoil"
+        ],
+        "a2625812-a7b5-4956-9a2b-9a783ead783e": [
+          "foil",
+          "nonfoil"
+        ],
+        "b6bc6ff3-f466-4cb0-8b4e-a20d8ed129c8": [
+          "foil",
+          "nonfoil"
+        ],
+        "cbe07254-5a32-45d6-b0c0-d842640deb47": [
+          "foil",
+          "nonfoil"
+        ],
+        "cfe1bf8d-3fa3-4f51-b937-ff1e2a8551af": [
+          "foil"
+        ],
+        "dceabd88-d8e0-4e19-a625-e8c5b1a2a33a": [
+          "foil",
+          "nonfoil"
+        ],
+        "ded0147d-220f-411d-8950-fd8a47786f6f": [
+          "foil",
+          "nonfoil"
+        ],
+        "e412870c-62bc-4ab7-a3e3-755b6228fa0a": [
+          "foil",
+          "nonfoil"
+        ],
+        "ee146904-a45b-4ecc-b2f6-3f72430e09e8": [
+          "foil"
+        ],
+        "f1881823-524b-4cac-bf12-6053a1b6e3ab": [
+          "foil",
+          "nonfoil"
+        ],
+        "f4a5276a-cd4e-4e23-9490-5a3b7e086816": [
+          "foil",
+          "nonfoil"
+        ]
+      },
+      "evidence": "docs/research/magic-catalog/captures/pw26/2026-12-19/report.json",
       "revision": "2026-12-19",
       "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
       "tcgcsvBuild": "2026-12-19T20:06:21+0000"

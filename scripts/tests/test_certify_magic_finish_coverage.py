@@ -1695,6 +1695,175 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
             self.assertIn((CARD_C, "finishNotListed"), reasons)
             self.assertIn((CARD_C, "extraMarketLane"), reasons)
 
+    def test_research_overrides_merge_and_bind_with_lane_controls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            sf = base / "sf"
+            tc = base / "tc"
+            empty_tc_manifest = base / "tc.json"
+            empty_tc_manifest.write_text(json.dumps({"entries": []}), encoding="utf-8")
+            empty_derived = base / "derived.json"
+            empty_derived.write_text('{"entries":[]}', encoding="utf-8")
+            empty_holds = base / "holds.swift"
+            empty_holds.write_text("", encoding="utf-8")
+            empty_policy = base / "policy.json"
+            empty_policy.write_text('{"exclusions":[],"groups":[]}', encoding="utf-8")
+            empty_rn = base / "rn.json"
+            empty_rn.write_text('{"decision":"test","sources":["s"],"pairs":[]}', encoding="utf-8")
+
+            c_merge = "91111111-1111-4111-8111-111111111111"
+            c_bind_unpriced = "92222222-2222-4222-8222-222222222222"
+            c_bind_ignore = "93333333-3333-4333-8333-333333333333"
+
+            ro1 = base / "ro1.json"
+            ro2 = base / "ro2.json"
+            ro_bad = base / "ro_bad.json"
+            ro1.write_text(json.dumps({
+                "game": "magic",
+                "batch": "batch-a",
+                "records": [
+                    {
+                        "action": "laneOverride",
+                        "cardID": c_merge,
+                        "setCode": "mrg",
+                        "collectorNumber": "1",
+                        "product": {"groupId": 10, "productId": 1001, "title": "Merge Card"},
+                        "captureCheck": {"scryfallFinishes": ["nonfoil", "foil"]},
+                        "change": {"acceptUnpricedFinishes": ["foil"], "reason": "unpricedRealFinish"},
+                        "sources": ["https://example.com/foil"],
+                    },
+                ],
+            }), encoding="utf-8")
+            ro2.write_text(json.dumps({
+                "game": "magic",
+                "batch": "batch-b",
+                "records": [
+                    {
+                        "action": "laneOverride",
+                        "cardID": c_merge,
+                        "setCode": "mrg",
+                        "collectorNumber": "1",
+                        "product": {"groupId": 10, "productId": 1001, "title": "Merge Card"},
+                        "captureCheck": {"scryfallFinishes": ["foil", "nonfoil"]},
+                        "change": {"acceptUnpricedFinishes": ["nonfoil"], "reason": "unpricedRealFinish"},
+                        "sources": ["https://example.com/nonfoil", "https://example.com/foil"],
+                    },
+                    {
+                        "action": "bindProduct",
+                        "cardID": c_bind_unpriced,
+                        "setCode": "bup",
+                        "collectorNumber": "2",
+                        "product": {"groupId": 20, "productId": 2002, "title": "Promo Both"},
+                        "captureCheck": {"scryfallFinishes": ["nonfoil", "foil"]},
+                        "change": {
+                            "bindProductId": 2002,
+                            "reason": "promoProductBind",
+                            "acceptUnpricedFinishes": ["foil"],
+                        },
+                        "sources": ["https://example.com/promo-both"],
+                    },
+                    {
+                        "action": "bindProduct",
+                        "cardID": c_bind_ignore,
+                        "setCode": "big",
+                        "collectorNumber": "3",
+                        "product": {"groupId": 30, "productId": 3003, "title": "Promo Foil Only"},
+                        "captureCheck": {"scryfallFinishes": ["foil"]},
+                        "change": {
+                            "bindProductId": 3003,
+                            "reason": "promoProductBind",
+                            "ignoreExtraMarketLane": "Normal",
+                        },
+                        "sources": ["https://example.com/promo-foil"],
+                    },
+                ],
+            }), encoding="utf-8")
+            ro_bad.write_text(json.dumps({
+                "game": "magic",
+                "batch": "batch-bad",
+                "records": [
+                    {
+                        "action": "bindProduct",
+                        "cardID": c_merge,
+                        "setCode": "mrg",
+                        "collectorNumber": "1",
+                        "product": {"groupId": 10, "productId": 1001, "title": "Merge Card"},
+                        "change": {"bindProductId": 1001, "reason": "promoProductBind"},
+                        "sources": ["https://example.com/conflict"],
+                    },
+                ],
+            }), encoding="utf-8")
+
+            with self.assertRaises(ValueError):
+                cert.load_research_overrides((ro1, ro_bad))
+
+            sets = [
+                {"object": "set", "id": "10000000-0000-4000-8000-000000000010", "code": "mrg", "name": "Merge Set",
+                 "set_type": "expansion", "released_at": "2026-10-01", "digital": False, "tcgplayer_id": 10},
+                {"object": "set", "id": "10000000-0000-4000-8000-000000000020", "code": "bup", "name": "Bind Unpriced",
+                 "set_type": "promo", "released_at": "2026-10-01", "digital": False, "tcgplayer_id": 20},
+                {"object": "set", "id": "10000000-0000-4000-8000-000000000030", "code": "big", "name": "Bind Ignore",
+                 "set_type": "promo", "released_at": "2026-10-01", "digital": False, "tcgplayer_id": 30},
+            ]
+            cards = [
+                _card(c_merge, "mrg", "Merge Card", "1", ("nonfoil", "foil"), tcgplayer_id=1001),
+                _card(c_bind_unpriced, "bup", "Promo Both", "2", ("nonfoil", "foil")),
+                _card(c_bind_ignore, "big", "Promo Foil Only", "3", ("foil",)),
+            ]
+            _write_scryfall_fixture(sf, sets, cards)
+            groups = [
+                {"groupId": 10, "categoryId": 1, "name": "Merge Set"},
+                {"groupId": 20, "categoryId": 1, "name": "Bind Unpriced"},
+                {"groupId": 30, "categoryId": 1, "name": "Bind Ignore"},
+            ]
+            products = {
+                10: [{"productId": 1001, "groupId": 10, "name": "Merge Card",
+                      "extendedData": [{"name": "Number", "value": "1"}]}],
+                20: [{"productId": 2002, "groupId": 20, "name": "Promo Both",
+                      "extendedData": [{"name": "Number", "value": "9"}]}],
+                30: [{"productId": 3003, "groupId": 30, "name": "Promo Foil Only",
+                      "extendedData": [{"name": "Number", "value": "8"}]}],
+            }
+            prices = {
+                10: [],
+                20: [{"productId": 2002, "subTypeName": "Normal", "marketPrice": 1.0}],
+                30: [
+                    {"productId": 3003, "subTypeName": "Normal", "marketPrice": 1.0},
+                    {"productId": 3003, "subTypeName": "Foil", "marketPrice": 2.0},
+                ],
+            }
+            _write_tcgcsv_fixture(tc, groups, products, prices)
+            protected = cert.load_protected_tables(
+                ROOT,
+                treatment_catalog_path=empty_tc_manifest,
+                treatment_overrides_path=base / "no-overrides.json",
+                derived_path=empty_derived,
+                vendor_holds_path=empty_holds,
+            )
+            result = cert.assess_all(
+                sf, tc, root=ROOT,
+                review_policy_path=empty_policy,
+                reviewed_numbers_path=empty_rn,
+                lane_overrides_path=base / "no-lane-overrides.json",
+                research_overrides_path=(ro1, ro2),
+                seed_dir=base / "no-seed",
+                protected=protected,
+            )
+            self.assertEqual(result["rows"], [])
+            self.assertEqual(result["source"]["certifiableSets"], ["big", "bup", "mrg"])
+            self.assertEqual(
+                result["cardsBySet"]["mrg"][c_merge]["unpricedRealFinish"]["acceptedFinishes"],
+                ["foil", "nonfoil"],
+            )
+            bup_report = cert.build_set_report("bup", result, "2026-12-19")["cards"][c_bind_unpriced]
+            self.assertEqual(bup_report["boundProduct"]["productID"], 2002)
+            self.assertEqual(bup_report["unpricedRealFinish"]["acceptedFinishes"], ["foil"])
+            self.assertEqual(bup_report["unpricedRealFinish"]["reason"], "unpricedRealFinish")
+            big_report = cert.build_set_report("big", result, "2026-12-19")["cards"][c_bind_ignore]
+            self.assertEqual(big_report["boundProduct"]["productID"], 3003)
+            self.assertEqual(big_report["laneOverride"]["ignoredExtraMarketLane"], "Normal")
+            self.assertEqual(big_report["laneOverride"]["batch"], "batch-b")
+
     def test_export_vendor_holds_matches_swift_table(self):
         with tempfile.TemporaryDirectory() as tmp:
             out_csv = Path(tmp) / "holds.csv"

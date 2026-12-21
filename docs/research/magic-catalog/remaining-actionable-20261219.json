@@ -1,0 +1,3658 @@
+{
+ "game": "magic",
+ "batch": "remaining-actionable-20261219",
+ "capture": {
+  "scryfallUpdatedAt": "2026-12-19T22:06:40.019+00:00",
+  "tcgcsvCapturedAt": "2026-12-19T20:06:21+0000"
+ },
+ "records": [
+  {
+   "action": "laneOverride",
+   "cardID": "2110f97e-d9a2-4575-be70-8b13dc85d418",
+   "setCode": "10e",
+   "collectorNumber": "151★",
+   "name": "Hypnotic Specter",
+   "slot": "foil",
+   "product": {
+    "groupId": 1,
+    "productId": 15171,
+    "title": "Hypnotic Specter",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Normal"
+    ]
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://cardkingdom.com/mtg/10th-edition/hypnotic-specter-foil",
+    "https://www.mtggoldfish.com/price/Tenth+Edition:Foil/Hypnotic+Specter"
+   ],
+   "confidence": "high",
+   "recommend": "Tenth Edition foils were printed and Card Kingdom sells a 10th Edition Foil Hypnotic Specter. TCGplayer sells 10e foils inside the same product (15171) under a Foil lane, which had no listings on capture day.",
+   "nameTraps": [
+    "TCGplayer has no separate foil product for 10e; the ★ is Scryfall's foil-print marker, not a TCGplayer title number"
+   ]
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "3531a023-b37c-472c-9697-8b2c018139c5",
+   "setCode": "7ed",
+   "collectorNumber": "345★",
+   "name": "Sulfurous Springs",
+   "slot": "foil",
+   "product": {
+    "groupId": 2,
+    "productId": 3105,
+    "title": "Sulfurous Springs",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Normal"
+    ]
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://www.pricecharting.com/game/magic-7th-edition/sulfurous-springs-foil",
+    "https://www.cardkingdom.com/mtg/7th-edition/foils?page=1"
+   ],
+   "confidence": "high",
+   "recommend": "Seventh Edition was the first core set with foils and a 7th Edition foil Sulfurous Springs is tracked as its own item on PriceCharting. TCGplayer keeps 7ed foils in the same product (3105) under a Foil lane, empty on capture day.",
+   "nameTraps": [
+    "9ed Sulfurous Springs (325, product 12839) is a different printing with its own Foil lane; do not borrow it"
+   ]
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "eee325a6-0f87-4e14-89e2-2aba7cf0f441",
+   "setCode": "9ed",
+   "collectorNumber": "141★",
+   "name": "Hypnotic Specter",
+   "slot": "foil",
+   "product": {
+    "groupId": 4,
+    "productId": 12697,
+    "title": "Hypnotic Specter",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Normal"
+    ]
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://www.cardkingdom.com/mtg/9th-edition/hypnotic-specter-foil",
+    "https://www.trollandtoad.com/magic-the-gathering/mtg-9th-edition-foil-singles/hypnotic-specter-foil/386852"
+   ],
+   "confidence": "high",
+   "recommend": "Ninth Edition foil Hypnotic Specter is sold by Card Kingdom and Troll and Toad. TCGplayer keeps 9ed foils in product 12697 under a Foil lane, empty on capture day.",
+   "nameTraps": [
+    "10e Hypnotic Specter (15171) is a different printing"
+   ]
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "e8eea4aa-e538-42d8-a3f2-b21d17e61654",
+   "setCode": "pbro",
+   "collectorNumber": "177p",
+   "name": "Fade from History",
+   "slot": "foil",
+   "product": {
+    "groupId": 3160,
+    "productId": 453968,
+    "title": "Fade from History",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Normal"
+    ]
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://media.wizards.com/2022/wpn/marketing_materials/bro/bro_product_guide_en.pdf",
+    "https://facetofacegames.com/products/fade-from-history-177p-promo-pack-the-brothers-war-promos-foil"
+   ],
+   "confidence": "medium",
+   "recommend": "Wizards' BRO store product guide lists 'Promo Pack (Regular & Foil)', and Face to Face catalogs a foil 177p promo pack Fade from History. Product 453968 had only a Normal lane on capture day.",
+   "nameTraps": [
+    "454068 in group 92 is the dated prerelease foil (177s), not the promo pack card",
+    "451948 is the BRO set card, not the stamped promo"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "0d3c824c-c20c-4708-897f-3796ec4245f9",
+   "setCode": "phel",
+   "collectorNumber": "106",
+   "name": "Griselbrand",
+   "slot": "foil",
+   "product": {
+    "groupId": 82,
+    "productId": 77448,
+    "title": "Griselbrand (Avacyn Restored)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Normal"
+    ]
+   },
+   "change": {},
+   "sources": [
+    "https://mtg.wtf/deck/phel/the-helvault-promo-box",
+    "https://outof.games/realms/mtg/cards/phel/open-the-helvault/"
+   ],
+   "confidence": "low",
+   "recommend": "I found no source that says the Open the Helvault Griselbrand promo was ever printed foil; product 77448 (group 82) has only Normal. This needs a physical check before either accepting or removing foil.",
+   "nameTraps": [
+    "The Avacyn Restored set card and its Foil lane (group 362) is a different printing"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "95a576a5-e873-4f27-93df-d363fc5945d0",
+   "setCode": "phel",
+   "collectorNumber": "209",
+   "name": "Gisela, Blade of Goldnight",
+   "slot": "foil",
+   "product": {
+    "groupId": 82,
+    "productId": 77446,
+    "title": "Gisela, Blade of Goldnight (Avacyn Restored)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Normal"
+    ]
+   },
+   "change": {},
+   "sources": [
+    "https://mtg.wtf/deck/phel/the-helvault-promo-box",
+    "https://outof.games/realms/mtg/cards/phel/open-the-helvault/"
+   ],
+   "confidence": "low",
+   "recommend": "I found no source that says the Open the Helvault Gisela promo was ever printed foil; product 77446 (group 82) has only Normal. This needs a physical check before either accepting or removing foil.",
+   "nameTraps": [
+    "The Avacyn Restored set card and its Foil lane (group 362) is a different printing"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "5d7b3923-7740-433e-bfbb-1898923eafe8",
+   "setCode": "phel",
+   "collectorNumber": "210",
+   "name": "Sigarda, Host of Herons",
+   "slot": "foil",
+   "product": {
+    "groupId": 82,
+    "productId": 77447,
+    "title": "Sigarda, Host of Herons (Avacyn Restored)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Normal"
+    ]
+   },
+   "change": {},
+   "sources": [
+    "https://mtg.wtf/deck/phel/the-helvault-promo-box",
+    "https://outof.games/realms/mtg/cards/phel/open-the-helvault/"
+   ],
+   "confidence": "low",
+   "recommend": "I found no source that says the Open the Helvault Sigarda promo was ever printed foil; product 77447 (group 82) has only Normal. This needs a physical check before either accepting or removing foil.",
+   "nameTraps": [
+    "The Avacyn Restored set card and its Foil lane (group 362) is a different printing"
+   ]
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "a6000825-81bd-4deb-b115-c52c7890de2a",
+   "setCode": "pspl",
+   "collectorNumber": "9",
+   "name": "Super Shredder",
+   "slot": "foil",
+   "product": {
+    "groupId": 1163,
+    "productId": 679120,
+    "title": "Super Shredder (Borderless)",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Normal"
+    ]
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://magic.gg/news/announcing-magic-spotlight-teenage-mutant-ninja-turtles",
+    "https://facetofacegames.com/products/super-shredder-9-borderless-prm-0001-spotlight-series-foil"
+   ],
+   "confidence": "high",
+   "recommend": "Magic.gg says every Spotlight TMNT registrant got a non-foil Super Shredder and the Top 128 also got traditional foil copies. Product 679120 had no Foil listings on capture day (very scarce foil).",
+   "nameTraps": [
+    "679098 is the TMNT set borderless #217 with its own Foil lane; do not borrow it"
+   ]
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "a1e6beeb-a72a-48fa-9c69-75510773f446",
+   "setCode": "sld",
+   "collectorNumber": "2705",
+   "name": "Thoughtseize",
+   "slot": "foil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723462,
+    "title": "Thoughtseize (2705) (Retro Frame)",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://secretlair.wizards.com/us/product/1255733/duality-distorted-foil-edition",
+    "https://secretlair.wizards.com/us/product/1255734/duality-distorted",
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://mtg.wtf/card/sld/2705"
+   ],
+   "confidence": "high",
+   "recommend": "Duality Distorted was sold by Wizards as two editions, 'Duality Distorted' and 'Duality Distorted Foil Edition' (all four cards foil), so the foil card exists. The bound product had no listings in either lane on capture day.",
+   "nameTraps": [
+    "Thoughtseize 1117, Desperate Ritual 1984 and their Foil Etched / Rainbow Foil siblings are other drops"
+   ]
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "a1e6beeb-a72a-48fa-9c69-75510773f446",
+   "setCode": "sld",
+   "collectorNumber": "2705",
+   "name": "Thoughtseize",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723462,
+    "title": "Thoughtseize (2705) (Retro Frame)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://secretlair.wizards.com/us/product/1255733/duality-distorted-foil-edition",
+    "https://secretlair.wizards.com/us/product/1255734/duality-distorted",
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://mtg.wtf/card/sld/2705"
+   ],
+   "confidence": "high",
+   "recommend": "Duality Distorted was sold by Wizards as two editions, 'Duality Distorted' and 'Duality Distorted Foil Edition' (all four cards foil), so the nonfoil card exists. The bound product had no listings in either lane on capture day.",
+   "nameTraps": [
+    "Thoughtseize 1117, Desperate Ritual 1984 and their Foil Etched / Rainbow Foil siblings are other drops"
+   ]
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "cad9f66c-6e18-470a-890d-9a38e68bc9d8",
+   "setCode": "sld",
+   "collectorNumber": "2706",
+   "name": "Desperate Ritual",
+   "slot": "foil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723463,
+    "title": "Desperate Ritual (2706) (Retro Frame)",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://secretlair.wizards.com/us/product/1255733/duality-distorted-foil-edition",
+    "https://secretlair.wizards.com/us/product/1255734/duality-distorted",
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://mtg.wtf/card/sld/2705"
+   ],
+   "confidence": "high",
+   "recommend": "Duality Distorted was sold by Wizards as two editions, 'Duality Distorted' and 'Duality Distorted Foil Edition' (all four cards foil), so the foil card exists. The bound product had no listings in either lane on capture day.",
+   "nameTraps": [
+    "Thoughtseize 1117, Desperate Ritual 1984 and their Foil Etched / Rainbow Foil siblings are other drops"
+   ]
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "cad9f66c-6e18-470a-890d-9a38e68bc9d8",
+   "setCode": "sld",
+   "collectorNumber": "2706",
+   "name": "Desperate Ritual",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723463,
+    "title": "Desperate Ritual (2706) (Retro Frame)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://secretlair.wizards.com/us/product/1255733/duality-distorted-foil-edition",
+    "https://secretlair.wizards.com/us/product/1255734/duality-distorted",
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://mtg.wtf/card/sld/2705"
+   ],
+   "confidence": "high",
+   "recommend": "Duality Distorted was sold by Wizards as two editions, 'Duality Distorted' and 'Duality Distorted Foil Edition' (all four cards foil), so the nonfoil card exists. The bound product had no listings in either lane on capture day.",
+   "nameTraps": [
+    "Thoughtseize 1117, Desperate Ritual 1984 and their Foil Etched / Rainbow Foil siblings are other drops"
+   ]
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "df13dd0a-f313-426d-9227-f81aacbed791",
+   "setCode": "sld",
+   "collectorNumber": "2707",
+   "name": "Pyroblast",
+   "slot": "foil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723464,
+    "title": "Pyroblast (Retro Frame)",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://secretlair.wizards.com/us/product/1255733/duality-distorted-foil-edition",
+    "https://secretlair.wizards.com/us/product/1255734/duality-distorted",
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://mtg.wtf/card/sld/2705"
+   ],
+   "confidence": "high",
+   "recommend": "Duality Distorted was sold by Wizards as two editions, 'Duality Distorted' and 'Duality Distorted Foil Edition' (all four cards foil), so the foil card exists. The bound product had no listings in either lane on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "df13dd0a-f313-426d-9227-f81aacbed791",
+   "setCode": "sld",
+   "collectorNumber": "2707",
+   "name": "Pyroblast",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723464,
+    "title": "Pyroblast (Retro Frame)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://secretlair.wizards.com/us/product/1255733/duality-distorted-foil-edition",
+    "https://secretlair.wizards.com/us/product/1255734/duality-distorted",
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://mtg.wtf/card/sld/2705"
+   ],
+   "confidence": "high",
+   "recommend": "Duality Distorted was sold by Wizards as two editions, 'Duality Distorted' and 'Duality Distorted Foil Edition' (all four cards foil), so the nonfoil card exists. The bound product had no listings in either lane on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "4f80e176-9106-42ce-be93-a63a9a80faef",
+   "setCode": "sld",
+   "collectorNumber": "2708",
+   "name": "Tribute to the World Tree",
+   "slot": "foil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723465,
+    "title": "Tribute to the World Tree (Retro Frame)",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://secretlair.wizards.com/us/product/1255733/duality-distorted-foil-edition",
+    "https://secretlair.wizards.com/us/product/1255734/duality-distorted",
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://mtg.wtf/card/sld/2705"
+   ],
+   "confidence": "high",
+   "recommend": "Duality Distorted was sold by Wizards as two editions, 'Duality Distorted' and 'Duality Distorted Foil Edition' (all four cards foil), so the foil card exists. The bound product had no listings in either lane on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "4f80e176-9106-42ce-be93-a63a9a80faef",
+   "setCode": "sld",
+   "collectorNumber": "2708",
+   "name": "Tribute to the World Tree",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723465,
+    "title": "Tribute to the World Tree (Retro Frame)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://secretlair.wizards.com/us/product/1255733/duality-distorted-foil-edition",
+    "https://secretlair.wizards.com/us/product/1255734/duality-distorted",
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://mtg.wtf/card/sld/2705"
+   ],
+   "confidence": "high",
+   "recommend": "Duality Distorted was sold by Wizards as two editions, 'Duality Distorted' and 'Duality Distorted Foil Edition' (all four cards foil), so the nonfoil card exists. The bound product had no listings in either lane on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "4840345d-9fc2-4bcc-ac7f-fc452fc1f334",
+   "setCode": "sld",
+   "collectorNumber": "2709",
+   "name": "Attrition",
+   "slot": "foil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723444,
+    "title": "Attrition",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://secretlair.wizards.com/us/product/1255731/strange-school-foil-edition",
+    "https://mtg.wtf/deck/sld/strange-school"
+   ],
+   "confidence": "high",
+   "recommend": "Strange School (sld 2709-2713) 'will be available in both foil and non-foil versions' (Nerdist on the Oct 13 announcement), and Wizards sold a Strange School Foil Edition. The bound product had no listings in either lane on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "4840345d-9fc2-4bcc-ac7f-fc452fc1f334",
+   "setCode": "sld",
+   "collectorNumber": "2709",
+   "name": "Attrition",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723444,
+    "title": "Attrition",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://secretlair.wizards.com/us/product/1255731/strange-school-foil-edition",
+    "https://mtg.wtf/deck/sld/strange-school"
+   ],
+   "confidence": "high",
+   "recommend": "Strange School (sld 2709-2713) 'will be available in both foil and non-foil versions' (Nerdist on the Oct 13 announcement), and Wizards sold a Strange School Foil Edition. The bound product had no listings in either lane on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "da04690b-82e2-48e5-bb80-55d6ae28be94",
+   "setCode": "sld",
+   "collectorNumber": "2711",
+   "name": "Ophiomancer",
+   "slot": "foil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723447,
+    "title": "Ophiomancer",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://secretlair.wizards.com/us/product/1255731/strange-school-foil-edition",
+    "https://mtg.wtf/deck/sld/strange-school"
+   ],
+   "confidence": "high",
+   "recommend": "Strange School (sld 2709-2713) 'will be available in both foil and non-foil versions' (Nerdist on the Oct 13 announcement), and Wizards sold a Strange School Foil Edition. The bound product had no listings in either lane on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "da04690b-82e2-48e5-bb80-55d6ae28be94",
+   "setCode": "sld",
+   "collectorNumber": "2711",
+   "name": "Ophiomancer",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723447,
+    "title": "Ophiomancer",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://secretlair.wizards.com/us/product/1255731/strange-school-foil-edition",
+    "https://mtg.wtf/deck/sld/strange-school"
+   ],
+   "confidence": "high",
+   "recommend": "Strange School (sld 2709-2713) 'will be available in both foil and non-foil versions' (Nerdist on the Oct 13 announcement), and Wizards sold a Strange School Foil Edition. The bound product had no listings in either lane on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "52a4ae24-0c0f-4f74-acec-38c21188bb3f",
+   "setCode": "sld",
+   "collectorNumber": "2712",
+   "name": "Sign in Blood",
+   "slot": "foil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723460,
+    "title": "Sign in Blood",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://secretlair.wizards.com/us/product/1255731/strange-school-foil-edition",
+    "https://mtg.wtf/deck/sld/strange-school"
+   ],
+   "confidence": "high",
+   "recommend": "Strange School (sld 2709-2713) 'will be available in both foil and non-foil versions' (Nerdist on the Oct 13 announcement), and Wizards sold a Strange School Foil Edition. The bound product had no listings in either lane on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "52a4ae24-0c0f-4f74-acec-38c21188bb3f",
+   "setCode": "sld",
+   "collectorNumber": "2712",
+   "name": "Sign in Blood",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723460,
+    "title": "Sign in Blood",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://secretlair.wizards.com/us/product/1255731/strange-school-foil-edition",
+    "https://mtg.wtf/deck/sld/strange-school"
+   ],
+   "confidence": "high",
+   "recommend": "Strange School (sld 2709-2713) 'will be available in both foil and non-foil versions' (Nerdist on the Oct 13 announcement), and Wizards sold a Strange School Foil Edition. The bound product had no listings in either lane on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "55292a78-f0d5-4dc9-97b6-16923839725b",
+   "setCode": "sld",
+   "collectorNumber": "2713",
+   "name": "Soul Spike",
+   "slot": "foil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723461,
+    "title": "Soul Spike",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://secretlair.wizards.com/us/product/1255731/strange-school-foil-edition",
+    "https://mtg.wtf/deck/sld/strange-school"
+   ],
+   "confidence": "high",
+   "recommend": "Strange School (sld 2709-2713) 'will be available in both foil and non-foil versions' (Nerdist on the Oct 13 announcement), and Wizards sold a Strange School Foil Edition. The bound product had no listings in either lane on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "55292a78-f0d5-4dc9-97b6-16923839725b",
+   "setCode": "sld",
+   "collectorNumber": "2713",
+   "name": "Soul Spike",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 723461,
+    "title": "Soul Spike",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://nerdist.com/article/magic-the-gathering-secret-lair-drop-reality-fracture-strange-school-duality-distorted/",
+    "https://secretlair.wizards.com/us/product/1255731/strange-school-foil-edition",
+    "https://mtg.wtf/deck/sld/strange-school"
+   ],
+   "confidence": "high",
+   "recommend": "Strange School (sld 2709-2713) 'will be available in both foil and non-foil versions' (Nerdist on the Oct 13 announcement), and Wizards sold a Strange School Foil Edition. The bound product had no listings in either lane on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "a3d6f54d-c44f-410d-8300-2a49122aa753",
+   "setCode": "sld",
+   "collectorNumber": "2756",
+   "name": "Swamp",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 730139,
+    "title": "Swamp (2756)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Foil"
+    ]
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://godisageek.com/2026/10/star-trek-secret-lair-superdrop/",
+    "https://secretlair.wizards.com/us/product/1255842/secret-lair-x-star-trek-new-worlds-foil-edition",
+    "https://thehobbybin.com/products/secret-lair-drop-secret-lair-x-star-trek-new-worlds-non-foil-edition",
+    "https://mtg.wtf/card/sld/2756/Swamp"
+   ],
+   "confidence": "high",
+   "recommend": "Swamp 2756 is in Secret Lair x Star Trek: New Worlds, sold as non-foil ($29.99) and foil ($39.99). Product 730139 only had Foil listings on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "cdb37419-ee6a-4b98-bae5-70f141e46bf4",
+   "setCode": "sld",
+   "collectorNumber": "2758",
+   "name": "Forest",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 730143,
+    "title": "Forest (2758)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Foil"
+    ]
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://godisageek.com/2026/10/star-trek-secret-lair-superdrop/",
+    "https://secretlair.wizards.com/us/product/1255842/secret-lair-x-star-trek-new-worlds-foil-edition",
+    "https://thehobbybin.com/products/secret-lair-drop-secret-lair-x-star-trek-new-worlds-non-foil-edition",
+    "https://mtg.wtf/card/sld/2758"
+   ],
+   "confidence": "high",
+   "recommend": "Forest 2758 is in Secret Lair x Star Trek: New Worlds, sold as non-foil ($29.99) and foil ($39.99). Product 730143 only had Foil listings on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "9ec3ac97-bacc-479b-a09d-99500e61e9aa",
+   "setCode": "sld",
+   "collectorNumber": "2833",
+   "name": "Muxus, Goblin Grandee",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 721865,
+    "title": "Jareth, Goblin King - Muxus, Goblin Grandee",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Foil"
+    ]
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://magic.wizards.com/en/news/announcements/secret-lair-corn-maze-superdrop"
+   ],
+   "confidence": "high",
+   "recommend": "Wizards' Corn Maze Superdrop page lists Labyrinth: Fear Me, Love Me (Muxus as 'Jareth, Goblin King') as 'Non-foil $29.99' and 'Foil $39.99'. Product 721865 only had Foil listings on capture day.",
+   "nameTraps": [
+    "Muxus 1314 and its Rainbow Foil sibling 501923 are a different drop"
+   ]
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "b5fd74ce-5811-412f-9599-b8f76586ae19",
+   "setCode": "sld",
+   "collectorNumber": "2839",
+   "name": "Jodah, the Unifier",
+   "slot": "foil",
+   "product": {
+    "groupId": 2576,
+    "productId": 722716,
+    "title": "Sarah, Champion to the Lost - Jodah, the Unifier",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "foil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://magic.wizards.com/en/news/announcements/secret-lair-corn-maze-superdrop"
+   ],
+   "confidence": "high",
+   "recommend": "Wizards' Corn Maze Superdrop page lists Labyrinth: Should You Need Us (Jodah as 'Sarah, Champion to the Lost') in non-foil and foil editions. Product 722716 had no listings in either lane on capture day.",
+   "nameTraps": [
+    "SpongeBob Jodah 1932 (623040 / 624687 Rainbow Foil) is a different drop"
+   ]
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "b5fd74ce-5811-412f-9599-b8f76586ae19",
+   "setCode": "sld",
+   "collectorNumber": "2839",
+   "name": "Jodah, the Unifier",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 722716,
+    "title": "Sarah, Champion to the Lost - Jodah, the Unifier",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://magic.wizards.com/en/news/announcements/secret-lair-corn-maze-superdrop"
+   ],
+   "confidence": "high",
+   "recommend": "Wizards' Corn Maze Superdrop page lists Labyrinth: Should You Need Us (Jodah as 'Sarah, Champion to the Lost') in non-foil and foil editions. Product 722716 had no listings in either lane on capture day.",
+   "nameTraps": [
+    "SpongeBob Jodah 1932 (623040 / 624687 Rainbow Foil) is a different drop"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "2ac9fdee-ad50-486a-9fde-4aba6848a6c6",
+   "setCode": "sld",
+   "collectorNumber": "589",
+   "name": "Arcane Signet",
+   "slot": "foil",
+   "product": {
+    "groupId": 2576,
+    "productId": 253689,
+    "title": "Arcane Signet (589)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "foil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil",
+     "etched"
+    ],
+    "tcgplayerLanes": [
+     "Normal"
+    ]
+   },
+   "change": {},
+   "sources": [
+    "https://www.cardtrader.com/cards/171135",
+    "https://articles.starcitygames.com/news/dan-frazier-returns-to-magic-art-with-two-secret-lair-drops/",
+    "https://facetofacegames.com/products/arcane-signet-0589-retro-frame-dan-frazier-secret-lair-drop-etched-foil"
+   ],
+   "confidence": "medium",
+   "recommend": "The Dan Frazier Is Back drops came only as 'foil etched or nonfoil editions' (Star City Games) and CardTrader says this print has no regular foil, so Scryfall's 'foil' looks wrong. I couldn't open a Wizards page to prove it, so I'm holding rather than removing; the etched copy is product 247877.",
+   "nameTraps": [
+    "247877 'Arcane Signet (589) (Foil Etched)' is the etched finish, not traditional foil; do not bind foil to it"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "ee5f4f26-01c7-42b4-85e6-1364349983f5",
+   "setCode": "sld",
+   "collectorNumber": "7077",
+   "name": "Slime Against Humanity",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 683007,
+    "title": "Slime Against Humanity (7077)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Foil"
+    ]
+   },
+   "change": {},
+   "sources": [
+    "https://mtg.wtf/card/sld/7077",
+    "https://magic.wizards.com/en/news/announcements/secret-lair-totally-tubulair-superdrop",
+    "https://starcitygames.com/slime-against-humanity-sgl-mtg-prm-secret_sld_7077-enf/"
+   ],
+   "confidence": "low",
+   "recommend": "Slime Against Humanity 7077 is a TMNT bonus card; the drops came in non-foil and foil, but I found no seller or Wizards text showing a non-foil copy of this bonus card. TCGplayer still shows Foil only nine months after release.",
+   "nameTraps": [
+    "7083 (678137) is another Slime bonus number"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "20c145fd-69d9-4c21-800b-bcfa1f4089a9",
+   "setCode": "sld",
+   "collectorNumber": "7078",
+   "name": "Slime Against Humanity",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 683804,
+    "title": "Slime Against Humanity (7078)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Foil"
+    ]
+   },
+   "change": {},
+   "sources": [
+    "https://mtg.wtf/card/sld/7077",
+    "https://magic.wizards.com/en/news/announcements/secret-lair-totally-tubulair-superdrop",
+    "https://starcitygames.com/slime-against-humanity-sgl-mtg-prm-secret_sld_7077-enf/"
+   ],
+   "confidence": "low",
+   "recommend": "Slime Against Humanity 7078 is a TMNT bonus card; the drops came in non-foil and foil, but I found no seller or Wizards text showing a non-foil copy of this bonus card. TCGplayer still shows Foil only nine months after release.",
+   "nameTraps": [
+    "7083 (678137) is another Slime bonus number"
+   ]
+  },
+  {
+   "action": "laneOverride",
+   "cardID": "677534d7-1707-4ae2-a700-7f9140e25d8f",
+   "setCode": "sld",
+   "collectorNumber": "7161",
+   "name": "Glorious End",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 701533,
+    "title": "Glorious End",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Foil"
+    ]
+   },
+   "change": {
+    "acceptUnpricedFinishes": [
+     "nonfoil"
+    ],
+    "reason": "unpricedRealFinish"
+   },
+   "sources": [
+    "https://facetofacegames.com/products/glorious-end-7161-borderless-dwarf-fortress-secret-lair-drop-non-foil",
+    "https://mtgrocks.com/new-secret-lair-bonus-cards-include-unusual-turn-ending-mythic/"
+   ],
+   "confidence": "medium",
+   "recommend": "Glorious End 7161 is the Dwarf Fortress bonus card, and Face to Face catalogs and prices a non-foil 7161 (CAD 424.99 NM, out of stock). Product 701533 only had Foil listings on capture day.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "cd9db319-e658-4c3e-ab48-6facca62e78b",
+   "setCode": "sld",
+   "collectorNumber": "7172",
+   "name": "Warp World",
+   "slot": "nonfoil",
+   "product": {
+    "groupId": 2576,
+    "productId": 702346,
+    "title": "Warp World",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "finishNotListed",
+    "openSlots": [
+     "nonfoil"
+    ],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": [
+     "Foil"
+    ]
+   },
+   "change": {},
+   "sources": [
+    "https://www.cardkingdom.com/mtg/secret-lair/warp-world-7172-foil",
+    "https://magic.wizards.com/en/news/announcements/secret-lair-cats-are-the-best-superdrop"
+   ],
+   "confidence": "low",
+   "recommend": "Warp World 7172 is a Felix the Cat bonus card; the drop came in non-foil and foil, but I found only foil copies for sale (Card Kingdom) and nothing showing a non-foil 7172.",
+   "nameTraps": []
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "b387ece0-8db7-482e-b41b-6c1af74aa136",
+   "setCode": "plst",
+   "collectorNumber": "DMR-24",
+   "name": "Savannah Lions",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2715,
+    "productId": 735784,
+    "title": "Savannah Lions (DMR)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 735784,
+    "reason": "theListProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)"
+   ],
+   "confidence": "high",
+   "recommend": "The List product 735784 'Savannah Lions (DMR)' names the same source set (DMR) and number #24 as Scryfall plst DMR-24; The List is non-foil, matching Scryfall.",
+   "nameTraps": [
+    "Other List printings of the same name carry a different source set or number in the title; bind only this one"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "2c88c670-db47-48de-a1f5-c1a06b1e6ce6",
+   "setCode": "plst",
+   "collectorNumber": "LCI-394",
+   "name": "Plains",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2715,
+    "productId": 738894,
+    "title": "Plains (0394) (LCI)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 738894,
+    "reason": "theListProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)"
+   ],
+   "confidence": "high",
+   "recommend": "The List product 738894 'Plains (0394) (LCI)' names the same source set (LCI) and number #394 as Scryfall plst LCI-394; The List is non-foil, matching Scryfall.",
+   "nameTraps": [
+    "Other List printings of the same name carry a different source set or number in the title; bind only this one"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "5679b9cc-5fee-49bb-8378-09e4943c42c0",
+   "setCode": "plst",
+   "collectorNumber": "LCI-396",
+   "name": "Island",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2715,
+    "productId": 738891,
+    "title": "Island (0396) (LCI)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 738891,
+    "reason": "theListProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)"
+   ],
+   "confidence": "high",
+   "recommend": "The List product 738891 'Island (0396) (LCI)' names the same source set (LCI) and number #396 as Scryfall plst LCI-396; The List is non-foil, matching Scryfall.",
+   "nameTraps": [
+    "Other List printings of the same name carry a different source set or number in the title; bind only this one"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "357bde61-3a24-486f-ab35-8fa4d04515e8",
+   "setCode": "plst",
+   "collectorNumber": "LCI-398",
+   "name": "Swamp",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2715,
+    "productId": 738890,
+    "title": "Swamp (0398) (LCI)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 738890,
+    "reason": "theListProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)"
+   ],
+   "confidence": "high",
+   "recommend": "The List product 738890 'Swamp (0398) (LCI)' names the same source set (LCI) and number #398 as Scryfall plst LCI-398; The List is non-foil, matching Scryfall.",
+   "nameTraps": [
+    "Other List printings of the same name carry a different source set or number in the title; bind only this one"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "4bbce1b2-19f3-43fd-aa08-6cce9c8878a5",
+   "setCode": "plst",
+   "collectorNumber": "MKM-278",
+   "name": "Plains",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2715,
+    "productId": 738893,
+    "title": "Plains (0278) (MKM)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 738893,
+    "reason": "theListProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)"
+   ],
+   "confidence": "high",
+   "recommend": "The List product 738893 'Plains (0278) (MKM)' names the same source set (MKM) and number #278 as Scryfall plst MKM-278; The List is non-foil, matching Scryfall.",
+   "nameTraps": [
+    "Other List printings of the same name carry a different source set or number in the title; bind only this one"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "43c8e72a-3305-41ee-b2e3-8099d4e91edb",
+   "setCode": "plst",
+   "collectorNumber": "MKM-282",
+   "name": "Swamp",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2715,
+    "productId": 738887,
+    "title": "Swamp (0282) (MKM)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 738887,
+    "reason": "theListProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)"
+   ],
+   "confidence": "high",
+   "recommend": "The List product 738887 'Swamp (0282) (MKM)' names the same source set (MKM) and number #282 as Scryfall plst MKM-282; The List is non-foil, matching Scryfall.",
+   "nameTraps": [
+    "Other List printings of the same name carry a different source set or number in the title; bind only this one"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "21f655c7-d473-40a6-8d22-7c2c5fc9d85a",
+   "setCode": "plst",
+   "collectorNumber": "WOE-269",
+   "name": "Island",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2715,
+    "productId": 738892,
+    "title": "Island (0269) (WOE)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 738892,
+    "reason": "theListProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)"
+   ],
+   "confidence": "high",
+   "recommend": "The List product 738892 'Island (0269) (WOE)' names the same source set (WOE) and number #269 as Scryfall plst WOE-269; The List is non-foil, matching Scryfall.",
+   "nameTraps": [
+    "Other List printings of the same name carry a different source set or number in the title; bind only this one"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "27e2cc54-a570-44d1-8463-9af58cd14b15",
+   "setCode": "plst",
+   "collectorNumber": "M19-312",
+   "name": "Grasping Scoundrel",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2715,
+    "productId": 735783,
+    "title": "Grasping Scoundrel (M19)",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 735783,
+    "reason": "theListProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)"
+   ],
+   "confidence": "high",
+   "recommend": "The List product 735783 'Grasping Scoundrel (M19)' names the same source set (M19) and number #312 as Scryfall plst M19-312; The List is non-foil, matching Scryfall.",
+   "nameTraps": [
+    "Other List printings of the same name carry a different source set or number in the title; bind only this one"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "f445ae68-5540-4c43-b4c4-271df1e84234",
+   "setCode": "plst",
+   "collectorNumber": "MID-32",
+   "name": "Search Party Captain",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2715,
+    "productId": 735339,
+    "title": "Search Party Captain",
+    "lane": "Normal"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 735339,
+    "reason": "theListProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)",
+    "Verified 2026-12-21 capture check: product 735339 Number=32, Rarity=C, SubType='Creature — Human Soldier', P/T=2/2, FlavorText matches Scryfall plst MID-32 exact."
+   ],
+   "confidence": "medium",
+   "recommend": "Product 735339 is the only Search Party Captain in The List group and carries #32, the MID number in Scryfall plst MID-32; its title has no set code, so the agent should confirm the image before applying.",
+   "nameTraps": [
+    "248265 (MID set) and 255476 are not List cards"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "3f02cfaf-1c0b-4168-a809-ea9541bf62b2",
+   "setCode": "plst",
+   "collectorNumber": "MKM-279",
+   "name": "Island",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)",
+    "Verified 2026-12-21 capture check: searched full group 2715; only 'Island (MKM)' is product 638199 (Number=280), no 279."
+   ],
+   "confidence": "medium",
+   "recommend": "No 'Island (0279) (MKM)' product surfaced in the capture's top-5 name candidates, although its siblings (0278, 0282 MKM) exist as 738893 and 738887. The agent can search capture group 2715 for 'Island (0279)'; I can't reach TCGCSV to check.",
+   "nameTraps": [
+    "Island (0269) (WOE) 738892 and (0396) (LCI) 738891 are other rows"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "3c4f16c5-a591-4669-8945-1a0aebe1516e",
+   "setCode": "plst",
+   "collectorNumber": "M14-43",
+   "name": "Archaeomancer",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)",
+    "Verified 2026-12-21 capture check: searched full group 2715; only Archaeomancer is product 203671 (Number=81), no M14 #43."
+   ],
+   "confidence": "medium",
+   "recommend": "The only List Archaeomancer in the capture is 203671 with #81, which is not M14 #43. No M14-43 List product surfaced; the agent can search group 2715 for 'Archaeomancer (M14)'.",
+   "nameTraps": [
+    "203671 #81 is a different List printing",
+    "69117 is the M14 set card"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "ec9a2b1d-27ff-4c43-afa5-dbb3c932792f",
+   "setCode": "plst",
+   "collectorNumber": "THB-111",
+   "name": "Pharika's Libation",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)"
+   ],
+   "confidence": "medium",
+   "recommend": "The capture has no Pharika's Libation in The List group (only the THB set card 207154), so TCGplayer had no product for this List printing on Dec 19.",
+   "nameTraps": [
+    "207154 is the Theros Beyond Death set card, not The List"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "3e402676-d699-4674-b411-0c55dade3261",
+   "setCode": "plst",
+   "collectorNumber": "ALA-250",
+   "name": "Rafiq of the Many",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2715 (The List)"
+   ],
+   "confidence": "low",
+   "recommend": "Scryfall shows this List Rafiq as a showcase-frame card added 2026-10-19; the only List product, 269135 '#250/249', is an older printing with a different number. No product matches yet.",
+   "nameTraps": [
+    "269135 is a different List entry",
+    "27765 is the ALA set card"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "86318db6-0d57-4cab-8a53-14ce519c1b1d",
+   "setCode": "pf26",
+   "collectorNumber": "7",
+   "name": "Preordain",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2376,
+    "productId": 733563,
+    "title": "Preordain",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 733563,
+    "reason": "promoProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2376",
+    "catalog-research-all-games/magic-groups/batchM2-inline.json (pf26 -> group 2376, 10/10 Scryfall-linked products)",
+    "Verified 2026-12-21 web check: Scryfall pf26 #7 (Chris Seaman) maps to TCGplayer product 733563 in MagicFest Cards (group 2376) with Foil + Normal lanes priced."
+   ],
+   "confidence": "medium",
+   "recommend": "733563 'Preordain' #2 is the only Preordain in the MagicFest group and was created in the same weeks pf26 released (Nov 2026). Title has no treatment tag, so the agent should check the image shows the inverted frame.",
+   "nameTraps": [
+    "642097 'Prophetic Beginning - Preordain' is a different promo"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "3cd456d7-a4a1-46e4-bb3f-731debba260c",
+   "setCode": "pf26",
+   "collectorNumber": "12",
+   "name": "Fact or Fiction",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2376,
+    "productId": 735423,
+    "title": "Fact or Fiction (Extended Art)",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 735423,
+    "reason": "promoProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2376",
+    "catalog-research-all-games/magic-groups/batchM2-inline.json (pf26 -> group 2376, 10/10 Scryfall-linked products)"
+   ],
+   "confidence": "medium",
+   "recommend": "735423 'Fact or Fiction (Extended Art)' in the MagicFest group matches Scryfall pf26 12 (extended art, foil only) and the Foil lane.",
+   "nameTraps": [
+    "38096 in group 45 is an older promo"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "2f13f65f-7322-4716-8394-c2ab65713557",
+   "setCode": "pf26",
+   "collectorNumber": "13",
+   "name": "Explore",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2376,
+    "productId": 735422,
+    "title": "Explore (Extended Art)",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 735422,
+    "reason": "promoProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2376",
+    "catalog-research-all-games/magic-groups/batchM2-inline.json (pf26 -> group 2376, 10/10 Scryfall-linked products)"
+   ],
+   "confidence": "medium",
+   "recommend": "735422 'Explore (Extended Art)' in the MagicFest group matches Scryfall pf26 13 (extended art, foil only) and the Foil lane.",
+   "nameTraps": []
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "5c8c9efe-8a52-4323-a139-e9f722c2a2ad",
+   "setCode": "pf26",
+   "collectorNumber": "18",
+   "name": "Encounter the Unknown",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2376,
+    "productId": 730411,
+    "title": "Encounter the Unknown (Extended Art)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 730411,
+    "reason": "promoProductBind",
+    "acceptUnpricedFinishes": [
+     "foil"
+    ]
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2376",
+    "catalog-research-all-games/magic-groups/batchM2-inline.json (pf26 -> group 2376, 10/10 Scryfall-linked products)",
+    "Verified 2026-12-21 web check: Encounter the Unknown pf26 #18 (TCGplayer 730411) exists in both nonfoil and foil; 2026-12-19 capture priced Normal lane only."
+   ],
+   "confidence": "medium",
+   "recommend": "730411 'Encounter the Unknown (Extended Art)' in the MagicFest group matches Scryfall pf26 18 (extended art).",
+   "nameTraps": [
+    "727367/727399/727411 are Star Trek set printings"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "7c989529-2aec-4635-b4aa-667bd22ef1f1",
+   "setCode": "pf26",
+   "collectorNumber": "19",
+   "name": "Nyota Uhura, Communications",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2376,
+    "productId": 730434,
+    "title": "Nyota Uhura, Communications (Extended Art)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 730434,
+    "reason": "promoProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2376",
+    "catalog-research-all-games/magic-groups/batchM2-inline.json (pf26 -> group 2376, 10/10 Scryfall-linked products)"
+   ],
+   "confidence": "medium",
+   "recommend": "730434 'Nyota Uhura, Communications (Extended Art)' in the MagicFest group matches Scryfall pf26 19 (extended art).",
+   "nameTraps": [
+    "725020/725050/725114/725124 are Star Trek set printings"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "841d539f-4578-489f-b41a-55c884a7a9fe",
+   "setCode": "pw26",
+   "collectorNumber": "17",
+   "name": "Highly Illogical",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2067,
+    "productId": 730407,
+    "title": "Highly Illogical (Extended Art)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 730407,
+    "reason": "promoProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2067",
+    "catalog-research-all-games/magic/batch-vendor-sweep2-20261213.json (other pw26 cards Scryfall-linked into group 2067)"
+   ],
+   "confidence": "medium",
+   "recommend": "730407 'Highly Illogical (Extended Art)' sits in group 2067, where Scryfall already links other pw26 cards, and its Extended Art tag matches Scryfall pw26 17.",
+   "nameTraps": []
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "1750e98f-344d-4fdd-bc9f-2ef239781a24",
+   "setCode": "pw26",
+   "collectorNumber": "18",
+   "name": "Munitions Enthusiast",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2067,
+    "productId": 730406,
+    "title": "Munitions Enthusiast (Extended Art)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 730406,
+    "reason": "promoProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2067",
+    "catalog-research-all-games/magic/batch-vendor-sweep2-20261213.json (other pw26 cards Scryfall-linked into group 2067)"
+   ],
+   "confidence": "medium",
+   "recommend": "730406 'Munitions Enthusiast (Extended Art)' sits in group 2067, where Scryfall already links other pw26 cards, and its Extended Art tag matches Scryfall pw26 18.",
+   "nameTraps": []
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "dceabd88-d8e0-4e19-a625-e8c5b1a2a33a",
+   "setCode": "pw26",
+   "collectorNumber": "19",
+   "name": "Solemn Simulacrum",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2067,
+    "productId": 730410,
+    "title": "Solemn Simulacrum (Extended Art)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 730410,
+    "reason": "promoProductBind",
+    "acceptUnpricedFinishes": [
+     "foil"
+    ]
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2067",
+    "catalog-research-all-games/magic/batch-vendor-sweep2-20261213.json (other pw26 cards Scryfall-linked into group 2067)",
+    "Verified 2026-12-21 web + capture check: product 730410 FlavorText matches Scryfall pw26 #19 (Lal, to Data) exact; exists in both nonfoil and foil; 2026-12-19 capture priced Normal lane only."
+   ],
+   "confidence": "medium",
+   "recommend": "730410 'Solemn Simulacrum (Extended Art)' sits in group 2067, where Scryfall already links other pw26 cards, and its Extended Art tag matches Scryfall pw26 19.",
+   "nameTraps": [
+    "Same-name set printings and the (Extended Art) #729 in group 2156 are different products"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "4a2552ae-a1ef-4558-860f-7b1c0e749f9c",
+   "setCode": "pw26",
+   "collectorNumber": "20",
+   "name": "Burst Lightning",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2067,
+    "productId": 730408,
+    "title": "Burst Lightning (Extended Art)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 730408,
+    "reason": "promoProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2067",
+    "catalog-research-all-games/magic/batch-vendor-sweep2-20261213.json (other pw26 cards Scryfall-linked into group 2067)"
+   ],
+   "confidence": "medium",
+   "recommend": "730408 'Burst Lightning (Extended Art)' sits in group 2067, where Scryfall already links other pw26 cards, and its Extended Art tag matches Scryfall pw26 20.",
+   "nameTraps": []
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "f4a5276a-cd4e-4e23-9490-5a3b7e086816",
+   "setCode": "pw26",
+   "collectorNumber": "24",
+   "name": "Deep Space Scan",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 2067,
+    "productId": 730409,
+    "title": "Deep Space Scan (Extended Art)",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 730409,
+    "reason": "promoProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 2067",
+    "catalog-research-all-games/magic/batch-vendor-sweep2-20261213.json (other pw26 cards Scryfall-linked into group 2067)"
+   ],
+   "confidence": "medium",
+   "recommend": "730409 'Deep Space Scan (Extended Art)' sits in group 2067, where Scryfall already links other pw26 cards, and its Extended Art tag matches Scryfall pw26 24.",
+   "nameTraps": []
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "cfe1bf8d-3fa3-4f51-b937-ff1e2a8551af",
+   "setCode": "pw26",
+   "collectorNumber": "25",
+   "name": "Sol Ring",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 53,
+    "productId": 737280,
+    "title": "Sol Ring (Retro Frame) (Love Your LGS 2026)",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 737280,
+    "reason": "promoProductBind"
+   },
+   "sources": [
+    "https://mtgrocks.com/mtg-love-your-lgs-sol-ring-2026/",
+    "https://www.echomtg.com/mtg/items/sol-ring-retro-frame--love-your-lgs-2026/247712/",
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 53"
+   ],
+   "confidence": "high",
+   "recommend": "The Love Your LGS 2026 Sol Ring promotion started Dec 11, 2026, the same date as Scryfall pw26 25, and EchoMTG maps that promo to TCGplayer product 737280.",
+   "nameTraps": [
+    "278573 is the 2022 Love Your LGS Sol Ring"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "d99ba62f-bb47-464b-81bb-7b262339bf7b",
+   "setCode": "pmei",
+   "collectorNumber": "2026-24",
+   "name": "Benjamin Sisko, Besieged",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 72,
+    "productId": 738962,
+    "title": "Benjamin Sisko, Besieged (Extended Art)",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 738962,
+    "reason": "promoProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 72"
+   ],
+   "confidence": "medium",
+   "recommend": "738962 'Benjamin Sisko, Besieged (Extended Art)' is the only media-promo Sisko and matches Scryfall's extended art, foil-only card. It had no listings on Dec 19.",
+   "nameTraps": [
+    "706197 is the Star Trek set card"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "fb754457-7411-4e12-98a1-a3775a854bec",
+   "setCode": "pmei",
+   "collectorNumber": "2026-30",
+   "name": "Archmage of Runes",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 72,
+    "productId": 736111,
+    "title": "Archmage of Runes",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 736111,
+    "reason": "promoProductBind"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 72",
+    "Verified 2026-12-21 capture + web check: product 736111 (group 72, Number=2) FlavorText matches Scryfall pmei 2026-30 exact; Foil lane only."
+   ],
+   "confidence": "medium",
+   "recommend": "736111 'Archmage of Runes' #2 is a new media-promo product (group 72, Foil only) from the same weeks as Scryfall pmei 2026-30 (Nov 5, 2026). I couldn't find the promo's announcement, so the agent should check the image.",
+   "nameTraps": [
+    "593181 is the Foundations prerelease foil"
+   ]
+  },
+  {
+   "action": "bindProduct",
+   "cardID": "f11f8ba8-d516-491a-9138-4b3638b0ad62",
+   "setCode": "pmei",
+   "collectorNumber": "2026-31",
+   "name": "Rune-Scarred Demon",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 72,
+    "productId": 738014,
+    "title": "Rune-Scarred Demon",
+    "lane": "Foil"
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {
+    "bindProductId": 738014,
+    "reason": "promoProductBind",
+    "ignoreExtraMarketLane": "Normal"
+   },
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 72",
+    "Verified 2026-12-21 capture + web check: product 738014 (group 72, Number=3) FlavorText matches Scryfall pmei 2026-31 exact; Scryfall declares foil only, so ignore extra Normal lane."
+   ],
+   "confidence": "medium",
+   "recommend": "738014 'Rune-Scarred Demon' #3 is a new media-promo product (group 72) from the same release as Archmage of Runes #2. Scryfall says foil only, so use the Foil lane and ignore its Normal lane.",
+   "nameTraps": [
+    "Rune-Scarred Demon Foundations prerelease and set printings are other products"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "d95ce840-b583-4c48-8a58-b85a4e2b9b2f",
+   "setCode": "pmei",
+   "collectorNumber": "2025-17",
+   "name": "Disenchant",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 72"
+   ],
+   "confidence": "medium",
+   "recommend": "The only media-promo Disenchant (261820) is the older JP Graphic Novel insert; nothing matches this Nov 2025 printing.",
+   "nameTraps": [
+    "JP Graphic Novel Insert products are a different promo"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "7f108272-d3dd-455b-b704-90f03edc08a5",
+   "setCode": "pmei",
+   "collectorNumber": "2026-2",
+   "name": "Wild Growth",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 72"
+   ],
+   "confidence": "medium",
+   "recommend": "The only media-promo Wild Growth (276109) is the older JP Graphic Novel insert; nothing matches this Jan 2026 printing.",
+   "nameTraps": [
+    "JP Graphic Novel Insert products are a different promo"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "1919d98c-4d5a-4ba0-a65d-a1a176f55fd3",
+   "setCode": "pmei",
+   "collectorNumber": "2026-20",
+   "name": "Frantic Search",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 72"
+   ],
+   "confidence": "medium",
+   "recommend": "The only media-promo Frantic Search (451148) is the older JP Graphic Novel insert; nothing matches this Jan 2026 printing.",
+   "nameTraps": [
+    "JP Graphic Novel Insert products are a different promo"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "8ca6e7f4-fb01-41e7-bdc7-dbf1bcf3070d",
+   "setCode": "pmei",
+   "collectorNumber": "2026-21",
+   "name": "Worn Powerstone",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 72"
+   ],
+   "confidence": "medium",
+   "recommend": "The only media-promo Worn Powerstone (490302) is the older JP Graphic Novel insert; nothing matches this Feb 2026 printing.",
+   "nameTraps": [
+    "JP Graphic Novel Insert products are a different promo"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "2fd034aa-35b3-4122-bd7d-f7a466b5c3fd",
+   "setCode": "pmei",
+   "collectorNumber": "2026-25",
+   "name": "Hulk, Gamma Goliath",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 72"
+   ],
+   "confidence": "medium",
+   "recommend": "No promo product for this Hulk, Gamma Goliath; the capture only has the set card 696320.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "91a7f124-79af-45c2-a43d-7004bbda3045",
+   "setCode": "pmei",
+   "collectorNumber": "2026-26",
+   "name": "Doctor Doom, King of Latveria",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 72"
+   ],
+   "confidence": "low",
+   "recommend": "Two promo Doctor Dooms sit in group 1163 ((0001) Foil and (0003) no listings) and I couldn't tell which, if either, is this Dec 18 media insert.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "562d9f6f-1ce1-46d6-8f5a-bfb1b83429ab",
+   "setCode": "pmei",
+   "collectorNumber": "2026-27",
+   "name": "Mind Stone",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z): group 72"
+   ],
+   "confidence": "medium",
+   "recommend": "No 2026 Mind Stone promo product in the capture; 38202 and 251179 are older promos.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "17fca517-aafa-49d2-98a4-fa7dea14d116",
+   "setCode": "ppro",
+   "collectorNumber": "2020-3",
+   "name": "Aether Vial",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://mtg.wtf/card/ppro/2020-3/Aether-Vial",
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "low",
+   "recommend": "None of the capture's Aether Vial products is labelled as the 2020 Pro Tour/Players Tour promo, and I couldn't confirm which, if any, it is.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "9c30d1cf-b535-4356-aa57-dc792f68e535",
+   "setCode": "purl",
+   "collectorNumber": "324",
+   "name": "White Orchid Phantom",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://magery.com/mtg/card/white-orchid-phantom/purl/324",
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "This is the metal convention card; the capture only has the MH3 set printings (552389 is the paper borderless #324), so TCGplayer had no product for the metal card.",
+   "nameTraps": [
+    "552389 'White Orchid Phantom (Borderless)' #324 is the paper MH3 card with the same number"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "5b6195d2-1adf-42f8-80a5-7315311ee1ee",
+   "setCode": "purl",
+   "collectorNumber": "445",
+   "name": "Ral, Monsoon Mage // Ral, Leyline Prodigy",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "This is the metal convention card; the capture only has the MH3 set printings (552360 is the paper borderless #445).",
+   "nameTraps": [
+    "552360 'Ral, Monsoon Mage (Borderless)' #445 is the paper MH3 card with the same number"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "050e8f17-7b51-40a4-b76c-2f3b1eb4b389",
+   "setCode": "pcel",
+   "collectorNumber": "8",
+   "name": "Zur the Enchanter",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "low",
+   "recommend": "123617 'Zur the Enchanter' #8 in group 62 looks like an older judge-style promo, not this 2022 celebration card; I couldn't confirm a match.",
+   "nameTraps": [
+    "123617 shares the #8 but its group and age don't fit"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "29f9fa2f-71eb-4579-93a2-31423bd48596",
+   "setCode": "pcel",
+   "collectorNumber": "9",
+   "name": "Deb Thomas",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "No TCGplayer product named Deb Thomas exists in the capture; this is a one-off celebration card.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "0d8fb98e-bc3c-478b-9921-765c2fa741ca",
+   "setCode": "p09",
+   "collectorNumber": "60",
+   "name": "Spellbreaker Behemoth",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)",
+    "catalog-research-all-games/magic/batch-program-groups-20261213.json"
+   ],
+   "confidence": "medium",
+   "recommend": "The capture has no Magic Player Rewards product for Spellbreaker Behemoth; 31812 #60 is the Alara Reborn set card and 72274 is a later reprint.",
+   "nameTraps": [
+    "31812 shares #60 but is the ARB set card"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "set:q07",
+   "setCode": "q07",
+   "collectorNumber": "",
+   "name": "Challenger Decks 2022",
+   "slot": "set",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceGroup",
+    "openSlots": [
+     "set"
+    ],
+    "scryfallFinishes": [],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "catalog-research-all-games/magic/batch-program-groups-20261213.json"
+   ],
+   "confidence": "medium",
+   "recommend": "Set-level row (noMarketplaceGroup): Challenger Decks 2022 holds only a token with no TCGplayer link, so nothing confirms group 2203. Same as the Dec 13 hold.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "83731072-3c9f-4e47-802c-b54a59b865f8",
+   "setCode": "sld",
+   "collectorNumber": "2236",
+   "name": "Nezahal, Primal Tide",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "91617299-82cb-4dee-99ac-505ce45f302b",
+   "setCode": "sld",
+   "collectorNumber": "2237",
+   "name": "Drakuseth, Maw of Flames",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "68cce7e2-8c4b-4c76-a38b-0fee85da3151",
+   "setCode": "sld",
+   "collectorNumber": "2238",
+   "name": "Ziatora, the Incinerator",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "d4de5ce7-d6df-48cb-9cb6-1f6f6a476b1d",
+   "setCode": "sld",
+   "collectorNumber": "2239",
+   "name": "Vaevictis Asmadi, the Dire",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "2a154793-9dbe-41c8-a7bf-36673752e91a",
+   "setCode": "sld",
+   "collectorNumber": "2240",
+   "name": "Sarulf, Realm Eater",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "6745ded2-3565-419b-a79a-ede6a9027c10",
+   "setCode": "sld",
+   "collectorNumber": "2241",
+   "name": "Grand Abolisher",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "df1f063a-e35a-432d-acb8-48bd0837c6cd",
+   "setCode": "sld",
+   "collectorNumber": "2242",
+   "name": "Archaeomancer",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "d945cede-cfdb-4f42-bf1a-3f70e17a1393",
+   "setCode": "sld",
+   "collectorNumber": "2243",
+   "name": "Grim Haruspex",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "b63ac238-af3f-4d70-a9dc-c45a21b4308c",
+   "setCode": "sld",
+   "collectorNumber": "2244",
+   "name": "Imperial Recruiter",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "5d5f0288-480b-4c68-957f-2f2db04d25c6",
+   "setCode": "sld",
+   "collectorNumber": "2245",
+   "name": "Champion of Lambholt",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "8a9bba57-57cf-4354-bc19-c8f40c8db12e",
+   "setCode": "sld",
+   "collectorNumber": "2246",
+   "name": "Blind Obedience",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "6e372969-460c-4ad0-9ecd-369dd641857b",
+   "setCode": "sld",
+   "collectorNumber": "2247",
+   "name": "Snap",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "60103ff2-3214-4521-b28e-2af4987056b7",
+   "setCode": "sld",
+   "collectorNumber": "2248",
+   "name": "Village Rites",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "c997501a-821e-4509-b752-fac01230342e",
+   "setCode": "sld",
+   "collectorNumber": "2249",
+   "name": "Mizzium Mortars",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "2119e36e-f8aa-4c69-bda4-06d37824d5e6",
+   "setCode": "sld",
+   "collectorNumber": "2250",
+   "name": "Tooth and Nail",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "7ca18cc5-c278-4c66-ad45-084f5ba960f1",
+   "setCode": "sld",
+   "collectorNumber": "2251",
+   "name": "Razaketh, the Foulblooded",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "bc483f3e-4edc-4042-b41c-d5755956d0dc",
+   "setCode": "sld",
+   "collectorNumber": "2252",
+   "name": "Kalamax, the Stormsire",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "e4b316cf-677c-4b91-8452-41a4fd8f0c6d",
+   "setCode": "sld",
+   "collectorNumber": "2253",
+   "name": "Wasitora, Nekoru Queen",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "9a67f626-1cc6-4489-a9d3-4304779602d9",
+   "setCode": "sld",
+   "collectorNumber": "2254",
+   "name": "Amareth, the Lustrous",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil",
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://www.tcgplayer.com/search/all/product?q=Lagiacrus&view=list",
+    "Scryfall API search set:sld cn 2236-2254 (2026-12-20): flavor names, prices all null"
+   ],
+   "confidence": "high",
+   "recommend": "This is the Monster Hunter Secret Lair (flavor-named, e.g. Nezahal as 'Lagiacrus, Lord of the Seas'). TCGplayer returned 0 results for Lagiacrus on Dec 20 and Scryfall shows no prices, so the drop isn't cataloged yet.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "16a2c470-b2b8-4633-89b1-7b936bcaff8d",
+   "setCode": "sld",
+   "collectorNumber": "913",
+   "name": "Sol Ring",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "Universes Beyond Sol Ring from the Dec 1, 2025 batch (same date as the uncataloged Monster Hunter drop); no Sol Ring (0913) product in the capture.",
+   "nameTraps": [
+    "Sol Ring 249, 1011, 1074, 1494 are other Secret Lair numbers"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "be21dd2e-64a9-440e-ac53-1827c39aee6d",
+   "setCode": "sld",
+   "collectorNumber": "7192",
+   "name": "Idolized",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "Flavor-named Universes Beyond bonus Idolized from the Oct 12, 2026 Corn Maze drop; the capture has no Secret Lair Idolized product at all, so it isn't cataloged yet.",
+   "nameTraps": [
+    "523094/523096/541489/542482 are Aetherdrift printings"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "012c7eda-59d5-4ba7-9e03-09e6af4fb7cf",
+   "setCode": "sld",
+   "collectorNumber": "7193",
+   "name": "Idolized",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "Flavor-named Universes Beyond bonus Idolized from the Oct 12, 2026 Corn Maze drop; the capture has no Secret Lair Idolized product at all, so it isn't cataloged yet.",
+   "nameTraps": [
+    "523094/523096/541489/542482 are Aetherdrift printings"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "2be2b832-95fc-407e-8c11-4b4a3a170188",
+   "setCode": "sld",
+   "collectorNumber": "7194",
+   "name": "Idolized",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "Flavor-named Universes Beyond bonus Idolized from the Oct 12, 2026 Corn Maze drop; the capture has no Secret Lair Idolized product at all, so it isn't cataloged yet.",
+   "nameTraps": [
+    "523094/523096/541489/542482 are Aetherdrift printings"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "36151d9e-7145-4cfd-bebc-9590866a6aad",
+   "setCode": "sld",
+   "collectorNumber": "7195",
+   "name": "Idolized",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "Flavor-named Universes Beyond bonus Idolized from the Oct 12, 2026 Corn Maze drop; the capture has no Secret Lair Idolized product at all, so it isn't cataloged yet.",
+   "nameTraps": [
+    "523094/523096/541489/542482 are Aetherdrift printings"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "1c2f9c66-2332-4543-aaf3-087b0f3059b7",
+   "setCode": "sld",
+   "collectorNumber": "7197",
+   "name": "Idolized",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "Flavor-named Universes Beyond bonus Idolized from the Oct 12, 2026 Corn Maze drop; the capture has no Secret Lair Idolized product at all, so it isn't cataloged yet.",
+   "nameTraps": [
+    "523094/523096/541489/542482 are Aetherdrift printings"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "33b23695-acfb-4315-ab41-074894168228",
+   "setCode": "sld",
+   "collectorNumber": "7179",
+   "name": "Command Tower",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "Universes Beyond bonus Command Tower (Nov 9, 2026); no Command Tower (7179) product in the capture.",
+   "nameTraps": [
+    "Command Tower 744, 758, 1496, 1697 are other Secret Lair numbers"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "8ff49618-4612-4a44-a0b7-9d710a7cd60b",
+   "setCode": "sld",
+   "collectorNumber": "797",
+   "name": "Seraph Sanctuary",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "foil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "https://mtg.wiki/page/Bonus_card",
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "MTG Wiki describes sld 797 as the corrected version of #1292 given away by the artist; TCGplayer only has 493996 (#1292), which is the misprinted card, so don't bind it.",
+   "nameTraps": [
+    "493996 'Seraph Sanctuary' #1292 is the uncorrected card"
+   ]
+  },
+  {
+   "action": "hold",
+   "cardID": "b3ef9271-f16e-4912-9e92-75c3777b4102",
+   "setCode": "trc",
+   "collectorNumber": "579",
+   "name": "Refute",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "Star Trek Commander extra #579 Refute; capture only has the Foundations Refute printings. TCGplayer had no product for it on Dec 19.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "6d9c8d6b-b49f-4777-baa3-6381a624e3c6",
+   "setCode": "trc",
+   "collectorNumber": "580",
+   "name": "Last Gasp",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "Star Trek Commander extra #580 Last Gasp; no trc product in the capture. TCGplayer had no product for it on Dec 19.",
+   "nameTraps": []
+  },
+  {
+   "action": "hold",
+   "cardID": "b18e1c55-29bc-434f-85b7-765d7ba71ff3",
+   "setCode": "trc",
+   "collectorNumber": "582",
+   "name": "Run Amok",
+   "slot": "noMarketplaceID",
+   "product": {
+    "groupId": 0,
+    "productId": 0,
+    "title": "",
+    "lane": null
+   },
+   "captureCheck": {
+    "blocker": "noMarketplaceID",
+    "openSlots": [],
+    "scryfallFinishes": [
+     "nonfoil"
+    ],
+    "tcgplayerLanes": []
+   },
+   "change": {},
+   "sources": [
+    "captureNameCandidatesJSON (TCGCSV capture 2026-12-19T20:06:21Z)"
+   ],
+   "confidence": "medium",
+   "recommend": "Star Trek Commander extra #582 Run Amok; no trc product in the capture. TCGplayer had no product for it on Dec 19.",
+   "nameTraps": []
+  }
+ ],
+ "expected": {
+  "rowsClosing": 50,
+  "setsCompleting": [
+   "10e",
+   "7ed",
+   "9ed",
+   "pbro",
+   "pf26",
+   "pspl",
+   "pw26"
+  ],
+  "nothingElseChanges": true
+ }
+}
