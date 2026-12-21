@@ -101,8 +101,8 @@ def _shard(entries: list[dict[str, Any]], blobs: dict[str, bytes], sid: str, kin
     blobs[path] = raw
 
 
-def build_one_piece_v2(
-    envelope_bytes: bytes,
+def build_one_piece_v2_payload(
+    payload: Mapping[str, Any],
     *,
     revision: int = 1,
     status: str = "bundled",
@@ -114,8 +114,12 @@ def build_one_piece_v2(
     ancestors: Mapping[str, str] | None = None,
     limits: CatalogV2Limits | None = None,
 ) -> tuple[dict[str, Any], dict[str, bytes]]:
-    """Shard a signed v1 release. Records are moved, never rewritten."""
-    payload = v1_payload(envelope_bytes)
+    """Shard a validated One Piece v1-format payload. Records are moved, never rewritten."""
+    require_allowed_keys(payload, required=PAYLOAD_KEYS, allowed=PAYLOAD_KEYS, context="one-piece.payload")
+    require_allowed_keys(payload["registry"], required=REGISTRY_KEYS, allowed=REGISTRY_KEYS,
+                         context="one-piece.registry")
+    if payload["catalogKind"] != "one-piece" or payload["schemaVersion"] != 1:
+        raise ValueError("Unsupported One Piece release")
     registry = payload["registry"]
     for label, rows in (("printings", registry["printings"]), ("artworks", registry["artworks"]),
                         ("canonicalCards", registry["canonicalCards"]), ("observations", payload["observations"])):
@@ -165,10 +169,38 @@ def build_one_piece_v2(
                  "sets": len(sets), "v1Revision": payload["revision"]},
         shard_entries=entries, review_id=review_id, parent_revision=parent_revision,
         parent_manifest_sha256=parent_manifest_sha256,
-        legacy_v1_anchor_sha256=legacy_v1_anchor_sha256 or sha256_hex(envelope_bytes),
+        legacy_v1_anchor_sha256=legacy_v1_anchor_sha256,
         checkpoint_base_sha256=checkpoint_base_sha256, ancestors=ancestors, limits=limits,
     )
     return validate_manifest_payload(manifest, limits=limits), blobs
+
+
+def build_one_piece_v2(
+    envelope_bytes: bytes,
+    *,
+    revision: int = 1,
+    status: str = "bundled",
+    review_id: str | None = None,
+    parent_revision: int | None = None,
+    parent_manifest_sha256: str | None = None,
+    checkpoint_base_sha256: str | None = None,
+    legacy_v1_anchor_sha256: str | None = None,
+    ancestors: Mapping[str, str] | None = None,
+    limits: CatalogV2Limits | None = None,
+) -> tuple[dict[str, Any], dict[str, bytes]]:
+    """Shard a signed v1 release. Records are moved, never rewritten."""
+    return build_one_piece_v2_payload(
+        v1_payload(envelope_bytes),
+        revision=revision,
+        status=status,
+        review_id=review_id,
+        parent_revision=parent_revision,
+        parent_manifest_sha256=parent_manifest_sha256,
+        checkpoint_base_sha256=checkpoint_base_sha256,
+        legacy_v1_anchor_sha256=legacy_v1_anchor_sha256 or sha256_hex(envelope_bytes),
+        ancestors=ancestors,
+        limits=limits,
+    )
 
 
 def assemble(manifest: Mapping[str, Any], shards: Mapping[str, bytes]) -> dict[str, Any]:
@@ -235,10 +267,17 @@ def write_seed(output: Path, manifest_bytes: bytes, shards: Mapping[str, bytes])
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["check", "bundle-seed", "candidate"])
-    parser.add_argument("--release", type=Path, required=True, help="Signed One Piece v1 release envelope")
+    parser.add_argument("--release", type=Path, help="Signed One Piece v1 release envelope")
+    parser.add_argument("--payload", type=Path,
+                        help="With candidate and --parent-manifest, unsigned canonical v1-format candidate payload")
+    parser.add_argument("--parent-manifest", type=Path,
+                        help="With candidate and --payload, signed parent v2 manifest envelope")
+    parser.add_argument("--config", type=Path,
+                        default=Path(__file__).resolve().parents[1] / "Config/OnePieceCatalogV2Production.xcconfig",
+                        help="With --parent-manifest, xcconfig carrying ONE_PIECE_CATALOG_V2_PINNED_KEYS")
     parser.add_argument("--output-dir", type=Path, help="Write the checked tree or the compressed app seed")
     parser.add_argument("--hosted-manifest", type=Path, help="With bundle-seed, rebuild this exact signed v2 seed")
-    parser.add_argument("--review-id", help="With candidate, the review that approved revision 1")
+    parser.add_argument("--review-id", help="With candidate, the review that approved the revision")
     args = parser.parse_args(argv)
     if args.command == "candidate" and (args.output_dir is None or not args.review_id):
         parser.error("candidate requires --output-dir and --review-id")
@@ -246,37 +285,82 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("bundle-seed requires --output-dir")
     if args.hosted_manifest and args.command != "bundle-seed":
         parser.error("--hosted-manifest requires bundle-seed")
-    if args.output_dir and args.release.resolve().is_relative_to(args.output_dir.resolve()):
-        parser.error("--output-dir cannot contain the signed release input")
-    raw = args.release.read_bytes()
-    if args.hosted_manifest:
+    if bool(args.payload) != bool(args.parent_manifest):
+        parser.error("--payload and --parent-manifest must be supplied together")
+    if args.payload and args.command != "candidate":
+        parser.error("--payload and --parent-manifest require candidate")
+    if args.payload and args.release:
+        parser.error("--release cannot be combined with --payload and --parent-manifest")
+    if not args.release and not (args.payload and args.parent_manifest):
+        parser.error("--release is required unless candidate uses --payload and --parent-manifest")
+    if args.output_dir:
+        out_resolved = args.output_dir.resolve()
+        for source_path in (args.release, args.payload, args.parent_manifest):
+            if source_path and source_path.resolve().is_relative_to(out_resolved):
+                parser.error("--output-dir cannot contain the release input")
+    if args.payload and args.parent_manifest:
+        import base64
+        from market_price_feeds import verified_envelope_payload
+        from publish_catalog import one_piece_keys
+
+        parent_bytes = args.parent_manifest.read_bytes()
         limits = limits_for_game(GAME)
-        with args.hosted_manifest.open("rb") as stream:
-            manifest_bytes = stream.read(limits.maximum_manifest_bytes + 1)
-        hosted = validate_manifest_payload(json.loads(
-            validate_signed_envelope_bytes(manifest_bytes, max_bytes=limits.maximum_manifest_bytes)
+        keys = one_piece_keys(args.config)
+        parent = validate_manifest_payload(json.loads(
+            verified_envelope_payload(parent_bytes, {key: base64.b64decode(value) for key, value in keys.items()},
+                                      GAME, limits.maximum_manifest_bytes)
         ), limits=limits)
-        if hosted["game"] != GAME or hosted["status"] != "approved":
-            parser.error("--hosted-manifest must carry an approved One Piece revision")
-        manifest, shards = build_one_piece_v2(raw, revision=hosted["revision"], status="approved",
-            review_id=hosted.get("reviewID"), parent_revision=hosted.get("parentRevision"),
-            parent_manifest_sha256=hosted.get("parentManifestSHA256"),
-            checkpoint_base_sha256=hosted.get("checkpointBaseSHA256"),
-            legacy_v1_anchor_sha256=hosted.get("legacyV1AnchorSHA256"), ancestors=hosted.get("ancestors"))
-        if canonical_bytes(manifest) != canonical_bytes(hosted):
-            parser.error("the One Piece seed does not rebuild the hosted manifest")
-    elif args.command == "candidate":
-        # Revision 1 anchors to the seed the app generates from this same
-        # release, so installs of that seed accept it.
-        seed, _ = build_one_piece_v2(raw)
-        manifest, shards = build_one_piece_v2(raw, revision=1, status="approved", review_id=args.review_id,
-            checkpoint_base_sha256=sha256_hex(canonical_bytes(seed)),
-            legacy_v1_anchor_sha256=seed.get("legacyV1AnchorSHA256"))
+        if parent["game"] != GAME or parent["status"] != "approved":
+            parser.error("--parent-manifest must carry an approved One Piece revision")
+        expected_payload = json.loads(args.payload.read_bytes())
+        parent_v1_rev = parent["summary"]["v1Revision"]
+        if type(expected_payload.get("revision")) is not int or expected_payload["revision"] <= parent_v1_rev:
+            parser.error(f"--payload revision {expected_payload.get('revision')!r} must exceed parent v1Revision {parent_v1_rev}")
+        parent_sha256 = sha256_hex(parent_bytes)
+        manifest, shards = build_one_piece_v2_payload(
+            expected_payload,
+            revision=parent["revision"] + 1,
+            status="approved",
+            review_id=args.review_id,
+            parent_revision=parent["revision"],
+            parent_manifest_sha256=parent_sha256,
+            checkpoint_base_sha256=parent.get("checkpointBaseSHA256"),
+            legacy_v1_anchor_sha256=parent.get("legacyV1AnchorSHA256"),
+            ancestors={**parent.get("ancestors", {}), str(parent["revision"]): parent_sha256},
+            limits=limits,
+        )
         manifest_bytes = canonical_bytes(manifest)
     else:
-        manifest, shards = build_one_piece_v2(raw)
-        manifest_bytes = canonical_bytes(manifest)
-    if canonical_bytes(assemble(manifest, shards)) != canonical_bytes(v1_payload(raw)):
+        raw = args.release.read_bytes()
+        expected_payload = v1_payload(raw)
+        if args.hosted_manifest:
+            limits = limits_for_game(GAME)
+            with args.hosted_manifest.open("rb") as stream:
+                manifest_bytes = stream.read(limits.maximum_manifest_bytes + 1)
+            hosted = validate_manifest_payload(json.loads(
+                validate_signed_envelope_bytes(manifest_bytes, max_bytes=limits.maximum_manifest_bytes)
+            ), limits=limits)
+            if hosted["game"] != GAME or hosted["status"] != "approved":
+                parser.error("--hosted-manifest must carry an approved One Piece revision")
+            manifest, shards = build_one_piece_v2(raw, revision=hosted["revision"], status="approved",
+                review_id=hosted.get("reviewID"), parent_revision=hosted.get("parentRevision"),
+                parent_manifest_sha256=hosted.get("parentManifestSHA256"),
+                checkpoint_base_sha256=hosted.get("checkpointBaseSHA256"),
+                legacy_v1_anchor_sha256=hosted.get("legacyV1AnchorSHA256"), ancestors=hosted.get("ancestors"))
+            if canonical_bytes(manifest) != canonical_bytes(hosted):
+                parser.error("the One Piece seed does not rebuild the hosted manifest")
+        elif args.command == "candidate":
+            # Revision 1 anchors to the seed the app generates from this same
+            # release, so installs of that seed accept it.
+            seed, _ = build_one_piece_v2(raw)
+            manifest, shards = build_one_piece_v2(raw, revision=1, status="approved", review_id=args.review_id,
+                checkpoint_base_sha256=sha256_hex(canonical_bytes(seed)),
+                legacy_v1_anchor_sha256=seed.get("legacyV1AnchorSHA256"))
+            manifest_bytes = canonical_bytes(manifest)
+        else:
+            manifest, shards = build_one_piece_v2(raw)
+            manifest_bytes = canonical_bytes(manifest)
+    if canonical_bytes(assemble(manifest, shards)) != canonical_bytes(expected_payload):
         print("One Piece v2 shards do not reassemble the v1 release", file=sys.stderr)
         return 1
     largest = max(entry["bytes"] for entry in manifest["shards"])

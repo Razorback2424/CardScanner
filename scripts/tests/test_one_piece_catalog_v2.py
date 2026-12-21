@@ -179,6 +179,62 @@ class OnePieceCatalogV2Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sorted by id"):
             op.build_one_piece_v2(envelope(payload))
 
+    def test_candidate_chains_revision_2_from_signed_parent_manifest(self):
+        key_id = "one-piece-production-v2-fixture"
+        pub_key = base64.b64encode(fixture_keys()["yugioh-fixture"]).decode("ascii")
+        parent_manifest, _ = op.build_one_piece_v2(
+            self.raw, revision=1, status="approved", review_id="one-piece-v2-genesis-test",
+            checkpoint_base_sha256=sha256_hex(canonical_bytes(self.manifest)),
+        )
+        parent_envelope = fixture_envelope(parent_manifest, key_id=key_id)
+        parent_sha = sha256_hex(parent_envelope)
+        successor = copy.deepcopy(self.payload)
+        successor["revision"] = self.payload["revision"] + 1
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            parent_file = root / "hosted-manifest.json"
+            parent_file.write_bytes(parent_envelope)
+            payload_file = root / "candidate.json"
+            payload_file.write_bytes(canonical_bytes(successor))
+            out_dir = root / "v2-rev2"
+            with patch.object(publication, "one_piece_keys", return_value={key_id: pub_key}):
+                rc = op.main([
+                    "candidate", "--payload", str(payload_file), "--parent-manifest", str(parent_file),
+                    "--review-id", "one-piece-v2-rev2-test", "--output-dir", str(out_dir),
+                ])
+                self.assertEqual(rc, 0)
+            manifest, shards = verify_sharded_tree(out_dir)
+            self.assertEqual(manifest["revision"], 2)
+            self.assertEqual(manifest["status"], "approved")
+            self.assertEqual(manifest["parentRevision"], 1)
+            self.assertEqual(manifest["parentManifestSHA256"], parent_sha)
+            self.assertEqual(manifest["ancestors"], {"1": parent_sha})
+            self.assertEqual(manifest["checkpointBaseSHA256"], parent_manifest["checkpointBaseSHA256"])
+            self.assertEqual(manifest["legacyV1AnchorSHA256"], parent_manifest["legacyV1AnchorSHA256"])
+            self.assertEqual(manifest["summary"]["v1Revision"], successor["revision"])
+            assembled = op.assemble(manifest, {entry["path"]: shards[entry["id"]] for entry in manifest["shards"]})
+            self.assertEqual(canonical_bytes(assembled), canonical_bytes(successor))
+
+            # Non-advancing v1Revision is rejected
+            bad_payload = root / "bad-candidate.json"
+            bad_payload.write_bytes(canonical_bytes(self.payload))
+            with patch.object(publication, "one_piece_keys", return_value={key_id: pub_key}):
+                with self.assertRaises(SystemExit):
+                    op.main([
+                        "candidate", "--payload", str(bad_payload), "--parent-manifest", str(parent_file),
+                        "--review-id", "one-piece-v2-rev2-test", "--output-dir", str(root / "bad-out"),
+                    ])
+
+            # Bad parent signature is rejected
+            bad_parent = root / "bad-parent.json"
+            bad_parent.write_bytes(envelope(parent_manifest))
+            with patch.object(publication, "one_piece_keys", return_value={key_id: pub_key}):
+                with self.assertRaises(ValueError):
+                    op.main([
+                        "candidate", "--payload", str(payload_file), "--parent-manifest", str(bad_parent),
+                        "--review-id", "one-piece-v2-rev2-test", "--output-dir", str(root / "bad-sig"),
+                    ])
+
 
 if __name__ == "__main__":
     unittest.main()

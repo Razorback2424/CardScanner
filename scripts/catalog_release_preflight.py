@@ -53,7 +53,7 @@ _FACTOR = r"\d+(?:_\d{3})*"
 # Magic's and Pokémon's v2 limits live in a `switch` inside `CatalogV2Limits.forGame`, not in
 # named constants, so they come from the Python mirror. A test pins the mirror
 # to the Swift switch.
-SHARDED_LIMIT_GAMES = {"magic-v2": "magic", "pokemon-v2": "pokemon"}
+SHARDED_LIMIT_GAMES = {"magic-v2": "magic", "one-piece-v2": "one-piece", "pokemon-v2": "pokemon"}
 SHARDED_KINDS = {"pointer": "maximum_pointer_bytes", "manifest": "maximum_manifest_bytes",
                  "shard": "maximum_shard_bytes", "total": "maximum_total_catalog_bytes"}
 
@@ -107,7 +107,13 @@ def check(game: str, kind: str, size: int, margin: float, root: Path = ROOT) -> 
 
 def tree_sizes(tree: Path) -> dict:
     """Manifest bytes, largest shard and decoded total of an unsigned v2 tree."""
-    raw = (tree / "manifest.json").read_bytes()
+    manifest_path = tree / "manifest.json"
+    if not manifest_path.is_file():
+        candidates = sorted(tree.glob("*/v2/manifests/*.json"))
+        if len(candidates) != 1:
+            raise PreflightError(f"{tree}: expected manifest.json or one */v2/manifests/*.json, found {len(candidates)}")
+        manifest_path = candidates[0]
+    raw = manifest_path.read_bytes()
     shards = json.loads(raw)["shards"]
     if not shards or not all(isinstance(entry.get("bytes"), int) for entry in shards):
         raise PreflightError(f"{tree}: manifest lists no sized shards")

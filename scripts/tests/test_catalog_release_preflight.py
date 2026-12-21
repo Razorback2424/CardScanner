@@ -64,6 +64,17 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(preflight.budget("pokemon-v2", "shard"), 8 * MIB)
         self.assertEqual(preflight.budget("pokemon-v2", "manifest"), 4 * MIB)
 
+    def test_one_piece_v2_budgets_match_the_swift_limits_switch(self):
+        import re
+        text = (preflight.ROOT / "TradingCardScanner/Services/CatalogChannelWire.swift").read_text()
+        block = re.search(r'case "one-piece":\s*return CatalogV2Limits\((.*?)\)\n', text, re.DOTALL).group(1)
+        swift = {name: eval(value.replace("_", "")) for name, value in re.findall(r"(\w+): ([\d_ *]+)", block)}
+        self.assertEqual(swift, {"maximumShardBytes": 16 * MIB, "maximumTotalCatalogBytes": 128 * MIB})
+        self.assertEqual(preflight.budget("one-piece-v2", "shard"), swift["maximumShardBytes"])
+        self.assertEqual(preflight.budget("one-piece-v2", "total"), swift["maximumTotalCatalogBytes"])
+        self.assertEqual(preflight.budget("one-piece-v2", "manifest"), 4 * MIB)
+        self.assertEqual(preflight.budget("one-piece-v2", "pointer"), 16 * 1024)
+
     def test_tree_check_reports_manifest_largest_shard_and_total(self):
         with tempfile.TemporaryDirectory() as directory:
             tree = Path(directory)
@@ -71,6 +82,13 @@ class PreflightTests(unittest.TestCase):
             self.assertEqual(preflight.main(["--game", "magic-v2", "--tree", str(tree)]), 0)
             (tree / "manifest.json").write_text(json.dumps({"shards": [{"bytes": 16 * MIB}]}))
             self.assertEqual(preflight.main(["--game", "magic-v2", "--tree", str(tree)]), 1)
+        with tempfile.TemporaryDirectory() as directory:
+            tree = Path(directory)
+            manifest_dir = tree / "one-piece" / "v2" / "manifests"
+            manifest_dir.mkdir(parents=True)
+            (manifest_dir / ("a" * 64 + ".json")).write_text(
+                json.dumps({"shards": [{"bytes": 4 * MIB}, {"bytes": 100}]}))
+            self.assertEqual(preflight.main(["--game", "one-piece-v2", "--tree", str(tree)]), 0)
 
     def test_parses_underscored_and_unspaced_factors(self):
         with tempfile.TemporaryDirectory() as directory:
