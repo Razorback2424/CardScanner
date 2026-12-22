@@ -8,14 +8,21 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts"
+    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+    "typecheck:worker": "tsc -p tsconfig.worker.json",
+    "test:worker": "node --experimental-strip-types --no-warnings --test --test-timeout=75000 --test-force-exit worker/test/*.test.ts",
+    "check:worker": "wrangler deploy --dry-run --outdir .wrangler/bundle"
   },
   "dependencies": {
     "firebase-admin": "^13.0.0",
-    "firebase-functions": "^6.1.0"
+    "firebase-functions": "^6.1.0",
+    "jose": "6.3.1"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261207.1",
     "@types/node": "^22.10.0",
-    "typescript": "^5.8.0"
+    "miniflare": "5.20261207.1",
+    "typescript": "^5.8.0",
+    "wrangler": "4.172.1"
   }
 }

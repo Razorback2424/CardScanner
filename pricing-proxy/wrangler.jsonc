@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "scanstash-pricing",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // fetch_redirect_error: src/upstream.ts refuses redirects so the JustTCG key
+  // is never sent to another host. Without the flag every call would fail.
+  "compatibility_flags": ["nodejs_compat", "fetch_redirect_error"],
+  // Unreachable until launch preparation adds the custom domain (README).
+  "workers_dev": false,
+  "preview_urls": false,
+  // Request logs would record install IDs. Counters live in the Durable Object.
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [{ "name": "COORDINATOR", "class_name": "PricingCoordinator" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PricingCoordinator"] }],
+  "vars": {
+    "APP_CHECK_APP_ID": "",
+    "JUSTTCG_TIER": "starter",
+    "JUSTTCG_SUBSCRIPTION_ACTIVE": "false"
+  }
+}

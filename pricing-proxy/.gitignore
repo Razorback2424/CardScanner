@@ -2,3 +2,5 @@ node_modules
 lib
 *.local
 .secret.local
+.wrangler
+.dev.vars

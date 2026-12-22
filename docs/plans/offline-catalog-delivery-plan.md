@@ -8,7 +8,7 @@
 - **Completion:** the [completion plan](offline-catalog-delivery-completion.md) (2026-12-06) classifies every remaining requirement and sets the PR sequence and owner actions through Stage 5.
 
 **Owner decisions recorded here:**
-- Static hosting moves to Cloudflare R2. The pricing proxy's Functions, Firestore and App Check stay on Firebase.
+- Static hosting moves to Cloudflare R2. The pricing proxy's Functions, Firestore and App Check stay on Firebase. *Superseded 2026-12-22 for the proxy: it moves to a [Cloudflare Worker](../../pricing-proxy/README.md#cloudflare-worker); only App Check stays.*
 - Magic becomes a full offline catalog, and Scryfall stays its price provider.
 - Internal price delivery is unified, not providers.
 - Legacy code is removed only after its replacement is proven.

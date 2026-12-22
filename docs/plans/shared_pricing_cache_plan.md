@@ -61,7 +61,15 @@ Settings copy and the handling of stale responses. This deliberately skips
 the new `PriceRequest`/`PriceResult` type system in §5, because the existing
 clients already enforce exact-variant matching.
 
-### Backend (Firebase, same project as the catalog host)
+### Backend decision — 2026-12-22: Cloudflare
+
+The owner chose Cloudflare Workers over Firebase to avoid a pay-as-you-go plan. The launch backend is the Worker and
+single Durable Object in [`pricing-proxy/worker/`](../../pricing-proxy/README.md#cloudflare-worker), built and tested
+locally and not deployed. It keeps the app contract below unchanged. It replaces the Functions, Firestore, Secret
+Manager and region choices in this document, and owner actions 2 and 3 no longer apply. App Check stays, on
+Firebase's no-cost plan. Install IDs are held in memory only, so owner action 5 no longer includes 7-day storage.
+
+### Backend (Firebase, superseded 2026-12-22)
 
 - **Runtime:** one Cloud Functions 2nd-gen HTTPS function, `justtcgProxy`,
   written in TypeScript under a new `pricing-proxy/` directory and registered
@@ -188,8 +196,8 @@ clients already enforce exact-variant matching.
 | # | Decision or action | Recommendation |
 | --- | --- | --- |
 | 1 | Buy the JustTCG paid tier under the app's own account | Starter for launch: 10k a month, 1k a day, 50 a minute, batch 100. The tier is configuration, so upgrading to Professional is a config change once telemetry shows the need. |
-| 2 | Upgrade the Firebase project to the Blaze (pay-as-you-go) plan and set a budget alert | Required for Functions and Secret Manager. It also lifts the Hosting bandwidth cap behind the 2026-11-23 HTTP 509 catalog/price-mirror outage. |
-| 3 | Pick the Firestore region (irreversible) and the Functions region | `us-central1` for both, given a US-only audience and USD pricing. |
+| 2 | **Superseded 2026-12-22.** Upgrade the Firebase project to the Blaze (pay-as-you-go) plan and set a budget alert | Required for Functions and Secret Manager. It also lifts the Hosting bandwidth cap behind the 2026-11-23 HTTP 509 catalog/price-mirror outage. |
+| 3 | **Superseded 2026-12-22.** Pick the Firestore region (irreversible) and the Functions region | `us-central1` for both, given a US-only audience and USD pricing. |
 | 4 | Register the app for App Check (App Attest) in the Firebase console | Needs the Apple Team ID and bundle ID. Debug tokens for the simulator stay local and are never committed. |
 | 5 | Approve the privacy-label change | A random install ID, used only for abuse throttling and kept 7 days. App Check attestation data. No account, no collection contents. |
 
