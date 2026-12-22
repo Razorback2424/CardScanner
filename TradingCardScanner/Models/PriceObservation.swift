@@ -101,6 +101,9 @@ final class PriceObservation {
     /// receipt records that local time without changing the price observation
     /// when only a deadline changes. Older histories keep this field absent.
     var syncedGradedQuoteEvidenceJSON: String?
+    /// Provider deadline carried by an adopted current quote. The dated
+    /// observation stays in history; reads check this deadline at `asOf`.
+    var priceExpiresAt: Date? = nil
 
     init(
         instrumentKey: String,
@@ -112,7 +115,8 @@ final class PriceObservation {
         marketVariantID: String?,
         effectiveAt: Date,
         receivedAt: Date,
-        isSourceStamped: Bool
+        isSourceStamped: Bool,
+        priceExpiresAt: Date? = nil
     ) {
         self.id = UUID()
         self.instrumentKey = instrumentKey
@@ -125,6 +129,7 @@ final class PriceObservation {
         self.effectiveAt = effectiveAt
         self.receivedAt = receivedAt
         self.isSourceStamped = isSourceStamped
+        self.priceExpiresAt = priceExpiresAt
     }
 
     var kind: PriceObservationKind {
@@ -135,6 +140,10 @@ final class PriceObservation {
 
     var amount: Money? {
         amountUSDTenThousandths.map { Money(tenThousandths: $0) }
+    }
+
+    func isExpired(at date: Date = .now) -> Bool {
+        priceExpiresAt.map { $0 <= date } ?? false
     }
 
     /// USD is comparable for portfolio valuation regardless of whether the

@@ -217,7 +217,7 @@ struct GradedVariantPickerView: View {
 
 /// Observes the market lookup itself, so a price that arrives after the user
 /// opened this list appears in place.
-private struct GradedGradeListView: View {
+struct GradedGradeListView: View {
     @ObservedObject var model: GradedVariantModel
     let company: GradingCompany
     let card: IdentifiedCard
@@ -248,12 +248,35 @@ private struct GradedGradeListView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func choice(grade: CardGrade) -> GradedSlabChoice {
-        let slab = GradedSlabEvidence(company: company, grade: grade, certificationNumber: nil,
-            labelCardText: [], printedFinish: finish, printedPrintRun: pokemonPrintRun)
-        let variant = ScannedGradedResolver.matchingVariant(in: model.variants, for: slab, finish: finish,
-            printRun: pokemonPrintRun, catalogID: card.providerID)
+    static func choice(
+        for card: IdentifiedCard,
+        company: GradingCompany,
+        grade: CardGrade,
+        finish: PhysicalVariant?,
+        pokemonPrintRun: PokemonPrintRun?,
+        variants: [GradedVariant]
+    ) -> GradedSlabChoice {
+        let slab = GradedSlabEvidence(
+            company: company, grade: grade, certificationNumber: nil,
+            labelCardText: [], printedFinish: finish, printedPrintRun: pokemonPrintRun
+        )
+        let identity = GradedCardIdentity(
+            name: card.name, setName: card.setName, collectorNumber: card.cardNumber,
+            catalogID: card.providerID, pokemonPrintRun: pokemonPrintRun, finish: finish
+        )
+        let isJapanese = identity.vendorGame(for: card.game) == .pokemonJapan
+        let variant = ScannedGradedResolver.matchingVariant(
+            in: variants, for: slab, finish: finish,
+            printRun: pokemonPrintRun, isJapanese: isJapanese, catalogID: card.providerID
+        )
         return GradedSlabChoice(company: company, grade: grade, finish: finish, variant: variant)
+    }
+
+    private func choice(grade: CardGrade) -> GradedSlabChoice {
+        Self.choice(
+            for: card, company: company, grade: grade, finish: finish,
+            pokemonPrintRun: pokemonPrintRun, variants: model.variants
+        )
     }
 
     private func gradeRow(_ choice: GradedSlabChoice) -> some View {
@@ -432,8 +455,9 @@ struct GradedSlabConfirmationView: View {
             _ = try await CollectionExclusiveWrites.retryingIfRequired {
                 if let variant = choice.variant {
                     try await writer.addGradedSelection(underlying: card, variant: variant,
-                        certificationNumber: certificate, setReleaseOrder: setReleaseOrder,
-                        pokemonPrintRun: pokemonPrintRun, shouldContinue: shouldContinue)
+                        finish: choice.finish, certificationNumber: certificate,
+                        setReleaseOrder: setReleaseOrder, pokemonPrintRun: pokemonPrintRun,
+                        shouldContinue: shouldContinue)
                 } else {
                     try await writer.addManualGradedSelection(underlying: card, company: choice.company,
                         grade: choice.grade, finish: choice.finish, certificationNumber: certificate,

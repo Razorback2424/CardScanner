@@ -19,8 +19,35 @@ protocol SealedBrowseProviding: Sendable {
 struct JustTCGV1Client: Sendable, SealedBrowseProviding {
     static let apiVersion = "v1"
 
+    private struct SealedFallbackKey: Hashable, Sendable {
+        let game: CardGame
+        let query: String
+    }
+
+    private final class SealedFallbackState: @unchecked Sendable {
+        private let lock = NSLock()
+        private var anchors: [SealedFallbackKey: String] = [:]
+
+        func anchor(for key: SealedFallbackKey) -> String? {
+            lock.lock()
+            defer { lock.unlock() }
+            return anchors[key]
+        }
+
+        func setAnchor(_ anchor: String?, for key: SealedFallbackKey) {
+            lock.lock()
+            defer { lock.unlock() }
+            if let anchor {
+                anchors[key] = anchor
+            } else {
+                anchors.removeValue(forKey: key)
+            }
+        }
+    }
+
     private let transport: JustTCGTransport
     private let lorcanaSealedProvider: @Sendable () async throws -> any SealedBrowseProviding
+    private let fallbackState = SealedFallbackState()
 
     init(
         transport: JustTCGTransport,
@@ -137,9 +164,25 @@ struct JustTCGV1Client: Sendable, SealedBrowseProviding {
             return try await lorcanaSealedProvider().searchSealedProducts(
                 game: game, setID: setID, query: query, offset: offset)
         }
-        let page = try await sealedProductPage(game: game, setID: setID, query: query, offset: offset, limit: limit)
-        guard setID == nil, offset == 0, let query else { return page }
+        guard setID == nil, let query else {
+            return try await sealedProductPage(game: game, setID: setID, query: query, offset: offset, limit: limit)
+        }
         let normalized = CardNameSearch.normalize(query)
+        let fallbackKey = SealedFallbackKey(game: game, query: query)
+        if offset > 0, let anchor = fallbackState.anchor(for: fallbackKey) {
+            return try await fallbackSealedPage(
+                game: game,
+                fallbackKey: fallbackKey,
+                anchor: anchor,
+                normalized: normalized,
+                startOffset: offset,
+                limit: limit,
+                emptyFallback: nil
+            )
+        }
+        let page = try await sealedProductPage(game: game, setID: nil, query: query, offset: offset, limit: limit)
+        guard offset == 0 else { return page }
+        fallbackState.setAnchor(nil, for: fallbackKey)
         guard let anchor = Self.sealedSearchAnchor(
             for: query,
             normalized: normalized,
@@ -148,19 +191,83 @@ struct JustTCGV1Client: Sendable, SealedBrowseProviding {
             return page
         }
 
-        // Recover punctuation misses on the first page with one extra request.
-        // Keep paging the original provider query and retain its results if
-        // the supplemental request fails or the provider quota is exhausted.
-        let supplemental = try? await sealedProductPage(game: game, setID: nil, query: anchor, offset: 0, limit: limit)
-        try Task.checkCancellation()
-        guard let supplemental else { return page }
-        var seen = Set(page.items.map(\.id))
-        let matches = supplemental.items.filter {
-            CardNameSearch.matches(name: $0.name, normalizedQuery: normalized) && seen.insert($0.id).inserted
+        // Recover punctuation misses while keeping the fallback query and its
+        // continuation together across pages. Apply the full-query filter to
+        // every fallback page and retain the empty primary page if the first
+        // fallback request fails.
+        return try await fallbackSealedPage(
+            game: game,
+            fallbackKey: fallbackKey,
+            anchor: anchor,
+            normalized: normalized,
+            startOffset: 0,
+            limit: limit,
+            emptyFallback: page
+        )
+    }
+
+    private func fallbackSealedPage(
+        game: CardGame,
+        fallbackKey: SealedFallbackKey,
+        anchor: String,
+        normalized: String,
+        startOffset: Int,
+        limit: Int,
+        emptyFallback: MarketCatalogPage<SealedProductSummary>?
+    ) async throws -> MarketCatalogPage<SealedProductSummary> {
+        let maxFallbackPages = 10
+        var currentOffset = startOffset
+        var matches: [SealedProductSummary] = []
+        var seen: Set<String> = []
+        var lastHasMore = false
+        var lastNextOffset = startOffset
+        var pagesFetched = 0
+
+        while pagesFetched < maxFallbackPages {
+            let supplemental: MarketCatalogPage<SealedProductSummary>
+            do {
+                supplemental = try await sealedProductPage(
+                    game: game, setID: nil, query: anchor, offset: currentOffset, limit: limit
+                )
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch let error as URLError where error.code == .cancelled {
+                throw error
+            } catch {
+                if pagesFetched == 0 {
+                    if let emptyFallback { return emptyFallback }
+                    throw error
+                }
+                lastHasMore = false
+                break
+            }
+            try Task.checkCancellation()
+            pagesFetched += 1
+            for item in supplemental.items where
+                CardNameSearch.matches(name: item.name, normalizedQuery: normalized) && seen.insert(item.id).inserted {
+                matches.append(item)
+            }
+            let (nextOffset, overflow) = supplemental.offset.addingReportingOverflow(supplemental.limit)
+            let canAdvance = supplemental.hasMore && !overflow && supplemental.limit > 0 && nextOffset > currentOffset
+            lastHasMore = canAdvance
+            lastNextOffset = canAdvance ? nextOffset : currentOffset
+            if !matches.isEmpty || !canAdvance { break }
+            currentOffset = nextOffset
         }
-        guard !matches.isEmpty else { return page }
-        return MarketCatalogPage(items: page.items + matches, total: max(page.total, page.items.count + matches.count),
-                                 offset: page.offset, limit: page.limit, hasMore: page.hasMore)
+
+        fallbackState.setAnchor(lastHasMore ? anchor : nil, for: fallbackKey)
+        if matches.isEmpty, let emptyFallback, !lastHasMore {
+            return emptyFallback
+        }
+        let baseTotal = emptyFallback?.total ?? 0
+        let resultLimit = lastHasMore ? max(lastNextOffset - startOffset, 1) : max(emptyFallback?.limit ?? limit, 1)
+        return MarketCatalogPage(
+            items: matches,
+            total: max(baseTotal, matches.count),
+            offset: startOffset,
+            limit: resultLimit,
+            hasMore: lastHasMore
+        )
     }
 
     private static func sealedSearchAnchor(

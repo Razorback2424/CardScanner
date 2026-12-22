@@ -2242,7 +2242,7 @@ enum CollectionCSV {
     }
 
     private static func escape(_ value: String) -> String {
-        guard value.contains(",") || value.contains("\"") || value.contains("\n") || value.contains("\r") else {
+        guard value.unicodeScalars.contains(where: { $0 == "," || $0 == "\"" || $0 == "\n" || $0 == "\r" }) else {
             return value
         }
         return "\"\(value.replacingOccurrences(of: "\"", with: "\"\""))\""

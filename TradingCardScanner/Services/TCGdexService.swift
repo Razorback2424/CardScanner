@@ -583,8 +583,9 @@ enum ScryfallError: LocalizedError {
         case .endpointNotFound: return "Scryfall did not provide the requested endpoint."
         case .badResponse: return "Scryfall returned an unexpected response."
         case let .rateLimited(retryAfter):
-            if let retryAfter {
-                return "Scryfall asked us to wait \(Int(retryAfter.rounded(.up))) seconds."
+            if let retryAfter, retryAfter.isFinite, retryAfter >= 0,
+               let seconds = Int(exactly: retryAfter.rounded(.up)) {
+                return "Scryfall asked us to wait \(seconds) seconds."
             }
             return "Scryfall asked us to wait before trying again."
         case .providerUnavailable: return "Scryfall is temporarily unavailable."
@@ -986,15 +987,21 @@ struct ScryfallService: Sendable {
         }
     }
 
+    static let maxRetryAfter: TimeInterval = 24 * 60 * 60
+
     nonisolated static func retryAfter(from value: String?, now: Date) -> TimeInterval? {
         guard let value = value?.trimmingCharacters(in: .whitespacesAndNewlines),
               !value.isEmpty else { return nil }
-        if let seconds = TimeInterval(value), seconds.isFinite, seconds >= 0 { return seconds }
+        if let seconds = TimeInterval(value), seconds.isFinite, seconds >= 0 {
+            return min(seconds, Self.maxRetryAfter)
+        }
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.timeZone = TimeZone(secondsFromGMT: 0)
         formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
-        return formatter.date(from: value).map { max($0.timeIntervalSince(now), 0) }
+        return formatter.date(from: value).map {
+            min(max($0.timeIntervalSince(now), 0), Self.maxRetryAfter)
+        }
     }
 
     /// What the scanner is prepared to record, stated explicitly.

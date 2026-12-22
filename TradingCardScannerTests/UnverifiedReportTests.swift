@@ -656,7 +656,9 @@ final class UnverifiedReportTests: XCTestCase {
 
     func testEvaluatorLinksOnlyOnGenuinelyNewUnambiguousEvidence() throws {
         let base = try ProductionRowFixtures.pokemonCard()
-        let updated = try eeveeWithHolo()
+        let updated = try PokemonFinishCoverage.$certifiedForTesting.withValue(
+            ["sv08.5-074": [.normal, .reverse, .holo]]
+        ) { try eeveeWithHolo() }
         let report = knownReport(for: base, stamps: [])
         typealias E = UnverifiedReportEvaluator
         XCTAssertEqual(E.evaluate(report, catalogRevision: 1, baseCard: updated), .waiting, "Same revision")
@@ -686,7 +688,9 @@ final class UnverifiedReportTests: XCTestCase {
         let container = try ModelContainer(for: CollectionStorageModelSchema.full,
             configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
         let base = try ProductionRowFixtures.pokemonCard()
-        let updated = try eeveeWithHolo()
+        let updated = try PokemonFinishCoverage.$certifiedForTesting.withValue(
+            ["sv08.5-074": [.normal, .reverse, .holo]]
+        ) { try eeveeWithHolo() }
         let writer = await ScannerCollectionWriter.makeBackground(modelContainer: container)
         let linkable = knownReport(for: base, stamps: [])
         _ = try await writer.addUnverified(report: linkable, baseCard: base)
@@ -725,7 +729,9 @@ final class UnverifiedReportTests: XCTestCase {
             configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
         let writer = await ScannerCollectionWriter.makeBackground(modelContainer: container)
         let base = try ProductionRowFixtures.pokemonCard()
-        let updated = try eeveeWithHolo()
+        let updated = try PokemonFinishCoverage.$certifiedForTesting.withValue(
+            ["sv08.5-074": [.normal, .reverse, .holo]]
+        ) { try eeveeWithHolo() }
         let report = knownReport(for: base, stamps: [])
         let legacyReport = knownReport(for: base, stamps: [])
         _ = try await writer.addUnverified(report: report, baseCard: base)

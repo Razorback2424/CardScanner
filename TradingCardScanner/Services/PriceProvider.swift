@@ -18,6 +18,8 @@ struct NormalizedPrice: Codable, Equatable, Sendable {
     /// A stored-printing refresh could not revalidate this cached observation.
     /// Nil for normal lookups and older serialized quotes.
     var retainedAfterRefreshFailure: Bool? = nil
+    /// Provider deadline after which this quote may no longer act as a current price.
+    var expiresAt: Date? = nil
 
     var effectiveAsOf: Date { sourceUpdatedAt ?? fetchedAt }
 
@@ -25,11 +27,17 @@ struct NormalizedPrice: Codable, Equatable, Sendable {
         PriceDisplay.freshness(asOf: effectiveAsOf, source: source, now: now) != .current
     }
 
-    var isUsableUSD: Bool {
+    func isExpired(at date: Date = .now) -> Bool {
+        expiresAt.map { $0 <= date } ?? false
+    }
+
+    func isUsableUSD(at date: Date) -> Bool {
         PortfolioPriceEligibility.eligibleUnitPrice(
             amount: unitMarketPriceUSD, currencyCode: currencyCode
-        ) != nil
+        ) != nil && !isExpired(at: date)
     }
+
+    var isUsableUSD: Bool { isUsableUSD(at: .now) }
 }
 
 enum PriceLookup: Equatable, Sendable {

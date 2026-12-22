@@ -1210,7 +1210,8 @@ private struct CollectionCardDetailContent: View {
     private var price: PriceDisplay {
         guard PortfolioPriceEligibility.eligibleUnitPrice(amount: primaryPrice.amount,
                   currencyCode: primaryPrice.currencyCode) == nil,
-              let fallback = marketPriceFallback, fallback.request == marketHistoryRequest else { return primaryPrice }
+              let fallback = marketPriceFallback, fallback.request == marketHistoryRequest,
+              !fallback.display.isExpired() else { return primaryPrice }
         return fallback.display
     }
 

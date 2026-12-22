@@ -368,7 +368,8 @@ struct PriceRecordKeySelection: Sendable {
                     .map(\.key)
             ),
             invalidatedKeys: Set(records.filter {
-                $0.isInvalidated || $0.exactGradedQuoteIsWithdrawn(at: date)
+                $0.isInvalidated || $0.priceQuoteIsExpired(at: date)
+                    || $0.exactGradedQuoteIsWithdrawn(at: date)
                     || $0.exactGradedNullQuoteIsWithdrawn(at: date)
             }.map(\.key))
         )
@@ -1202,7 +1203,8 @@ struct PriceStore {
         // The canonical record is authoritative once it has explicitly been
         // invalidated. Falling through to a legacy key in that state would
         // resurrect the very value the invalidation withdrew.
-        if primary.isInvalidated || primary.exactGradedQuoteIsWithdrawn
+        if primary.isInvalidated || primary.priceQuoteIsExpired
+            || primary.exactGradedQuoteIsWithdrawn
             || primary.exactGradedNullQuoteIsWithdrawn(at: .now) {
             return primary
         }

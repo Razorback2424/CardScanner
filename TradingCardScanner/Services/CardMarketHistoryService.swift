@@ -235,10 +235,14 @@ struct CardMarketHistoryResult: Sendable {
         var providerConfirmedCurrent: Bool? = nil
 
         func current(at date: Date = .now) -> NormalizedPrice? {
-            guard price.isUsableUSD, price.effectiveAsOf.timeIntervalSince1970 <= date.timeIntervalSince1970,
+            let deadline = expiresAt ?? price.expiresAt
+            guard price.isUsableUSD(at: date),
+                  price.effectiveAsOf.timeIntervalSince1970 <= date.timeIntervalSince1970,
                   providerConfirmedCurrent == true || !price.isStale(now: date),
-                  expiresAt.map({ $0 > date }) ?? true else { return nil }
-            return price
+                  deadline.map({ $0 > date }) ?? true else { return nil }
+            var current = price
+            current.expiresAt = deadline
+            return current
         }
     }
 
@@ -445,9 +449,11 @@ actor CardMarketHistoryService {
         let quote: CardMarketHistoryResult.Quote?
         if received.quoteIsExact, let variantID = received.variant.variantId, !variantID.isEmpty,
            let amount = received.variant.marketPriceUSD(at: now) {
+            let deadline = received.variant.quoteLifecycle?.priceExpiresAt
             quote = .init(price: .init(unitMarketPriceUSD: amount, currencyCode: "USD", source: .justTCG,
-                             sourceVariantID: variantID, sourceUpdatedAt: received.variant.updatedAt, fetchedAt: now),
-                          expiresAt: received.variant.quoteLifecycle?.priceExpiresAt,
+                             sourceVariantID: variantID, sourceUpdatedAt: received.variant.updatedAt,
+                             fetchedAt: now, expiresAt: deadline),
+                          expiresAt: deadline,
                           providerConfirmedCurrent: received.variant.quoteLifecycle?.status == "current")
         } else { quote = nil }
         // This is derived data. A full disk must not hide a successful response.

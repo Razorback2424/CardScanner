@@ -51,6 +51,16 @@ final class CardShareContentTests: XCTestCase {
         XCTAssertEqual(mismatch.retainedPriceNotice(for: price, manual: false, now: checked), .identityMismatch)
         XCTAssertEqual(CatalogDetailPriceCheck.offline.retainedPriceNotice(for: price, manual: true,
             now: checked), .offline)
+
+        let staleNow = checked.addingTimeInterval(48 * 3600)
+        XCTAssertNil(CatalogDetailPriceCheck.noQuote(.tcgplayer).retainedPriceNotice(
+            for: price, manual: false, now: staleNow))
+        for terminal: CatalogDetailPriceCheck in [.noQuote(.tcgplayer), .unverified, .mappingUnavailable] {
+            let notice = terminal.retainedPriceNotice(for: price, manual: true, now: staleNow)
+            XCTAssertEqual(notice, .noNewQuote)
+            XCTAssertNotNil(notice?.message)
+            XCTAssertEqual(notice?.canRetry, false)
+        }
     }
 
     /// A saved copy often has no rarity of its own; the card page's catalog
