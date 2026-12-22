@@ -262,6 +262,11 @@
 		FACE2001 /* OwnedCatalogPrice.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACE2002 /* OwnedCatalogPrice.swift */; };
 		A0010052 /* BrowseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010052 /* BrowseView.swift */; };
 		A0B00001 /* BrowseLanding.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B00001 /* BrowseLanding.swift */; };
+		E0D10001 /* EditorialModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0D10011 /* EditorialModels.swift */; };
+		E0D10002 /* EditorialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0D10012 /* EditorialStore.swift */; };
+		E0D10003 /* EditorialViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0D10013 /* EditorialViews.swift */; };
+		E0D10004 /* editorial-feed-v1.json in Resources */ = {isa = PBXBuildFile; fileRef = E0D10014 /* editorial-feed-v1.json */; };
+		E0D10005 /* EditorialFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0D10015 /* EditorialFeatureTests.swift */; };
 		A00100C3 /* ArtworkFallbacks.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100C3 /* ArtworkFallbacks.swift */; };
 		A00100C4 /* CatalogSetCompletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100C4 /* CatalogSetCompletion.swift */; };
 		ABC10001 /* CatalogSetPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBC10001 /* CatalogSetPresentation.swift */; };
@@ -700,6 +705,11 @@
 		FACE2002 /* OwnedCatalogPrice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnedCatalogPrice.swift; sourceTree = "<group>"; };
 		B0010052 /* BrowseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseView.swift; sourceTree = "<group>"; };
 		B0B00001 /* BrowseLanding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseLanding.swift; sourceTree = "<group>"; };
+		E0D10011 /* EditorialModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorialModels.swift; sourceTree = "<group>"; };
+		E0D10012 /* EditorialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorialStore.swift; sourceTree = "<group>"; };
+		E0D10013 /* EditorialViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorialViews.swift; sourceTree = "<group>"; };
+		E0D10014 /* editorial-feed-v1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "editorial-feed-v1.json"; path = "Resources/editorial-feed-v1.json"; sourceTree = "<group>"; };
+		E0D10015 /* EditorialFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorialFeatureTests.swift; sourceTree = "<group>"; };
 		B00100C3 /* ArtworkFallbacks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkFallbacks.swift; sourceTree = "<group>"; };
 		B00100C4 /* CatalogSetCompletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogSetCompletion.swift; sourceTree = "<group>"; };
 		BBC10001 /* CatalogSetPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogSetPresentation.swift; sourceTree = "<group>"; };
@@ -931,6 +941,7 @@
 				FA11B0000000000000000004 /* one-piece-printing-rarities.json */,
 				F11D00000000000000000095 /* PokemonCatalogRelease */,
 				F11D00000000000000000093 /* one-piece-catalog-release.json */,
+				E0D10014 /* editorial-feed-v1.json */,
 			);
 			path = TradingCardScanner;
 			sourceTree = "<group>";
@@ -1022,6 +1033,7 @@
 			children = (
 				B0010070 /* CollectionActivity.swift */,
 				B0010050 /* BrowseCatalogModels.swift */,
+				E0D10011 /* EditorialModels.swift */,
 				B0F17E01 /* CatalogBrowseFilters.swift */,
 				B0010002 /* CollectedCard.swift */,
 				B0010003 /* TCGdexCard.swift */,
@@ -1068,6 +1080,7 @@
 				B0010104 /* CloudAccountProbe.swift */,
 				B0010105 /* CloudCollectionAnchorStore.swift */,
 				B0010051 /* BrowseCatalog.swift */,
+				E0D10012 /* EditorialStore.swift */,
 				C6F118B00000000000000001 /* CatalogIllustrators.swift */,
 				B0010152 /* BrowsePriceObservationDayResolver.swift */,
 				FACE2002 /* OwnedCatalogPrice.swift */,
@@ -1198,6 +1211,7 @@
 				B0010071 /* CollectionActivityLogView.swift */,
 				B0010052 /* BrowseView.swift */,
 				B0B00001 /* BrowseLanding.swift */,
+				E0D10013 /* EditorialViews.swift */,
 				B00100C2 /* CatalogSetTile.swift */,
 				B0010053 /* CatalogCardDetailView.swift */,
 				B0010008 /* CameraPreview.swift */,
@@ -1336,6 +1350,7 @@
 				C2A55E9A34B6491AA7E72302 /* PokemonClassicCollectionArtworkTests.swift */,
 				BBC10002 /* BrowsePresentationTests.swift */,
 				B0B00002 /* BrowseLandingTests.swift */,
+				E0D10015 /* EditorialFeatureTests.swift */,
 				B0F17E02 /* BrowseFilterTests.swift */,
 				B0090303 /* PokemonTCGCSVPriceTests.swift */,
 				B0090304 /* TCGCSV30th.json */,
@@ -1523,6 +1538,7 @@
 				FA11B0000000000000000001 /* discovery-previews-v1.json in Resources */,
 				FA11B0000000000000000003 /* one-piece-printing-rarities.json in Resources */,
 				F11D00000000000000000092 /* one-piece-catalog-release.json in Resources */,
+				E0D10004 /* editorial-feed-v1.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1908,6 +1924,9 @@
 				ABC10001 /* CatalogSetPresentation.swift in Sources */,
 				A0010052 /* BrowseView.swift in Sources */,
 				A0B00001 /* BrowseLanding.swift in Sources */,
+				E0D10001 /* EditorialModels.swift in Sources */,
+				E0D10002 /* EditorialStore.swift in Sources */,
+				E0D10003 /* EditorialViews.swift in Sources */,
 				A00100C3 /* ArtworkFallbacks.swift in Sources */,
 				A00100C2 /* CatalogSetTile.swift in Sources */,
 				A0010053 /* CatalogCardDetailView.swift in Sources */,
@@ -2004,6 +2023,7 @@
 				C2A55E9A34B6491AA7E72301 /* PokemonClassicCollectionArtworkTests.swift in Sources */,
 				ABC10002 /* BrowsePresentationTests.swift in Sources */,
 				A0B00002 /* BrowseLandingTests.swift in Sources */,
+				E0D10005 /* EditorialFeatureTests.swift in Sources */,
 				A0F17E02 /* BrowseFilterTests.swift in Sources */,
 				A0090303 /* PokemonTCGCSVPriceTests.swift in Sources */,
 				A0020150 /* BrowsePriceHistoryTests.swift in Sources */,

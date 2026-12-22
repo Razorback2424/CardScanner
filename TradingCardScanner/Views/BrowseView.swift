@@ -603,6 +603,7 @@ struct BrowseView: View {
     let catalog: any BrowseCatalogProviding
     private let recoveryGame: CardGame?
     @StateObject private var model: BrowseViewModel
+    @StateObject private var editorialStore: EditorialStore
     private struct SettingsPresentation: Identifiable {
         let id = UUID()
         let category: SettingsCategory?
@@ -649,7 +650,8 @@ struct BrowseView: View {
     init(
         catalog: any BrowseCatalogProviding = BrowseCatalog(),
         recoveryGame: CardGame? = nil,
-        releaseRailCache: CatalogReleaseRailCache? = nil
+        releaseRailCache: CatalogReleaseRailCache? = nil,
+        editorialStore: EditorialStore = .shared
     ) {
         var selectedCatalog = catalog
         var selectedRailCache = releaseRailCache
@@ -661,6 +663,7 @@ struct BrowseView: View {
 #endif
         self.catalog = selectedCatalog
         self.recoveryGame = recoveryGame
+        _editorialStore = StateObject(wrappedValue: editorialStore)
         _model = StateObject(wrappedValue: BrowseViewModel(catalog: selectedCatalog,
                                                          initialGame: recoveryGame,
                                                          includesSealedProducts: recoveryGame == nil,
@@ -706,6 +709,14 @@ struct BrowseView: View {
         let kept = frozen.filter { eligibleSet.contains($0) }
         let missing = eligible.filter { !kept.contains($0) }
         return kept + missing
+    }
+
+    private var visibleBrowseArticles: [EditorialArticle] {
+        EditorialFeedFiltering.rankedForBrowse(
+            editorialStore.articles,
+            rankedGames: orderedGames,
+            registry: model.gameRegistry
+        )
     }
 
     private var isReleaseSectionVisible: Bool {
@@ -768,7 +779,7 @@ struct BrowseView: View {
                         if isReleaseSectionVisible {
                             Spacer().frame(height: 20)
                             recentlyReleasedRail
-                            Spacer().frame(height: 28)
+                            Spacer().frame(height: 24)
                             Rectangle()
                                 .fill(style.separatorColor)
                                 .frame(maxWidth: .infinity)
@@ -776,6 +787,21 @@ struct BrowseView: View {
                             Spacer().frame(height: 18)
                         } else {
                             Spacer().frame(height: 16)
+                        }
+
+                        if recoveryGame == nil, !visibleBrowseArticles.isEmpty {
+                            BrowseEditorialShelf(
+                                articles: visibleBrowseArticles,
+                                savedArticleIDs: editorialStore.savedArticleIDs,
+                                usableWidth: usableContentWidth,
+                                style: style
+                            )
+                            Spacer().frame(height: 24)
+                            Rectangle()
+                                .fill(style.separatorColor)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: style.separatorThickness)
+                            Spacer().frame(height: 18)
                         }
 
                         gameChooser
@@ -937,9 +963,37 @@ struct BrowseView: View {
             await backfillPokemonReleaseOrder()
             requestSetCompletionRebuild()
         }
+        .task {
+            await editorialStore.loadIfNeeded()
+        }
         .navigationDestination(for: CatalogSet.self) { set in
             CatalogSetCardsView(set: set, catalog: model.catalog)
         }
+        .navigationDestination(for: EditorialRoute.self) { route in
+            switch route {
+            case .feed:
+                EditorialFeedView(
+                    editorialStore: editorialStore,
+                    catalog: model.catalog,
+                    rankedGames: orderedGames
+                )
+            case let .article(id):
+                if let article = editorialStore.article(id: id) {
+                    EditorialArticleView(
+                        article: article,
+                        editorialStore: editorialStore,
+                        catalog: model.catalog
+                    )
+                } else {
+                    ContentUnavailableView(
+                        "Article unavailable",
+                        systemImage: "doc.text",
+                        description: Text("This guide could not be found in the current feed.")
+                    )
+                }
+            }
+        }
+        .environment(\.editorialStore, editorialStore)
         .navigationDestination(item: $selectedSearchSet) { set in
             CatalogSetCardsView(set: set, catalog: model.catalog)
         }
@@ -3477,6 +3531,7 @@ struct CatalogSetCardsView: View {
                             .padding(.top, 12)
                             .contentWidthLimit(.standard)
                     }
+                    SetEditorialBanner(set: set, catalog: catalog)
                     sortScopeBanner
                     priceStatusBanner
                     if visibleGroups.isEmpty {

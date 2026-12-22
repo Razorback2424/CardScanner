@@ -1,0 +1,554 @@
+{
+  "articles": [
+    {
+      "summary": {
+        "id": "how-to-spot-a-cosmos-holo",
+        "title": "How to spot a cosmos holo",
+        "dek": "Same name, same card number, different foil pattern. Here is what to look for under a steady light before you log it.",
+        "topic": "guide",
+        "game": "pokemon",
+        "author": "ScanStash Editorial",
+        "publishedAt": "2026-12-18T14:00:00Z",
+        "updatedAt": "2026-12-20T10:00:00Z",
+        "readingMinutes": 5,
+        "isFeatured": true,
+        "coverCard": {
+          "game": "pokemon",
+          "providerID": "sv03.5-025",
+          "setID": "sv03.5",
+          "setCode": "MEW",
+          "collectorNumber": "025",
+          "name": "Pikachu",
+          "setName": "151",
+          "variantID": "cosmos",
+          "finishLabel": "Cosmos Holo",
+          "artworkURLs": [
+            "https://assets.tcgdex.net/en/sv/sv03.5/025/high.png",
+            "https://assets.tcgdex.net/en/sv/sv03.5/025/low.png"
+          ]
+        },
+        "relatedSetIDs": [
+          {
+            "game": "pokemon",
+            "providerSetID": "sv03.5",
+            "code": "MEW",
+            "name": "151",
+            "caption": "Browse set checklist and owned finish progress"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "text": "Modern Pokémon reprints often reuse the exact artwork, name, and collector number from a booster set while swapping the foil sheet for a blister, tin, or collection-box promo. That single difference can change both rarity and market quote."
+        },
+        {
+          "id": "h1",
+          "type": "heading",
+          "text": "Read the pattern, not the shine"
+        },
+        {
+          "id": "p2",
+          "type": "paragraph",
+          "text": "Tilt the card slowly beneath a single overhead lamp. Standard modern holofoil catches light in flat horizontal or vertical bands. Cosmos holofoil breaks that reflection into crisp floating rings, dots, and occasional swirls across the foil field."
+        },
+        {
+          "id": "cmp1",
+          "type": "comparison",
+          "title": "Side-by-side lighting cues",
+          "left": {
+            "id": "std-holo",
+            "label": "Standard Holo",
+            "detail": "Even metallic sheen or straight line sheen. No scattered circular discs or galaxy swirls in the foil."
+          },
+          "right": {
+            "id": "cosmos-holo",
+            "label": "Cosmos Holo",
+            "detail": "Distinct floating circles, pinpoint stars, and swirling orbits that wink on and off as you tilt the card."
+          }
+        },
+        {
+          "id": "chk1",
+          "type": "checklist",
+          "title": "Quick bench check before logging",
+          "items": [
+            "Remove the card from a heavily scuffed sleeve or top loader so glare does not mimic foil dots.",
+            "Tilt the art box left-to-right at a 30° angle to reveal circular rings or a swirl.",
+            "Compare against the exact printing and finish rows in ScanStash rather than assuming the pack version."
+          ]
+        },
+        {
+          "id": "call1",
+          "type": "callout",
+          "title": "Why ScanStash asks you to pick",
+          "text": "ScanStash never silently guesses a finish when a collector number exists in more than one physical version. Confirming the exact foil keeps both your collection count and market quote honest."
+        },
+        {
+          "id": "set1",
+          "type": "set",
+          "setRef": {
+            "game": "pokemon",
+            "providerSetID": "sv03.5",
+            "code": "MEW",
+            "name": "151",
+            "caption": "Explore every finish slot and live completion progress"
+          }
+        }
+      ],
+      "featuredCards": [
+        {
+          "game": "pokemon",
+          "providerID": "sv03.5-025",
+          "setID": "sv03.5",
+          "setCode": "MEW",
+          "collectorNumber": "025",
+          "name": "Pikachu",
+          "setName": "151",
+          "variantID": "cosmos",
+          "finishLabel": "Cosmos Holo",
+          "artworkURLs": [
+            "https://assets.tcgdex.net/en/sv/sv03.5/025/high.png",
+            "https://assets.tcgdex.net/en/sv/sv03.5/025/low.png"
+          ]
+        },
+        {
+          "game": "pokemon",
+          "providerID": "sv03.5-199",
+          "setID": "sv03.5",
+          "setCode": "MEW",
+          "collectorNumber": "199",
+          "name": "Charizard ex",
+          "setName": "151",
+          "variantID": "holo",
+          "finishLabel": "Holo",
+          "artworkURLs": [
+            "https://assets.tcgdex.net/en/sv/sv03.5/199/high.png",
+            "https://assets.tcgdex.net/en/sv/sv03.5/199/low.png"
+          ]
+        }
+      ],
+      "relatedArticleIDs": [
+        "magic-foil-etched-and-special-treatments",
+        "checking-centering-and-foils-before-grading"
+      ]
+    },
+    {
+      "summary": {
+        "id": "magic-foil-etched-and-special-treatments",
+        "title": "Foil, etched, or showcase? Telling Magic treatments apart",
+        "dek": "A single collector number rarely tells the whole story in modern Magic. Keep named treatments separate so your valuation stays accurate.",
+        "topic": "guide",
+        "game": "magic",
+        "author": "ScanStash Editorial",
+        "publishedAt": "2026-12-15T16:00:00Z",
+        "readingMinutes": 6,
+        "isFeatured": false,
+        "coverCard": {
+          "game": "magic",
+          "providerID": "7b78eb49-bd68-47e6-90a3-83ec2eeb4312",
+          "setID": "dmr",
+          "setCode": "DMR",
+          "collectorNumber": "135",
+          "name": "Shivan Dragon",
+          "setName": "Dominaria Remastered",
+          "variantID": "nonfoil",
+          "finishLabel": "Nonfoil",
+          "artworkURLs": [
+            "https://cards.scryfall.io/normal/front/7/b/7b78eb49-bd68-47e6-90a3-83ec2eeb4312.jpg?1783918456"
+          ]
+        },
+        "relatedSetIDs": [
+          {
+            "game": "magic",
+            "providerSetID": "dmr",
+            "code": "DMR",
+            "name": "Dominaria Remastered",
+            "caption": "Retro frames, borderless art, and classic reprints"
+          },
+          {
+            "game": "magic",
+            "providerSetID": "dom",
+            "code": "DOM",
+            "name": "Dominaria",
+            "caption": "Browse set printings and live quotes"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "m-p1",
+          "type": "paragraph",
+          "text": "Modern Magic releases layer specialty finishes on top of alternate frames and art. Treating a named foil treatment as a generic traditional foil can misprice a card by an order of magnitude."
+        },
+        {
+          "id": "m-h1",
+          "type": "heading",
+          "text": "Look at the frame first, then the foil"
+        },
+        {
+          "id": "m-cmp",
+          "type": "comparison",
+          "title": "Traditional foil vs. foil etched",
+          "left": {
+            "id": "trad-foil",
+            "label": "Traditional Foil",
+            "detail": "Smooth, glossy rainbow sweep across the full card face. On modern cards, a small star (not a dot) sits between the set code and language in the bottom-left footer."
+          },
+          "right": {
+            "id": "etched-foil",
+            "label": "Foil Etched",
+            "detail": "Micro-textured metallic sparkle concentrated on the frame lines with a matte, lower-glare art box and flatter curl."
+          }
+        },
+        {
+          "id": "m-chk",
+          "type": "checklist",
+          "title": "Three checks for accurate Magic logging",
+          "items": [
+            "Confirm the exact set code and collector number printed in the bottom-left footer.",
+            "Check whether the gloss shifts smoothly (traditional) or sparkles along the frame ink (etched).",
+            "Open the printing row in Browse to inspect every verified treatment before adding it to your collection."
+          ]
+        },
+        {
+          "id": "m-call",
+          "type": "callout",
+          "title": "Separate records by design",
+          "text": "ScanStash stores named Magic treatments independently from ordinary foil and nonfoil entries so market updates never overwrite a rare treatment with a common quote."
+        }
+      ],
+      "featuredCards": [
+        {
+          "game": "magic",
+          "providerID": "7b78eb49-bd68-47e6-90a3-83ec2eeb4312",
+          "setID": "dmr",
+          "setCode": "DMR",
+          "collectorNumber": "135",
+          "name": "Shivan Dragon",
+          "setName": "Dominaria Remastered",
+          "variantID": "nonfoil",
+          "finishLabel": "Nonfoil",
+          "artworkURLs": [
+            "https://cards.scryfall.io/normal/front/7/b/7b78eb49-bd68-47e6-90a3-83ec2eeb4312.jpg?1783918456"
+          ]
+        },
+        {
+          "game": "magic",
+          "providerID": "b56b9131-4f7e-4912-ba47-63ed82f21d1b",
+          "setID": "dom",
+          "setCode": "DOM",
+          "collectorNumber": "33",
+          "name": "Serra Angel",
+          "setName": "Dominaria",
+          "variantID": "foil",
+          "finishLabel": "Foil",
+          "artworkURLs": [
+            "https://cards.scryfall.io/normal/front/b/5/b56b9131-4f7e-4912-ba47-63ed82f21d1b.jpg?1783935034"
+          ]
+        }
+      ],
+      "relatedArticleIDs": [
+        "how-to-spot-a-cosmos-holo",
+        "checking-centering-and-foils-before-grading"
+      ]
+    },
+    {
+      "summary": {
+        "id": "yugioh-first-edition-or-unlimited",
+        "title": "1st Edition or Unlimited? Reading the line under the art",
+        "dek": "A two-second glance at the edition stamp and corner Eye of Anubis hologram prevents the most common vintage Yu-Gi-Oh! mix-up.",
+        "topic": "guide",
+        "game": "yu-gi-oh",
+        "author": "ScanStash Editorial",
+        "publishedAt": "2026-12-12T15:00:00Z",
+        "readingMinutes": 4,
+        "isFeatured": false,
+        "coverCard": {
+          "game": "yu-gi-oh",
+          "providerID": "9d0cdee1-2136-3fd9-885e-2f8fd2dbc7ac",
+          "setID": "tcgplayer-group:330",
+          "setCode": "LOB",
+          "collectorNumber": "LOB-001",
+          "name": "Blue-Eyes White Dragon",
+          "setName": "Legend of Blue Eyes White Dragon",
+          "variantID": "yugiohUnlimited",
+          "finishLabel": "Unlimited",
+          "artworkURLs": [
+            "https://tcgplayer-cdn.tcgplayer.com/product/21792_in_1000x1000.jpg",
+            "https://tcgplayer-cdn.tcgplayer.com/product/21792_200w.jpg"
+          ]
+        },
+        "relatedSetIDs": [
+          {
+            "game": "yu-gi-oh",
+            "providerSetID": "tcgplayer-group:330",
+            "code": "LOB",
+            "name": "Legend of Blue Eyes White Dragon",
+            "caption": "Classic printings and edition checks"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "y-p1",
+          "type": "paragraph",
+          "text": "On classic Yu-Gi-Oh! cards, the edition line sits on the left directly beneath the artwork box. On Series 9 and newer layouts, it moved down to the bottom border near the passcode. Checking both the stamp and the corner hologram takes seconds and protects against mislabeled vintage singles."
+        },
+        {
+          "id": "y-cmp",
+          "type": "comparison",
+          "title": "Corner hologram & print line",
+          "left": {
+            "id": "y-1st",
+            "label": "1st Edition",
+            "detail": "Reads \"1st Edition\" under the art (or bottom border on newer frames) and carries a gold Eye of Anubis foil square."
+          },
+          "right": {
+            "id": "y-unl",
+            "label": "Unlimited",
+            "detail": "No edition text on the line and carries a silver Eye of Anubis foil square in the lower-right corner."
+          }
+        },
+        {
+          "id": "y-chk",
+          "type": "checklist",
+          "title": "Before you price a classic printing",
+          "items": [
+            "Verify the region code inside the set number (for example LOB-001 vs. LOB-EN001).",
+            "Cross-check the gold or silver corner stamp against the edition line.",
+            "Confirm the rarity foil treatment in ScanStash before comparing quotes."
+          ]
+        }
+      ],
+      "featuredCards": [
+        {
+          "game": "yu-gi-oh",
+          "providerID": "9d0cdee1-2136-3fd9-885e-2f8fd2dbc7ac",
+          "setID": "tcgplayer-group:330",
+          "setCode": "LOB",
+          "collectorNumber": "LOB-001",
+          "name": "Blue-Eyes White Dragon",
+          "setName": "Legend of Blue Eyes White Dragon",
+          "variantID": "yugiohUnlimited",
+          "finishLabel": "Unlimited",
+          "artworkURLs": [
+            "https://tcgplayer-cdn.tcgplayer.com/product/21792_in_1000x1000.jpg",
+            "https://tcgplayer-cdn.tcgplayer.com/product/21792_200w.jpg"
+          ]
+        },
+        {
+          "game": "yu-gi-oh",
+          "providerID": "9606e7db-23a4-34de-8044-cdf31a6e17bc",
+          "setID": "tcgplayer-group:330",
+          "setCode": "LOB",
+          "collectorNumber": "LOB-005",
+          "name": "Dark Magician",
+          "setName": "Legend of Blue Eyes White Dragon",
+          "variantID": "yugiohUnlimited",
+          "finishLabel": "Unlimited",
+          "artworkURLs": [
+            "https://tcgplayer-cdn.tcgplayer.com/product/21876_in_1000x1000.jpg",
+            "https://tcgplayer-cdn.tcgplayer.com/product/21876_200w.jpg"
+          ]
+        }
+      ],
+      "relatedArticleIDs": [
+        "one-piece-parallels-and-set-codes",
+        "checking-centering-and-foils-before-grading"
+      ]
+    },
+    {
+      "summary": {
+        "id": "one-piece-parallels-and-set-codes",
+        "title": "Navigating One Piece set codes and parallel printings",
+        "dek": "Base arts, alternate-art parallels, and promo reprints all share a card number like OP01-016. Here is how to keep them organized.",
+        "topic": "release",
+        "game": "one-piece",
+        "author": "ScanStash Editorial",
+        "publishedAt": "2026-12-08T17:00:00Z",
+        "readingMinutes": 4,
+        "isFeatured": false,
+        "coverCard": {
+          "game": "one-piece",
+          "providerID": "6199D312-F474-583D-B107-80CD56FC74BE",
+          "setID": "product:op01-romance-dawn-2022",
+          "setCode": "OP01",
+          "collectorNumber": "OP01-016",
+          "name": "Nami · Alternate artwork",
+          "setName": "Romance Dawn",
+          "variantID": "foil",
+          "finishLabel": "Foil",
+          "artworkURLs": [
+            "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-016_p1.png?261016"
+          ]
+        },
+        "relatedSetIDs": [
+          {
+            "game": "one-piece",
+            "providerSetID": "product:op01-romance-dawn-2022",
+            "code": "OP01",
+            "name": "Romance Dawn",
+            "caption": "Inspect base cards and parallel printings"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "op-p1",
+          "type": "paragraph",
+          "text": "One Piece Card Game assigns one gameplay code to every version of a card. A standard rare and its textured alternate-art parallel share the same OP01-016 identifier on the lower-right corner."
+        },
+        {
+          "id": "op-h1",
+          "type": "heading",
+          "text": "What separates a parallel from the base card"
+        },
+        {
+          "id": "op-chk",
+          "type": "checklist",
+          "title": "Spots to check on every pull",
+          "items": [
+            "Look directly above the card number for the small star icon marking Alternate Art parallels.",
+            "Compare the artwork composition and border finish against the base card thumbnail in Browse.",
+            "Note any championship, event, or errata stamps before checking a market quote."
+          ]
+        },
+        {
+          "id": "op-call",
+          "type": "callout",
+          "title": "Visual match first",
+          "text": "Because gameplay codes stay identical across parallels, opening the card's detail page lets you compare artwork directly before verifying a quote or tracking ownership."
+        }
+      ],
+      "featuredCards": [
+        {
+          "game": "one-piece",
+          "providerID": "6199D312-F474-583D-B107-80CD56FC74BE",
+          "setID": "product:op01-romance-dawn-2022",
+          "setCode": "OP01",
+          "collectorNumber": "OP01-016",
+          "name": "Nami · Alternate artwork",
+          "setName": "Romance Dawn",
+          "variantID": "foil",
+          "finishLabel": "Foil",
+          "artworkURLs": [
+            "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-016_p1.png?261016"
+          ]
+        },
+        {
+          "game": "one-piece",
+          "providerID": "CBE11463-8088-55DC-8CA7-5272112B6219",
+          "setID": "product:op01-romance-dawn-2022",
+          "setCode": "OP01",
+          "collectorNumber": "OP01-024",
+          "name": "Monkey.D.Luffy · Alternate artwork",
+          "setName": "Romance Dawn",
+          "variantID": "foil",
+          "finishLabel": "Foil",
+          "artworkURLs": [
+            "https://en.onepiece-cardgame.com/images/cardlist/card/OP01-024_p1.png?261016"
+          ]
+        }
+      ],
+      "relatedArticleIDs": [
+        "how-to-spot-a-cosmos-holo",
+        "yugioh-first-edition-or-unlimited"
+      ]
+    },
+    {
+      "summary": {
+        "id": "checking-centering-and-foils-before-grading",
+        "title": "Four quick checks before you submit a card for grading",
+        "dek": "A disciplined two-minute inspection of centering, corners, edges, and foil surface saves grading fees and surprises.",
+        "topic": "collecting",
+        "game": null,
+        "author": "ScanStash Editorial",
+        "publishedAt": "2026-12-03T13:00:00Z",
+        "readingMinutes": 5,
+        "isFeatured": false,
+        "coverCard": {
+          "game": "lorcana",
+          "providerID": "6aacae0a-e8ae-4e70-a23b-d6c65e29cfd2",
+          "setID": "lorcana-source:1",
+          "setCode": "1",
+          "collectorNumber": "207",
+          "name": "Elsa - Spirit of Winter",
+          "setName": "The First Chapter",
+          "variantID": "foil",
+          "finishLabel": "Foil",
+          "artworkURLs": [
+            "https://api.lorcana.ravensburger.com/images/en/set1/207_f7f97a6f31c8a2bdcf13a332f37aed5d45cde3ba.jpg"
+          ]
+        },
+        "relatedSetIDs": [
+          {
+            "game": "lorcana",
+            "providerSetID": "lorcana-source:1",
+            "code": "1",
+            "name": "The First Chapter",
+            "caption": "Inspect Enchanted foils and iconic early printings"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "g-p1",
+          "type": "paragraph",
+          "text": "Freshly pulled cards are not automatically gem mint. Factory print lines, slight corner whitening, and off-center cuts show up across every trading card game—from Pokémon full arts to Lorcana Enchanteds."
+        },
+        {
+          "id": "g-chk",
+          "type": "checklist",
+          "title": "The two-minute pre-submission pass",
+          "items": [
+            "Centering: measure left-to-right and top-to-bottom borders straight-on, not at an angle, on both front and back.",
+            "Surface: tilt under bright indirect light to catch micro-scratches, roller lines, and tiny foil dimples.",
+            "Edges: hold the card horizontally against a dark mat so silvering or white flecks stand out immediately.",
+            "Corners: inspect all four tips front and back for soft rounding, lifting foil layers, or tiny dings."
+          ]
+        },
+        {
+          "id": "g-call",
+          "type": "callout",
+          "title": "Measure straight-on",
+          "text": "You can check border ratios directly on-device with the Card Centering tool in the Pro tab. Keep the phone parallel to the card and avoid harsh overhead shadows."
+        }
+      ],
+      "featuredCards": [
+        {
+          "game": "lorcana",
+          "providerID": "6aacae0a-e8ae-4e70-a23b-d6c65e29cfd2",
+          "setID": "lorcana-source:1",
+          "setCode": "1",
+          "collectorNumber": "207",
+          "name": "Elsa - Spirit of Winter",
+          "setName": "The First Chapter",
+          "variantID": "foil",
+          "finishLabel": "Foil",
+          "artworkURLs": [
+            "https://api.lorcana.ravensburger.com/images/en/set1/207_f7f97a6f31c8a2bdcf13a332f37aed5d45cde3ba.jpg"
+          ]
+        },
+        {
+          "game": "lorcana",
+          "providerID": "bcd5d842-a591-4e9c-a926-6064321e751d",
+          "setID": "lorcana-source:1",
+          "setCode": "1",
+          "collectorNumber": "115",
+          "name": "Mickey Mouse - Brave Little Tailor",
+          "setName": "The First Chapter",
+          "variantID": "normal",
+          "finishLabel": "Normal",
+          "artworkURLs": [
+            "https://api.lorcana.ravensburger.com/images/en/set1/115_f65680bc6fbc8461a090d81a4e60f3080aa2bca8.jpg"
+          ]
+        }
+      ],
+      "relatedArticleIDs": [
+        "how-to-spot-a-cosmos-holo",
+        "magic-foil-etched-and-special-treatments"
+      ]
+    }
+  ]
+}

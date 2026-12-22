@@ -131,6 +131,36 @@ struct BrowseLandingStyle {
             : .black.opacity(isHighContrast ? 0.20 : 0.08)
     }
 
+    var editorialCardBackground: Color {
+        isDark
+            ? Color(red: 0x15 / 255, green: 0x15 / 255, blue: 0x18 / 255)
+            : Color(red: 0xF3 / 255, green: 0xEF / 255, blue: 0xE7 / 255)
+    }
+
+    var editorialCardBorder: Color {
+        if isDark {
+            return .white.opacity(isHighContrast ? 0.22 : 0.10)
+        }
+        return isHighContrast
+            ? Color(red: 0xB4 / 255, green: 0xAF / 255, blue: 0xA8 / 255)
+            : Color(red: 0xDD / 255, green: 0xD8 / 255, blue: 0xCF / 255)
+    }
+
+    var calloutBackground: Color {
+        isDark
+            ? Color(red: 0x18 / 255, green: 0x18 / 255, blue: 0x1C / 255)
+            : Color(red: 0xEF / 255, green: 0xEA / 255, blue: 0xE0 / 255)
+    }
+
+    func mountBackground(for game: CardGame?) -> Color {
+        guard let game else {
+            return isDark
+                ? Color(red: 0x24 / 255, green: 0x24 / 255, blue: 0x26 / 255)
+                : Color(red: 0xE8 / 255, green: 0xE7 / 255, blue: 0xE4 / 255)
+        }
+        return mountBackground(for: game)
+    }
+
     func mountBackground(for game: CardGame) -> Color {
         if isDark {
             switch game {
@@ -750,7 +780,11 @@ struct BrowseCardImage: View {
             }
         }
         .aspectRatio(0.727, contentMode: .fit)
-        .onChange(of: candidateGroups) { _, _ in
+        .onChange(of: candidateGroups) { old, new in
+            // Later fallbacks may arrive after the image on screen has loaded.
+            // Its own chain is unchanged, so it would never report loaded again.
+            if old.indices.contains(groupIndex), new.indices.contains(groupIndex),
+               old[groupIndex] == new[groupIndex] { return }
             groupIndex = 0
             phase = .idle
             reportAvailability()
