@@ -21,13 +21,14 @@ def capture(payload, provider="bandai", **updates):
     return dict(item, **updates)
 
 
-def bandai(alias="OP01-120"):
+def bandai(alias="OP01-120", heading="Card Set(s)"):
     # Authored minimal schema fixture; no copied card rules text or assets.
+    number = alias.split("_", 1)[0]
     return f'''<dl class="modalCol" id="{alias}">
-      <div class="infoCol"><span>OP01-120</span><span>SEC</span></div>
+      <div class="infoCol"><span>{number}</span><span>SEC</span></div>
       <div class="cardName">Shanks</div>
       <div class="frontCol"><img data-src="../images/cardlist/card/{alias}.png?version=1"></div>
-      <div class="getInfo"><h3>Card Set(s)</h3>Product A</div>
+      <div class="getInfo"><h3>{heading}</h3>Product A</div>
       <div class="getInfo"><h3>Notes</h3>Errata</div>
       <div class="block"><h3>Block<br>icon</h3>1</div>
     </dl>'''.encode()
@@ -52,6 +53,35 @@ class SourceNormalizationTests(unittest.TestCase):
         self.assertEqual(records[0]['printedEvidence']['blockText'], '1')
         self.assertNotIn('imageSHA256', records[0])
         self.assertFalse(inventory['paginationComplete'])
+
+    def test_bandai_accepts_information_obtained_heading_and_rejects_missing_or_ambiguous_headings(self):
+        payload = (bandai("ST37-001", heading="Information Obtained")
+                   + bandai("ST37-001_p1", heading="Information Obtained"))
+        records, inventory = sources.normalize_page(capture(payload, numbers=["ST37-001"]), payload)
+        self.assertEqual(len(records), 2)
+        self.assertEqual({r['alias']['sourceID'] for r in records}, {'ST37-001', 'ST37-001_p1'})
+        for record in records:
+            self.assertEqual(record['printedEvidence']['sourceLabel'], 'Product A')
+            self.assertEqual(record['printedEvidence']['blockText'], '1')
+            self.assertNotIn('imageSHA256', record)
+            self.assertEqual(record['productEvidence'], [])
+        self.assertFalse(inventory['paginationComplete'])
+
+        notes_only = bandai("ST37-001", heading="Information Obtained").replace(
+            b'<div class="getInfo"><h3>Information Obtained</h3>Product A</div>', b'')
+        unknown_heading = bandai("ST37-001", heading="Distribution")
+        dual_heading = bandai("ST37-001", heading="Card Set(s)").replace(
+            b'<div class="getInfo"><h3>Notes</h3>Errata</div>',
+            b'<div class="getInfo"><h3>Information Obtained</h3>Product B</div>')
+        empty_label = bandai("ST37-001", heading="Information Obtained").replace(
+            b'<h3>Information Obtained</h3>Product A', b'<h3>Information Obtained</h3>')
+        for label, bad_payload in [('notes_only', notes_only),
+                                   ('unknown_heading', unknown_heading),
+                                   ('dual_heading', dual_heading),
+                                   ('empty_label', empty_label)]:
+            with self.subTest(case=label):
+                with self.assertRaises(ValueError):
+                    sources.normalize_page(capture(bad_payload, numbers=["ST37-001"]), bad_payload)
 
     def test_limitless_keeps_all_rows_and_separate_reprint_appearance_without_prices(self):
         payload = limitless(61)

@@ -139,6 +139,13 @@ and the other reviewed files the publisher guide names.
    quote. Then add the two printings and certify `OP18-093`.
 3. **Open owner decision:** whether premium-collection and anniversary
    reissues that share base art are the same printing.
+4. **Post-release checklist refresh (2026-12-21):** refresh English `ST37` and
+   `ST38` (34 Bandai entries each; bundled v2 rev 1 / v1 rev 9 has zero) and
+   track the EB06 (`EB02-017` Nami participant and silver-foil, gold-stamped
+   winner) and ST37/ST38 (`OP14-083` participant/winner, `EB03-006`
+   participant) event prizes. Review artwork, finish, stamp, and prize tier
+   separately before granting exact pricing. See the
+   [post-release checklist refresh queue](plans/one_piece_catalog_integration_plan.md#post-release-checklist-refresh-queue-2026-12-21).
 
 ## Pokémon
 

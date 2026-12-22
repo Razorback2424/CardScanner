@@ -41,6 +41,29 @@ class OnePieceCoverageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, r"Incomplete Bandai card list: 1 .*parsed 1 card rows"):
                     parse_cardlist(raw.replace(b"1 result", count), "1")
 
+    def test_card_list_accepts_information_obtained_heading_and_ignores_notes(self):
+        raw = b'''<select name="series"><option value="569037" selected>STARTER DECK [ST-37]</option></select>
+        <div class="countCol">2 results</div>
+        <dl class="modalCol" id="ST37-001">
+        <div class="cardName">Monkey.D.Luffy</div><div class="infoCol"><span>ST37-001</span></div>
+        <div class="getInfo"><h3>Information Obtained</h3>STARTER DECK [ST-37]</div>
+        <div class="getInfo"><h3>Notes</h3>Errata</div></dl>
+        <dl class="modalCol" id="ST37-001_p1">
+        <div class="cardName">Monkey.D.Luffy</div><div class="infoCol"><span>ST37-001</span></div>
+        <div class="getInfo"><h3>Information Obtained</h3>STARTER DECK [ST-37]</div>
+        <div class="getInfo"><h3>Notes</h3>Errata</div></dl>'''
+        rows = parse_cardlist(raw, "569037")
+        self.assertEqual([row["artworkAlias"] for row in rows], ["ST37-001", "ST37-001_p1"])
+        for row in rows:
+            self.assertEqual(row["productLabels"], ["STARTER DECK [ST-37]"])
+
+        notes_only = b'''<select name="series"><option value="569037" selected>STARTER DECK [ST-37]</option></select>
+        <div class="countCol">1 result</div>
+        <dl class="modalCol" id="ST37-001">
+        <div class="cardName">Monkey.D.Luffy</div><div class="infoCol"><span>ST37-001</span></div>
+        <div class="getInfo"><h3>Notes</h3>Errata</div></dl>'''
+        self.assertEqual(parse_cardlist(notes_only, "569037")[0]["productLabels"], [])
+
     def test_canonical_match_never_covers_a_different_artwork_or_product(self):
         number = "OP09-020"
         card_id = "one-piece:en:" + number

@@ -1,3 +1,10 @@
+# 2026-12-21 — One Piece Bandai heading support and post-release checklist refresh plan
+
+- Added `BANDAI_PRODUCT_HEADINGS` (`"Card Set(s)"` and `"Information Obtained"`) and `bandai_product_nodes(modal)` in `scripts/normalize_one_piece_sources.py`, and reused it in `scripts/audit_one_piece_coverage.py` so current Bandai pages parse alongside retained captures while still rejecting `"Notes"`-only, unknown, empty, or dual product headings.
+- Added unit tests covering `"Information Obtained"` and negative heading cases in `scripts/tests/test_normalize_one_piece_sources.py` and `scripts/tests/test_one_piece_coverage.py`.
+- Added the post-release checklist refresh queue (English `ST37`/`ST38` at 34 entries each on Bandai and Limitless; tracked `EB02-017` EB06 event and `OP14-083`/`EB03-006` ST37/ST38 event prizes lacking exact event mappings in the bundled v2 rev 1 / v1 rev 9 baseline; separate artwork/finish/stamp/prize-tier review gates) to `docs/plans/one_piece_catalog_integration_plan.md` and `docs/catalog-reconciliation-agent-runbook.md`.
+- Verification: `test_normalize_one_piece_sources.py` (9), `test_one_piece_coverage.py` (8), `test_one_piece_fixed_foil_products.py` (4), `test_one_piece_event_stamps.py` (7), `test_one_piece_retail_printings.py` (19), and `test_one_piece_promo_tiers.py` (2) all passed (49/49, 0 failures). No bundled catalogs were modified and no live captures were run.
+
 # 2026-12-17 — Pokémon Sun & Moon, Crimson Invasion, BREAKpoint and Fates Collide certified
 
 - Owner-approved. Eight lettered alternates bind to TCGplayer Alternate Art Promos (group 1938), the route that certified BREAKthrough's Professor's Letter 146a. Guzzlord-GX 63a, Regirock-EX 43a, Zygarde-EX 54a, N 105a, Shauna 111a and Delinquent 98b exclude their flagged Normal; Delinquent 98a and Professor Sycamore 107a keep Normal and Holo.

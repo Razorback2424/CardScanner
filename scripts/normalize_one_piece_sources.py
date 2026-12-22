@@ -16,6 +16,12 @@ from urllib.parse import urljoin, urlsplit, parse_qs, urlencode
 MAX_BYTES = 5 * 1024 * 1024
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 NUMBER = re.compile(r"(?:OP|ST|EB|PRB)\d{2}-\d{3}|P-\d{3}")
+BANDAI_PRODUCT_HEADINGS = frozenset({"Card Set(s)", "Information Obtained"})
+
+
+def bandai_product_nodes(modal):
+    return [node for node in modal.nodes(cls="getInfo")
+            if any(heading.text() in BANDAI_PRODUCT_HEADINGS for heading in node.nodes("h3"))]
 
 
 class Node:
@@ -129,9 +135,7 @@ def normalize_page(capture, payload):
                 raise ValueError("unexpected Bandai artwork URL")
             rows.append({"sourceID": alias, "number": number,
                          "name": one(modal.nodes(cls="cardName"), "Bandai name").text(),
-                         "sourceLabel": one((node for node in modal.nodes(cls="getInfo")
-                             if any(heading.text() == "Card Set(s)" for heading in node.nodes("h3"))),
-                             "Bandai product").text(exclude={"h3"}),
+                         "sourceLabel": one(bandai_product_nodes(modal), "Bandai product").text(exclude={"h3"}),
                          "blockText": one(modal.nodes(cls="block"), "Bandai block").text(exclude={"h3"}),
                          "referenceImageURL": image_url})
     else:

@@ -435,3 +435,59 @@ The monitor proposes focused plan updates. It does not automatically edit app
 code, ingest or publish production catalogs, buy provider access, or change
 ownership/prices. Ingestion automation and production publication need their
 own implementation and acceptance evidence.
+
+### Post-release checklist refresh queue (2026-12-21)
+
+Verified against `main@4195db6f`.
+
+- **Bundled baseline vs. live authority:**
+  [`Config/OnePieceCatalogV2Production.xcconfig`](../../Config/OnePieceCatalogV2Production.xcconfig)
+  configures `ONE_PIECE_CATALOG_V2_ROLLOUT_MODE = remoteAuthority`. The bundled
+  v2 manifest ([`hosted-manifest.json`](../../TradingCardScanner/OnePieceCatalogSeed/hosted-manifest.json))
+  is revision 1 carrying forward bundled v1 revision 9
+  ([`one-piece-catalog-release.json`](../../TradingCardScanner/OnePieceCatalogSeed/one-piece-catalog-release.json),
+  7,031 printings, `legacyV1AnchorSHA256`
+  `5fe6bcd0a2e48110191849e81becf301a2cf1a4abd758e9cb18658d3a64a5809`). That
+  baseline contains zero `ST37`/`ST38` canonical cards, printings, products, or
+  exact price mappings. The live hosted pointer was inaccessible during the
+  December 21 monitor check, so hosted coverage remains unknown.
+- **Post-release checklist refresh — English ST37 & ST38:** The December 18,
+  2026 English release date has passed (local retail stock was not checked).
+  Between December 14 and December 21, Bandai doubled both English checklists
+  from 17 to 34 entries per deck
+  ([Bandai ST37 checklist](https://en.onepiece-cardgame.com/cardlist/?series=569037),
+  [Bandai ST38 checklist](https://en.onepiece-cardgame.com/cardlist/?series=569038)).
+  The expanded lists show separate image references for normal and alternate
+  Leaders (`ST37-001` Monkey.D.Luffy, `ST38-001` Mr.0(Crocodile)), plus paired
+  entries such as `ST37-013` Nefeltari Vivi & Karoo and `ST38-002` Ms.
+  Wednesday. These are additional artwork references (no replacement of
+  existing image bytes was verified) and do not establish a new DON!! design.
+  [Limitless](https://onepiece.limitlesstcg.com/cards) now indexes both decks
+  at 34 entries each; [Scrydex's public expansion index](https://scrydex.com/onepiece/expansions)
+  shows neither (underlying card coverage is unknown).
+- **Tracked event prizes lacking exact event printings or mappings in the bundled baseline:**
+  - *EB06 release event (January 29–February 4, 2027):* `EB02-017` Nami
+    participant and silver-foil, gold-stamped winner versions
+    ([EB06 event](https://en.onepiece-cardgame.com/events/store-tournament-eb06.html)).
+    The bundled baseline contains two EB02 set printings, one with a market
+    mapping. Both EB06 event versions lack a mapping. Neither
+    [Limitless's existing prints](https://onepiece.limitlesstcg.com/cards/EB02-017)
+    nor [Scrydex's EB02 listings](https://scrydex.com/onepiece/expansions/anime-25th-collection/EB02)
+    establishes an event price.
+  - *ST37/ST38 release event:* `OP14-083` Ms. Wednesday participant and winner
+    versions, plus `EB03-006` participant version
+    ([ST37/ST38 event](https://en.onepiece-cardgame.com/events/store-tournament-st37-38.html)).
+    The bundled baseline lacks exact ST37/ST38 event printings or mappings for
+    either card (retaining only OP14 / Azure Sea's Seven release-event printings
+    for `OP14-083` and EB03 / unmapped promo printings for `EB03-006`).
+- **Refresh steps and review gates:**
+  - [ ] Capture fresh hash-pinned Bandai English checklists (`569037`, `569038`,
+    promo/event lists) and a matching TCGCSV category-68 snapshot onto the
+    external SSD; replay offline with `scripts/audit_one_piece_coverage.py` and
+    `scripts/normalize_one_piece_sources.py` (both now accept `"Card Set(s)"` and
+    `"Information Obtained"` product headings).
+  - [ ] Review artwork, finish, stamp, and prize tier separately before
+    allocating verified printings or granting exact market mappings/pricing;
+    do not derive event prices from base/set or prior-event listings.
+  - [ ] Follow the [catalog reconciliation runbook](../catalog-reconciliation-agent-runbook.md#one-piece)
+    and run preflight before building any signed v2 candidate.

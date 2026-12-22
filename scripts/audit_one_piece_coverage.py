@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from capture_one_piece_products import ProductCapture, atomic_json, safe_path
 from discover_one_piece_products import SERIES_INDEX, prefixes, retained
-from normalize_one_piece_sources import Document, one
+from normalize_one_piece_sources import Document, bandai_product_nodes, one
 from reconcile_one_piece_launch_products import normalized_name
 
 
@@ -65,8 +65,7 @@ def parse_cardlist(raw, series_id):
                    if PRINTED_NUMBER.fullmatch(span.text()) and not span.text().startswith("DON-")}
         if len(numbers) > 1:
             raise ValueError("Contradictory printed numbers for " + alias)
-        product_labels = [node.text(exclude={"h3"}) for node in modal.nodes(cls="getInfo")
-                          if any(h.text() == "Card Set(s)" for h in node.nodes("h3"))]
+        product_labels = [node.text(exclude={"h3"}) for node in bandai_product_nodes(modal)]
         rows.append({"number": next(iter(numbers), None), "name": name, "artworkAlias": alias,
                      "productLabels": product_labels})
     aliases = [row["artworkAlias"] for row in rows if row["number"] is not None]
