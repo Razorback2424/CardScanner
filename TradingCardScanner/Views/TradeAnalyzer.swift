@@ -719,6 +719,7 @@ struct TradeReviewSheet: View {
 
     var body: some View {
         let draft = model.tradeDraft
+        let trackingURL = TCGplayerOutboundLink.approvedTrackingURL
         let give = draft.total(on: .give)
         let receive = draft.total(on: .receive)
         let difference = TradeDraft.difference(give: give, receive: receive)
@@ -736,14 +737,16 @@ struct TradeReviewSheet: View {
                     .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 8, trailing: 0))
                     .listRowSeparator(.hidden)
                 }
-                if Self.showsAffiliateDisclosure(draft.entries) {
+                if Self.showsAffiliateDisclosure(draft.entries, trackingURL: trackingURL) {
                     // One disclosure for the sheet, above every price link it covers.
                     Section {
                         TCGplayerAffiliateDisclosure(scope: .page)
                     }
                 }
                 ForEach(TradeSide.allCases, id: \.self) { side in
-                    sideSection(side, total: side == .give ? give : receive, entries: draft.entries.filter { $0.side == side })
+                    sideSection(side, total: side == .give ? give : receive,
+                                entries: draft.entries.filter { $0.side == side },
+                                trackingURL: trackingURL)
                 }
                 if !draft.isEmpty {
                     Section {
@@ -989,7 +992,8 @@ struct TradeReviewSheet: View {
 
     // MARK: Sides
 
-    private func sideSection(_ side: TradeSide, total: TradeSideTotal, entries: [TradeEntry]) -> some View {
+    private func sideSection(_ side: TradeSide, total: TradeSideTotal, entries: [TradeEntry],
+                             trackingURL: String?) -> some View {
         Section {
             if entries.isEmpty {
                 Text("No cards")
@@ -997,7 +1001,7 @@ struct TradeReviewSheet: View {
                     .listRowBackground(TradeRowBackground(side: side))
             }
             ForEach(entries) { entry in
-                entryRow(entry)
+                entryRow(entry, trackingURL: trackingURL)
                     .listRowBackground(TradeRowBackground(side: side))
             }
             cashRow(side)
@@ -1053,13 +1057,13 @@ struct TradeReviewSheet: View {
         .onTapGesture { focusedCash = side }
     }
 
-    private func entryRow(_ entry: TradeEntry) -> some View {
+    private func entryRow(_ entry: TradeEntry, trackingURL: String?) -> some View {
         let moveTitle: LocalizedStringResource = "Switch side"
         let destination = TCGplayerLinkBuilder.destination(for: entry.result.resolvedScan)
         // A destination the redirect refuses still opens directly, as before.
         let outbound = destination.map {
             TCGplayerOutboundLink(destination: $0.url,
-                trackingURL: entry.unitPrice == nil ? nil : TCGplayerOutboundLink.approvedTrackingURL)
+                trackingURL: entry.unitPrice == nil ? nil : trackingURL)
                 ?? TCGplayerOutboundLink(direct: $0.url)
         }
         let marketplaceLabel = destination.map {

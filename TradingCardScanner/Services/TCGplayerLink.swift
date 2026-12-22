@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import StoreKit
 import Synchronization
 
@@ -264,26 +265,124 @@ enum TCGplayerLinkBuilder {
 /// Whether this install came from the App Store, as opposed to TestFlight,
 /// sandbox or Xcode. Unknown until StoreKit answers, and unknown counts as
 /// not production, so a tracked link is never shown speculatively.
-enum AffiliateDistribution {
-    private static let state = Mutex<(resolved: Bool?, started: Bool)>((nil, false))
+final class AffiliateDistribution: Observable, @unchecked Sendable {
+    enum Resolution: Equatable, Sendable {
+        case resolved(Bool)
+        case transientFailure
+    }
+
+    typealias Resolver = @Sendable () async -> Resolution
+
+    static let shared = AffiliateDistribution()
 
     static var isAppStoreProduction: Bool {
-        let (resolved, start) = state.withLock { value -> (Bool?, Bool) in
-            defer { value.started = true }
-            return (value.resolved, !value.started)
-        }
-        if start {
-            Task.detached(priority: .utility) {
-                let production: Bool
-                if case .verified(let transaction) = try? await AppTransaction.shared {
-                    production = transaction.environment == .production
-                } else {
-                    production = false
-                }
-                state.withLock { $0.resolved = production }
+        shared.isAppStoreProduction
+    }
+
+    private struct State {
+        var resolved: Bool?
+        var inFlight = false
+        var attempted = false
+        var generation = 0
+        var currentTask: Task<Void, Never>?
+    }
+
+    private let _$observationRegistrar = ObservationRegistrar()
+    private let state = Mutex<State>(State())
+    private let resolver: Resolver
+
+    init(resolver: @escaping Resolver = AffiliateDistribution.storeKitResolver) {
+        self.resolver = resolver
+    }
+
+    var isAppStoreProduction: Bool {
+        _$observationRegistrar.access(self, keyPath: \.isAppStoreProduction)
+        let (resolved, generation) = state.withLock { value -> (Bool?, Int?) in
+            guard value.resolved == nil, !value.inFlight, !value.attempted else {
+                return (value.resolved, nil)
             }
+            value.inFlight = true
+            value.attempted = true
+            value.generation += 1
+            return (nil, value.generation)
+        }
+        if let generation {
+            startResolution(generation: generation)
         }
         return resolved == true
+    }
+
+    /// Starts resolving if not already resolved or in flight. Retries after a
+    /// transient StoreKit failure, and is a no-op once resolved.
+    func prepare() {
+        let generation = state.withLock { value -> Int? in
+            guard value.resolved == nil, !value.inFlight else { return nil }
+            value.inFlight = true
+            value.attempted = true
+            value.generation += 1
+            return value.generation
+        }
+        if let generation {
+            startResolution(generation: generation)
+        }
+    }
+
+    /// Awaits any currently in-flight resolution task (used by tests).
+    func waitForResolutionForTesting() async {
+        let task = state.withLock { $0.currentTask }
+        await task?.value
+    }
+
+    private func startResolution(generation: Int) {
+        let resolver = self.resolver
+        let task = Task.detached(priority: .utility) { [weak self] in
+            let outcome = await resolver()
+            guard let self else { return }
+            switch outcome {
+            case .resolved(let production):
+                await MainActor.run {
+                    let needsNotification = self.state.withLock { ($0.resolved == true) != production }
+                    if needsNotification {
+                        self._$observationRegistrar.withMutation(of: self, keyPath: \.isAppStoreProduction) {
+                            self.state.withLock {
+                                $0.resolved = production
+                                $0.inFlight = false
+                                if $0.generation == generation { $0.currentTask = nil }
+                            }
+                        }
+                    } else {
+                        self.state.withLock {
+                            $0.resolved = production
+                            $0.inFlight = false
+                            if $0.generation == generation { $0.currentTask = nil }
+                        }
+                    }
+                }
+            case .transientFailure:
+                self.state.withLock {
+                    $0.inFlight = false
+                    if $0.generation == generation { $0.currentTask = nil }
+                }
+            }
+        }
+        state.withLock {
+            if $0.inFlight && $0.generation == generation {
+                $0.currentTask = task
+            }
+        }
+    }
+
+    private static func storeKitResolver() async -> Resolution {
+        do {
+            switch try await AppTransaction.shared {
+            case .verified(let transaction):
+                return .resolved(transaction.environment == .production)
+            case .unverified:
+                return .resolved(false)
+            }
+        } catch {
+            return .transientFailure
+        }
     }
 }
 
@@ -300,6 +399,15 @@ struct TCGplayerOutboundLink {
         return AffiliateDistribution.isAppStoreProduction ? "https://partner.tcgplayer.com/c/8272760/1830156/21018" : nil
         #else
         return nil
+        #endif
+    }
+
+    /// Starts resolving the App Store distribution environment ahead of the
+    /// first marketplace link render. Compiled out unless affiliate tracking
+    /// is approved for a production build.
+    static func prepareDistribution() {
+        #if TCGPLAYER_AFFILIATE_APPROVED && !DEBUG && !LOCAL_ONLY_SIGNING && !targetEnvironment(simulator)
+        AffiliateDistribution.shared.prepare()
         #endif
     }
 

@@ -1,3 +1,5 @@
+import Observation
+import Synchronization
 import XCTest
 @testable import TradingCardScanner
 
@@ -77,6 +79,116 @@ final class TCGplayerOutboundLinkTests: XCTestCase {
         XCTAssertEqual(outbound.url, url)
         XCTAssertFalse(outbound.isAffiliate)
         #endif
+    }
+
+    func testAffiliateDistributionNotifiesObserversWhenProductionResolves() async {
+        let callCount = Mutex(0)
+        let started = AsyncStream<Void>.makeStream()
+        let (gateStream, gateContinuation) = AsyncStream<AffiliateDistribution.Resolution>.makeStream()
+        let distribution = AffiliateDistribution {
+            callCount.withLock { $0 += 1 }
+            started.continuation.yield()
+            for await outcome in gateStream { return outcome }
+            return .transientFailure
+        }
+
+        let changed = AsyncStream<Void>.makeStream()
+        let initial = withObservationTracking {
+            distribution.isAppStoreProduction
+        } onChange: {
+            changed.continuation.yield()
+            changed.continuation.finish()
+        }
+        XCTAssertFalse(initial)
+
+        for await _ in started.stream { break }
+        gateContinuation.yield(.resolved(true))
+        gateContinuation.finish()
+
+        for await _ in changed.stream { break }
+        await distribution.waitForResolutionForTesting()
+
+        XCTAssertTrue(distribution.isAppStoreProduction)
+        distribution.prepare()
+        await distribution.waitForResolutionForTesting()
+        XCTAssertEqual(callCount.withLock { $0 }, 1)
+    }
+
+    func testAffiliateDistributionStaysFalseForNonProductionAndCoalescesCalls() async {
+        let callCount = Mutex(0)
+        let started = AsyncStream<Void>.makeStream()
+        let (gateStream, gateContinuation) = AsyncStream<AffiliateDistribution.Resolution>.makeStream()
+        let distribution = AffiliateDistribution {
+            callCount.withLock { $0 += 1 }
+            started.continuation.yield()
+            for await outcome in gateStream { return outcome }
+            return .transientFailure
+        }
+
+        let didChange = Mutex(false)
+        distribution.prepare()
+        distribution.prepare()
+        let initial = withObservationTracking {
+            distribution.isAppStoreProduction
+        } onChange: {
+            didChange.withLock { $0 = true }
+        }
+        XCTAssertFalse(initial)
+
+        for await _ in started.stream { break }
+        XCTAssertFalse(distribution.isAppStoreProduction)
+        gateContinuation.yield(.resolved(false))
+        gateContinuation.finish()
+
+        await distribution.waitForResolutionForTesting()
+        XCTAssertFalse(distribution.isAppStoreProduction)
+        XCTAssertFalse(didChange.withLock { $0 })
+
+        distribution.prepare()
+        await distribution.waitForResolutionForTesting()
+        XCTAssertEqual(callCount.withLock { $0 }, 1)
+    }
+
+    func testAffiliateDistributionRetriesTransientFailureOnlyOnExplicitPrepare() async {
+        let callCount = Mutex(0)
+        let outcomes: [AffiliateDistribution.Resolution] = [.transientFailure, .resolved(true)]
+        let distribution = AffiliateDistribution {
+            let index = callCount.withLock { value -> Int in
+                defer { value += 1 }
+                return value
+            }
+            return outcomes[index]
+        }
+
+        let firstChanged = Mutex(false)
+        let firstRead = withObservationTracking {
+            distribution.isAppStoreProduction
+        } onChange: {
+            firstChanged.withLock { $0 = true }
+        }
+        XCTAssertFalse(firstRead)
+        await distribution.waitForResolutionForTesting()
+
+        XCTAssertFalse(distribution.isAppStoreProduction)
+        XCTAssertFalse(distribution.isAppStoreProduction)
+        XCTAssertFalse(firstChanged.withLock { $0 })
+        XCTAssertEqual(callCount.withLock { $0 }, 1)
+
+        let secondChanged = AsyncStream<Void>.makeStream()
+        let beforeRetry = withObservationTracking {
+            distribution.isAppStoreProduction
+        } onChange: {
+            secondChanged.continuation.yield()
+            secondChanged.continuation.finish()
+        }
+        XCTAssertFalse(beforeRetry)
+
+        distribution.prepare()
+        for await _ in secondChanged.stream { break }
+        await distribution.waitForResolutionForTesting()
+
+        XCTAssertTrue(distribution.isAppStoreProduction)
+        XCTAssertEqual(callCount.withLock { $0 }, 2)
     }
 }
 

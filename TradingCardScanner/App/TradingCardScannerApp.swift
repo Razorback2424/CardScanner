@@ -19,6 +19,7 @@ struct TradingCardScannerApp: App {
             ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil
         // Proxy builds: gap filling on by default; retire any saved customer key.
         PricingProxy.prepareAtLaunch()
+        TCGplayerOutboundLink.prepareDistribution()
         // Catalog registration is the slower half of launch preparation; start
         // it now rather than when the first frame schedules the launch task.
         PerformanceSignpost.measureLaunch("Launch.startCatalogPreparation") {
@@ -61,6 +62,7 @@ struct TradingCardScannerApp: App {
             .task { collectorTools.start() }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
+                    TCGplayerOutboundLink.prepareDistribution()
                     Task { await collectorTools.reconcile() }
                 }
             }
