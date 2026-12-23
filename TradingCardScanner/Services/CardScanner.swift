@@ -474,9 +474,9 @@ enum CameraIssue: Equatable {
     var message: String {
         switch self {
         case .permissionDenied:
-            return "Camera access is required. Enable Camera access in Settings, then return to the scanner."
+            return "Scanning needs camera access, which you can turn on in Settings. You can also add cards from Browse without the camera."
         case .unavailable:
-            return "The back camera is unavailable on this device."
+            return "The back camera is unavailable on this device. You can still add cards from Browse."
         case .configurationFailed:
             return "The camera could not be started. Try closing and reopening the scanner."
         case .recognitionFailed:
@@ -484,6 +484,12 @@ enum CameraIssue: Equatable {
         case .multitaskingUnavailable:
             return "The camera is paused in Split View or Slide Over. Open ScanStash full screen to resume scanning."
         }
+    }
+
+    /// Scanning can't start here, so the panel points to the way to add cards
+    /// that doesn't need a camera.
+    var offersBrowse: Bool {
+        self == .permissionDenied || self == .unavailable
     }
 }
 

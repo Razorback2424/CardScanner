@@ -185,8 +185,15 @@ private struct SettingsContentView: View {
                 } header: {
                     Text("About")
                 } footer: {
-                    Text("ScanStash is an independent app, not affiliated with or endorsed by TCGplayer or any card game publisher. Market prices are informational estimates from the source shown with each price.")
-                        .accessibilityIdentifier("settings-about-independence-notice")
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("ScanStash is an independent app, not affiliated with or endorsed by TCGplayer or any card game publisher. Market prices are informational estimates from the source shown with each price.")
+                            .accessibilityIdentifier("settings-about-independence-notice")
+                        // Wizards' Fan Content Policy supplies this wording.
+                        Text("ScanStash is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.")
+                            .accessibilityIdentifier("settings-about-wizards-notice")
+                        Text("Magic card data and images come from Scryfall, which does not endorse ScanStash.")
+                            .accessibilityIdentifier("settings-about-scryfall-credit")
+                    }
                 }
             }
             .navigationTitle("Settings")

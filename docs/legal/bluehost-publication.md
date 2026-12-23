@@ -1,5 +1,8 @@
 # Publish the Scanstash app pages on Bluehost
 
+**Updated 2026-12-22:** upload the files in [`bluehost-pages/`](bluehost-pages/), not the October ZIP named below, which
+has outdated text. Change the effective date in the privacy page to the day you upload it.
+
 **Deferred by owner — 2026-10-14:** pause this walkthrough, hosting publication,
 live verification and app/App Store Connect URL configuration until resumed.
 Prepared files remain available; no publication or URL setup is marked complete.

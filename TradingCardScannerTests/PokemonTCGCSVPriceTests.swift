@@ -3243,7 +3243,6 @@ private struct UnavailablePokemonTransport: PokemonBrowseTransport, PokemonCardS
     func fetchSet(id: String) async throws -> TCGdexSetCatalog { throw URLError(.notConnectedToInternet) }
     func fetchCard(id: String) async throws -> TCGdexCard { throw URLError(.notConnectedToInternet) }
     func fetchTCGdexCard(setID: String, localID: String) async throws -> TCGdexCard { throw URLError(.notConnectedToInternet) }
-    func fetchPokemonTCGCard(setID: String, cardNumber: String) async throws -> PokemonTCGAPICard? { throw URLError(.notConnectedToInternet) }
 }
 
 /// Scripted answers for a prefetch run guard: conditions and measured bytes

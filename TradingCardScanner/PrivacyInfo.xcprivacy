@@ -14,8 +14,8 @@
 	<!--
 	Collected data types: the app stores the collection and price history
 	locally on-device (SwiftData) and sends only card/set identifiers already
-	printed on the cards to catalog/pricing APIs (TCGdex, Scryfall, JustTCG,
-	pokemontcg.io) to look up card data. No account, name, email, location,
+	printed on the cards to catalog/pricing APIs (TCGdex, Scryfall, TCGCSV,
+	JustTCG) to look up card data. No account, name, email, location,
 	or other user/device identifier is collected or transmitted.
 	-->
 	<key>NSPrivacyCollectedDataTypes</key>
@@ -51,6 +51,15 @@
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>35F9.1</string>
+			</array>
+		</dict>
+		<!-- CatalogShardStore checks free space before it writes a catalog download. -->
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryDiskSpace</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>E174.1</string>
 			</array>
 		</dict>
 	</array>

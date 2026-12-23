@@ -1224,4 +1224,111 @@ final class CollectionStorageBootstrapTests: XCTestCase {
             "not-json"
         )
     }
+
+    /// Writes a real two-file collection with one card, then hands back a cold
+    /// copy so no open connection can touch the files a test damages.
+    private func makeStoredCollection(damaging: [KeyPath<CollectionStoragePaths, URL>]) throws -> CollectionStoragePaths {
+        let fileManager = FileManager.default
+        let root = fileManager.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        addTeardownBlock { try? FileManager.default.removeItem(at: root) }
+        func paths(_ name: String) -> CollectionStoragePaths {
+            .production(resolvedApplicationSupportURL: root.appendingPathComponent(name, isDirectory: true))
+        }
+        let source = paths("source")
+        try fileManager.createDirectory(at: source.applicationSupportURL, withIntermediateDirectories: true)
+        try autoreleasepool {
+            let container = try CollectionStorageBootstrapDependencies.makeContainer(paths: source, mode: .onDevice)
+            let card = try ProductionRowFixtures.pokemonCard()
+            _ = try CollectionWriteSerializer.perform(container: container, timeout: .wait) { context in
+                try CollectionStore(context: context).add(
+                    card, resolved: ResolvedVariant(variant: .normal, resolution: .userConfirmed), source: .scan
+                )
+            }
+        }
+        let copy = paths("copy")
+        try fileManager.copyItem(at: source.applicationSupportURL, to: copy.applicationSupportURL)
+        for path in damaging {
+            let url = copy[keyPath: path]
+            for suffix in ["-wal", "-shm"] { try? fileManager.removeItem(atPath: url.path + suffix) }
+            try Data(repeating: 0x5A, count: 8192).write(to: url)
+        }
+        return copy
+    }
+
+    private func dependencies(for paths: CollectionStoragePaths) throws -> CollectionStorageBootstrapDependencies {
+        var dependencies = try makeDependencies(
+            account: { .noAccount },
+            makeContainer: { try CollectionStorageBootstrapDependencies.makeContainer(paths: paths, mode: $0) },
+            structuredStoreFilePresent: true
+        )
+        dependencies.paths = paths
+        dependencies.setAsideDamagedPortfolioStore = {
+            try CollectionStorageBootstrapDependencies.setAsideDamagedPortfolioStore(paths: paths)
+        }
+        try dependencies.manifestStore.save(CollectionStoreManifest(
+            storeID: localID, attachmentState: .neverAttached, storeFileIdentity: "test-store-file-identity"
+        ))
+        return dependencies
+    }
+
+    func testDamagedPriceHistoryIsSetAsideAndTheCollectionStillOpens() async throws {
+        let paths = try makeStoredCollection(damaging: [\.portfolioStoreURL])
+        let damaged = try Data(contentsOf: paths.portfolioStoreURL)
+        UserDefaults.standard.removeObject(forKey: PortfolioStoreRecovery.noticePendingKey)
+        defer { UserDefaults.standard.removeObject(forKey: PortfolioStoreRecovery.noticePendingKey) }
+        XCTAssertThrowsError(try CollectionStorageBootstrapDependencies.makeContainer(paths: paths, mode: .onDevice))
+
+        let bootstrap = CollectionStorageBootstrap(dependencies: try dependencies(for: paths))
+        await bootstrap.start()
+
+        guard case let .ready(session) = bootstrap.state else {
+            return XCTFail("An intact collection must open, got \(bootstrap.state)")
+        }
+        let context = ModelContext(session.container)
+        XCTAssertEqual(try context.fetchCount(FetchDescriptor<CollectedCard>()), 1)
+        XCTAssertEqual(try context.fetchCount(FetchDescriptor<PriceObservation>()), 0)
+        XCTAssertTrue(PortfolioStoreRecovery.hasSetAsideStore(for: paths))
+        let root = PortfolioStoreRecovery.setAsideRoot(for: paths)
+        let folder = try XCTUnwrap(FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil).first)
+        XCTAssertEqual(try Data(contentsOf: folder.appendingPathComponent(paths.portfolioStoreURL.lastPathComponent)), damaged)
+        XCTAssertTrue(UserDefaults.standard.bool(forKey: PortfolioStoreRecovery.noticePendingKey))
+        XCTAssertFalse(try PortfolioStoreRecovery.setAsideIfDamaged(paths: paths), "The new store is healthy")
+    }
+
+    func testRecoveryRefusesHealthyStoresAndADamagedCollection() async throws {
+        let healthy = try makeStoredCollection(damaging: [])
+        XCTAssertFalse(try PortfolioStoreRecovery.setAsideIfDamaged(paths: healthy))
+        XCTAssertFalse(PortfolioStoreRecovery.hasSetAsideStore(for: healthy))
+        XCTAssertNoThrow(try CollectionStorageBootstrapDependencies.makeContainer(paths: healthy, mode: .onDevice))
+
+        for damage in [[\CollectionStoragePaths.structuredStoreURL], [\.structuredStoreURL, \.portfolioStoreURL]] {
+            let paths = try makeStoredCollection(damaging: damage)
+            let before = try [paths.structuredStoreURL, paths.portfolioStoreURL].map { try Data(contentsOf: $0) }
+            let bootstrap = CollectionStorageBootstrap(dependencies: try dependencies(for: paths))
+            await bootstrap.start()
+            guard case .recoveryRequired = bootstrap.state else {
+                return XCTFail("A damaged collection must not open, got \(bootstrap.state)")
+            }
+            XCTAssertFalse(PortfolioStoreRecovery.hasSetAsideStore(for: paths))
+            let after = try [paths.structuredStoreURL, paths.portfolioStoreURL].map { try Data(contentsOf: $0) }
+            XCTAssertEqual(before, after)
+        }
+    }
+
+    func testArtworkSweepKeepsUnlinkedPhotosAfterRecovery() async throws {
+        let container = try ModelContainer(for: CollectionStorageModelSchema.full,
+            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 4, height: 4)).image { $0.fill(CGRect(x: 0, y: 0, width: 4, height: 4)) }
+        let filename = try XCTUnwrap(CollectionArtworkStore.save(try XCTUnwrap(image.pngData())))
+        defer { CollectionArtworkStore.remove(filename: filename) }
+        let support = try XCTUnwrap(FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first)
+        try FileManager.default.setAttributes(
+            [.modificationDate: Date.now.addingTimeInterval(-3 * 24 * 60 * 60)],
+            ofItemAtPath: support.appendingPathComponent("CollectionArtwork/\(filename)").path)
+        XCTAssertTrue(CollectionArtworkStore.agedFilenames(olderThan: .now.addingTimeInterval(-24 * 60 * 60)).contains(filename))
+
+        try await CollectionStorageBootstrap.runArtworkOrphanSweep(
+            container: container, preservesFiles: true, shouldContinue: { true })
+        XCTAssertNotNil(CollectionArtworkStore.image(filename: filename))
+    }
 }

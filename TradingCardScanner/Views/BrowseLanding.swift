@@ -311,6 +311,17 @@ enum BrowseLandingCopy {
 /// Pure artwork resolution for the Browse landing hero and game tiles.
 /// Deriving full-card Scryfall URLs opens zero shards and makes zero network requests.
 enum BrowseLandingArtwork {
+    static let gameTileCardAngle = 7.0
+
+    /// The largest tilted card that fits its mount whole. Scryfall's image
+    /// terms forbid cropping off the artist and copyright line at the bottom.
+    static func gameTileCardSize(mountHeight: CGFloat) -> CGSize {
+        let angle = gameTileCardAngle * .pi / 180
+        let aspect: CGFloat = 0.727
+        let width = mountHeight * 0.88 / (sin(angle) + cos(angle) / aspect)
+        return CGSize(width: width, height: width / aspect)
+    }
+
     /// Converts trusted local-format Scryfall `art_crop` hints into `normal`
     /// full-card URLs, leaving existing full-card URLs intact and rejecting
     /// malformed crop inputs.
@@ -1222,11 +1233,7 @@ struct BrowseGameTile: View {
                 GeometryReader { proxy in
                     let mountWidth = proxy.size.width
                     let mountHeight = proxy.size.height
-                    let cardWidth = mountWidth * 0.72
-                    let cardHeight = cardWidth / 0.727
-                    let angle = 7.0 * .pi / 180.0
-                    let rotatedHeight = cardWidth * sin(angle) + cardHeight * cos(angle)
-                    let centerY = mountHeight * 0.09 + rotatedHeight * 0.5
+                    let cardSize = BrowseLandingArtwork.gameTileCardSize(mountHeight: mountHeight)
 
                     BrowseCardImage(
                         candidateGroups: candidateGroups,
@@ -1234,10 +1241,10 @@ struct BrowseGameTile: View {
                         style: style,
                         onAvailabilityChange: { isArtworkAvailable = $0 }
                     )
-                    .frame(width: cardWidth, height: cardHeight)
-                    .rotationEffect(.degrees(7))
+                    .frame(width: cardSize.width, height: cardSize.height)
+                    .rotationEffect(.degrees(BrowseLandingArtwork.gameTileCardAngle))
                     .shadow(color: .black.opacity(style.isDark ? 0.34 : 0.16), radius: 7, x: 0, y: 4)
-                    .position(x: mountWidth * 0.5, y: centerY)
+                    .position(x: mountWidth * 0.5, y: mountHeight * 0.5)
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))

@@ -138,8 +138,20 @@ struct LorcanaCatalogAdapter: GameCatalogAdapter {
         }
     }
 
+    /// A sealed product has no printing or finish to check against the physical
+    /// catalog. Its own key must name the product it was added from.
+    static func isSealedProduct(printingID: String, catalogProviderID: String?, variantID: String?,
+                                itemKindRaw: String, collectionKey: String) -> Bool {
+        guard itemKindRaw == CollectionItemKind.sealedProduct.rawValue, variantID == nil,
+              let productID = catalogProviderID, !productID.isEmpty else { return false }
+        return printingID == collectionKey
+            && collectionKey.hasPrefix(CollectedCard.sealedCollectionKey(game: .lorcana, productUUID: productID, variantUUID: ""))
+    }
+
     func validateCollectionMutation(printingID: String, catalogProviderID: String?, variantID: String?,
                                     itemKindRaw: String, collectionKey: String) throws {
+        if Self.isSealedProduct(printingID: printingID, catalogProviderID: catalogProviderID, variantID: variantID,
+                                itemKindRaw: itemKindRaw, collectionKey: collectionKey) { return }
         guard itemKindRaw == CollectionItemKind.rawCard.rawValue,
               let id = UUID(uuidString: printingID), id.uuidString.lowercased() == printingID,
               catalogProviderID == nil || catalogProviderID == printingID,

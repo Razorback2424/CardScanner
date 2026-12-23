@@ -42,6 +42,18 @@ final class BrowseLandingTests: XCTestCase {
         XCTAssertNil(BrowseLandingSelection.reconcile(selectedID: first.id, sets: []))
     }
 
+    /// Scryfall forbids cropping the artist and copyright line off a card image.
+    func testGameTileShowsTheWholeTiltedCard() {
+        for mountWidth: CGFloat in [120, 172, 260] {
+            let mountHeight = mountWidth * 0.94
+            let card = BrowseLandingArtwork.gameTileCardSize(mountHeight: mountHeight)
+            let bounds = CGRect(origin: .zero, size: card)
+                .applying(CGAffineTransform(rotationAngle: BrowseLandingArtwork.gameTileCardAngle * .pi / 180))
+            XCTAssertLessThan(bounds.height, mountHeight)
+            XCTAssertLessThan(bounds.width, mountWidth)
+        }
+    }
+
     func testReleaseAndGameCopyRules() {
         let magicSet = makeSet(game: .magic, id: "ecl", name: "Lorwyn Eclipsed", code: "ECL", cardCount: 1)
         XCTAssertEqual(BrowseLandingCopy.releaseMetadata(for: magicSet), "1 card")

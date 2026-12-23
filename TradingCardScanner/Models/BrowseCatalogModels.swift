@@ -34,7 +34,11 @@ enum CatalogFailurePresentation: Equatable {
         case .connectivity: "We couldn’t reach the catalog. Check your connection and try again."
         case .catalog: "This listing needs updated catalog information. Refresh the catalog and try again."
         case .unavailable: "This feature isn’t available for this game in the current catalog."
-        case .accessUnavailable: "Pricing access is unavailable. Check your API key and account access in Settings."
+        case .accessUnavailable:
+            // The hosted pricing service has no user-supplied key to check.
+            PricingProxy.isEnabled
+                ? "This price source is unavailable right now. Try again later."
+                : "Pricing access is unavailable. Check your API key and account access in Settings."
         }
     }
 
@@ -862,7 +866,7 @@ extension CatalogCardSearchQuery {
     }
 }
 
-/// Prices returned by pokemontcg.io's set query. The raw key map stays Codable
+/// Prices returned by a set-wide price query. The raw key map stays Codable
 /// so it can be kept in the local Browse cache without making provider data
 /// part of the collection model.
 ///
@@ -1048,7 +1052,7 @@ struct PokemonBulkPriceMap: Codable, Equatable, Sendable {
     }
 }
 
-/// A cached result for the conservative TCGdex → pokemontcg.io set join. A
+/// A cached result for the conservative TCGdex → secondary-provider set join. A
 /// stored `nil` is intentional: ambiguous and unresolved sets must decline the
 /// bulk path rather than invent a provider id.
 struct PokemonBulkSetMatch: Codable, Equatable, Sendable {

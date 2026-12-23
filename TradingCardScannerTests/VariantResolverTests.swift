@@ -786,7 +786,6 @@ private struct RetailVariantSource: PokemonCardSource {
     func fetchTCGdexCard(setID: String, localID: String) async throws -> TCGdexCard {
         try XCTUnwrap(cards[setID + "-" + localID])
     }
-    func fetchPokemonTCGCard(setID: String, cardNumber: String) async throws -> PokemonTCGAPICard? { nil }
 }
 
 final class RetailVariantTests: XCTestCase {

@@ -84,7 +84,7 @@ jobs:
             -destination "generic/platform=iOS Simulator" \
             > "$RUNNER_TEMP/ios-release-build-settings.txt"
           python3 - "$plist" "$RUNNER_TEMP/ios-release-build-settings.txt" "$SELECTED_PRICE_ENDPOINT" "$RUNNER_TEMP/ios-release-config-evidence.json" <<'PY'
-          import json, subprocess, sys
+          import json, re, subprocess, sys
           from pathlib import Path
 
           plist_path, settings_path, selected, evidence_path = sys.argv[1:5]
@@ -122,12 +122,19 @@ jobs:
               "POKEMON_CATALOG_V2_ROLLOUT_MODE": "remoteAuthority",
               "POKEMON_CATALOG_V2_PINNED_KEYS": "pokemon-production-v2-2026-12-08-01:eqd2-7f0_LZHoZjNl3fOXqnO2pIyaEgXKquSJYGgLTo",
               "TCGCSV_PRICE_BASE_URL": expected_price_urls[selected],
-              "JUSTTCG_PROXY_BASE_URL": "",
-              "PRICING_APP_CHECK_APP_ID": "",
-              "PRICING_APP_CHECK_API_KEY": "",
-              "PrivacyPolicyURL": "",
-              "SupportURL": "",
           }
+          # Blank until launch day, then exactly these forms. Each group is set together.
+          launch_groups = [
+              {
+                  "PrivacyPolicyURL": r"https://scan-stash\.com/privacy",
+                  "SupportURL": r"https://scan-stash\.com/support",
+              },
+              {
+                  "JUSTTCG_PROXY_BASE_URL": r"https://([a-z0-9-]+\.)?scan-stash\.com/v1/justtcg",
+                  "PRICING_APP_CHECK_APP_ID": r"1:\d+:ios:[0-9a-f]+",
+                  "PRICING_APP_CHECK_API_KEY": r"[A-Za-z0-9_-]{30,}",
+              },
+          ]
           observed = {}
           for key, expected in expected_plist.items():
               actual = plist.get(key)
@@ -136,6 +143,14 @@ jobs:
                   raise SystemExit(f"Release Info.plist mismatch for {key}: expected {expected!r}, got {actual!r}")
               if isinstance(actual, str) and ("$(" in actual or "/$()/" in actual):
                   raise SystemExit(f"Unresolved build setting token in {key}: {actual!r}")
+
+          for group in launch_groups:
+              values = {key: plist.get(key) for key in group}
+              if any(values.values()):
+                  for key, pattern in group.items():
+                      if not re.fullmatch(pattern, values[key] or ""):
+                          raise SystemExit(f"Release Info.plist launch setting {key} is missing or malformed")
+              observed.update({key: "set" if value else "blank" for key, value in values.items()})
 
           if selected in ("production-v1", "production-v2"):
               for key, actual in observed.items():

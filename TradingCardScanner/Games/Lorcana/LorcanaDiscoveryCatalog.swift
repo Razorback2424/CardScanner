@@ -447,7 +447,9 @@ struct LorcanaDiscoveryCatalog: GameCatalogAdapter, GameBrowseAdapter, SealedBro
     }
     func validateCollectionMutation(printingID: String, catalogProviderID: String?, variantID: String?,
                                     itemKindRaw: String, collectionKey: String) throws {
-        guard sourceByPhysicalID[printingID] != nil else { throw CatalogLookupError.catalogIncomplete(nil) }
+        guard itemKindRaw == CollectionItemKind.sealedProduct.rawValue || sourceByPhysicalID[printingID] != nil else {
+            throw CatalogLookupError.catalogIncomplete(nil)
+        }
         try physical.validateCollectionMutation(printingID: printingID, catalogProviderID: catalogProviderID,
             variantID: variantID, itemKindRaw: itemKindRaw, collectionKey: collectionKey)
     }

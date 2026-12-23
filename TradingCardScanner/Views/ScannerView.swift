@@ -7,6 +7,7 @@ import SwiftUI
 /// card is already being read.
 struct ScannerView: View {
     let browseCatalog: BrowseCatalog
+    let onOpenBrowse: () -> Void
     @EnvironmentObject private var model: ScannerViewModel
     @EnvironmentObject private var summaryStore: ScanSessionSummaryStore
     @EnvironmentObject private var writeCoordinator: DerivedStateWriteCoordinator
@@ -93,8 +94,9 @@ struct ScannerView: View {
         let choice: UnresolvedResolutionChoice
     }
 
-    init(browseCatalog: BrowseCatalog = BrowseCatalog()) {
+    init(browseCatalog: BrowseCatalog = BrowseCatalog(), onOpenBrowse: @escaping () -> Void = {}) {
         self.browseCatalog = browseCatalog
+        self.onOpenBrowse = onOpenBrowse
     }
 
 #if DEBUG
@@ -129,6 +131,7 @@ struct ScannerView: View {
                 model: model,
                 scanner: model.scanner,
                 guideFrames: guideFrames,
+                onOpenBrowse: onOpenBrowse,
                 openSettings: {
                     model.pauseForSettingsPresentation()
                     isShowingSettings = true
@@ -408,6 +411,7 @@ private struct ScannerChrome: View {
     @ObservedObject var model: ScannerViewModel
     let scanner: CardScanner
     let guideFrames: ScannerGuideFrames?
+    let onOpenBrowse: () -> Void
     let openSettings: () -> Void
     let openReview: (RecentScan) -> Void
     let openUnresolved: () -> Void
@@ -463,7 +467,7 @@ private struct ScannerChrome: View {
         .padding(.bottom, 8)
         .contentWidthLimit(.standard)
         .overlay {
-            ScannerCameraIssueOverlay(state: scanner.uiState)
+            ScannerCameraIssueOverlay(state: scanner.uiState, onOpenBrowse: onOpenBrowse)
         }
         .animation(.spring(response: 0.32, dampingFraction: 0.86), value: model.receipt)
         .animation(.spring(response: 0.32, dampingFraction: 0.86), value: model.scanAcknowledgement)
@@ -890,6 +894,7 @@ private struct ScannerSlabPromptView: View {
 
 private struct ScannerCameraIssueOverlay: View {
     @ObservedObject var state: CardScannerUIState
+    let onOpenBrowse: () -> Void
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -913,6 +918,18 @@ private struct ScannerCameraIssueOverlay: View {
                         .buttonStyle(.borderedProminent)
                         .controlSize(.large)
                         .layoutPriority(1)
+                    }
+                    if issue.offersBrowse {
+                        Button(action: onOpenBrowse) {
+                            Text("Browse Cards")
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(.white)
+                        .controlSize(.large)
+                        .layoutPriority(1)
+                        .accessibilityIdentifier("scanner-issue-browse")
                     }
                 }
                 .padding(.horizontal, 24)

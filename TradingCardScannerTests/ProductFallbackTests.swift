@@ -1374,37 +1374,8 @@ private final class ProductPriceTestURLProtocol: URLProtocol, @unchecked Sendabl
     override func stopLoading() {}
 }
 
-/// The catalog fallback chain: what it asks the secondary provider for, and how
-/// long it stays away from a provider that is failing.
+/// How long the catalog stays away from a provider that is failing.
 final class PokemonCatalogFallbackTests: XCTestCase {
-    // MARK: - Provider id construction
-
-    /// api.pokemontcg.io ids carry no zero padding. Verified against the live
-    /// API: `me1-25` returns 200 and `me1-025` returns 404. TCGdex supplies a
-    /// padded `localId` for modern sets, so padding it through meant the
-    /// fallback asked for a record that cannot exist.
-    func testProviderIDStripsPrintedZeroPadding() {
-        XCTAssertEqual(
-            PokemonTCGAPIService.providerID(setID: "me1", cardNumber: "025"),
-            "me1-25"
-        )
-        XCTAssertEqual(
-            PokemonTCGAPIService.providerID(setID: "sv10", cardNumber: "085"),
-            "sv10-85"
-        )
-    }
-
-    func testProviderIDLeavesUnpaddedAndAlphanumericNumbersAlone() {
-        XCTAssertEqual(
-            PokemonTCGAPIService.providerID(setID: "base1", cardNumber: "4"),
-            "base1-4"
-        )
-        XCTAssertEqual(
-            PokemonTCGAPIService.providerID(setID: "swsh4", cardNumber: "TG05"),
-            "swsh4-TG05"
-        )
-    }
-
     // MARK: - Circuit breaker
 
     func testUnreachableProviderBacksOffExponentially() async {

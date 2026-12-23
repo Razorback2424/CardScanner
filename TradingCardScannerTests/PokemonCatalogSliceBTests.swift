@@ -296,7 +296,6 @@ private struct OfflinePokemonCatalogTransport: PokemonBrowseTransport, PokemonCa
     func fetchSet(id: String) async throws -> TCGdexSetCatalog { throw unexpectedRequest() }
     func fetchCard(id: String) async throws -> TCGdexCard { throw unexpectedRequest() }
     func fetchTCGdexCard(setID: String, localID: String) async throws -> TCGdexCard { throw unexpectedRequest() }
-    func fetchPokemonTCGCard(setID: String, cardNumber: String) async throws -> PokemonTCGAPICard? { throw unexpectedRequest() }
 
     private func unexpectedRequest() -> URLError {
         XCTFail("The installed signed catalog should serve this lookup offline")
@@ -1314,7 +1313,6 @@ private struct PokemonTCGCSVAuditTransport: PokemonBrowseTransport, PokemonCardS
     func fetchSet(id: String) async throws -> TCGdexSetCatalog { throw URLError(.notConnectedToInternet) }
     func fetchCard(id: String) async throws -> TCGdexCard { throw URLError(.notConnectedToInternet) }
     func fetchTCGdexCard(setID: String, localID: String) async throws -> TCGdexCard { throw URLError(.notConnectedToInternet) }
-    func fetchPokemonTCGCard(setID: String, cardNumber: String) async throws -> PokemonTCGAPICard? { nil }
 }
 
 // MARK: - Consumer invalidation tests

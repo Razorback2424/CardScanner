@@ -302,19 +302,13 @@ actor BrowseCatalog: BrowseCatalogProviding {
         self.gameActivationSources = Dictionary(gameActivationSources.map { ($0.game, $0) },
                                                uniquingKeysWith: { first, _ in first })
         self.pokemonTransport = pokemonTransport
-        // Recorded Browse transports should remain completely offline in tests
-        // and previews. The production transport opts into the live bulk
-        // source by default; custom callers can inject their own source.
-        let effectivePriceSource = pokemonPriceSource
-            ?? (pokemonTransport is TCGdexBrowseTransport ? PokemonTCGAPIService() : nil)
-        self.pokemonPriceSource = effectivePriceSource
+        self.pokemonPriceSource = pokemonPriceSource
         self.tcgCSVSource = tcgCSVSource
             ?? (pokemonTransport is TCGdexBrowseTransport ? PokemonTCGCSVPriceService.shared : nil)
         self.pokemonReviewedPrices = (pokemonProductPriceSource
             ?? (pokemonTransport is TCGdexBrowseTransport ? TCGCSVProductPriceSource.shared : nil))
             .map { PokemonMarketPriceResolver(productSource: $0) }
         self.pokemonSecondarySetSource = pokemonSecondarySetSource
-            ?? (effectivePriceSource as? any PokemonSecondarySetSource)
         self.checklistStore = checklistStore
         self.catalogCoordinator = catalogCoordinator
         self.magicCatalogCoordinator = magicCatalogCoordinator

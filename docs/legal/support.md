@@ -1,12 +1,12 @@
-# Scanstash Support
+# ScanStash Support
 
-This support page covers Scanstash 1.0 on iPhone and iPad. Some in-app text uses the name CardScanner.
+<!-- Maintainers: same text as bluehost-pages/support.html, the page to upload. Change both together. Not published yet; see README.md. -->
+
+This support page covers ScanStash 1.0 on iPhone and iPad.
 
 ## Contact
 
 Email [Info@scan-stash.com](mailto:Info@scan-stash.com) for app issues, general feedback, feature requests, accessibility help, or privacy and deletion questions. You do not need an account or a collection export to contact us. For data handling details, see our [Privacy Policy](privacy-policy.md).
-
-**Repository publication status:** revised support-page draft; not a live website. Complete the [publication checks](README.md) before App Store submission. This status note is for maintainers and should not appear on the published page.
 
 ## What to include in a report
 
@@ -16,19 +16,19 @@ Do not send passwords, API keys, private account identifiers, certificate IDs, a
 
 ## Scanning and photos
 
-Use even lighting, avoid glare, and keep the whole card visible. Confirm the set, card number, language, and printing when a match is uncertain. If the camera is unavailable, check its permission in iOS Settings. Selected photos are supplied through Apple's photo picker; saving prepared listing photos needs photo-library permission. Scanstash prepares listing photos for you to save or share; it does not automatically publish them to eBay.
+Use even lighting, avoid glare, and keep the whole card visible. Confirm the set, card number, language, and printing when a match is uncertain. If the camera is unavailable, check its permission in iOS Settings. Selected photos are supplied through Apple's photo picker; saving prepared listing photos needs photo-library permission. ScanStash prepares listing photos for you to save or share; it does not automatically publish them to eBay.
 
 ## Catalog and pricing
 
-Catalog downloads and fresh pricing require a working network connection. Saved collection records and available offline catalog data remain usable without one. If a provider is unavailable or rate-limited, wait before retrying. Scanstash provides JustTCG pricing through its own service. If a pricing problem persists, email support with the card, finish, and message shown in the app. To limit background updates, use iOS Background App Refresh settings; requests while using the app can still occur. Prices are reference information and may be stale or unavailable; they do not guarantee a sale price or a professional grade.
+Catalog downloads and fresh pricing require a working network connection. Saved collection records and available offline catalog data remain usable without one. If a provider is unavailable or rate-limited, wait before retrying. ScanStash provides JustTCG pricing through its own service. If a pricing problem persists, email support with the card, finish, and message shown in the app. To limit background updates, use iOS Background App Refresh settings; requests while using the app can still occur. Prices are reference information and may be stale or unavailable; they do not guarantee a sale price or a professional grade.
 
-Lorcana collection saves and pricing currently cover reviewed ordinary English printings from the first eight expansions, with explicit Normal/Foil selection. Other cards may appear in Browse while pricing or Add is unavailable. Premium, promo, Quest, later-set and ambiguous printings remain outside that reviewed ordinary scope.
+Game, set, printing, and price coverage can vary. Some cards or variants may be visible in Browse but not yet eligible for adding or pricing. Follow the app's availability and review messages rather than assuming every listing is supported.
 
-Lorcana metadata uses [LorcanaJSON](https://lorcanajson.org/), and ordinary reference pricing uses [TCGCSV](https://tcgcsv.com/)'s TCGplayer-derived aggregate feeds. Card artwork, text and trademarks remain with their respective rights holders. Naming a publisher or source does not imply its endorsement of Scanstash.
+Lorcana metadata uses [LorcanaJSON](https://lorcanajson.org/), and ordinary reference pricing uses [TCGCSV](https://tcgcsv.com/)'s TCGplayer-derived aggregate feeds. Card artwork, text and trademarks remain with their respective rights holders. Naming a publisher or source does not imply its endorsement of ScanStash.
 
 ## Collection storage
 
-Scanstash 1.0 stores the collection on the device. iCloud collection sync is not available in this release. Use Settings → Collection → Export CSV to keep a portable copy before changing devices or removing app data. CSV is not a complete backup of artwork, settings, or all historical data.
+ScanStash 1.0 stores the collection on the device. iCloud collection sync is not available in this release. Use Settings → Collection → Export CSV to keep a portable copy before changing devices or removing app data. CSV is not a complete backup of artwork, settings, or all historical data.
 
 If the app reports a local storage error, avoid deleting app data and contact Support with the app version, OS version, device model, and coarse error category. Do not send a full collection export unless Support explicitly requests it and you consent.
 

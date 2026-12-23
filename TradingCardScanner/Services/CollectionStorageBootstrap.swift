@@ -1,6 +1,7 @@
 import CloudKit
 import Foundation
 import OSLog
+import SQLite3
 import SwiftData
 
 enum CollectionStorageMode: String, Equatable, Sendable {
@@ -262,6 +263,78 @@ struct CollectionStoragePaths: Equatable, Sendable {
     }
 }
 
+/// Price history and custom-artwork links live in `PortfolioLocal.store`, but
+/// SwiftData opens it together with the collection. Without this, damage to
+/// that file alone would lock the owner out of an intact collection.
+enum PortfolioStoreRecovery {
+    static let noticePendingKey = "storage.portfolioStoreRecoveryNoticePending"
+
+    private enum Integrity { case healthy, damaged, unknown }
+
+    static func setAsideRoot(for paths: CollectionStoragePaths) -> URL {
+        paths.collectionStorageDirectoryURL.appendingPathComponent("DamagedPortfolioStore", isDirectory: true)
+    }
+
+    /// The set-aside folder is its own durable record. While it exists, custom
+    /// artwork files may have lost their only links and must not be cleaned up.
+    static func hasSetAsideStore(for paths: CollectionStoragePaths, fileManager: FileManager = .default) -> Bool {
+        let contents = try? fileManager.contentsOfDirectory(atPath: setAsideRoot(for: paths).path)
+        return contents?.isEmpty == false
+    }
+
+    /// Moves the side store away only when SQLite itself reports it corrupt and
+    /// the collection file is sound and opens alone. Locked, unreadable, full
+    /// disk and migration failures are left for the recovery screen. Nothing is
+    /// deleted. The caller must hold the store-open lock.
+    static func setAsideIfDamaged(
+        paths: CollectionStoragePaths,
+        fileManager: FileManager = .default,
+        defaults: UserDefaults = .standard
+    ) throws -> Bool {
+        guard paths.isStable,
+              fileManager.fileExists(atPath: paths.structuredStoreURL.path),
+              fileManager.fileExists(atPath: paths.portfolioStoreURL.path),
+              integrity(of: paths.portfolioStoreURL) == .damaged,
+              integrity(of: paths.structuredStoreURL) == .healthy else { return false }
+        let configuration = ModelConfiguration(
+            "CardScannerRecoveryProbe", schema: CollectionStorageModelSchema.synced,
+            url: paths.structuredStoreURL, cloudKitDatabase: .none
+        )
+        let probe = try ModelContainer(for: CollectionStorageModelSchema.synced, configurations: [configuration])
+        _ = try ModelContext(probe).fetchCount(FetchDescriptor<CollectedCard>())
+
+        let folder = setAsideRoot(for: paths).appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try fileManager.createDirectory(at: folder, withIntermediateDirectories: true)
+        // Journals first: if this stops partway, the damaged file is still in
+        // place and the next launch finishes the job.
+        for suffix in ["-wal", "-shm", ""] {
+            let source = URL(fileURLWithPath: paths.portfolioStoreURL.path + suffix)
+            guard fileManager.fileExists(atPath: source.path) else { continue }
+            try fileManager.moveItem(at: source, to: folder.appendingPathComponent(source.lastPathComponent))
+        }
+        defaults.set(true, forKey: noticePendingKey)
+        return true
+    }
+
+    private static func integrity(of url: URL) -> Integrity {
+        func classify(_ code: Int32) -> Integrity {
+            // The low byte is the primary code of an extended result.
+            [SQLITE_CORRUPT, SQLITE_NOTADB].contains(code & 0xFF) ? .damaged : .unknown
+        }
+        var database: OpaquePointer?
+        let opened = sqlite3_open_v2(url.path, &database, SQLITE_OPEN_READONLY, nil)
+        defer { sqlite3_close(database) }
+        guard opened == SQLITE_OK else { return classify(opened) }
+        var statement: OpaquePointer?
+        let prepared = sqlite3_prepare_v2(database, "PRAGMA quick_check(1)", -1, &statement, nil)
+        defer { sqlite3_finalize(statement) }
+        guard prepared == SQLITE_OK else { return classify(prepared) }
+        let stepped = sqlite3_step(statement)
+        guard stepped == SQLITE_ROW, let text = sqlite3_column_text(statement, 0) else { return classify(stepped) }
+        return String(cString: text) == "ok" ? .healthy : .damaged
+    }
+}
+
 struct LegacyCollectionStoreAdoption: Sendable {
     let manifest: CollectionStoreManifest
     let localHasUserData: Bool
@@ -330,6 +403,9 @@ struct CollectionStorageBootstrapDependencies {
     var storeFileIdentity: @MainActor () throws -> String
     var readStoreFileIdentity: @MainActor () throws -> String?
     var adoptLegacyStore: @MainActor () async throws -> LegacyCollectionStoreAdoption?
+    /// Returns true when a damaged price-history store was moved out of the way
+    /// and the collection is worth opening again. Foreground launches only.
+    var setAsideDamagedPortfolioStore: @MainActor () async throws -> Bool = { false }
     /// Test-only provenance guard: production wiring is never acceptable for
     /// storage-suite fixtures unless an entitled integration test opts in.
     var usesProductionDependencies: Bool = false
@@ -440,6 +516,11 @@ struct CollectionStorageBootstrapDependencies {
             storeFileIdentity: { try manifestStore.ensureStoreFileIdentity() },
             readStoreFileIdentity: { try manifestStore.readStoreFileIdentity() },
             adoptLegacyStore: adoptLegacyStore,
+            setAsideDamagedPortfolioStore: {
+                try await Task.detached(priority: .userInitiated) {
+                    try Self.setAsideDamagedPortfolioStore(paths: resolvedPaths)
+                }.value
+            },
             usesProductionDependencies: true
         )
     }
@@ -473,6 +554,12 @@ struct CollectionStorageBootstrapDependencies {
         )
         try manifestStore.save(manifest)
         return LegacyCollectionStoreAdoption(manifest: manifest, localHasUserData: hasUserData)
+    }
+
+    nonisolated static func setAsideDamagedPortfolioStore(paths: CollectionStoragePaths) throws -> Bool {
+        storeOpenLock.lock()
+        defer { storeOpenLock.unlock() }
+        return try PortfolioStoreRecovery.setAsideIfDamaged(paths: paths)
     }
 
     nonisolated static func makeContainer(
@@ -1449,7 +1536,17 @@ final class CollectionStorageBootstrap: ObservableObject {
         )
         TradingCardScannerApp.activeCloudAccountStatusRaw = reason.rawValue
         TradingCardScannerApp.activeAttachmentStateRaw = targetAttachmentState.rawValue
-        let container = try await dependencies.makeContainer(.onDevice)
+        let container: ModelContainer
+        do {
+            container = try await dependencies.makeContainer(.onDevice)
+        } catch {
+            guard currentGeneration == generation else { return }
+            // A failed recovery must report the original open failure.
+            guard (try? await dependencies.setAsideDamagedPortfolioStore()) == true else { throw error }
+            guard currentGeneration == generation else { return }
+            Self.logger.error("Set aside a damaged price-history store; reopening the collection")
+            container = try await dependencies.makeContainer(.onDevice)
+        }
         guard currentGeneration == generation else { return }
         do {
             try persistManifest(
@@ -1625,6 +1722,7 @@ final class CollectionStorageBootstrap: ObservableObject {
            let token = dependencies.storageGeneration.currentToken() {
             let container = session.container
             let shouldContinue = dependencies.storageGeneration.continuation(for: token)
+            let preservesFiles = PortfolioStoreRecovery.hasSetAsideStore(for: dependencies.paths)
             Task { [weak self] in
                 // Let the launch path finish its short ownership backfills
                 // before the full-file cleanup pass takes the serializer.
@@ -1633,6 +1731,7 @@ final class CollectionStorageBootstrap: ObservableObject {
                     do {
                         try await Self.runArtworkOrphanSweep(
                             container: container,
+                            preservesFiles: preservesFiles,
                             shouldContinue: shouldContinue
                         )
                         self?.artworkSweptStoreIDs.insert(token.storeID)
@@ -1655,8 +1754,11 @@ final class CollectionStorageBootstrap: ObservableObject {
         state = .ready(session: session)
     }
 
+    /// `preservesFiles` still repairs links but deletes no artwork, for a
+    /// collection whose artwork links were lost with a damaged store.
     nonisolated static func runArtworkOrphanSweep(
         container: ModelContainer,
+        preservesFiles: Bool = false,
         shouldContinue: @escaping StorageGenerationContinuation
     ) async throws {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
@@ -1669,7 +1771,7 @@ final class CollectionStorageBootstrap: ObservableObject {
                     guard shouldContinue() else { throw CancellationError() }
                     let now = Date.now
                     let snapshot = try ArtworkOrphanSweep.snapshot(in: container, now: now)
-                    let agedFiles = CollectionArtworkStore.agedFilenames(
+                    let agedFiles = preservesFiles ? [] : CollectionArtworkStore.agedFilenames(
                         olderThan: now.addingTimeInterval(-24 * 60 * 60)
                     )
                     let plan = try CollectionWriteSerializer.perform(container: container, timeout: .wait) { context in
@@ -1679,7 +1781,9 @@ final class CollectionStorageBootstrap: ObservableObject {
                         )
                     }
                     guard shouldContinue() else { throw CancellationError() }
-                    CollectionArtworkStore.removeFiles(named: plan.filesToRemove)
+                    if !preservesFiles {
+                        CollectionArtworkStore.removeFiles(named: plan.filesToRemove)
+                    }
                     continuation.resume()
                 } catch {
                     continuation.resume(throwing: error)

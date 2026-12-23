@@ -350,8 +350,7 @@ actor PokemonCatalogEngine {
                                live: () async throws -> CatalogResolution) async throws -> CatalogResolution {
                 if let local, local.path != .offlineFallback { return local }
                 do {
-                    let current = try await live()
-                    return current.path == .historicalFallback ? local ?? current : current
+                    return try await live()
                 } catch {
                     if error is CancellationError || Task.isCancelled { throw error }
                     if case .notInCatalog = CardCatalog.classify(error) { throw error }
@@ -469,43 +468,6 @@ actor PokemonCatalogEngine {
         }
     }
 
-    private static func fallbackPokemonCard(
-        _ card: PokemonTCGAPICard,
-        requestedSetID: String,
-        requestedLocalID: String,
-        officialCount: Int? = nil
-    ) throws -> TCGdexCard {
-        guard card.set.id?.caseInsensitiveCompare(requestedSetID) == .orderedSame,
-              PokemonHistoricalIdentityResolver.canonicalLocalID(card.number)
-                == PokemonHistoricalIdentityResolver.canonicalLocalID(requestedLocalID) else {
-            throw TCGdexError.identityMismatch
-        }
-        let count = TCGdexCardCount(
-            total: officialCount ?? card.set.printedTotal ?? 0,
-            official: officialCount ?? card.set.printedTotal ?? 0
-        )
-        // pokemontcg.io uses unpadded ids (for example `sv10-85`) while
-        // TCGdex's exact-card endpoint uses the printed/padded local id (such
-        // as `sv10-085`). Keep the fallback result addressable by the primary
-        // provider so the next Price Check or collection refresh can reprice it.
-        return TCGdexCard(
-            id: "\(requestedSetID)-\(requestedLocalID)",
-            localId: requestedLocalID,
-            name: card.name,
-            image: card.images.large.absoluteString,
-            rarity: card.rarity,
-            set: TCGdexSetBrief(
-                id: card.set.id ?? requestedSetID,
-                name: card.set.name,
-                cardCount: count
-            ),
-            variants: nil,
-            pricing: nil,
-            variantsDetailed: nil,
-            illustrator: card.artist
-        )
-    }
-
     private static func resolveModernPokemon(
         setCode: String,
         cardNumber: String,
@@ -542,28 +504,9 @@ actor PokemonCatalogEngine {
             }
         }
 
-        // Reaching the fallback means TCGdex was skipped by its open circuit or
-        // failed; a confirmed TCGdex miss already threw above. An empty
-        // fallback is therefore not evidence that the card is missing.
-        guard let fallback = try await source.fetchPokemonTCGCard(
-            setID: setDefinition.tcgdexSetID,
-            cardNumber: cardNumber
-        ) else {
-            throw TCGdexError.providerUnavailable
-        }
-        let card = try fallbackPokemonCard(
-            fallback,
-            requestedSetID: setDefinition.tcgdexSetID,
-            requestedLocalID: cardNumber,
-            officialCount: setDefinition.officialCount
-        )
-        // Deliberately not persistable. This record exists only because the
-        // primary provider was unreachable, and it carries neither finishes nor
-        // pricing; the session cache is the right lifetime for it.
-        return CatalogResolution(
-            .pokemon(card, setCode: setCode),
-            path: .historicalFallback
-        )
+        // TCGdex was skipped by its open circuit or failed; a confirmed miss
+        // already threw above. An outage is not evidence that the card is missing.
+        throw TCGdexError.providerUnavailable
     }
 
     private static func resolvePromoPokemon(
@@ -599,23 +542,8 @@ actor PokemonCatalogEngine {
             }
         }
 
-        // See `resolveModernPokemon`: an empty fallback is not a catalog miss.
-        guard let fallback = try await source.fetchPokemonTCGCard(
-            setID: setDefinition.tcgdexSetID,
-            cardNumber: localID
-        ) else {
-            throw TCGdexError.providerUnavailable
-        }
-        let card = try fallbackPokemonCard(
-            fallback,
-            requestedSetID: setDefinition.tcgdexSetID,
-            requestedLocalID: localID
-        )
-        // Outage-time evidence only. See `resolveModernPokemon`.
-        return CatalogResolution(
-            .pokemon(card, setCode: prefix),
-            path: .historicalFallback
-        )
+        // See `resolveModernPokemon`: an outage is not a catalog miss.
+        throw TCGdexError.providerUnavailable
     }
 
     func recoveringArtworkIfNeeded(for identifiedCard: IdentifiedCard) async -> IdentifiedCard {

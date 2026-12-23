@@ -1,3 +1,17 @@
+# 2026-12-22 — Lorcana sealed products can be saved
+
+- Browse listed 188 sealed Lorcana products with an Add button, but the catalog's save check accepted only raw cards, so every Add failed with a catalog error. CSV import refused them too.
+- The save check and the Lorcana importer now accept a sealed row whose own key names the product it came from. Raw-card checks are unchanged. `testSealedProductsCanBeAddedAndRestoredFromCSV` failed before the fix and passes after it.
+
+# 2026-12-22 — Release blockers from the App Store readiness audit
+
+- Privacy manifest: declared the disk-space check (`E174.1`) that `CatalogShardStore` makes before a catalog download.
+- Damaged price history no longer locks the owner out. If `PortfolioLocal.store` is corrupt and the collection file is healthy, launch moves the damaged file to `CollectionStorage/DamagedPortfolioStore`, opens the collection, tells the owner, and stops deleting unlinked artwork files. A damaged collection file, or any other open failure, still stops at the recovery screen.
+- Removed the app's calls to `api.pokemontcg.io`, which shuts down on March 1, 2027. Scanning reports an outage when TCGdex is down; Browse uses the exact TCGCSV and TCGdex prices it already preferred. The catalog publisher still uses the API as an optional source.
+- With camera access off, or no back camera, Scan offers a way to add cards from Browse.
+- Settings → About carries the Wizards Fan Content notice and a Scryfall credit. Browse game tiles show the whole card, because Scryfall forbids cropping off the artist and copyright line.
+- The release gate accepts blank or canonical launch settings and rejects partial ones. The privacy and support pages match the app; they are not published. Reviewer notes: `docs/release/app-review-notes.md`.
+
 # 2026-12-21 — One Piece Bandai heading support and post-release checklist refresh plan
 
 - Added `BANDAI_PRODUCT_HEADINGS` (`"Card Set(s)"` and `"Information Obtained"`) and `bandai_product_nodes(modal)` in `scripts/normalize_one_piece_sources.py`, and reused it in `scripts/audit_one_piece_coverage.py` so current Bandai pages parse alongside retained captures while still rejecting `"Notes"`-only, unknown, empty, or dual product headings.
