@@ -626,7 +626,6 @@ private struct ImportedCatalogBatchResolver: Sendable {
     private let gameImportAdapters: GameImportAdapterRegistry
     private let gameActivationSources: [CardGame: any GameCatalogActivationSource]
     private let tcgdex: any TCGdexCatalogSource
-    private let pokemonArtwork = PokemonTCGAPIService()
     private let scryfall: ScryfallService
     private let justTCG: any SealedBrowseProviding
     private let sealedCredentialsAvailable: Bool?
@@ -689,73 +688,6 @@ private struct ImportedCatalogBatchResolver: Sendable {
         async let magic = resolveMagic(cards.filter { $0.game == .magic })
         result.merge(await pokemon, uniquingKeysWith: { first, _ in first })
         result.merge(await magic, uniquingKeysWith: { first, _ in first })
-        let missingArtwork = requests.filter { request in
-            guard request.game == .pokemon, request.itemKind == .rawCard else { return false }
-            guard CatalogIdentityNormalization.japaneseSetID(forImportedName: request.setName) == nil
-            else { return false }
-            return result[request.identityKey]?.imageURL == nil
-        }
-        guard !missingArtwork.isEmpty else {
-            resolution.matches = result
-            return resolution
-        }
-
-        var cursor = 0
-        await withTaskGroup(of: (String, PokemonTCGAPICard)?.self) { group in
-            let initial = min(Self.pokemonConcurrency, missingArtwork.count)
-            for _ in 0..<initial {
-                let request = missingArtwork[cursor]
-                cursor += 1
-                group.addTask { [pokemonArtwork] in
-                    guard let card = try? await pokemonArtwork.fetchArtwork(
-                        name: request.name,
-                        setName: request.setName,
-                        cardNumber: request.cardNumber
-                    ) else { return nil }
-                    return (request.identityKey, card)
-                }
-            }
-            while let match = await group.next() {
-                if let (sourceID, card) = match {
-                    if let existing = result[sourceID] {
-                        result[sourceID] = ImportedCatalogMetadata(
-                            providerID: existing.providerID,
-                            setCode: existing.setCode,
-                            rarity: existing.rarity,
-                            imageURL: card.images.large.absoluteString,
-                            thumbnailURL: card.images.small.absoluteString,
-                            tcgplayerURL: existing.tcgplayerURL,
-                            setReleaseOrder: existing.setReleaseOrder,
-                            justTCGCardID: existing.justTCGCardID,
-                            justTCGVariantID: existing.justTCGVariantID,
-                            justTCGAPIVersion: existing.justTCGAPIVersion
-                        )
-                    } else {
-                        result[sourceID] = ImportedCatalogMetadata(
-                            providerID: card.id,
-                            setCode: "",
-                            rarity: nil,
-                            imageURL: card.images.large.absoluteString,
-                            thumbnailURL: card.images.small.absoluteString,
-                            tcgplayerURL: nil,
-                            setReleaseOrder: 0
-                        )
-                    }
-                }
-                if cursor < missingArtwork.count, !Task.isCancelled {
-                    let request = missingArtwork[cursor]
-                    cursor += 1
-                    group.addTask { [pokemonArtwork] in
-                        guard let card = try? await pokemonArtwork.fetchArtwork(
-                            name: request.name,
-                            setName: request.setName,
-                            cardNumber: request.cardNumber
-                        ) else { return nil }
-                        return (request.identityKey, card)
-                    }
-                }
-            }
-        }
         resolution.matches = result
         return resolution
     }

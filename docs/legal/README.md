@@ -2,6 +2,15 @@
 
 **Status:** app copy reviewed against current source and Apple guidance on 2026-10-03; publication and owner/provider verification remain open.
 
+**2026-12-22: pages ready to upload.** `bluehost-pages/privacy/index.html` and `bluehost-pages/support/index.html`
+now match the app: Cloudflare pricing service, no Pokémon TCG API, the ScanStash name, purchases, and TCGplayer links.
+[`privacy-policy.md`](privacy-policy.md) and [`support.md`](support.md) carry the same text. What is left is the
+owner's: approve the text, upload it with the [walkthrough](bluehost-publication.md), set the effective date to the
+upload date, then set both URLs in the production xcconfig. The release gate accepts the two canonical URLs.
+
+When the pricing service goes live, revisit the App Privacy answers and the empty collected-data list in
+`PrivacyInfo.xcprivacy`: the app will send a random installation ID, which the service holds in memory only.
+
 **2026-11-25 release preparation.** The local privacy and support drafts now describe
 the operator-funded pricing service, App Check, and installation rate limits.
 The live privacy route still serves the website policy, and the support route
@@ -27,14 +36,14 @@ adds Lorcana scope and source credits. Both live-page limitations were rechecked
 and remain open until owner upload and verification. No app URL was configured
 prematurely, and no hosting login or email was sent.
 
-The existing [privacy policy](privacy-policy.md) and [support page](support.md) are the canonical app-page drafts. The owner confirmed the public app name **Scanstash** and live contact **Info@scan-stash.com**. No website implementation was found in this iOS repository. The future website specification remains separate.
+The existing [privacy policy](privacy-policy.md) and [support page](support.md) are the canonical app-page drafts. The owner confirmed the public app name **Scanstash** and live contact **Info@scan-stash.com**. The app itself displays **ScanStash**, so the pages use that spelling. No website implementation was found in this iOS repository. The future website specification remains separate.
 
 ## Before publication and App Store submission
 
 - Confirm the operator's public legal name and any contact details required in launch jurisdictions. Finalize the support email provider, its safeguards, and a routine retention period; replace the corresponding maintainer wording in the policy with the actual practice.
-- Verify documented protections and request/log retention for TCGdex, Scryfall, Pokémon TCG API, TCGCSV, JustTCG, catalog/artwork hosting, and support email infrastructure. Apple's guideline 5.1.1(i) requires equal or greater protection by recipients. The policy's commitment is not evidence that provider diligence is complete. Change integrations or disclosure if evidence does not support the commitment.
+- Verify documented protections and request/log retention for TCGdex, Scryfall, TCGCSV, JustTCG, Cloudflare, Firebase App Check, catalog/artwork hosting, and support email infrastructure. Apple's guideline 5.1.1(i) requires equal or greater protection by recipients. The policy's commitment is not evidence that provider diligence is complete. Change integrations or disclosure if evidence does not support the commitment.
 - Verify live hosting logs, cookies, analytics, contact forms, and any waitlist. The drafts cover app behavior and voluntary email support; add the actual website practices before deploying them on a site with additional collection.
-- Resolve public branding consistently with App Store metadata and the app. Current source/UI still uses CardScanner; this documentation change does not rename the executable or UI.
+- Use the name ScanStash in App Store metadata, matching the app and these pages.
 - Publish the completed pages at public HTTPS `/privacy` and `/support` routes without login. Remove maintainer status notes and convert repository-relative links to website routes. Verify both pages and the email link on mobile, including an actual mailbox delivery check.
 - Set `CARD_SCANNER_PRIVACY_URL` and `CARD_SCANNER_SUPPORT_URL` in [the production xcconfig](../../Config/PokemonCatalogProduction.xcconfig). The 2026-11-04 refinement removed empty target overrides from all five configurations so this file can supply the values. Both settings remain empty until publication is verified; `CardScannerExternalLinks` requires exactly `/privacy` and `/support`. Verify Settings → Privacy & Support opens both live pages in the built release candidate.
 - Enter the same privacy and support URLs in App Store Connect. Reconcile App Privacy answers and the privacy manifest with provider retention, the submitted build, and any website practices; local-only storage alone does not establish that all network data is uncollected.

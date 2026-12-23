@@ -344,7 +344,8 @@ business decision rather than silently broadening G07.
 [pokemontcg.io API ends March 1, 2027](https://docs.pokemontcg.io/).
 Review and replace its remaining **secondary Pokémon catalog discovery and
 artwork enrichment** use in the publisher, with completion and validation
-targeted for **February 15, 2027**. Current Pokémon
+targeted for **February 15, 2027**. The app stopped calling this API on
+2026-12-22, so only the publisher work remains. Current Pokémon
 `PokemonPriceAdapter` refresh already uses TCGdex and marketplace fallback,
 so do not claim every Browse price automatically disappears on that date.
 Preserve mappings and verified artwork coverage; this is scheduled work, not

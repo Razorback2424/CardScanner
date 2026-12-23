@@ -806,7 +806,6 @@ actor PokemonOfflineCatalog {
 /// only provider failures open it.
 protocol PokemonCardSource: Sendable {
     func fetchTCGdexCard(setID: String, localID: String) async throws -> TCGdexCard
-    func fetchPokemonTCGCard(setID: String, cardNumber: String) async throws -> PokemonTCGAPICard?
     func recoveringArtwork(for card: TCGdexCard) async -> TCGdexCard
 }
 
@@ -816,7 +815,6 @@ extension PokemonCardSource {
 
 struct LivePokemonCardSource: PokemonCardSource, Sendable {
     private let tcgdex = TCGdexService()
-    private let pokemonTCG = PokemonTCGAPIService()
 
     func fetchTCGdexCard(setID: String, localID: String) async throws -> TCGdexCard {
         // Keep the shared transport timeout. The catalog applies signed
@@ -826,10 +824,6 @@ struct LivePokemonCardSource: PokemonCardSource, Sendable {
 
     func recoveringArtwork(for card: TCGdexCard) async -> TCGdexCard {
         await tcgdex.recoveringArtwork(for: card)
-    }
-
-    func fetchPokemonTCGCard(setID: String, cardNumber: String) async throws -> PokemonTCGAPICard? {
-        try await pokemonTCG.fetchCard(setID: setID, cardNumber: cardNumber)
     }
 }
 

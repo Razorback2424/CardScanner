@@ -64,6 +64,8 @@ final class PrivacyAndSupportSurfaceTests: XCTestCase {
         XCTAssertTrue(source.contains("C617.1"))
         XCTAssertTrue(source.contains("NSPrivacyAccessedAPICategorySystemBootTime"))
         XCTAssertTrue(source.contains("35F9.1"))
+        XCTAssertTrue(source.contains("NSPrivacyAccessedAPICategoryDiskSpace"))
+        XCTAssertTrue(source.contains("E174.1"))
     }
 
     func testSettingsDoesNotContainLegacyAccountProxyCopy() throws {

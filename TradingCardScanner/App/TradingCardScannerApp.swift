@@ -110,6 +110,8 @@ private struct CollectionSessionContent: View {
     @State private var recoveryReady = false
     @State private var retryStillUnavailable = false
     @AppStorage("catalogRecoveryAcknowledgedGames") private var acknowledgedCatalogGames = ""
+    // Not @AppStorage: binding the alert to it re-rendered this root view endlessly.
+    @State private var showsStoreRecoveryNotice = false
 
     var body: some View {
         Group {
@@ -163,6 +165,18 @@ private struct CollectionSessionContent: View {
                 // or its preparation task below never runs.
                 Color.clear
             }
+        }
+        .alert("Price History Was Reset", isPresented: $showsStoreRecoveryNotice) {
+            Button("OK", role: .cancel) {
+                UserDefaults.standard.removeObject(forKey: PortfolioStoreRecovery.noticePendingKey)
+            }
+        } message: {
+            Text("The file that stores price history was damaged, so ScanStash set it aside and started a new one. Your cards and quantities are intact. Earlier price history is gone from the app, and some custom card photos may no longer appear. The damaged file and your photos are still on this device.")
+        }
+        .onChange(of: opening.showsOpening, initial: true) { _, showsOpening in
+            // The end of the opening would dismiss an alert presented during it.
+            guard !showsOpening else { return }
+            showsStoreRecoveryNotice = UserDefaults.standard.bool(forKey: PortfolioStoreRecovery.noticePendingKey)
         }
         .task(id: attempt) {
             preparing = true

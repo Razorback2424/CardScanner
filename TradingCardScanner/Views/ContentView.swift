@@ -155,7 +155,7 @@ struct ContentView: View {
                 }
                 .tag(Tab.browse)
 
-            ScannerView(browseCatalog: browseCatalog)
+            ScannerView(browseCatalog: browseCatalog, onOpenBrowse: { selectedTab = .browse })
                 // The scanner is always a camera screen; a light tab bar
                 // would be the brightest thing on it.
                 .toolbarColorScheme(.dark, for: .tabBar)

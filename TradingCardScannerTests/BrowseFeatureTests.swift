@@ -3102,82 +3102,6 @@ final class BrowseFeatureTests: XCTestCase {
         XCTAssertEqual(map.price(for: "sv08.5-001", variant: nil), 7.75)
     }
 
-    func testPokemonBulkAPIJoinsSecondaryUnpaddedNumberToTCGdexID() async throws {
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.protocolClasses = [PokemonBulkPriceURLProtocol.self]
-        let session = URLSession(configuration: configuration)
-        var requestedURL: URL?
-        PokemonBulkPriceURLProtocol.handler = { request in
-            requestedURL = request.url
-            let response = HTTPURLResponse(
-                url: request.url!,
-                statusCode: 200,
-                httpVersion: nil,
-                headerFields: nil
-            )!
-            let body = Data("""
-            {"data":[{"id":"sv8pt5-1","number":"1","tcgplayer":{"prices":{"normal":{"market":1.25},"holofoil":{"market":4.5}}}}],"totalCount":1}
-            """.utf8)
-            return (response, body)
-        }
-        defer { PokemonBulkPriceURLProtocol.handler = nil }
-
-        let service = PokemonTCGAPIService(
-            session: session,
-            baseURL: URL(string: "https://pricing.example/v2")!
-        )
-        let map = try await service.fetchBulkPrices(
-            tcgdexSetID: "sv08.5",
-            secondarySetID: "sv8pt5"
-        )
-
-        XCTAssertEqual(map.price(for: "sv08.5-001", variant: .normal), 1.25)
-        XCTAssertEqual(map.price(for: "sv08.5-001", variant: .holo), 4.5)
-        XCTAssertTrue(map.containsCard("sv08.5-001"))
-        let query = try XCTUnwrap(URLComponents(url: try XCTUnwrap(requestedURL), resolvingAgainstBaseURL: false))
-            .queryItems
-        XCTAssertEqual(
-            query?.first(where: { $0.name == "q" })?.value,
-            "set.id:sv8pt5"
-        )
-    }
-
-    func testPokemonBulkAPIRetriesTransientServerFailure() async throws {
-        let configuration = URLSessionConfiguration.ephemeral
-        configuration.protocolClasses = [PokemonBulkPriceURLProtocol.self]
-        let session = URLSession(configuration: configuration)
-        let responseBody = Data("""
-        {"data":[{"id":"sv8pt5-1","number":"1","tcgplayer":{"prices":{"normal":{"market":1.25}}}}],"totalCount":1}
-        """.utf8)
-        var attempts = 0
-        PokemonBulkPriceURLProtocol.handler = { request in
-            attempts += 1
-            let status = attempts == 1 ? 502 : 200
-            return (
-                HTTPURLResponse(
-                    url: request.url!,
-                    statusCode: status,
-                    httpVersion: nil,
-                    headerFields: nil
-                )!,
-                responseBody
-            )
-        }
-        defer { PokemonBulkPriceURLProtocol.handler = nil }
-
-        let service = PokemonTCGAPIService(
-            session: session,
-            baseURL: URL(string: "https://pricing.example/v2")!
-        )
-        let map = try await service.fetchBulkPrices(
-            tcgdexSetID: "sv08.5",
-            secondarySetID: "sv8pt5"
-        )
-
-        XCTAssertEqual(attempts, 2)
-        XCTAssertEqual(map.price(for: "sv08.5-001", variant: .normal), 1.25)
-    }
-
     func testSecondarySetMatcherDeclinesAmbiguousParentSubset() {
         let count = PokemonCatalogProviderCardCount(total: 25, official: 25)
         let tcgdex = PokemonCatalogProviderSet(
@@ -7135,7 +7059,6 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         XCTAssertEqual(current.card.variantEvidence.catalogVariants, [.holo])
         let counts = await fixture.source.requestCounts()
         XCTAssertEqual(counts.primary, 1)
-        XCTAssertEqual(counts.fallback, 1)
     }
 
     func testExactBundledChecklistBeatsUnknownDownloadedChecklistAndDiskFingerprint() async throws {
@@ -7155,7 +7078,7 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         XCTAssertEqual(current.path, .cacheHit)
         XCTAssertEqual(current.card.variantEvidence.catalogVariants, [.holo])
         let counts = await fixture.source.requestCounts()
-        XCTAssertEqual(counts.primary + counts.fallback, 0)
+        XCTAssertEqual(counts.primary, 0)
         let reopened = ResolvedPokemonCardCache(root: fixture.diskRoot, appVersion: "test")
         let legacy = await reopened.card(for: fixture.key)
         XCTAssertNil(legacy?.catalogFingerprint)
@@ -7588,8 +7511,7 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         try await PokemonChecklistStore(root: root, bundle: nil).publish(snapshot)
 
         let source = CountingPokemonCardSource(
-            primary: .failure(.badResponse),
-            fallback: .failure(.badResponse)
+            primary: .failure(.badResponse)
         )
         let catalog = CardCatalog(
             source: source,
@@ -7614,81 +7536,13 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         }
         let counts = await source.requestCounts()
         XCTAssertEqual(counts.primary, 0)
-        XCTAssertEqual(counts.fallback, 0)
     }
 
-    func testPokemonFallbackUsesSecondaryProviderOnlyAfterRetryablePrimaryFailure() async throws {
+    func testPromoPrimaryFailureIsProviderUnavailableAndOpensBreaker() async throws {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
         let source = CountingPokemonCardSource(
-            primary: .failure(.badResponse),
-            fallback: .card(pokemonAPIResult(setID: "sv10", number: "85"))
-        )
-        let catalog = CardCatalog(
-            source: source,
-            offline: PokemonOfflineCatalog(
-                store: PokemonChecklistStore(root: root.appendingPathComponent("offline"), bundle: nil)
-            ),
-            resolvedDiskCache: ResolvedPokemonCardCache(
-                root: root.appendingPathComponent("resolved"),
-                appVersion: "test"
-            ),
-            tcgdexBreaker: TCGdexCircuitBreaker(cooldown: 0)
-        )
-        let definition = try XCTUnwrap(SetCodeMap.definitions["DRI"])
-        let card = try await catalog.card(for: .pokemon(
-            setCode: "DRI",
-            cardNumber: "085",
-            printedTotal: definition.officialCount,
-            setDefinition: definition
-        ))
-
-        // The secondary provider returns `sv10-85`, but the resolved card must
-        // remain addressable by TCGdex as `sv10-085` for later repricing.
-        XCTAssertEqual(card.providerID, "sv10-085")
-        let counts = await source.requestCounts()
-        XCTAssertEqual(counts.primary, 1)
-        XCTAssertEqual(counts.fallback, 1)
-    }
-
-    func testModernFallbackSuccessDoesNotClearTCGdexBreaker() async throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let source = CountingPokemonCardSource(
-            primary: .failure(.badResponse),
-            fallback: .card(pokemonAPIResult(setID: "sv10", number: "85"))
-        )
-        let breaker = TCGdexCircuitBreaker(cooldown: 60)
-        let catalog = CardCatalog(
-            source: source,
-            offline: PokemonOfflineCatalog(
-                store: PokemonChecklistStore(root: root.appendingPathComponent("offline"), bundle: nil)
-            ),
-            resolvedDiskCache: ResolvedPokemonCardCache(
-                root: root.appendingPathComponent("resolved"),
-                appVersion: "test"
-            ),
-            tcgdexBreaker: breaker
-        )
-        let definition = try XCTUnwrap(SetCodeMap.definitions["DRI"])
-
-        _ = try await catalog.card(for: .pokemon(
-            setCode: "DRI",
-            cardNumber: "085",
-            printedTotal: definition.officialCount,
-            setDefinition: definition
-        ))
-
-        let breakerPermitted = await breaker.permitsRequest(now: Date().addingTimeInterval(1))
-        XCTAssertFalse(breakerPermitted)
-    }
-
-    func testPromoFallbackSuccessDoesNotClearTCGdexBreaker() async throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let source = CountingPokemonCardSource(
-            primary: .failure(.badResponse),
-            fallback: .card(pokemonAPIResult(setID: "svp", number: "001"))
+            primary: .failure(.badResponse)
         )
         let breaker = TCGdexCircuitBreaker(cooldown: 60)
         let catalog = CardCatalog(
@@ -7709,11 +7563,16 @@ final class PokemonChecklistBrowseTests: XCTestCase {
             localIDPadWidth: 3
         )
 
-        _ = try await catalog.card(for: .pokemonPromo(
-            prefix: "SVP",
-            localID: "001",
-            setDefinition: definition
-        ))
+        do {
+            _ = try await catalog.card(for: .pokemonPromo(
+                prefix: "SVP",
+                localID: "001",
+                setDefinition: definition
+            ))
+            XCTFail("Expected an unavailable provider")
+        } catch {
+            XCTAssertEqual(CardCatalog.classify(error), .providerUnavailable)
+        }
 
         let breakerPermitted = await breaker.permitsRequest(now: Date().addingTimeInterval(1))
         XCTAssertFalse(breakerPermitted)
@@ -7723,8 +7582,7 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
         let source = CountingPokemonCardSource(
-            primary: .card(try makeTCGdexCard(setID: "sv10", localID: "085")),
-            fallback: .failure(.badResponse)
+            primary: .card(try makeTCGdexCard(setID: "sv10", localID: "085"))
         )
         let catalog = CardCatalog(
             source: source,
@@ -7748,15 +7606,13 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         XCTAssertEqual(card.providerID, "sv10-085")
         let counts = await source.requestCounts()
         XCTAssertEqual(counts.primary, 1)
-        XCTAssertEqual(counts.fallback, 0)
     }
 
-    func testPokemonCardNotFoundDoesNotFallThroughToSecondaryProvider() async throws {
+    func testPokemonCardNotFoundIsNotInCatalog() async throws {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
         let source = CountingPokemonCardSource(
-            primary: .failure(.cardNotFound),
-            fallback: .card(pokemonAPIResult(setID: "sv10", number: "85"))
+            primary: .failure(.cardNotFound)
         )
         let catalog = CardCatalog(
             source: source,
@@ -7784,7 +7640,6 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         }
         let counts = await source.requestCounts()
         XCTAssertEqual(counts.primary, 1)
-        XCTAssertEqual(counts.fallback, 0)
     }
 
     func testVariantlessResolvedCacheFallsThroughToTheOfflineVariantChecklist() async throws {
@@ -7835,8 +7690,7 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         try await writeSnapshot([set: summaries], to: offlineRoot)
 
         let source = CountingPokemonCardSource(
-            primary: .failure(.badResponse),
-            fallback: .failure(.badResponse)
+            primary: .failure(.badResponse)
         )
         let cache = ResolvedPokemonCardCache(root: cacheRoot, appVersion: "test")
         let catalog = CardCatalog(
@@ -7866,7 +7720,6 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         }
         let counts = await source.requestCounts()
         XCTAssertEqual(counts.primary, 0)
-        XCTAssertEqual(counts.fallback, 0)
         let healedCacheEntry = await cache.card(for: key)
         XCTAssertNil(healedCacheEntry, "variant-less entries self-heal on the next scan")
     }
@@ -7968,7 +7821,7 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         let artwork = PokemonCatalogResolvedCardArtwork(
             thumbnail: "https://assets.tcgdex.net/en/sv/sv10/085/low.png",
             image: "https://assets.tcgdex.net/en/sv/sv10/085/high.png", source: .tcgdexCDNProbe)
-        let source = CountingPokemonCardSource(primary: .card(card), fallback: .failure(.badResponse),
+        let source = CountingPokemonCardSource(primary: .card(card),
             recoveredArtwork: artwork)
         let catalog = CardCatalog(source: source,
             offline: PokemonOfflineCatalog(store: PokemonChecklistStore(root: root.appendingPathComponent("offline"), bundle: nil)),
@@ -8000,8 +7853,7 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         let cacheRoot = root.appendingPathComponent("resolved")
         let definition = try XCTUnwrap(SetCodeMap.definitions["DRI"])
         let firstSource = CountingPokemonCardSource(
-            primary: .card(try makeTCGdexCard(setID: "sv10", localID: "085")),
-            fallback: .failure(.badResponse)
+            primary: .card(try makeTCGdexCard(setID: "sv10", localID: "085"))
         )
         let first = CardCatalog(
             source: firstSource,
@@ -8020,8 +7872,7 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         _ = try await first.card(for: identifier)
 
         let secondSource = CountingPokemonCardSource(
-            primary: .failure(.badResponse),
-            fallback: .failure(.badResponse)
+            primary: .failure(.badResponse)
         )
         let second = CardCatalog(
             source: secondSource,
@@ -8036,7 +7887,6 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         XCTAssertEqual(card.providerID, "sv10-085")
         let counts = await secondSource.requestCounts()
         XCTAssertEqual(counts.primary, 0)
-        XCTAssertEqual(counts.fallback, 0)
     }
 
     func testSessionCatalogCachePreservesOriginalResolutionTime() async throws {
@@ -8044,8 +7894,7 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: root) }
         let definition = try XCTUnwrap(SetCodeMap.definitions["DRI"])
         let source = CountingPokemonCardSource(
-            primary: .card(try makeTCGdexCard(setID: "sv10", localID: "085")),
-            fallback: .failure(.badResponse)
+            primary: .card(try makeTCGdexCard(setID: "sv10", localID: "085"))
         )
         let catalog = CardCatalog(
             source: source,
@@ -8107,7 +7956,6 @@ final class PokemonChecklistBrowseTests: XCTestCase {
         )
         let source = CountingPokemonCardSource(
             primary: .card(try makeTCGdexCard(setID: "sv10", localID: "085")),
-            fallback: .failure(.badResponse),
             responseDelayNanoseconds: 50_000_000
         )
         let catalog = CardCatalog(
@@ -8157,8 +8005,7 @@ final class PokemonChecklistBrowseTests: XCTestCase {
                 setID: "sv10",
                 localID: "085",
                 image: providerImage
-            )),
-            fallback: .failure(.badResponse)
+            ))
         )
         let providerCatalog = CardCatalog(
             source: providerSource,
@@ -8194,19 +8041,6 @@ final class PokemonChecklistBrowseTests: XCTestCase {
          "set":{"id":"\(setID)","name":"Resolved Set","cardCount":{"total":1,"official":1}},
          "variants":{"firstEdition":false,"holo":false,"normal":true,"reverse":true}}
         """)
-    }
-
-    private func pokemonAPIResult(setID: String, number: String) -> PokemonTCGAPICard {
-        PokemonTCGAPICard(
-            id: "\(setID)-\(CatalogIdentityNormalization.localNumber(number))",
-            name: "Fallback Card",
-            number: number,
-            set: PokemonTCGAPISet(id: setID, name: "Fallback Set", printedTotal: nil),
-            images: PokemonTCGAPIImages(
-                small: URL(string: "https://example.com/small.png")!,
-                large: URL(string: "https://example.com/large.png")!
-            )
-        )
     }
 
     func testTCGdexCircuitBreakerSuppressesRequestsDuringCooldown() async {
@@ -10673,7 +10507,7 @@ private struct ChecklistScanFixture: Sendable {
         store = PokemonChecklistStore(root: root.appendingPathComponent("downloaded"), bundle: nil, bundledRoot: bundle)
         diskRoot = root.appendingPathComponent("resolved")
         disk = ResolvedPokemonCardCache(root: diskRoot, appVersion: "test")
-        source = CountingPokemonCardSource(primary: .failure(.badResponse), fallback: .failure(.badResponse),
+        source = CountingPokemonCardSource(primary: .failure(.badResponse),
             recoveredArtwork: .init(thumbnail: "https://example.com/low.png", image: "https://example.com/high.png",
                 source: .tcgdexCDNProbe))
         catalog = CardCatalog(source: source, offline: PokemonOfflineCatalog(store: store, registry: registry),
@@ -10764,30 +10598,6 @@ private actor RecordingPokemonSecondarySetSource: PokemonSecondarySetSource {
     func requestCount() -> Int {
         requests
     }
-}
-
-private final class PokemonBulkPriceURLProtocol: URLProtocol, @unchecked Sendable {
-    static var handler: ((URLRequest) throws -> (HTTPURLResponse, Data))?
-
-    override class func canInit(with request: URLRequest) -> Bool { true }
-    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
-
-    override func startLoading() {
-        guard let handler = Self.handler else {
-            client?.urlProtocol(self, didFailWithError: URLError(.unknown))
-            return
-        }
-        do {
-            let (response, data) = try handler(request)
-            client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-            client?.urlProtocol(self, didLoad: data)
-            client?.urlProtocolDidFinishLoading(self)
-        } catch {
-            client?.urlProtocol(self, didFailWithError: error)
-        }
-    }
-
-    override func stopLoading() {}
 }
 
 private enum TestError: Error { case failed }
@@ -12402,28 +12212,18 @@ private actor CountingPokemonCardSource: PokemonCardSource {
         case failure(TCGdexError)
     }
 
-    enum FallbackResponse: Sendable {
-        case card(PokemonTCGAPICard)
-        case failure(TCGdexError)
-        case empty
-    }
-
     private let primaryResponse: PrimaryResponse
-    private let fallbackResponse: FallbackResponse
     private let responseDelayNanoseconds: UInt64
     private let recoveredArtwork: PokemonCatalogResolvedCardArtwork?
     private var primaryRequests = 0
-    private var fallbackRequests = 0
     private var artworkRequests = 0
 
     init(
         primary: PrimaryResponse,
-        fallback: FallbackResponse,
         responseDelayNanoseconds: UInt64 = 0,
         recoveredArtwork: PokemonCatalogResolvedCardArtwork? = nil
     ) {
         self.primaryResponse = primary
-        self.fallbackResponse = fallback
         self.responseDelayNanoseconds = responseDelayNanoseconds
         self.recoveredArtwork = recoveredArtwork
     }
@@ -12439,17 +12239,8 @@ private actor CountingPokemonCardSource: PokemonCardSource {
         }
     }
 
-    func fetchPokemonTCGCard(setID: String, cardNumber: String) async throws -> PokemonTCGAPICard? {
-        fallbackRequests += 1
-        switch fallbackResponse {
-        case let .card(card): return card
-        case let .failure(error): throw error
-        case .empty: return nil
-        }
-    }
-
-    func requestCounts() -> (primary: Int, fallback: Int) {
-        (primaryRequests, fallbackRequests)
+    func requestCounts() -> (primary: Int, artwork: Int) {
+        (primaryRequests, artworkRequests)
     }
 
     func recoveringArtwork(for card: TCGdexCard) async -> TCGdexCard {
