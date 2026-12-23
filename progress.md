@@ -1,3 +1,8 @@
+# 2026-12-22 — Lorcana sealed products can be saved
+
+- Browse listed 188 sealed Lorcana products with an Add button, but the catalog's save check accepted only raw cards, so every Add failed with a catalog error. CSV import refused them too.
+- The save check and the Lorcana importer now accept a sealed row whose own key names the product it came from. Raw-card checks are unchanged. `testSealedProductsCanBeAddedAndRestoredFromCSV` failed before the fix and passes after it.
+
 # 2026-12-22 — Release blockers from the App Store readiness audit
 
 - Privacy manifest: declared the disk-space check (`E174.1`) that `CatalogShardStore` makes before a catalog download.

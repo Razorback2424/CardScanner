@@ -7,6 +7,9 @@ struct LorcanaImportAdapter: GameImportAdapter {
 
     func validate(_ entry: CollectionCSVEntry) throws {
         guard !entry.conflictingSourceIdentity else { throw GameImportValidationError.contradictoryIdentity }
+        if entry.game == game, entry.itemKind == .sealedProduct {
+            return try validateSealed(entry)
+        }
         guard entry.game == game, entry.itemKind == .rawCard,
               entry.sourceItemKindRaw == nil || entry.sourceItemKindRaw == CollectionItemKind.rawCard.rawValue else {
             throw GameImportValidationError.unsupportedItemKind
@@ -30,6 +33,23 @@ struct LorcanaImportAdapter: GameImportAdapter {
             throw GameImportValidationError.unsupportedFinish
         }
         guard entry.collectionKey == card.collectionKey(variant: finish) else { throw GameImportValidationError.invalidOwnershipKey }
+    }
+
+    private func validateSealed(_ entry: CollectionCSVEntry) throws {
+        guard entry.sourceItemKindRaw == CollectionItemKind.sealedProduct.rawValue else {
+            throw GameImportValidationError.unsupportedItemKind
+        }
+        guard entry.sourceLanguage == nil || normalizedLanguage(entry.sourceLanguage!) == "en",
+              entry.pokemonPrintRun == nil, entry.magicTreatmentIDsRaw.isEmpty, entry.magicTreatmentQualifiers.isEmpty,
+              entry.magicContentKindRaw == MagicContentKind.regular.rawValue,
+              entry.gradingCompany == nil, entry.grade == nil, entry.certificationNumber == nil else {
+            throw GameImportValidationError.contradictoryIdentity
+        }
+        guard LorcanaCatalogAdapter.isSealedProduct(printingID: entry.providerID, catalogProviderID: entry.catalogProviderID,
+                                                    variantID: entry.variant?.id, itemKindRaw: entry.itemKind.rawValue,
+                                                    collectionKey: entry.collectionKey) else {
+            throw GameImportValidationError.invalidOwnershipKey
+        }
     }
 
     func metadata(for requests: [GameImportRequest]) async -> [String: ImportedCatalogMetadata] {

@@ -1214,6 +1214,40 @@ final class LorcanaPricingTests: XCTestCase {
         XCTAssertEqual(try host.mainContext.fetchCount(FetchDescriptor<CollectedCard>()), 0)
     }
 
+    /// Browse lists sealed Lorcana products with a working Add button, so the
+    /// installed catalog must admit them, and an export must restore them.
+    func testSealedProductsCanBeAddedAndRestoredFromCSV() async throws {
+        let host = try container()
+        let bound = try await CardGameRuntimeContainer.appDefaults().bound(to: host)
+        let page = try await LorcanaDiscoveryCatalog.bundledMarket.get()
+            .searchSealedProducts(game: .lorcana, setID: nil, query: "first chapter booster", offset: 0)
+        let product = try XCTUnwrap(page.items.first)
+        let writer = await ScannerCollectionWriter.makeBackground(modelContainer: host)
+        for _ in 0..<2 { _ = try await writer.addSealedSelection(product, game: .lorcana, shouldContinue: { true }) }
+        let cards = try ModelContext(host).fetch(FetchDescriptor<CollectedCard>())
+        XCTAssertEqual(cards.map(\.quantity), [2])
+        XCTAssertEqual(cards.first?.itemKind, .sealedProduct)
+
+        let plan = try CollectionCSV.parse(Data(CollectionCSV.export(cards).text.utf8))
+        let restored = try container()
+        let target = try await CardGameRuntimeContainer.appDefaults().bound(to: restored)
+        let adapters = await target.currentImportAdapters()
+        let token = try CollectionWriteSerializer.beginExclusive(timeout: .mainThread)
+        defer { CollectionWriteSerializer.endExclusive(token) }
+        let result = try await CollectionCSV.applyIsolated(plan, to: restored, exclusiveToken: token,
+            gameRegistry: target.registry, gameImportAdapters: adapters)
+        XCTAssertEqual(result.failedRows.map(\.detail), [])
+        let copies = try ModelContext(restored).fetch(FetchDescriptor<CollectedCard>())
+        XCTAssertEqual(copies.map(\.collectionKey), cards.map(\.collectionKey))
+        XCTAssertEqual(copies.map(\.quantity), [2])
+
+        // A sealed row must still name one product under its own key.
+        var forged = try XCTUnwrap(plan.entries.first)
+        forged.collectionKey = "sealed:lorcana:other:other"
+        XCTAssertThrowsError(try adapters.validate(forged))
+        withExtendedLifetime(bound) {}
+    }
+
     func testBundledMultiFoilFinishesUseDistinctKeysAndExactQuotes() async throws {
         let catalog = try LorcanaDiscoveryCatalog.bundledMarket.get()
         let physical = try XCTUnwrap(catalog.registry.physicalCatalog)
