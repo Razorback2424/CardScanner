@@ -316,7 +316,7 @@ actor ProductPriceService {
                 sourceVariantID: match.variantId
                     ?? "\(requirement.provenance)#\(ProductFinish.condition)",
                 sourceUpdatedAt: match.updatedAt,
-                fetchedAt: fetchedAt
+                fetchedAt: match.staleAsOf ?? fetchedAt
             ),
             vendorCardID: card.vendorID,
             vendorVariantID: match.variantId
@@ -412,7 +412,11 @@ actor ProductPriceService {
                     now: now,
                     quotaRecheckAt: quotaRecheckAt
                 )
-                await budget.recordRateLimit(until: retryAt)
+                if configuration.proxy != nil {
+                    await budget.recordProxyRefusal(until: retryAt, lane: lane)
+                } else {
+                    await budget.recordRateLimit(until: retryAt)
+                }
                 throw ProductPriceError.rateLimited(retryAt)
             }
             if configuration.proxy != nil { await PricingProxy.noteRejection(http) }
@@ -423,7 +427,8 @@ actor ProductPriceService {
         if configuration.proxy != nil, lane == .background, PricingProxy.isStale(http) {
             throw ProductPriceError.badResponse
         }
-        return try JSONDecoder().decode(T.self, from: data)
+        let decoder = configuration.proxy == nil ? JSONDecoder() : try PricingProxy.decoder(for: http)
+        return try decoder.decode(T.self, from: data)
     }
 
     private func checkAllowance(_ reservation: ProductFallbackBudget.Reservation) throws {
@@ -520,6 +525,10 @@ actor ProductFallbackBudget {
 
     func recordRateLimit(until date: Date) {
         ledger.recordRateLimit(until: date)
+    }
+
+    func recordProxyRefusal(until date: Date, lane: JustTCGRequestLane) {
+        ledger.recordProxyRefusal(until: date, lane: lane)
     }
 
     func syncFromServer(_ metadata: JustTCGQuotaMetadata) {
@@ -858,6 +867,8 @@ struct ProductVariant: Decodable, Sendable {
     let currency: String?
     let variantId: String?
     let lastUpdated: Double?
+    /// See `JustTCGVariant.staleAsOf`.
+    let staleAsOf: Date?
 
     /// Published as a Unix timestamp when present.
     var updatedAt: Date? {
@@ -878,6 +889,7 @@ struct ProductVariant: Decodable, Sendable {
         self.currency = currency
         self.variantId = variantId
         self.lastUpdated = lastUpdated
+        staleAsOf = nil
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -907,5 +919,6 @@ struct ProductVariant: Decodable, Sendable {
             ?? container.decodeIfPresent(String.self, forKey: .id)
         lastUpdated = try container.decodeIfPresent(Double.self, forKey: .lastUpdated)
             ?? container.decodeIfPresent(Double.self, forKey: .lastUpdatedSnakeCase)
+        staleAsOf = decoder.userInfo[.justTCGStaleAsOf] as? Date
     }
 }

@@ -557,7 +557,9 @@ final class PriceRefreshDataIndex {
         } else {
             checkDaysByKey[key] = checkDay
         }
-        indexedPortfolioDays.insert(checkDay.portfolioDay)
+        // One row does not make its day fully loaded. Treating it as loaded hid
+        // every other card's stored row for an earlier day, and each refresh
+        // then added a duplicate.
     }
 
     /// The newest stored row for one instrument, using the same ordering as

@@ -446,18 +446,22 @@ actor CardMarketHistoryService {
             byTime[point.t] = point
         }
         let points = byTime.values.sorted { $0.t < $1.t }
+        // A stale proxy answer keeps its own date here and in the cache, so it
+        // is asked for again, and its "current" status is no longer evidence.
+        let fetchedAt = received.variant.staleAsOf ?? now
         let quote: CardMarketHistoryResult.Quote?
         if received.quoteIsExact, let variantID = received.variant.variantId, !variantID.isEmpty,
            let amount = received.variant.marketPriceUSD(at: now) {
             let deadline = received.variant.quoteLifecycle?.priceExpiresAt
             quote = .init(price: .init(unitMarketPriceUSD: amount, currencyCode: "USD", source: .justTCG,
                              sourceVariantID: variantID, sourceUpdatedAt: received.variant.updatedAt,
-                             fetchedAt: now, expiresAt: deadline),
+                             fetchedAt: fetchedAt, expiresAt: deadline),
                           expiresAt: deadline,
-                          providerConfirmedCurrent: received.variant.quoteLifecycle?.status == "current")
+                          providerConfirmedCurrent: received.variant.staleAsOf == nil
+                            && received.variant.quoteLifecycle?.status == "current")
         } else { quote = nil }
         // This is derived data. A full disk must not hide a successful response.
-        try? writeCache(Cached(requestData: identityData(request), fetchedAt: now, points: points,
+        try? writeCache(Cached(requestData: identityData(request), fetchedAt: fetchedAt, points: points,
                               sourceProductID: sourceProductID, quote: quote, checkedQuote: true))
         return .init(points: points, quote: quote)
     }

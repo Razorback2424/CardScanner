@@ -39,7 +39,7 @@ export interface ProxyConfig {
   readonly leaseWaitMs: number;
   readonly leasePollMs: number;
   readonly upstreamTimeoutMs: number;
-  /** Firestore documents max out at 1 MiB; larger bodies are served but not cached. */
+  /** SQLite rows in Durable Objects max out at 2 MB; larger bodies are served but not cached. */
   readonly maxCachedBytes: number;
   /** Consecutive upstream failures that open the circuit, and for how long. */
   readonly circuitFailureThreshold: number;

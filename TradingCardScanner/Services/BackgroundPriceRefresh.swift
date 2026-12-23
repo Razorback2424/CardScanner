@@ -59,6 +59,9 @@ enum BackgroundPriceRefresh {
         var changedPrices: Bool
         var failedCount: Int
         var ranPortfolioHistory: Bool
+        /// Which step failed, for Settings diagnostics and backups. Optional so
+        /// older records still decode.
+        var failedStep: String? = nil
 
         var summaryText: String {
             switch outcome {
@@ -142,7 +145,8 @@ enum BackgroundPriceRefresh {
             pricedCount: Int = 0,
             changedPrices: Bool = false,
             failedCount: Int = 0,
-            ranPortfolioHistory: Bool = false
+            ranPortfolioHistory: Bool = false,
+            failedStep: String? = nil
         ) {
             lock.lock()
             defer { lock.unlock() }
@@ -157,6 +161,7 @@ enum BackgroundPriceRefresh {
                 current[index].changedPrices = changedPrices
                 current[index].failedCount = failedCount
                 current[index].ranPortfolioHistory = ranPortfolioHistory
+                current[index].failedStep = failedStep
             } else {
                 current.insert(
                     RunRecord(
@@ -169,7 +174,8 @@ enum BackgroundPriceRefresh {
                         pricedCount: pricedCount,
                         changedPrices: changedPrices,
                         failedCount: failedCount,
-                        ranPortfolioHistory: ranPortfolioHistory
+                        ranPortfolioHistory: ranPortfolioHistory,
+                        failedStep: failedStep
                     ),
                     at: 0
                 )
@@ -459,7 +465,9 @@ enum BackgroundPriceRefresh {
         allowsForeground: Bool = false,
         storageDependencies: CollectionStorageHeadlessPreflightDependencies? = nil,
         prepareRuntimes: @Sendable () async -> CardGameRuntimeContainer = {
-            await CardGameRuntimeContainer.preparedAppDefaults()
+            // Launch already started decoding the catalogs. Decoding them again
+            // would spend a short background window twice.
+            await CardGameRuntimeContainer.takePreparedAppDefaults()
         },
         refreshController: PriceRefreshController? = nil,
         runID: UUID = UUID(),
@@ -473,7 +481,8 @@ enum BackgroundPriceRefresh {
             pricedCount: Int = 0,
             changedPrices: Bool = false,
             failedCount: Int = 0,
-            ranPortfolioHistory: Bool = false
+            ranPortfolioHistory: Bool = false,
+            failedStep: String? = nil
         ) -> Bool {
             history.recordFinish(
                 id: runID,
@@ -485,7 +494,8 @@ enum BackgroundPriceRefresh {
                 pricedCount: pricedCount,
                 changedPrices: changedPrices,
                 failedCount: failedCount,
-                ranPortfolioHistory: ranPortfolioHistory
+                ranPortfolioHistory: ranPortfolioHistory,
+                failedStep: outcome == .failed ? failedStep : nil
             )
             return success
         }
@@ -533,7 +543,9 @@ enum BackgroundPriceRefresh {
             }
             refreshController.configureGamePricing(bound.makePriceQuoteService())
         } catch {
-            return finish(false, outcome: .failed)
+            logger.error("Background refresh could not bind catalogs: \(String(describing: type(of: error)), privacy: .public)")
+            return finish(false, outcome: Task.isCancelled || !shouldContinue() ? .preempted : .failed,
+                          failedStep: "catalogs")
         }
         let migration = MagicTreatmentMigrationCoordinator.shared
         // Background Tasks has a small, non-renewable budget, and a scheduled
@@ -577,7 +589,8 @@ enum BackgroundPriceRefresh {
             }
         )
         guard let refreshResult else {
-            return finish(false, outcome: Task.isCancelled ? .preempted : .failed)
+            return finish(false, outcome: Task.isCancelled || !shouldContinue() ? .preempted : .failed,
+                          failedStep: "migration")
         }
         guard !refreshResult.targetBuildFailed,
               !refreshResult.wasPreempted,
@@ -592,7 +605,8 @@ enum BackgroundPriceRefresh {
                 checkedCount: refreshResult.checkedCount,
                 pricedCount: refreshResult.pricedCount,
                 changedPrices: refreshResult.changedPrices,
-                failedCount: refreshResult.failedCount
+                failedCount: refreshResult.failedCount,
+                failedStep: "price targets"
             )
         }
 

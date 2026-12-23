@@ -1,4 +1,4 @@
-// The only code that talks to JustTCG. The key comes from Secret Manager at
+// The only code that talks to JustTCG. The key is read at
 // call time and never appears in a response, log line or cache entry.
 
 export interface UpstreamRequest {

@@ -765,7 +765,8 @@ struct JustTCGV2GradedClient: Sendable {
                     // as zero.
                     marketPriceUSD: variant.marketPriceUSD,
                     updatedAt: variant.updatedAt,
-                    quoteLifecycle: variant.quoteLifecycle
+                    quoteLifecycle: variant.quoteLifecycle,
+                    staleAsOf: variant.staleAsOf
                 ))
             }
         }

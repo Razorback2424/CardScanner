@@ -4919,23 +4919,22 @@ final class PricingProxyTransportTests: XCTestCase {
         super.tearDown()
     }
 
-    private func makeTransport() throws -> JustTCGTransport {
+    private func makeTransport(defaults: UserDefaults? = nil) throws -> JustTCGTransport {
         let sessionConfiguration = URLSessionConfiguration.ephemeral
         sessionConfiguration.protocolClasses = [PricingProxyStubURLProtocol.self]
         var configuration = JustTCGTransport.Configuration()
         configuration.proxy = endpoint
         configuration.minimumRequestInterval = 0
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: "pricing-proxy-tests-\(UUID().uuidString)"))
+        let defaults = try defaults ?? XCTUnwrap(UserDefaults(suiteName: "pricing-proxy-tests-\(UUID().uuidString)"))
         return JustTCGTransport(configuration: configuration, session: URLSession(configuration: sessionConfiguration),
                                 ledger: .init(defaults: defaults), pacer: .init())
     }
 
-    private func respond(cache: String, body: String = #"{"data":[]}"#) {
+    private func respond(cache: String, asOf: String? = nil, body: String = #"{"data":[]}"#) {
         PricingProxyStubURLProtocol.setHandler { request in
-            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: [
-                "Content-Type": "application/json",
-                "X-ScanStash-Cache": cache,
-            ])!
+            var headers = ["Content-Type": "application/json", "X-ScanStash-Cache": cache]
+            headers["X-ScanStash-Data-As-Of"] = asOf
+            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: headers)!
             return (response, Data(body.utf8))
         }
     }
@@ -4967,7 +4966,7 @@ final class PricingProxyTransportTests: XCTestCase {
     }
 
     func testAStaleProxyAnswerIsNeverAnAutomaticRefreshCheck() async throws {
-        respond(cache: "stale")
+        respond(cache: "stale", asOf: "2026-12-01T08:00:00.000Z")
         let transport = try makeTransport()
         do {
             let _: JustTCGBatchResponse = try await transport.get("v1/cards", query: [("variantId", "v")], lane: .background)
@@ -4979,6 +4978,62 @@ final class PricingProxyTransportTests: XCTestCase {
         let shown: JustTCGBatchResponse = try await transport.get("v1/cards", query: [("variantId", "v")], lane: .interactive)
         XCTAssertTrue(shown.data.isEmpty)
         XCTAssertEqual(PricingProxyStubURLProtocol.requests().last?.value(forHTTPHeaderField: "X-ScanStash-Lane"), "interactive")
+    }
+
+    /// The proxy refuses background work first and keeps an allowance for
+    /// people. Its month-long reset must not lock them out as well.
+    func testAProxyQuotaRefusalHoldsOnlyTheRefusedLaneAndOnlyBriefly() async throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "pricing-proxy-tests-\(UUID().uuidString)"))
+        let transport = try makeTransport(defaults: defaults)
+        PricingProxyStubURLProtocol.setHandler { request in
+            let refused = request.value(forHTTPHeaderField: "X-ScanStash-Lane") == "background"
+            return (HTTPURLResponse(url: request.url!, statusCode: refused ? 429 : 200, httpVersion: nil,
+                                    headerFields: refused ? ["Retry-After": "2592000"] : nil)!, Data(#"{"data":[]}"#.utf8))
+        }
+        do {
+            let _: JustTCGBatchResponse = try await transport.get("v1/cards", query: [("variantId", "v")], lane: .background)
+            XCTFail("The refusal must surface")
+        } catch JustTCGTransport.TransportError.rateLimited {}
+
+        let _: JustTCGBatchResponse = try await transport.get("v1/cards", query: [("variantId", "v")], lane: .interactive)
+
+        let ledger = JustTCGRequestLedger(defaults: defaults)
+        guard case let .rateLimited(retryAt) = ledger.availability(lane: .background) else {
+            return XCTFail("Background work waits after a refusal")
+        }
+        XCTAssertLessThanOrEqual(retryAt, .now.addingTimeInterval(PricingProxy.maximumRefusalHold))
+        XCTAssertEqual(ledger.availability(lane: .background, now: .now.addingTimeInterval(PricingProxy.maximumRefusalHold + 1)), .allowed)
+    }
+
+    func testStaleListingsKeepTheirRealDateAndAreNotConfirmedCurrent() async throws {
+        // JustTCG said "current" weeks ago; the proxy is replaying that answer.
+        let body = #"{"data":[{"id":"card","uuid":"card","tcgplayerId":"1","variants":[{"uuid":"nm","condition":"Near Mint","printing":"Holofoil","price":12.5,"priceStatus":"current","lastUpdated":1700000000}]}]}"#
+        let asOf = try Date("2026-12-01T08:00:00.000Z", strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: true))
+        respond(cache: "stale", asOf: "2026-12-01T08:00:00.000Z", body: body)
+        let transport = try makeTransport()
+        let stale: JustTCGBatchResponse = try await transport.get("v1/cards", query: [("variantId", "nm")], lane: .interactive)
+        XCTAssertEqual(stale.data.first?.variants?.first?.staleAsOf, asOf)
+
+        var request = CardMarketHistoryRequest(card: CollectedCard(
+            collectionKey: "base1-4#holo", game: .pokemon, providerID: "base1-4", name: "Charizard", setName: "Base Set",
+            setCode: "BS", cardNumber: "4", rarity: nil, imageURL: nil, thumbnailURL: nil, variant: .holo,
+            variantResolution: .userConfirmed, identityResolution: .catalogSelected))
+        request.exactProductID = "1"
+        request.providerPrinting = "Holofoil"
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let replayed = try await CardMarketHistoryService(transport: transport, root: root).market(for: request)
+        XCTAssertNil(replayed.quote, "A replayed 'current' status cannot make an old price current")
+
+        respond(cache: "hit", body: body)
+        let fresh = try await CardMarketHistoryService(transport: transport, root: root).market(for: request)
+        XCTAssertEqual(fresh.quote?.price.unitMarketPriceUSD, 12.5, "The replayed answer is not cached as a fresh check")
+
+        respond(cache: "stale", body: body)
+        do {
+            let _: JustTCGBatchResponse = try await transport.get("v1/cards", query: [("variantId", "nm")], lane: .interactive)
+            XCTFail("Old data without its date is unusable")
+        } catch is PricingProxy.UndatedStaleAnswer {}
     }
 }
 

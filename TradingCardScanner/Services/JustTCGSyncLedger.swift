@@ -44,6 +44,9 @@ struct JustTCGRequestLedger: @unchecked Sendable {
     private let usedTodayKey = "justTCGRequestsUsedToday"
     private let usedMonthKey = "justTCGRequestsUsedThisMonth"
     private let blockedUntilKey = "justTCGBlockedUntil"
+    private static func proxyHoldKey(_ lane: JustTCGRequestLane) -> String {
+        lane == .background ? "justTCGProxyBackgroundHoldUntil" : "justTCGProxyInteractiveHoldUntil"
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -75,9 +78,7 @@ struct JustTCGRequestLedger: @unchecked Sendable {
 
     /// Called only while holding the ledger lock.
     private func reservationStatus(lane: JustTCGRequestLane, now: Date) -> Reservation {
-        if let retryAt = defaults.object(forKey: blockedUntilKey) as? Date, retryAt > now {
-            return .rateLimited(retryAt: retryAt)
-        }
+        if let retryAt = activeHold(for: lane, now: now) { return .rateLimited(retryAt: retryAt) }
         guard defaults.integer(forKey: usedMonthKey) < JustTCGQuota.monthlyHardLimit else {
             return .monthlyReached(resetAt: nextMonthStart(after: now))
         }
@@ -87,7 +88,25 @@ struct JustTCGRequestLedger: @unchecked Sendable {
         return .allowed
     }
 
-    /// A 429 blocks every lane until the server's own retry moment. Recorded
+    private func activeHold(for lane: JustTCGRequestLane, now: Date) -> Date? {
+        [blockedUntilKey, Self.proxyHoldKey(lane)]
+            .compactMap { defaults.object(forKey: $0) as? Date }
+            .filter { $0 > now }
+            .max()
+    }
+
+    /// The pricing proxy refuses background work first, to keep an allowance
+    /// for people waiting on an answer, and it can still answer either lane
+    /// from its cache. So its refusal holds only the refused lane, and only
+    /// briefly: its own reset can be a month away.
+    func recordProxyRefusal(until date: Date, lane: JustTCGRequestLane, now: Date = .now) {
+        Self.withLock {
+            defaults.set(min(date, now.addingTimeInterval(PricingProxy.maximumRefusalHold)),
+                         forKey: Self.proxyHoldKey(lane))
+        }
+    }
+
+    /// A vendor 429 blocks every lane until the server's own retry moment. Recorded
     /// without consuming an allowance — being told to wait is not a request the
     /// user got any value from.
     func recordRateLimit(until date: Date) {
@@ -124,9 +143,8 @@ struct JustTCGRequestLedger: @unchecked Sendable {
                 remainingThisMonth: max(JustTCGQuota.monthlyHardLimit - usedMonth, 0),
                 dailyResetAt: nextDayStart(after: now),
                 monthlyResetAt: nextMonthStart(after: now),
-                retryAt: (defaults.object(forKey: blockedUntilKey) as? Date).flatMap {
-                    $0 > now ? $0 : nil
-                }
+                // The snapshot backs the refresh status line, which is background work.
+                retryAt: activeHold(for: .background, now: now)
             )
         }
     }

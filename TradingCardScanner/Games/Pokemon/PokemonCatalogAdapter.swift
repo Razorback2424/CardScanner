@@ -459,6 +459,18 @@ actor PokemonCatalogEngine {
         }
     }
 
+    /// This device dropped its connection, which says nothing about TCGdex.
+    /// The caller can retry as soon as the connection returns, so the shared
+    /// breaker must stay closed.
+    private static func isDeviceConnectionLoss(_ error: Error) -> Bool {
+        switch (error as? URLError)?.code {
+        case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff:
+            return true
+        default:
+            return false
+        }
+    }
+
     private static func breakerFailure(for error: Error) -> TCGdexCircuitBreaker.Failure {
         switch error {
         case TCGdexError.badResponse:
@@ -500,6 +512,7 @@ actor PokemonCatalogEngine {
                 }
             } catch {
                 if error is CancellationError || Task.isCancelled { throw error }
+                if Self.isDeviceConnectionLoss(error) { throw error }
                 await breaker.recordFailure(Self.breakerFailure(for: error))
             }
         }
@@ -538,6 +551,7 @@ actor PokemonCatalogEngine {
                 }
             } catch {
                 if error is CancellationError || Task.isCancelled { throw error }
+                if Self.isDeviceConnectionLoss(error) { throw error }
                 await breaker.recordFailure(Self.breakerFailure(for: error))
             }
         }

@@ -182,6 +182,22 @@ final class PricingTests: XCTestCase {
             ownedRows: [CatalogOwnershipCardSnapshot(row)]), [.holo])
     }
 
+    /// A quote captured yesterday is recorded under yesterday. Writing the first
+    /// card's row must not hide the other cards' stored rows for that day.
+    @MainActor
+    func testRecheckingAnEarlierDayUpdatesItsRowsInsteadOfDuplicatingThem() throws {
+        let (container, context) = try makePriceContext()
+        let yesterday = Date.now.addingTimeInterval(-86_400)
+        let keys = ["one", "two", "three"]
+        for offset in 0..<3 {
+            let pass = ModelContext(container), at = yesterday.addingTimeInterval(Double(offset))
+            let log = PriceObservationLog(context: pass, index: PriceRefreshDataIndex(context: pass))
+            for key in keys { log.recordSuccessfulCheck(instrumentKey: key, source: .tcgCSV, at: at) }
+            try pass.save()
+        }
+        XCTAssertEqual(try context.fetch(FetchDescriptor<PriceCheckDay>()).map(\.instrumentKey).sorted(), keys.sorted())
+    }
+
     @MainActor
     func testCatalogAddPreservesSelectedLegacyPriceBeforeAddingAnotherCopy() async throws {
         let (container, context) = try makePriceContext()

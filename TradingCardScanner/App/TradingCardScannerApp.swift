@@ -13,6 +13,8 @@ struct TradingCardScannerApp: App {
     @StateObject private var opening = AppOpeningModel()
     @StateObject private var collectorTools = CollectorToolsStore.shared
     @Environment(\.scenePhase) private var scenePhase
+    /// False while iOS has only woken the app in the background.
+    @State private var hasBeenOnScreen = false
 
     init() {
         CollectionWriteSerializer.enforcesOwnershipRule =
@@ -66,8 +68,16 @@ struct TradingCardScannerApp: App {
                     Task { await collectorTools.reconcile() }
                 }
             }
-            .task {
-                guard runtimes == nil else { return }
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                if phase != .background { hasBeenOnScreen = true }
+            }
+            // iOS also builds this screen when it wakes the app for a
+            // background price refresh. Opening storage here would take it from
+            // that refresh, and ContentView's launch would then cancel the run
+            // as if the app had been opened. The screen starts once it is shown
+            // and reuses the collection the refresh already opened.
+            .task(id: hasBeenOnScreen) {
+                guard hasBeenOnScreen, runtimes == nil else { return }
 #if DEBUG && LOCAL_ONLY_SIGNING
                 if LorcanaReviewLaunch.isEnabled() {
                     await storageBootstrap.start()

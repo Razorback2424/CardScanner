@@ -1,6 +1,5 @@
-// Coordination state shared by every function instance. Production uses
-// Firestore (firestoreStore.ts); tests use MemoryStore. In-process counters
-// are never a global quota: Cloud Functions scales across instances.
+// Coordination state for the whole service. Production uses SQLite in one
+// Durable Object (worker/sqliteStore.ts); tests use MemoryStore.
 
 export type Lane = "interactive" | "background";
 

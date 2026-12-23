@@ -332,7 +332,7 @@ struct JustTCGV1Client: Sendable, SealedBrowseProviding {
                 // image URL can replace it without touching models or views.
                 imageURL: Self.productImageURL(tcgplayerID: card.tcgplayerId),
                 tcgplayerProductID: card.tcgplayerId,
-                retrievedAt: .now
+                retrievedAt: sealed.staleAsOf ?? .now
             )
         }
         return MarketCatalogPage(

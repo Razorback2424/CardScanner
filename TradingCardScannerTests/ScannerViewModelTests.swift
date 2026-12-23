@@ -163,7 +163,7 @@ private struct ScannerStubPokemonSource: PokemonCardSource {
         await fetchHoldGates[Int(localID).map(String.init) ?? localID]?.hold()
         if let failure, await failureSwitch?.isFailureEnabled() ?? true {
             switch failure {
-            case .transient: throw TCGdexError.badResponse
+            case .transient: throw URLError(.networkConnectionLost)
             case .providerUnavailable: throw ScryfallError.providerUnavailable
             }
         }
@@ -6283,7 +6283,7 @@ private actor OutageSourceCounter {
 }
 
 private struct OutageClassificationSource: PokemonCardSource {
-    enum Primary: Sendable { case confirmedMiss, serverError }
+    enum Primary: Sendable { case confirmedMiss, serverError, connectionLost, hostTimeout }
     let primary: Primary
     let counter: OutageSourceCounter
 
@@ -6292,6 +6292,8 @@ private struct OutageClassificationSource: PokemonCardSource {
         switch primary {
         case .confirmedMiss: throw TCGdexError.cardNotFound
         case .serverError: throw TCGdexError.badResponse
+        case .connectionLost: throw URLError(.networkConnectionLost)
+        case .hostTimeout: throw URLError(.timedOut)
         }
     }
 }
@@ -6342,6 +6344,23 @@ final class PokemonCatalogOutageClassificationTests: XCTestCase {
         }
         let primaryCalls = await counter.primary
         XCTAssertEqual(primaryCalls, 0, "An open breaker must not send TCGdex requests during its cooldown")
+    }
+
+    func testLosingTheDeviceConnectionCanBeRetriedAtOnceButAHostTimeoutCannot() async throws {
+        let identifier = try identifier()
+        for (primary, failure, calls) in [
+            (OutageClassificationSource.Primary.connectionLost, CatalogFailure.transient, 2),
+            (.hostTimeout, .providerUnavailable, 1)
+        ] {
+            let counter = OutageSourceCounter()
+            let adapter = makeAdapter(primary: primary, breaker: TCGdexCircuitBreaker(cooldown: 600), counter: counter)
+            for _ in 0..<2 {
+                let thrown = await lookupError(adapter, identifier)
+                XCTAssertEqual(CardCatalog.classify(try XCTUnwrap(thrown)), failure)
+            }
+            let primaryCalls = await counter.primary
+            XCTAssertEqual(primaryCalls, calls, "\(primary)")
+        }
     }
 
     func testPrimaryFailureIsProviderUnavailableAndOpensBreaker() async throws {

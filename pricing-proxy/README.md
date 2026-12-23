@@ -68,16 +68,7 @@ App Check still uses the Firebase project. It is available on the no-cost Spark 
    app's bundle ID.
 7. Run J06 on a physical device with a fresh install and no key.
 
-## Firebase version (superseded)
-
-Kept as a fallback until the Worker is proven live, because `scripts/verify_hosting_cache.py` requires its
-`firebase.json` entries. Remove both together. Never deployed; the Firestore store and its App Check path have not run.
-
-A Cloud Functions 2nd-gen HTTPS function, `justtcgProxy`, that the app calls instead of JustTCG. It holds the
-JustTCG key server-side, caches responses across users, de-duplicates concurrent misses, enforces global and
-per-install quotas, and serves dated stale data only while the paid subscription is active.
-
-### Layout
+## Shared code
 
 | File | Role |
 | --- | --- |
@@ -85,12 +76,10 @@ per-install quotas, and serves dated stale data only while the paid subscription
 | `src/routes.ts` | Allow-list of the app's four JustTCG request shapes; cache keys |
 | `src/config.ts` | Tier limits, TTLs, headroom, lane shares, per-install caps |
 | `src/store.ts` | Coordination interface and shared quota arithmetic |
-| `src/firestoreStore.ts` | Production store (transactions, TTL purge fields) |
 | `src/memoryStore.ts` | Test store |
 | `src/upstream.ts` | The only code that calls JustTCG |
-| `src/index.ts` | Cloud Functions entry: App Check, install ID, wiring |
 
-### Develop
+An earlier Cloud Functions and Firestore version was removed on 2026-12-22. It was never deployed; git history has it.
 
 Dependencies install on the external SSD; `node_modules` is a symlink to it.
 
@@ -105,9 +94,6 @@ npm test
 ```bash
 npm run typecheck
 ```
-
-The Firestore emulator needs a Java runtime, which this Mac does not have yet. Until one is installed,
-`FirestoreStore` is type-checked but has not run.
 
 ## App contract
 
@@ -126,25 +112,6 @@ Response bodies are JustTCG's own JSON with `_metadata` removed. Each response a
 | `X-ScanStash-Unavailable` | Why nothing was served: `quota`, `provider-rate-limit`, `circuit`, `provider`, `provider-auth`, `busy`, `subscription` or `install-limit`. |
 | `Retry-After` | Sent on 429, and on 503 `busy`. |
 
-### Firebase deployment
-
-Not planned. These steps cost money:
-
-1. Upgrade the Firebase project to Blaze and set a budget alert.
-2. Create Firestore in `us-central1`. This can't be changed later.
-3. Add TTL policies on these fields: `pricingCache.purgeAt`, `pricingLeases.expiresAtTS`,
-   `pricingInstalls.purgeAt` and `pricingQuota.purgeAt`.
-4. Buy the JustTCG paid plan, then set the secrets:
-   `firebase functions:secrets:set JUSTTCG_API_KEY` and `PRICING_INSTALL_SALT` (a random 32-byte value).
-5. Set `JUSTTCG_TIER` if the plan isn't `starter`.
-6. Register the iOS app for App Check with the App Attest provider, then enforce it. In the app's
-   `Config/PokemonCatalogProduction.xcconfig`, set `PRICING_APP_CHECK_APP_ID` (the Firebase iOS app ID) and
-   `PRICING_APP_CHECK_API_KEY` alongside `JUSTTCG_PROXY_BASE_URL`. The `Release` configuration uses
-   [`TradingCardScanner-Release.entitlements`](../TradingCardScanner/TradingCardScanner-Release.entitlements)
-   to select the production App Attest environment. Restrict the API key to the App Check API and the
-   app's bundle ID.
-7. Create the `pricingControl/main` document with `subscriptionActive: true`. If it's missing, the proxy serves
-   nothing. Set it to `false` the day the subscription ends.
-8. Deploy only this codebase: `firebase deploy --only functions:pricing,firestore:rules`. Catalog workflows
-   deploy `--only hosting:production` and are unaffected.
-9. Run J06 on a physical device with a fresh install and no key.
+The app holds back only the lane that got a 429, and for at most 15 minutes whatever `Retry-After` says: the other
+lane may still have quota, and either lane can be answered from the cache. A `stale` answer keeps its `Data-As-Of`
+date in the app and is never saved as a price checked now.

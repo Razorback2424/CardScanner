@@ -2559,11 +2559,10 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         XCTAssertTrue(PriceRefreshController.staleTargets(from: [target], usesPriceFallback: false).isEmpty)
     }
 
-    func testBrowseBulkPricingDoesNotNeedCatalogOrLegacySetMatch() async throws {
+    func testBrowseMirrorPricingDoesNotNeedTheCatalog() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }
         let cache = CatalogCacheStore(root: root)
-        await cache.storePokemonBulkSetMatch(PokemonBulkSetMatch(secondarySetID: nil), for: "30th-c")
         let snapshot = try snapshot("30th-c")
         let catalog = BrowseCatalog(cache: cache, pokemonTransport: UnavailablePokemonTransport(),
             tcgCSVSource: RecordedTCGCSV(snapshot: snapshot), now: { snapshot.fetchedAt.addingTimeInterval(2 * 86_400) })

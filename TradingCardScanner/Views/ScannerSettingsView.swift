@@ -2496,9 +2496,6 @@ enum ActiveCatalogHealthCSV {
                     var sharedFamilies = FamilyCoverage()
                     if checkPrices {
                         await progress("\(game.label): checking \(set.name) finishes…")
-                        if game == .pokemon, let catalog = browse as? BrowseCatalog {
-                            await catalog.preparePokemonBulkPrices(for: summaries)
-                        }
                     }
                     for summary in summaries {
                         try Task.checkCancellation()
@@ -2583,11 +2580,8 @@ enum ActiveCatalogHealthCSV {
                                                 finding.lane = reviewed.printing
                                                 finding.mapping = "reviewed_product"
                                             }
-                                            let bulk = await (browse as? BrowseCatalog)?.catalogHealthBulkQuote(for: summary, variant: finish)
                                             var lookup: PriceLookup
-                                            if let bulk {
-                                                lookup = .price(bulk)
-                                            } else if let catalog = browse as? BrowseCatalog {
+                                            if let catalog = browse as? BrowseCatalog {
                                                 lookup = try await catalog.price(for: summary, variant: finish, catalogHealthCheck: true)
                                             } else {
                                                 lookup = try await browse.price(for: summary, variant: finish)

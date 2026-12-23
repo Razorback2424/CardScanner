@@ -132,3 +132,23 @@ test("a 100-item app batch is split into plan-sized upstream calls", async () =>
   assert.equal(parse(response).data.length, 45);
   assert.deepEqual(h.upstream.calls.map((c) => (c.body as unknown[]).length), [20, 20, 5]);
 });
+
+test("two finishes of one card are both returned", async () => {
+  const finish: Record<string, unknown> = { normal: { uuid: "normal", price: 1 }, foil: { uuid: "foil", price: 20 } };
+  // Answers with only the finish that was asked for, one card per item.
+  const h = harness((request) =>
+    ok({ data: (request.body as { variantId: string }[]).map((item) => ({ uuid: "one", variants: [finish[item.variantId]] })) }),
+  );
+  const response = parse(await h.call(batch([{ variantId: "normal" }, { variantId: "foil" }])));
+  assert.equal(response.data.length, 1);
+  assert.deepEqual(response.data[0].variants.map((v: any) => v.uuid), ["normal", "foil"]);
+});
+
+test("an expired 'not found' is never replayed during an outage", async () => {
+  const h = harness(catalogResponder(CATALOG));
+  await h.call(batch([{ tcgplayerId: "999" }]));
+  h.clock.advance(3_600_000);
+  h.upstream.responder = () => status(503);
+  const response = await h.call(batch([{ tcgplayerId: "999" }]));
+  assert.equal(response.status, 503);
+});

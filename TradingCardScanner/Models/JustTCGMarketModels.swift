@@ -301,7 +301,16 @@ struct JustTCGV2CardsResponse: Decodable, Sendable {
     let data: [JustTCGV2Card]
 }
 
+extension CodingUserInfoKey {
+    /// Set by `PricingProxy.decoder(for:)` while decoding a stale proxy answer.
+    static let justTCGStaleAsOf = CodingUserInfoKey(rawValue: "justTCGStaleAsOf")!
+}
+
 struct JustTCGVariant: Decodable, Sendable {
+    /// When the pricing proxy last fetched this listing, if the answer was past
+    /// its freshness window; nil for a fresh answer. A stale listing is shown
+    /// and saved under this date, never as checked just now.
+    let staleAsOf: Date?
     /// Human-readable slug, e.g. `..._near-mint_holofoil`.
     let id: String?
     /// The stable UUID. **This is the identifier batches are built from** — the
@@ -441,6 +450,33 @@ struct JustTCGVariant: Decodable, Sendable {
         case price, currency, lastUpdated, grading, markets, priceHistory, priceStatus, lastKnownPrice, priceExpiresAt
         case priceChange24hr, priceChange7d, minPrice7d, maxPrice7d
         case covPrice7d, priceChangesCount7d
+    }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        staleAsOf = decoder.userInfo[.justTCGStaleAsOf] as? Date
+        id = try values.decodeIfPresent(String.self, forKey: .id)
+        uuid = try values.decodeIfPresent(String.self, forKey: .uuid)
+        type = try values.decodeIfPresent(String.self, forKey: .type)
+        condition = try values.decodeIfPresent(String.self, forKey: .condition)
+        printing = try values.decodeIfPresent(String.self, forKey: .printing)
+        language = try values.decodeIfPresent(String.self, forKey: .language)
+        tcgplayerSkuId = try values.decodeIfPresent(String.self, forKey: .tcgplayerSkuId)
+        price = try values.decodeIfPresent(Double.self, forKey: .price)
+        priceStatus = try values.decodeIfPresent(String.self, forKey: .priceStatus)
+        lastKnownPrice = try values.decodeIfPresent(Double.self, forKey: .lastKnownPrice)
+        priceExpiresAt = try values.decodeIfPresent(Double.self, forKey: .priceExpiresAt)
+        markets = try values.decodeIfPresent([JustTCGMarket].self, forKey: .markets)
+        currency = try values.decodeIfPresent(String.self, forKey: .currency)
+        lastUpdated = try values.decodeIfPresent(Double.self, forKey: .lastUpdated)
+        grading = try values.decodeIfPresent(JustTCGGrading.self, forKey: .grading)
+        priceHistory = try values.decodeIfPresent([JustTCGHistoryPoint].self, forKey: .priceHistory)
+        priceChange24hr = try values.decodeIfPresent(Double.self, forKey: .priceChange24hr)
+        priceChange7d = try values.decodeIfPresent(Double.self, forKey: .priceChange7d)
+        minPrice7d = try values.decodeIfPresent(Double.self, forKey: .minPrice7d)
+        maxPrice7d = try values.decodeIfPresent(Double.self, forKey: .maxPrice7d)
+        covPrice7d = try values.decodeIfPresent(Double.self, forKey: .covPrice7d)
+        priceChangesCount7d = try values.decodeIfPresent(Int.self, forKey: .priceChangesCount7d)
     }
 }
 
@@ -721,6 +757,8 @@ struct GradedVariant: Identifiable, Hashable, Sendable {
     private let quotedMarketPriceUSD: Double?
     let updatedAt: Date?
     let quoteLifecycle: JustTCGQuoteLifecycle?
+    /// See `JustTCGVariant.staleAsOf`.
+    let staleAsOf: Date?
 
     init(
         id: String,
@@ -733,7 +771,8 @@ struct GradedVariant: Identifiable, Hashable, Sendable {
         verifiedProductID: String? = nil,
         marketPriceUSD: Double?,
         updatedAt: Date?,
-        quoteLifecycle: JustTCGQuoteLifecycle? = nil
+        quoteLifecycle: JustTCGQuoteLifecycle? = nil,
+        staleAsOf: Date? = nil
     ) {
         self.id = id
         self.cardID = cardID
@@ -746,6 +785,7 @@ struct GradedVariant: Identifiable, Hashable, Sendable {
         self.quotedMarketPriceUSD = marketPriceUSD
         self.updatedAt = updatedAt
         self.quoteLifecycle = quoteLifecycle
+        self.staleAsOf = staleAsOf
     }
 
     var marketPriceUSD: Double? { marketPriceUSD(at: .now) }
