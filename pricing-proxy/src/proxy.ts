@@ -5,7 +5,7 @@ import type { CacheEntry, CachedItem, CachedResponse, Control, Lane, Store } fro
 import type { Upstream, UpstreamRequest } from "./upstream.ts";
 import { retryAfterMs } from "./upstream.ts";
 
-// Core request handling, independent of Cloud Functions so it can be tested
+// Core request handling, independent of the Worker runtime so it can be tested
 // against MemoryStore and a stub upstream.
 //
 // Response contract with the app (JustTCGTransport):
@@ -24,7 +24,7 @@ export interface ProxyRequest {
   readonly path: string;
   readonly query: QueryPair[];
   readonly body: unknown;
-  /** Hashed per-install identifier; null only in tests that skip throttling. */
+  /** Per-install identifier; null only in tests that skip throttling. */
   readonly installHash: string | null;
   readonly lane: Lane;
 }
@@ -125,9 +125,13 @@ class Handler {
     return entry !== undefined && entry.expiresAt > this.now();
   }
 
-  /** Stored data may be served past its TTL only while the paid licence is active. */
+  /**
+   * Stored data may be served past its TTL only while the paid licence is
+   * active. An old "nothing found" is never replayed: the app would record it
+   * as a new miss.
+   */
   private staleUsable(entry: CacheEntry | undefined): boolean {
-    return entry !== undefined && this.control.subscriptionActive && this.now() - entry.expiresAt < this.config.staleRetentionMs;
+    return entry !== undefined && !entry.negative && this.control.subscriptionActive && this.now() - entry.expiresAt < this.config.staleRetentionMs;
   }
 
   private ttl(kind: "sets" | "quote" | "history", negative: boolean): number {
@@ -385,15 +389,20 @@ class Handler {
     await this.count(state === "hit" ? "hit" : state);
     const asOf = Math.min(...states.map((s) => s.entry.fetchedAt));
 
-    const seen = new Set<string>();
+    const positions = new Map<string, number>();
     const data: unknown[] = [];
     const add = (card: unknown) => {
       const filtered = route.updatedAfter === null ? card : filterUpdatedAfter(card, route.updatedAfter);
       if (filtered === null) return;
       const identity = cardIdentity(filtered);
-      if (seen.has(identity)) return;
-      seen.add(identity);
-      data.push(filtered);
+      const position = positions.get(identity);
+      if (position === undefined) {
+        positions.set(identity, data.length);
+        data.push(filtered);
+      } else {
+        // Two items can name different finishes of one card.
+        data[position] = mergeVariants(data[position], filtered);
+      }
     };
     for (const k of keyed) for (const card of served.get(k.key)!.entry.cards) add(card);
     for (const card of extras) add(card);
@@ -454,6 +463,15 @@ function cardIdentity(card: unknown): string {
     if (id) return `id:${id}`;
   }
   return `json:${JSON.stringify(card)}`;
+}
+
+/** One card holding every variant either copy lists; the first copy wins a tie. */
+export function mergeVariants(first: unknown, second: unknown): unknown {
+  if (!first || typeof first !== "object" || !second || typeof second !== "object") return first;
+  const kept = variants(first as Record<string, unknown>);
+  const known = new Set(kept.map((v) => field(v, "uuid", "id")));
+  const added = variants(second as Record<string, unknown>).filter((v) => !known.has(field(v, "uuid", "id")));
+  return added.length === 0 ? first : { ...first, variants: [...kept, ...added] };
 }
 
 /**

@@ -414,7 +414,11 @@ actor JustTCGTransport {
             )
             // Persisted, so a 429 near the end of a session still holds after a
             // relaunch rather than being retried immediately.
-            ledger.recordRateLimit(until: retryAt)
+            if configuration.proxy != nil {
+                ledger.recordProxyRefusal(until: retryAt, lane: lane, now: now)
+            } else {
+                ledger.recordRateLimit(until: retryAt)
+            }
             throw TransportError.rateLimited(retryAt: retryAt)
         }
 
@@ -445,7 +449,8 @@ actor JustTCGTransport {
             ledger.syncFromServer(metadata)
         }
 
-        return (try JSONDecoder().decode(Response.self, from: data), http.value(forHTTPHeaderField: "Link"))
+        let decoder = configuration.proxy == nil ? JSONDecoder() : try PricingProxy.decoder(for: http)
+        return (try decoder.decode(Response.self, from: data), http.value(forHTTPHeaderField: "Link"))
     }
 
     private func buildRequest(

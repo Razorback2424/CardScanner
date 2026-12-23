@@ -222,7 +222,6 @@
 		A0020023 /* CatalogNormalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020023 /* CatalogNormalizationTests.swift */; };
 		A0020024 /* BrowseFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020024 /* BrowseFeatureTests.swift */; };
 		C2A55E9A34B6491AA7E72301 /* PokemonClassicCollectionArtworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2A55E9A34B6491AA7E72302 /* PokemonClassicCollectionArtworkTests.swift */; };
-		A0020150 /* BrowsePriceHistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020150 /* BrowsePriceHistoryTests.swift */; };
 		A0020151 /* SwiftDataConcurrencyCharacterizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020151 /* SwiftDataConcurrencyCharacterizationTests.swift */; };
 		A0020152 /* DetailDeletionRenderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020152 /* DetailDeletionRenderTests.swift */; };
 		A0020153 /* OwnershipConcurrencyStressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0020153 /* OwnershipConcurrencyStressTests.swift */; };
@@ -258,7 +257,6 @@
 		A0010051 /* BrowseCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010051 /* BrowseCatalog.swift */; };
 		C6F118A00000000000000001 /* CatalogIllustrators.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F118B00000000000000001; };
 		C6F118A00000000000000002 /* CatalogIllustrators in Resources */ = {isa = PBXBuildFile; fileRef = C6F118B00000000000000002; };
-		A0010152 /* BrowsePriceObservationDayResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010152 /* BrowsePriceObservationDayResolver.swift */; };
 		FACE2001 /* OwnedCatalogPrice.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACE2002 /* OwnedCatalogPrice.swift */; };
 		A0010052 /* BrowseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010052 /* BrowseView.swift */; };
 		A0B00001 /* BrowseLanding.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B00001 /* BrowseLanding.swift */; };
@@ -664,7 +662,6 @@
 		B0020023 /* CatalogNormalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogNormalizationTests.swift; sourceTree = "<group>"; };
 		B0020024 /* BrowseFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseFeatureTests.swift; sourceTree = "<group>"; };
 		C2A55E9A34B6491AA7E72302 /* PokemonClassicCollectionArtworkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonClassicCollectionArtworkTests.swift; sourceTree = "<group>"; };
-		B0020150 /* BrowsePriceHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowsePriceHistoryTests.swift; sourceTree = "<group>"; };
 		B0020151 /* SwiftDataConcurrencyCharacterizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataConcurrencyCharacterizationTests.swift; sourceTree = "<group>"; };
 		B0020152 /* DetailDeletionRenderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailDeletionRenderTests.swift; sourceTree = "<group>"; };
 		B0020153 /* OwnershipConcurrencyStressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnershipConcurrencyStressTests.swift; sourceTree = "<group>"; };
@@ -701,7 +698,6 @@
 		B0010051 /* BrowseCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseCatalog.swift; sourceTree = "<group>"; };
 		C6F118B00000000000000001 /* CatalogIllustrators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogIllustrators.swift; sourceTree = "<group>"; };
 		C6F118B00000000000000002 /* CatalogIllustrators */ = {isa = PBXFileReference; lastKnownFileType = folder; path = CatalogIllustrators; sourceTree = "<group>"; };
-		B0010152 /* BrowsePriceObservationDayResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowsePriceObservationDayResolver.swift; sourceTree = "<group>"; };
 		FACE2002 /* OwnedCatalogPrice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnedCatalogPrice.swift; sourceTree = "<group>"; };
 		B0010052 /* BrowseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseView.swift; sourceTree = "<group>"; };
 		B0B00001 /* BrowseLanding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseLanding.swift; sourceTree = "<group>"; };
@@ -1082,7 +1078,6 @@
 				B0010051 /* BrowseCatalog.swift */,
 				E0D10012 /* EditorialStore.swift */,
 				C6F118B00000000000000001 /* CatalogIllustrators.swift */,
-				B0010152 /* BrowsePriceObservationDayResolver.swift */,
 				FACE2002 /* OwnedCatalogPrice.swift */,
 				B00100C4 /* CatalogSetCompletion.swift */,
 				BBC10001 /* CatalogSetPresentation.swift */,
@@ -1358,7 +1353,6 @@
 				B00904E1 /* mee-primary.json */,
 				B00904E2 /* mee-reviewed-products.json */,
 				B00904E3 /* catalog-input.json */,
-				B0020150 /* BrowsePriceHistoryTests.swift */,
 				B0020151 /* SwiftDataConcurrencyCharacterizationTests.swift */,
 				B0020152 /* DetailDeletionRenderTests.swift */,
 				B0020153 /* OwnershipConcurrencyStressTests.swift */,
@@ -1918,7 +1912,6 @@
 				A0F17E03 /* CatalogBrowseFilterSheet.swift in Sources */,
 				A0010051 /* BrowseCatalog.swift in Sources */,
 				C6F118A00000000000000001 /* CatalogIllustrators.swift in Sources */,
-				A0010152 /* BrowsePriceObservationDayResolver.swift in Sources */,
 				FACE2001 /* OwnedCatalogPrice.swift in Sources */,
 				A00100C4 /* CatalogSetCompletion.swift in Sources */,
 				ABC10001 /* CatalogSetPresentation.swift in Sources */,
@@ -2026,7 +2019,6 @@
 				E0D10005 /* EditorialFeatureTests.swift in Sources */,
 				A0F17E02 /* BrowseFilterTests.swift in Sources */,
 				A0090303 /* PokemonTCGCSVPriceTests.swift in Sources */,
-				A0020150 /* BrowsePriceHistoryTests.swift in Sources */,
 				A0020151 /* SwiftDataConcurrencyCharacterizationTests.swift in Sources */,
 				A0020152 /* DetailDeletionRenderTests.swift in Sources */,
 				A0020153 /* OwnershipConcurrencyStressTests.swift in Sources */,

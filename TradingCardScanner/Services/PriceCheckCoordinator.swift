@@ -307,7 +307,7 @@ final class PriceCheckCoordinator {
                         source: .justTCG,
                         sourceVariantID: variant.id,
                         sourceUpdatedAt: variant.updatedAt,
-                        fetchedAt: .now
+                        fetchedAt: variant.staleAsOf ?? .now
                     )
                     quote = .price(price)
                     state = PriceDisplay(price).state() == .stale ? .stale : .current
@@ -500,7 +500,7 @@ final class PriceCheckCoordinator {
                         source: .justTCG,
                         sourceVariantID: variant.id,
                         sourceUpdatedAt: variant.updatedAt,
-                        fetchedAt: .now
+                        fetchedAt: variant.staleAsOf ?? .now
                     )
                 )
                 guard shouldContinue?() ?? true else { return .cancelled }

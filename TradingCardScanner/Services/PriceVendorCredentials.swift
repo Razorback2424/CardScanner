@@ -173,6 +173,9 @@ enum PricingProxy {
     /// was fetched is still requested. Keep it at or above the proxy's quote TTL.
     static let maximumCachedQuoteAge: TimeInterval = 2 * 60 * 60
 
+    /// The longest the app stays away after the proxy refuses a request.
+    static let maximumRefusalHold: TimeInterval = 15 * 60
+
     static func baseURL(from value: String?) -> URL? {
         guard let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines),
               !trimmed.isEmpty,
@@ -191,7 +194,7 @@ enum PricingProxy {
     private static let installIDKey = "pricingProxy.installID"
 
     /// A random identifier used only for the proxy's per-install throttling.
-    /// It is not tied to an account and the proxy keeps only a salted hash.
+    /// It is not tied to an account, and the proxy holds it only in memory.
     static var installID: String {
         let defaults = UserDefaults.standard
         if let existing = defaults.string(forKey: installIDKey), !existing.isEmpty { return existing }
@@ -227,6 +230,21 @@ enum PricingProxy {
     /// with its real age, but it is never evidence of a successful check.
     static func isStale(_ response: HTTPURLResponse) -> Bool {
         response.value(forHTTPHeaderField: "X-ScanStash-Cache")?.lowercased() == "stale"
+    }
+
+    struct UndatedStaleAnswer: Error {}
+
+    /// A decoder that stamps market listings from a stale answer with the time
+    /// the proxy really fetched them, so no screen can present or save them as
+    /// checked just now. A stale answer without that time is unusable.
+    static func decoder(for response: HTTPURLResponse) throws -> JSONDecoder {
+        let decoder = JSONDecoder()
+        guard isStale(response) else { return decoder }
+        guard let value = response.value(forHTTPHeaderField: "X-ScanStash-Data-As-Of"),
+              let date = try? Date(value, strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: true))
+        else { throw UndatedStaleAnswer() }
+        decoder.userInfo[.justTCGStaleAsOf] = min(date, .now)
+        return decoder
     }
 
     /// Launch-time setup for proxy builds: JustTCG gap filling is on by default

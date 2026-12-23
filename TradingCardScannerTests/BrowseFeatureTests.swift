@@ -1790,137 +1790,15 @@ final class BrowseFeatureTests: XCTestCase {
             let root = try makeTemporaryCacheDirectory()
             defer { try? FileManager.default.removeItem(at: root) }
             let fixture = try priceConsistencyFixture(setID: setID)
-            let bulk = FailingSortBulkSource()
             let catalog = BrowseCatalog(cache: CatalogCacheStore(root: root.appendingPathComponent("pages")),
                 pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card),
-                pokemonPriceSource: bulk, tcgCSVSource: FailingSortTCGCSVSource(),
+                tcgCSVSource: FailingSortTCGCSVSource(),
                 checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
             var last: CatalogPriceUpdate?
             for await update in catalog.sortPriceUpdates(for: [fixture.summary]) { last = update }
             XCTAssertEqual(last?.prices[fixture.summary.id], 42)
             XCTAssertTrue(last?.resolvedIDs.contains(fixture.summary.id) == true)
-            let bulkCalls = await bulk.calls
-            XCTAssertEqual(bulkCalls, 0)
         }
-    }
-
-    func testBulkSortQuoteIsDatedByProviderUpdateNotDownload() async throws {
-        let root = try makeTemporaryCacheDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try priceConsistencyFixture(hasExactPrice: false)
-        let cache = CatalogCacheStore(root: root.appendingPathComponent("pages"))
-        // A list downloaded just now whose provider last updated weeks ago.
-        let providerDate = Date(timeIntervalSinceReferenceDate: (Date.now.addingTimeInterval(-60 * 86_400)
-            .timeIntervalSinceReferenceDate).rounded())
-        await cache.storePokemonBulkPrices(.init(valuesByCardID: [fixture.card.id: ["normal": 42]],
-            providerUpdatedAtByCardID: [fixture.card.id: providerDate]), for: "fixture")
-        await cache.storePokemonBulkSetMatch(.init(secondarySetID: "secondary"), for: "fixture")
-        let source = FailingSortBulkSource()
-        let catalog = BrowseCatalog(cache: cache,
-            pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card), pokemonPriceSource: source,
-            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
-        var last: CatalogPriceUpdate?
-        for await update in catalog.sortPriceUpdates(for: [fixture.summary]) { last = update }
-        XCTAssertEqual(last?.prices[fixture.summary.id], 42)
-        XCTAssertTrue(last?.unresolvedIDs.contains(fixture.summary.id) == true, "An old list price must not read as current")
-        let hints = await cache.sortPrices(for: fixture.summary.setID.id)
-        XCTAssertEqual(hints?.value[fixture.summary.id]?.checkedAt, providerDate)
-        let calls = await source.calls
-        XCTAssertEqual(calls, 0, "A freshly downloaded list is reused, not fetched again")
-    }
-
-    func testOlderBulkQuoteCannotReplaceNewerExactQuote() async throws {
-        let root = try makeTemporaryCacheDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try priceConsistencyFixture()
-        let cache = CatalogCacheStore(root: root.appendingPathComponent("pages"))
-        let transport = PriceConsistencyTransport(set: fixture.set, card: fixture.card)
-        let catalog = BrowseCatalog(cache: cache, pokemonTransport: transport, pokemonPriceSource: FailingSortBulkSource(),
-            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
-        for await _ in catalog.sortPriceUpdates(for: [fixture.summary]) {}
-
-        // The exact provider goes down; a list downloaded later holds a
-        // weeks-old, lower price for the same card.
-        await transport.setFailure()
-        await catalog.resetPriceResolution(for: [fixture.summary.id])
-        await cache.storePokemonBulkPrices(.init(valuesByCardID: [fixture.card.id: ["normal": 60]],
-            providerUpdatedAtByCardID: [fixture.card.id: Date.now.addingTimeInterval(-42 * 86_400)]), for: "fixture")
-        await cache.storePokemonBulkSetMatch(.init(secondarySetID: "secondary"), for: "fixture")
-        var last: CatalogPriceUpdate?
-        for await update in catalog.sortPriceUpdates(for: [fixture.summary]) { last = update }
-        XCTAssertEqual(last?.prices[fixture.summary.id], 42, "A newer exact quote must outrank an older list price")
-    }
-
-    func testSetListFallbackKeepsExactConfirmedMiss() async throws {
-        let root = try makeTemporaryCacheDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        var fixture = try priceConsistencyFixture(hasExactPrice: false)
-        // The exact source answers for this card, but with no normal-finish price.
-        fixture.card = try decode(TCGdexCard.self, from: """
-        {"id":"fixture-001","localId":"001","name":"Ordinary","set":{"id":"fixture","name":"Fixture","cardCount":{"total":1,"official":1}},"variants":{"firstEdition":false,"normal":true,"holo":true,"reverse":false},"pricing":{"tcgplayer":{"holofoil":{"marketPrice":5}}}}
-        """)
-        let cache = CatalogCacheStore(root: root.appendingPathComponent("pages"))
-        let container = try ModelContainer(for: ReferenceQuote.self,
-            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
-        let store = await ReferenceQuoteStore.makeBackground(modelContainer: container)
-        let key = CatalogQuoteKey.make(for: fixture.summary, variant: .normal)
-        try seedReferenceQuote(NormalizedPrice(unitMarketPriceUSD: 42, currencyCode: "USD", source: .tcgplayer,
-            sourceVariantID: "normal", sourceUpdatedAt: nil, fetchedAt: Date.now.addingTimeInterval(-3 * 86_400)),
-            key: key, in: container)
-        let checklists = PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil)
-        func browse() -> BrowseCatalog {
-            BrowseCatalog(cache: cache, pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card),
-                pokemonPriceSource: FailingSortBulkSource(), checklistStore: checklists)
-        }
-        let first = browse()
-        await first.setQuoteStoreProvider { _ in store }
-        await first.resetPriceResolution(for: [fixture.summary.id])
-        await cache.storePokemonBulkPrices(.init(valuesByCardID: [fixture.card.id: ["normal": 30]],
-            providerUpdatedAtByCardID: [fixture.card.id: Date.now.addingTimeInterval(-86_400)]), for: "fixture")
-        await cache.storePokemonBulkSetMatch(.init(secondarySetID: "secondary"), for: "fixture")
-        var last: CatalogPriceUpdate?
-        for await update in first.sortPriceUpdates(for: [fixture.summary]) { last = update }
-        XCTAssertEqual(last?.prices[fixture.summary.id], 30)
-
-        let relaunched = browse()
-        await relaunched.setQuoteStoreProvider { _ in store }
-        let detail = await relaunched.referenceQuotes(for: fixture.summary, variants: [.normal])
-        XCTAssertNil(detail[PhysicalVariant.normal.id],
-            "The exact provider's miss must survive the set-list fallback and keep the disproved quote out")
-    }
-
-    func testBulkPriceWithoutProviderDateIsNotPresented() async throws {
-        let root = try makeTemporaryCacheDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try priceConsistencyFixture(hasExactPrice: false)
-        let cache = CatalogCacheStore(root: root.appendingPathComponent("pages"))
-        await cache.storePokemonBulkPrices(.init(valuesByCardID: [fixture.card.id: ["normal": 42]]), for: "fixture")
-        await cache.storePokemonBulkSetMatch(.init(secondarySetID: "secondary"), for: "fixture")
-        let catalog = BrowseCatalog(cache: cache,
-            pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card),
-            pokemonPriceSource: FailingSortBulkSource(),
-            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
-        var last: CatalogPriceUpdate?
-        for await update in catalog.sortPriceUpdates(for: [fixture.summary]) { last = update }
-        XCTAssertNil(last?.prices[fixture.summary.id],
-            "A download time says nothing about how current a list price is")
-    }
-
-    func testCurrentExactQuoteSkipsSetListDownload() async throws {
-        let root = try makeTemporaryCacheDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try priceConsistencyFixture()
-        let cache = CatalogCacheStore(root: root.appendingPathComponent("pages"))
-        await cache.storePokemonBulkSetMatch(.init(secondarySetID: "secondary"), for: "fixture")
-        let source = FailingSortBulkSource()
-        let catalog = BrowseCatalog(cache: cache,
-            pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card), pokemonPriceSource: source,
-            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
-        var last: CatalogPriceUpdate?
-        for await update in catalog.sortPriceUpdates(for: [fixture.summary]) { last = update }
-        XCTAssertEqual(last?.prices[fixture.summary.id], 42)
-        let calls = await source.calls
-        XCTAssertEqual(calls, 0, "A current exact quote needs no set-wide download")
     }
 
     func testCachedSortPriceUpdateMakesNoProviderRequest() async throws {
@@ -1990,38 +1868,6 @@ final class BrowseFeatureTests: XCTestCase {
 
         XCTAssertEqual(queue.takeCacheReads(cards).count, 3)
         XCTAssertTrue(queue.takeCacheReads(cards).isEmpty, "Saved prices are read once per screen")
-    }
-
-    func testStaleBulkSortQuoteKeepsOriginalDateAcrossColdReopen() async throws {
-        let root = try makeTemporaryCacheDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try priceConsistencyFixture(hasExactPrice: false)
-        let cacheRoot = root.appendingPathComponent("pages")
-        let cache = CatalogCacheStore(root: cacheRoot)
-        let date = Date(timeIntervalSinceReferenceDate: (Date.now.addingTimeInterval(-172800)
-            .timeIntervalSinceReferenceDate).rounded())
-        await cache.storePokemonBulkPrices(.init(valuesByCardID: [fixture.card.id: ["normal": 42]],
-            providerUpdatedAtByCardID: [fixture.card.id: date]), for: "fixture")
-        await cache.storePokemonBulkSetMatch(.init(secondarySetID: "secondary"), for: "fixture")
-        let directory = cacheRoot.appendingPathComponent("PokemonBulkPrices")
-        let file = try XCTUnwrap(FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil).first)
-        var envelope = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
-        envelope["storedAt"] = date.timeIntervalSinceReferenceDate
-        try JSONSerialization.data(withJSONObject: envelope).write(to: file)
-        let source = FailingSortBulkSource()
-        for _ in 0..<2 {
-            let catalog = BrowseCatalog(cache: cache,
-                pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card), pokemonPriceSource: source,
-                checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
-            var last: CatalogPriceUpdate?
-            for await update in catalog.sortPriceUpdates(for: [fixture.summary]) { last = update }
-            XCTAssertEqual(last?.prices[fixture.summary.id], 42)
-            XCTAssertTrue(last?.unresolvedIDs.contains(fixture.summary.id) == true)
-            let hints = await cache.sortPrices(for: fixture.summary.setID.id)
-            XCTAssertEqual(hints?.value[fixture.summary.id]?.checkedAt, date)
-        }
-        let calls = await source.calls
-        XCTAssertEqual(calls, 2)
     }
 
     @MainActor
@@ -2281,45 +2127,6 @@ final class BrowseFeatureTests: XCTestCase {
         XCTAssertGreaterThan(loadedPhases, beforeFailure, "The next candidate should load after genuine initial source failure")
     }
 
-    func testPokemonDetailUsesBulkExactFinishWithoutBorrowing() async throws {
-        let root = try makeTemporaryCacheDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let row = try decode(TCGdexBrowseSet.self, from: #"{"id":"sv08.5","name":"Prismatic Evolutions","tcgOnline":"PRE","cardCount":{"total":1,"official":1}}"#)
-        let set = try decode(TCGdexSetCatalog.self, from: #"{"id":"sv08.5","name":"Prismatic Evolutions","cards":[{"id":"sv08.5-001","localId":"001","name":"Eevee"}],"cardCount":{"total":1,"official":1}}"#)
-        let card = try decode(TCGdexCard.self, from: #"{"id":"sv08.5-001","localId":"001","name":"Eevee","set":{"id":"sv08.5","name":"Prismatic Evolutions","cardCount":{"total":1,"official":1}},"variants":{"firstEdition":false,"holo":false,"normal":true,"reverse":true}}"#)
-        let source = RecordingPokemonBulkPriceSource(map: .init(valuesByCardID: [
-            "sv08.5-001": ["normal": 1.25, "reverseholofoil": 3.75]
-        ]))
-        let descriptor = try XCTUnwrap(PokemonCatalogRegistry.bundledSeed.descriptor(forProviderSetID: "sv08.5"))
-        let secondary = RecordingPokemonSecondarySetSource(sets: [.init(id: "sv8pt5",
-            name: descriptor.displayName ?? "Prismatic Evolutions", ptcgoCode: descriptor.printedCode,
-            releaseDate: descriptor.releaseDate, printedTotal: descriptor.officialCount, total: descriptor.officialCount)])
-        let catalog = BrowseCatalog(cache: CatalogCacheStore(root: root),
-            pokemonTransport: FakePokemonBrowseTransport(rows: [row], sets: ["sv08.5": set], cards: [card.id: card]),
-            pokemonPriceSource: source, pokemonSecondarySetSource: secondary,
-            checklistStore: PokemonChecklistStore(root: root.appendingPathComponent("checklists"), bundle: nil))
-        let summary = CatalogCardSummary(game: .pokemon, providerID: card.id,
-            setID: .init(game: .pokemon, providerID: "sv08.5"), setName: "Prismatic Evolutions", setCode: "PRE",
-            name: "Eevee", collectorNumber: "001", thumbnailURL: nil, imageURL: nil, masterSetVariant: .normal)
-        var gridPrices: [String: Double] = [:]
-        for await update in catalog.sortPriceUpdates(for: [summary]) { gridPrices = update.prices }
-        let normal = try await catalog.price(for: summary, variant: .normal)
-        guard case let .price(price) = normal else { return XCTFail("Detail must reuse the bulk price") }
-        XCTAssertEqual(price.unitMarketPriceUSD, gridPrices[summary.id])
-        let reverse = try await catalog.price(for: summary, variant: .reverse)
-        guard case let .price(reversePrice) = reverse else { return XCTFail("Reverse must use its own finish") }
-        XCTAssertEqual(reversePrice.unitMarketPriceUSD, 3.75)
-        let holo = try await catalog.price(for: summary, variant: .holo)
-        XCTAssertEqual(holo, .unavailable(nil))
-        let firstEdition = CatalogCardSummary(game: .pokemon, providerID: card.id,
-            setID: .init(game: .pokemon, providerID: "sv08.5", pokemonPrintRun: .firstEdition),
-            setName: "Prismatic Evolutions", setCode: "PRE", name: "Eevee", collectorNumber: "001",
-            thumbnailURL: nil, imageURL: nil, masterSetVariant: .normal)
-        let firstEditionQuote = try await catalog.price(for: firstEdition, variant: .normal)
-        XCTAssertEqual(firstEditionQuote, .unavailable(nil))
-        let pairs = await source.requestedPairs()
-        XCTAssertEqual(pairs, ["sv08.5|sv8pt5"])
-    }
     func testCatalogUpdatesKeepProviderSetIDsScopedToTheirGame() {
         let update = BrowseCatalogUpdate(game: .onePiece, revision: 7, providerSetID: "shared")
         XCTAssertTrue(update.affects(game: .onePiece, providerSetID: "SHARED"))
@@ -2934,172 +2741,21 @@ final class BrowseFeatureTests: XCTestCase {
         XCTAssertEqual(remaining?.value, ["standard": standard])
     }
 
-    func testMagicAndPokemonPriceCachesRetainExplicitCoverageGaps() async throws {
+    func testMagicPriceCacheRetainsExplicitCoverageGaps() async throws {
         let root = try makeTemporaryCacheDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
-        let map = PokemonBulkPriceMap(valuesByCardID: [
-            "sv08.5-001": ["normal": 1.25],
-            "sv08.5-002": [:]
-        ])
-
         let writer = CatalogCacheStore(root: root)
         await writer.storeMagicPrices([
             "magic-1": CatalogCachedPrice(value: nil),
             "magic-2": CatalogCachedPrice(value: 4.50)
         ], for: "magic-page-1")
-        await writer.storePokemonBulkPrices(map, for: "sv08.5")
 
         let reader = CatalogCacheStore(root: root)
         let magic = await reader.magicPrices(for: "magic-page-1")
-        let pokemon = await reader.pokemonBulkPrices(for: "SV08.5")
 
         XCTAssertNotNil(magic?.value["magic-1"])
         XCTAssertNil(magic?.value["magic-1"]?.value)
         XCTAssertEqual(magic?.value["magic-2"]?.value, 4.50)
-        XCTAssertEqual(pokemon?.value, map)
-        XCTAssertTrue(pokemon?.value.containsCard("SV08.5-002") == true)
-    }
-
-    func testMissingSecondarySetMatchExpiresSoonerThanMatchedSet() async throws {
-        let root = try makeTemporaryCacheDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let cache = CatalogCacheStore(root: root)
-        await cache.storePokemonBulkSetMatch(
-            PokemonBulkSetMatch(secondarySetID: nil), for: "30th"
-        )
-        await cache.storePokemonBulkSetMatch(
-            PokemonBulkSetMatch(secondarySetID: "me05"), for: "me05"
-        )
-        let directory = root.appendingPathComponent("PokemonBulkSetMatches", isDirectory: true)
-        let files = try FileManager.default.contentsOfDirectory(
-            at: directory, includingPropertiesForKeys: nil
-        )
-        for file in files {
-            var envelope = try XCTUnwrap(
-                JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any]
-            )
-            envelope["storedAt"] = Date.now.addingTimeInterval(-7 * 60 * 60)
-                .timeIntervalSinceReferenceDate
-            try JSONSerialization.data(withJSONObject: envelope).write(to: file, options: .atomic)
-        }
-
-        let reader = CatalogCacheStore(root: root)
-        let missing = await reader.pokemonBulkSetMatch(for: "30th")
-        let matched = await reader.pokemonBulkSetMatch(for: "me05")
-        XCTAssertFalse(missing?.isFresh == true)
-        XCTAssertTrue(matched?.isFresh == true)
-    }
-
-    func testRetryInvalidatesPokemonBulkAndSetDirectoryCaches() async throws {
-        let root = try makeTemporaryCacheDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let cache = CatalogCacheStore(root: root)
-        await cache.storePokemonBulkPrices(
-            PokemonBulkPriceMap(valuesByCardID: ["30th-001": [:]]), for: "30th"
-        )
-        await cache.storePokemonBulkSetMatch(
-            PokemonBulkSetMatch(secondarySetID: nil), for: "30th"
-        )
-        await cache.storePokemonSecondarySets([])
-        let catalog = BrowseCatalog(cache: cache)
-
-        await catalog.resetPriceResolution(for: ["pokemon:30th:30th-001:holo"])
-
-        let bulk = await cache.pokemonBulkPrices(for: "30th")
-        let match = await cache.pokemonBulkSetMatch(for: "30th")
-        let directory = await cache.pokemonSecondarySets()
-        XCTAssertNil(bulk)
-        XCTAssertNil(match)
-        XCTAssertNil(directory)
-    }
-
-    func testUnmatchedNewSetDoesNotClaimItsCardsHaveNoUSDPrice() async throws {
-        let root = try makeTemporaryCacheDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let row = try decode(TCGdexBrowseSet.self, from: """
-        {"id":"30th","name":"30th Celebration","tcgOnline":"30C",\
-        "releaseDate":"2026-09-16","cardCount":{"total":128,"official":128}}
-        """)
-        let set = try decode(TCGdexSetCatalog.self, from: """
-        {"id":"30th","name":"30th Celebration","cards":[],\
-        "cardCount":{"total":128,"official":128}}
-        """)
-        let card = try decode(TCGdexCard.self, from: """
-        {"id":"30th-001","localId":"001","name":"New Card",\
-        "set":{"id":"30th","name":"30th Celebration",\
-        "cardCount":{"total":128,"official":128}},\
-        "variants":{"firstEdition":false,"holo":true,"normal":false,"reverse":false},\
-        "pricing":{"tcgplayer":{}}}
-        """)
-        let transport = FakePokemonBrowseTransport(
-            rows: [row], sets: ["30th": set], cards: ["30th-001": card]
-        )
-        let source = RecordingPokemonBulkPriceSource(
-            map: PokemonBulkPriceMap(valuesByCardID: [:])
-        )
-        let secondary = RecordingPokemonSecondarySetSource(sets: [])
-        let cache = CatalogCacheStore(root: root)
-        let catalog = BrowseCatalog(
-            cache: cache,
-            pokemonTransport: transport,
-            pokemonPriceSource: source,
-            pokemonSecondarySetSource: secondary
-        )
-        let summary = CatalogCardSummary(
-            game: .pokemon,
-            providerID: "30th-001",
-            setID: CatalogSetID(game: .pokemon, providerID: "30th"),
-            setName: "30th Celebration",
-            setCode: "30C",
-            name: "New Card",
-            collectorNumber: "001",
-            thumbnailURL: nil,
-            imageURL: nil,
-            masterSetVariant: .holo,
-            isSoleSlotForCard: true
-        )
-        await cache.storeSortPrices([summary.id: SortPriceHint(price: 42, checkedAt: .distantPast)], for: summary.setID.id)
-        let sortPriceDirectory = root.appendingPathComponent("SortPrices", isDirectory: true)
-        let sortPriceFile = try XCTUnwrap(FileManager.default.contentsOfDirectory(
-            at: sortPriceDirectory, includingPropertiesForKeys: nil
-        ).first)
-        var envelope = try XCTUnwrap(
-            JSONSerialization.jsonObject(with: Data(contentsOf: sortPriceFile)) as? [String: Any]
-        )
-        envelope["storedAt"] = 0.0
-        try JSONSerialization.data(withJSONObject: envelope)
-            .write(to: sortPriceFile, options: .atomic)
-
-        var finalUpdate: CatalogPriceUpdate?
-        for await update in catalog.sortPriceUpdates(for: [summary]) {
-            finalUpdate = update
-        }
-
-        XCTAssertEqual(finalUpdate?.unresolvedIDs, Set([summary.id]))
-        XCTAssertFalse(finalUpdate?.resolvedIDs.contains(summary.id) == true)
-        let requestedPairs = await source.requestedPairs()
-        XCTAssertTrue(requestedPairs.isEmpty)
-        let persistedPrices = await cache.sortPrices(for: summary.setID.id)
-        XCTAssertEqual(persistedPrices?.value[summary.id], SortPriceHint(price: 42, checkedAt: .distantPast))
-    }
-
-    func testPokemonBulkPriceMapNeverBorrowsAnotherFinish() {
-        let map = PokemonBulkPriceMap(valuesByCardID: [
-            "sv08.5-001": [
-                "normal": 1.25,
-                "holofoil": 4.50,
-                "reverseHolofoil": 7.75,
-                "1stEditionHolofoil": 99.00,
-                "pokeBall": 42.00
-            ]
-        ])
-
-        XCTAssertEqual(map.price(for: "SV08.5-001", variant: .normal), 1.25)
-        XCTAssertEqual(map.price(for: "sv08.5-001", variant: .holo), 4.50)
-        XCTAssertEqual(map.price(for: "sv08.5-001", variant: .reverse), 7.75)
-        XCTAssertEqual(map.price(for: "sv08.5-001", variant: .firstEdition), 99.00)
-        XCTAssertNil(map.price(for: "sv08.5-001", variant: .pokeBall))
-        XCTAssertEqual(map.price(for: "sv08.5-001", variant: nil), 7.75)
     }
 
     func testSecondarySetMatcherDeclinesAmbiguousParentSubset() {
@@ -3149,73 +2805,10 @@ final class BrowseFeatureTests: XCTestCase {
         )
     }
 
-    func testPokemonBulkResolutionUsesConservativeSecondarySetJoin() async throws {
-        let root = try makeTemporaryCacheDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let descriptor = try XCTUnwrap(
-            PokemonCatalogRegistry.bundledSeed.descriptor(forProviderSetID: "sv08.5")
-        )
-        let secondarySet = PokemonCatalogSecondarySet(
-            id: "sv8pt5",
-            name: descriptor.displayName ?? "Prismatic Evolutions",
-            ptcgoCode: descriptor.printedCode,
-            releaseDate: descriptor.releaseDate,
-            printedTotal: descriptor.officialCount,
-            total: descriptor.officialCount
-        )
-        let source = RecordingPokemonBulkPriceSource(
-            map: PokemonBulkPriceMap(valuesByCanonicalKey: [
-                PokemonBulkPriceMap.canonicalKey(
-                    tcgdexSetID: "sv08.5",
-                    cardNumber: "1"
-                ): ["normal": 1.25]
-            ])
-        )
-        let secondarySource = RecordingPokemonSecondarySetSource(sets: [secondarySet])
-        let fixture = try priceConsistencyFixture(setID: "sv08.5", hasExactPrice: false)
-        let catalog = BrowseCatalog(
-            cache: CatalogCacheStore(root: root),
-            pokemonTransport: PriceConsistencyTransport(set: fixture.set, card: fixture.card),
-            pokemonPriceSource: source,
-            pokemonSecondarySetSource: secondarySource
-        )
-        let summary = CatalogCardSummary(
-            game: .pokemon,
-            providerID: "sv08.5-001",
-            setID: CatalogSetID(game: .pokemon, providerID: "sv08.5"),
-            setName: descriptor.displayName ?? "Prismatic Evolutions",
-            setCode: descriptor.printedCode ?? "PRE",
-            name: "Eevee",
-            collectorNumber: "001",
-            thumbnailURL: nil,
-            imageURL: nil,
-            masterSetVariant: .normal,
-            isSoleSlotForCard: true
-        )
-
-        var prices: [String: Double] = [:]
-        for await update in catalog.sortPriceUpdates(for: [summary]) {
-            prices = update.prices
-        }
-
-        XCTAssertEqual(prices[summary.id], 1.25)
-        let requestedPairs = await source.requestedPairs()
-        XCTAssertEqual(requestedPairs, ["sv08.5|sv8pt5"])
-        let secondaryRequestCount = await secondarySource.requestCount()
-        XCTAssertEqual(secondaryRequestCount, 1)
-    }
-
-    func testPokemonSortFallsBackForBulkGapsAndCoalescesColdVariantDetails() async throws {
+    func testPokemonSortKeepsExactGapsAndCoalescesColdVariantDetails() async throws {
         let root = try makeTemporaryCacheDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
         let setID = CatalogSetID(game: .pokemon, providerID: "fixture")
-        let source = RecordingPokemonBulkPriceSource(map: PokemonBulkPriceMap(valuesByCardID: [
-            "fixture-001": ["normal": 1.25],
-            "fixture-002": [:],
-            "fixture-004": [:],
-            "fixture-005": [:],
-            "fixture-006": [:]
-        ]))
         let row = try decode(
             TCGdexBrowseSet.self,
             from: #"{"id":"fixture","name":"Fixture Set","tcgOnline":"FIX","cardCount":{"total":6,"official":6}}"#
@@ -3292,7 +2885,6 @@ final class BrowseFeatureTests: XCTestCase {
         let catalog = BrowseCatalog(
             cache: CatalogCacheStore(root: root.appendingPathComponent("pages")),
             pokemonTransport: transport,
-            pokemonPriceSource: source,
             checklistStore: PokemonChecklistStore(
                 root: root.appendingPathComponent("checklists"),
                 bundle: nil
@@ -3354,16 +2946,9 @@ final class BrowseFeatureTests: XCTestCase {
             .write(to: cachedFile, options: .atomic)
 
         var latest = CatalogPriceUpdate(prices: [:], resolvedIDs: [], unresolvedIDs: [])
-        var showedExactQuoteBeforeBulk = false
-        for await update in catalog.sortPriceUpdates(for: summaries) {
-            if update.prices[summaries[1].id] == 3.75, update.prices[summaries[0].id] == nil {
-                showedExactQuoteBeforeBulk = true
-            }
-            latest = update
-        }
+        for await update in catalog.sortPriceUpdates(for: summaries) { latest = update }
 
-        XCTAssertTrue(showedExactQuoteBeforeBulk)
-        XCTAssertEqual(latest.prices[summaries[0].id], 1.25)
+        XCTAssertNil(latest.prices[summaries[0].id], "One finish never borrows another's price")
         XCTAssertEqual(latest.prices[summaries[1].id], 3.75)
         XCTAssertEqual(latest.prices[summaries[2].id], 0.55)
         XCTAssertEqual(latest.prices[summaries[3].id], 0.88)
@@ -3371,14 +2956,11 @@ final class BrowseFeatureTests: XCTestCase {
         XCTAssertTrue(latest.resolvedIDs.contains(summaries[5].id))
         XCTAssertTrue(latest.unresolvedIDs.contains(summaries[6].id))
         XCTAssertTrue(latest.unresolvedIDs.contains(summaries[7].id))
-        XCTAssertEqual(latest.resolvedIDs.count, 6)
-        XCTAssertEqual(latest.unresolvedIDs.count, 2)
+        XCTAssertEqual(latest.resolvedIDs.count + latest.unresolvedIDs.count, summaries.count)
         XCTAssertNil(latest.prices[summaries[5].id])
         XCTAssertEqual(latest.prices[summaries[7].id], 88,
             "A failed check retains its stale ordering hint without resolving the slot")
 
-        let requestedSetIDs = await source.requestedSetIDs()
-        XCTAssertEqual(requestedSetIDs, ["fixture"])
         let requestCounts = await transport.requestCounts()
         XCTAssertEqual(requestCounts.card, 6)
     }
@@ -10551,55 +10133,6 @@ private actor ChecklistScanGate {
     }
 }
 
-private actor RecordingPokemonBulkPriceSource: PokemonBulkPriceSource {
-    private let map: PokemonBulkPriceMap
-    private var pairs: [String] = []
-
-    init(map: PokemonBulkPriceMap) {
-        // The live list dates every card's price; Browse shows no list price
-        // without one. Stamp a recent date where a fixture gives none.
-        let recent = Date.now.addingTimeInterval(-3600)
-        self.map = PokemonBulkPriceMap(valuesByCanonicalKey: map.valuesByCardID,
-            providerUpdatedAtByCanonicalKey: map.valuesByCardID.keys.reduce(into: map.providerUpdatedAtByCardID) {
-                if $0[$1] == nil { $0[$1] = recent }
-            })
-    }
-
-    func fetchBulkPrices(
-        tcgdexSetID: String,
-        secondarySetID: String
-    ) async throws -> PokemonBulkPriceMap {
-        pairs.append("\(tcgdexSetID)|\(secondarySetID)")
-        return map
-    }
-
-    func requestedSetIDs() -> [String] {
-        pairs.map { $0.components(separatedBy: "|").first ?? $0 }
-    }
-
-    func requestedPairs() -> [String] {
-        pairs
-    }
-}
-
-private actor RecordingPokemonSecondarySetSource: PokemonSecondarySetSource {
-    private let sets: [PokemonCatalogSecondarySet]
-    private var requests = 0
-
-    init(sets: [PokemonCatalogSecondarySet]) {
-        self.sets = sets
-    }
-
-    func fetchSecondarySets() async throws -> [PokemonCatalogSecondarySet] {
-        requests += 1
-        return sets
-    }
-
-    func requestCount() -> Int {
-        requests
-    }
-}
-
 private enum TestError: Error { case failed }
 
 private actor CountingChecklistStore: CatalogSetCompletionChecklistStore {
@@ -12079,14 +11612,6 @@ private actor SavedSortTCGCSVSource: PokemonTCGCSVPriceSource {
 private actor FailingSortTCGCSVSource: PokemonTCGCSVPriceSource {
     func snapshot(setID: String, retry: Bool) async throws -> PokemonTCGCSVSnapshot {
         throw URLError(.timedOut)
-    }
-}
-
-private actor FailingSortBulkSource: PokemonBulkPriceSource {
-    private(set) var calls = 0
-    func fetchBulkPrices(tcgdexSetID: String, secondarySetID: String) async throws -> PokemonBulkPriceMap {
-        calls += 1
-        throw URLError(.notConnectedToInternet)
     }
 }
 

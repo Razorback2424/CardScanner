@@ -139,7 +139,3 @@ export function requestKey(route: Extract<Route, { kind: "get" }>): string {
 export function itemKey(item: BatchItem, includePriceHistory: boolean): string {
   return "i_" + sha256(`POST|v1/cards|${item.key}=${item.value}|h=${includePriceHistory ? 1 : 0}`);
 }
-
-export function hashInstall(installID: string, salt: string): string {
-  return sha256(`install|${salt}|${installID}`).slice(0, 32);
-}

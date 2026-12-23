@@ -156,22 +156,6 @@ actor BrowseCatalog: BrowseCatalogProviding {
 
     private struct SortPriceGroupResult: Sendable {
         var slots: [SortPriceSlot]
-        var bulkFallbacks: [PokemonBulkFallback] = []
-    }
-
-    private struct PokemonBulkFallback: Sendable {
-        let summary: CatalogCardSummary
-        let exact: SortPriceSlot
-    }
-
-    private struct PokemonBulkSnapshot {
-        let value: PokemonBulkPriceMap
-        let storedAt: Date
-
-        var isFresh: Bool {
-            let age = Date.now.timeIntervalSince(storedAt)
-            return age >= 0 && age < 24 * 60 * 60
-        }
     }
 
     private struct MagicCardsPageResult: Sendable {
@@ -185,11 +169,9 @@ actor BrowseCatalog: BrowseCatalogProviding {
     private let scryfallPacer: ScryfallRequestPacer
     private let cache: CatalogCacheStore
     private let pokemonTransport: any PokemonBrowseTransport
-    private let pokemonPriceSource: (any PokemonBulkPriceSource)?
     private let tcgCSVSource: (any PokemonTCGCSVPriceSource)?
     private let pokemonReviewedPrices: PokemonMarketPriceResolver?
     private var tcgCSVRetrySetIDs: Set<String> = []
-    private let pokemonSecondarySetSource: (any PokemonSecondarySetSource)?
     private let checklistStore: PokemonChecklistStore
     private var setCache: [CardGame: [CatalogSet]] = [:]
     private var liveMagicDirectoryStoredAt: Date?
@@ -266,7 +248,6 @@ actor BrowseCatalog: BrowseCatalogProviding {
     private var sortPriceCheckedAt: [String: Date] = [:]
     private var sortPriceSources: [String: PriceSource] = [:]
     private var sortPriceEvidence: [String: NormalizedPrice] = [:]
-    private var pokemonBulkPriceCache: [String: PokemonBulkSnapshot] = [:]
     private var refreshingSetDirectories: Set<CardGame> = []
     private var memoryWarningObserver: NSObjectProtocol?
 
@@ -276,10 +257,8 @@ actor BrowseCatalog: BrowseCatalogProviding {
     init(
         cache: CatalogCacheStore = .shared,
         pokemonTransport: any PokemonBrowseTransport = TCGdexBrowseTransport(),
-        pokemonPriceSource: (any PokemonBulkPriceSource)? = nil,
         tcgCSVSource: (any PokemonTCGCSVPriceSource)? = nil,
         pokemonProductPriceSource: TCGCSVProductPriceSource? = nil,
-        pokemonSecondarySetSource: (any PokemonSecondarySetSource)? = nil,
         checklistStore: PokemonChecklistStore = .shared,
         catalogCoordinator: PokemonCatalogCoordinator? = nil,
         magicCatalogCoordinator: MagicCatalogCoordinator? = nil,
@@ -302,13 +281,11 @@ actor BrowseCatalog: BrowseCatalogProviding {
         self.gameActivationSources = Dictionary(gameActivationSources.map { ($0.game, $0) },
                                                uniquingKeysWith: { first, _ in first })
         self.pokemonTransport = pokemonTransport
-        self.pokemonPriceSource = pokemonPriceSource
         self.tcgCSVSource = tcgCSVSource
             ?? (pokemonTransport is TCGdexBrowseTransport ? PokemonTCGCSVPriceService.shared : nil)
         self.pokemonReviewedPrices = (pokemonProductPriceSource
             ?? (pokemonTransport is TCGdexBrowseTransport ? TCGCSVProductPriceSource.shared : nil))
             .map { PokemonMarketPriceResolver(productSource: $0) }
-        self.pokemonSecondarySetSource = pokemonSecondarySetSource
         self.checklistStore = checklistStore
         self.catalogCoordinator = catalogCoordinator
         self.magicCatalogCoordinator = magicCatalogCoordinator
@@ -1638,19 +1615,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
         let lookup = CardPricing.price(for: details.card, variant: variant,
                                        magicTreatments: details.card.magicTreatments(for: variant),
                                        pokemonPrintRun: summary.pokemonPrintRun, at: details.retrievedAt, now: now())
-        if case let .price(price) = lookup, price.currencyCode == "USD" { return lookup }
-        // Reuse the set-wide source used by the grid, only for an exact ordinary finish.
-        guard !catalogHealthCheck, summary.game == .pokemon, summary.pokemonPrintRun == nil,
-              let listing = PokemonBulkPriceMap.listingKey(for: variant),
-              let source = pokemonPriceSource,
-              let secondarySetID = try await resolvedPokemonSecondarySetID(for: summary) else { return lookup }
-        let bulk = try await pokemonBulkPrices(for: summary.setID.providerID,
-                                              secondarySetID: secondarySetID, source: source)
-        guard let amount = bulk.price(for: summary.providerID, variant: variant) else { return lookup }
-        let fetchedAt = pokemonBulkPriceCache[summary.setID.providerID.lowercased()]?.storedAt ?? details.retrievedAt
-        return .price(.init(unitMarketPriceUSD: amount, currencyCode: "USD", source: .tcgplayer,
-                            sourceVariantID: listing, sourceUpdatedAt: bulk.providerUpdatedAt(for: summary.providerID),
-                            fetchedAt: fetchedAt))
+        return lookup
     }
 
     private func validateBrowseGeneration(_ adapter: any GameBrowseAdapter) throws {
@@ -1773,10 +1738,8 @@ actor BrowseCatalog: BrowseCatalogProviding {
             }
         }
         for setID in pokemonSetIDs {
-            pokemonBulkPriceCache.removeValue(forKey: setID.lowercased())
             tcgCSVRetrySetIDs.insert(setID.lowercased())
         }
-        await cache.invalidatePokemonPricing(for: pokemonSetIDs)
     }
 
     nonisolated func sortPriceUpdates(
@@ -1861,26 +1824,12 @@ actor BrowseCatalog: BrowseCatalogProviding {
 
         do {
             try await withThrowingTaskGroup(of: SortPriceGroupResult.self) { group in
-                var bulkBySet: [String: [PokemonBulkFallback]] = [:]
-                var bulkIterator = [[PokemonBulkFallback]]().makeIterator()
                 for _ in 0..<min(6, pending.count) {
                     guard let providerGroup = iterator.next() else { break }
                     group.addTask { try await self.loadSortPriceGroup(for: providerGroup, request: request) }
                 }
 
-                while true {
-                    guard let result = try await group.next() else {
-                        guard !Task.isCancelled, !bulkBySet.isEmpty else { break }
-                        // Publish exact prices before any set-wide network work starts.
-                        emit()
-                        bulkIterator = Array(bulkBySet.values).makeIterator()
-                        bulkBySet.removeAll()
-                        for _ in 0..<6 {
-                            guard let batch = bulkIterator.next() else { break }
-                            group.addTask { await self.loadPokemonBulkFallbacks(batch, request: request) }
-                        }
-                        continue
-                    }
+                while let result = try await group.next() {
                     guard !Task.isCancelled else {
                         group.cancelAll()
                         return
@@ -1888,9 +1837,6 @@ actor BrowseCatalog: BrowseCatalogProviding {
                     guard activeSortPriceSlots[request]?.isEmpty == false else {
                         group.cancelAll()
                         return
-                    }
-                    for fallback in result.bulkFallbacks where isCurrent(fallback.summary.id) {
-                        bulkBySet[fallback.summary.setID.id, default: []].append(fallback)
                     }
                     for slot in result.slots where isCurrent(slot.id) {
                         guard let summary = cardsByID[slot.id] else { continue }
@@ -1973,8 +1919,6 @@ actor BrowseCatalog: BrowseCatalogProviding {
 
                     if Task.isCancelled {
                         group.cancelAll()
-                    } else if let batch = bulkIterator.next() {
-                        group.addTask { await self.loadPokemonBulkFallbacks(batch, request: request) }
                     } else {
                         while let waiting = iterator.next() {
                             let active = waiting.filter { isCurrent($0.id) }
@@ -2379,7 +2323,7 @@ actor BrowseCatalog: BrowseCatalogProviding {
         }
         if !regular.isEmpty {
             let result = await sortPokemonCatalogPriceGroup(for: regular)
-            return SortPriceGroupResult(slots: slots + result.slots, bulkFallbacks: result.bulkFallbacks)
+            return SortPriceGroupResult(slots: slots + result.slots)
         }
         return SortPriceGroupResult(slots: slots)
     }
@@ -2442,318 +2386,9 @@ actor BrowseCatalog: BrowseCatalogProviding {
         }
         var result = SortPriceGroupResult(slots: [])
         for summary in summaries {
-            let exact = await sortPrice(for: summary)
-            let needsBulk: Bool
-            switch exact.resolution {
-            case .priced:
-                // A current exact quote is final. An older one stays, but a
-                // set list already on the device may hold stronger evidence.
-                let current = exact.quotes.values.contains { !$0.isStale(now: now()) }
-                needsBulk = !current
-            case .unresolved, .noUSDQuote: needsBulk = true
-            case .mappingMissing, .printingNeedsReview: needsBulk = false
-            }
-            if pokemonPriceSource != nil, summary.pokemonPrintRun == nil, needsBulk {
-                result.bulkFallbacks.append(PokemonBulkFallback(summary: summary, exact: exact))
-            } else {
-                result.slots.append(exact)
-            }
+            result.slots.append(await sortPrice(for: summary))
         }
         return result
-    }
-
-    private func loadPokemonBulkFallbacks(_ fallbacks: [PokemonBulkFallback], request: UUID) async -> SortPriceGroupResult {
-        let active = fallbacks.filter { activeSortPriceSlots[request]?.contains($0.summary.id) == true }
-        guard let first = active.first, !Task.isCancelled else { return .init(slots: []) }
-        let setID = first.summary.setID.providerID
-        // Only a card with no exact quote justifies downloading a set list. A
-        // card with an older exact quote consults a list already on the device.
-        let mayDownload = active.contains { $0.exact.quotes.isEmpty }
-        let snapshot: PokemonBulkSnapshot?
-        if mayDownload {
-            await preparePokemonBulkPrices(for: [first.summary])
-            snapshot = pokemonBulkPriceCache[setID.lowercased()]
-        } else {
-            snapshot = await cachedPokemonBulkSnapshot(setID: setID)
-        }
-        guard !Task.isCancelled else { return .init(slots: []) }
-        let checkedAt = now()
-
-        return SortPriceGroupResult(slots: active.map { fallback in
-            let summary = fallback.summary
-            let exact = fallback.exact
-            if let snapshot, let candidate = Self.bulkQuote(in: snapshot, for: summary),
-               bulkQuoteWins(candidate, over: fallback, now: checkedAt) {
-                return SortPriceSlot(id: summary.id,
-                    resolution: .priced(candidate.unitMarketPriceUSD, asOf: candidate.effectiveAsOf, source: .tcgplayer),
-                    misses: exact.misses)
-            }
-            guard exact.resolution == .noUSDQuote else { return exact }
-            // The exact provider's miss is conclusive only when a current
-            // set snapshot also covers the requested printing and finish.
-            let confirmed = snapshot?.isFresh == true
-                && snapshot?.value.covers(providerID: summary.providerID, variant: summary.masterSetVariant) == true
-            return SortPriceSlot(id: summary.id, resolution: confirmed ? .noUSDQuote : .unresolved,
-                                 quotes: exact.quotes, misses: exact.misses)
-        })
-    }
-
-    /// A set-list price as evidence. Dated by the provider's own update; a
-    /// price with no provider date is never presented, because its download
-    /// time says nothing about how current the market price is.
-    private static func bulkQuote(in snapshot: PokemonBulkSnapshot, for summary: CatalogCardSummary) -> NormalizedPrice? {
-        guard let amount = snapshot.value.price(for: summary.providerID, variant: summary.masterSetVariant),
-              let updated = snapshot.value.providerUpdatedAt(for: summary.providerID) else { return nil }
-        let quote = NormalizedPrice(unitMarketPriceUSD: amount, currencyCode: "USD", source: .tcgplayer,
-            sourceVariantID: summary.masterSetVariant.flatMap(PokemonBulkPriceMap.listingKey(for:)) ?? "set-list",
-            sourceUpdatedAt: min(updated, snapshot.storedAt), fetchedAt: snapshot.storedAt)
-        return quote.isUsableUSD ? quote : nil
-    }
-
-    /// Stronger evidence wins, never merely the latest download: the exact
-    /// answer, then evidence this screen already showed, each compared with
-    /// `QuoteEvidenceOrdering`. The exact answer's confirmed misses travel
-    /// with the slot either way, so the quote store keeps them.
-    private func bulkQuoteWins(_ candidate: NormalizedPrice, over fallback: PokemonBulkFallback, now: Date) -> Bool {
-        let id = fallback.summary.id
-        for quote in fallback.exact.quotes.values
-        where !QuoteEvidenceOrdering.isNewer(candidate, than: quote, game: .pokemon, now: now) { return false }
-        if let saved = sortPriceEvidence[id] {
-            return QuoteEvidenceOrdering.isNewer(candidate, than: saved, game: .pokemon, now: now)
-        }
-        if sortPriceCache[id] != nil, let hintDate = sortPriceCheckedAt[id] {
-            return QuoteEvidenceOrdering.isNewer(candidate, thanHintCheckedAt: hintDate, game: .pokemon)
-        }
-        return true
-    }
-
-    /// A set list already on the device (memory or disk), without a download.
-    private func cachedPokemonBulkSnapshot(setID: String) async -> PokemonBulkSnapshot? {
-        let key = setID.lowercased()
-        if let cached = pokemonBulkPriceCache[key] { return cached }
-        guard let persisted = await cache.pokemonBulkPrices(for: setID), persisted.value.isStage4Compatible else { return nil }
-        let snapshot = PokemonBulkSnapshot(value: persisted.value, storedAt: persisted.storedAt)
-        pokemonBulkPriceCache[key] = snapshot
-        return snapshot
-    }
-
-    /// Resolve and fetch one bulk map per TCGdex set for fallback and catalog-health checks.
-    func preparePokemonBulkPrices(for cards: [CatalogCardSummary]) async {
-        guard let source = pokemonPriceSource else { return }
-        let cardsBySet = Dictionary(
-            grouping: cards.filter { $0.game == .pokemon },
-            by: { $0.setID.providerID.lowercased() }
-        )
-
-        for summaries in cardsBySet.values {
-            guard let summary = summaries.first else { continue }
-            if tcgCSVSource != nil,
-               PokemonTCGCSVMapping.groupID(for: summary.setID.providerID) != nil { continue }
-            do {
-                guard let secondarySetID = try await resolvedPokemonSecondarySetID(
-                    for: summary
-                ) else { continue }
-                _ = try await pokemonBulkPrices(
-                    for: summary.setID.providerID,
-                    secondarySetID: secondarySetID,
-                    source: source
-                )
-            } catch is CancellationError {
-                return
-            } catch {
-                // Bulk pricing is an optimization. Every card remains eligible
-                // for the exact path below when set resolution or the set query
-                // is unavailable.
-                continue
-            }
-        }
-    }
-
-    /// Positive evidence only. The set feed's silence does not establish
-    /// that a physical finish has no quote.
-    func catalogHealthBulkQuote(for summary: CatalogCardSummary, variant: PhysicalVariant) -> NormalizedPrice? {
-        let setID = summary.setID.providerID
-        let corrections = catalogRegistry.descriptor(forProviderSetID: setID)?.additionalVariants ?? []
-        guard summary.game == .pokemon, summary.pokemonPrintRun == nil,
-              !corrections.contains(where: { $0.providerCardID == summary.providerID }),
-              PokemonReviewedArtworkCatalog.printingLabel(for: summary.providerID, setID: setID) == nil,
-              PokemonReviewedEnergyCatalog.card(providerID: summary.providerID) == nil,
-              !PokemonReviewedMarketProduct.usesReviewedVariantsOnly(cardID: summary.providerID, setID: setID),
-              PokemonReviewedMarketProduct.entry(for: summary, variantID: variant.id) == nil,
-              !PokemonVariantRules.requiresPhysicalReview(cardID: summary.providerID, variant: variant),
-              let lane = PokemonBulkPriceMap.listingKey(for: variant),
-              let snapshot = pokemonBulkPriceCache[setID.lowercased()],
-              let amount = snapshot.value.price(for: summary.providerID, variant: variant),
-              // Without the provider's date the download time would pass
-              // for a current market price.
-              let updated = snapshot.value.providerUpdatedAt(for: summary.providerID)
-        else { return nil }
-        let quote = NormalizedPrice(unitMarketPriceUSD: amount, currencyCode: "USD",
-            source: .tcgplayer, sourceVariantID: lane,
-            sourceUpdatedAt: min(updated, snapshot.storedAt), fetchedAt: snapshot.storedAt)
-        return quote.isUsableUSD && !quote.isStale() ? quote : nil
-    }
-
-    private func pokemonBulkPrices(
-        for setID: String,
-        secondarySetID: String,
-        source: any PokemonBulkPriceSource
-    ) async throws -> PokemonBulkPriceMap {
-        let key = setID.lowercased()
-        if let cached = pokemonBulkPriceCache[key], cached.isFresh {
-            return cached.value
-        }
-        let persisted = await cache.pokemonBulkPrices(for: setID)
-        if let persisted,
-           persisted.isFresh,
-           persisted.value.isStage4Compatible {
-            pokemonBulkPriceCache[key] = PokemonBulkSnapshot(
-                value: persisted.value,
-                storedAt: persisted.storedAt
-            )
-            return persisted.value
-        }
-
-        do {
-            let loaded = try await source.fetchBulkPrices(
-                tcgdexSetID: setID,
-                secondarySetID: secondarySetID
-            )
-            pokemonBulkPriceCache[key] = PokemonBulkSnapshot(value: loaded, storedAt: .now)
-            await cache.storePokemonBulkPrices(loaded, for: setID)
-            return loaded
-        } catch {
-            // A stale set snapshot is better than paying one request per card
-            // while offline. The next successful fetch replaces it and resets
-            // its age; this branch never turns stale data into a fresh claim.
-            if let persisted {
-                pokemonBulkPriceCache[key] = PokemonBulkSnapshot(
-                    value: persisted.value,
-                    storedAt: persisted.storedAt
-                )
-                return persisted.value
-            }
-            throw error
-        }
-    }
-
-    private func resolvedPokemonSecondarySetID(
-        for summary: CatalogCardSummary
-    ) async throws -> String? {
-        let tcgdexSetID = summary.setID.providerID
-        let persistedMatch = await cache.pokemonBulkSetMatch(for: tcgdexSetID)
-        if let persistedMatch, persistedMatch.isFresh {
-            return persistedMatch.value.secondarySetID
-        }
-
-        // Recorded/offline Browse transports intentionally have no secondary
-        // directory source. Their injected price source already speaks the
-        // test's canonical set id, so retain that deterministic seam.
-        guard let source = pokemonSecondarySetSource else {
-            let match = PokemonBulkSetMatch(secondarySetID: tcgdexSetID)
-            await cache.storePokemonBulkSetMatch(match, for: tcgdexSetID)
-            return tcgdexSetID
-        }
-
-        let candidates: [PokemonCatalogSecondarySet]
-        do {
-            candidates = try await pokemonSecondarySets(from: source)
-        } catch {
-            if let persistedMatch {
-                return persistedMatch.value.secondarySetID
-            }
-            throw error
-        }
-        let match: PokemonBulkSetMatch
-        if let inputs = pokemonBulkSetMatchInputs(for: summary) {
-            let outcome = PokemonCatalogSecondarySetMatcher.match(
-                tcgdex: inputs.tcgdex,
-                directoryRow: inputs.directoryRow,
-                candidates: candidates
-            )
-            let secondarySetID: String?
-            switch outcome {
-            case let .matched(candidate): secondarySetID = candidate.id
-            case .none, .ambiguous: secondarySetID = nil
-            }
-            match = PokemonBulkSetMatch(secondarySetID: secondarySetID)
-        } else {
-            match = PokemonBulkSetMatch(secondarySetID: nil)
-        }
-        await cache.storePokemonBulkSetMatch(match, for: tcgdexSetID)
-        return match.secondarySetID
-    }
-
-    private func pokemonSecondarySets(
-        from source: any PokemonSecondarySetSource
-    ) async throws -> [PokemonCatalogSecondarySet] {
-        let persisted = await cache.pokemonSecondarySets()
-        if let persisted, persisted.isFresh {
-            return persisted.value
-        }
-
-        do {
-            let loaded = try await source.fetchSecondarySets()
-            await cache.storePokemonSecondarySets(loaded)
-            return loaded
-        } catch {
-            if let persisted {
-                return persisted.value
-            }
-            throw error
-        }
-    }
-
-    private func pokemonBulkSetMatchInputs(
-        for summary: CatalogCardSummary
-    ) -> (
-        tcgdex: PokemonCatalogProviderSet,
-        directoryRow: PokemonCatalogProviderDirectoryRow
-    )? {
-        let providerSetID = summary.setID.providerID
-        let descriptor = catalogRegistry.descriptor(forProviderSetID: providerSetID)
-        let snapshotEntry = pokemonSnapshotEntries.first {
-            $0.providerID.caseInsensitiveCompare(providerSetID) == .orderedSame
-        }
-        let displayName = basePokemonSetName(
-            descriptor?.displayName ?? snapshotEntry?.set.name ?? summary.setName
-        )
-        guard !displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            return nil
-        }
-        let releaseDate = descriptor?.releaseDate
-        let code = descriptor?.printedCode
-            ?? (summary.setCode == "Code pending" ? nil : summary.setCode)
-        let officialCount = descriptor?.officialCount ?? snapshotEntry?.officialCount
-        let count = officialCount.map {
-            // The signed catalog carries the printed denominator. The matcher
-            // uses the separate printedTotal signal rather than treating an
-            // expanded master-set count as the provider's total.
-            PokemonCatalogProviderCardCount(total: $0, official: $0)
-        }
-        let tcgdex = PokemonCatalogProviderSet(
-            id: providerSetID,
-            name: displayName,
-            cards: [],
-            releaseDate: releaseDate,
-            tcgOnline: code,
-            cardCount: count,
-            abbreviation: PokemonCatalogProviderAbbreviation(official: code)
-        )
-        let directoryRow = PokemonCatalogProviderDirectoryRow(
-            id: providerSetID,
-            name: displayName,
-            cardCount: count,
-            releaseDate: releaseDate,
-            tcgOnline: code
-        )
-        return (tcgdex, directoryRow)
-    }
-
-    private func basePokemonSetName(_ name: String) -> String {
-        [" — 1st Edition", " — Shadowless", " — Unlimited"].reduce(name) { value, suffix in
-            value.hasSuffix(suffix) ? String(value.dropLast(suffix.count)) : value
-        }
     }
 
     private func sortPrice(for summary: CatalogCardSummary) async -> SortPriceSlot {
@@ -2896,7 +2531,6 @@ actor BrowseCatalog: BrowseCatalogProviding {
         sortPriceCheckedAt.removeAll()
         sortPriceSources.removeAll()
         sortPriceEvidence.removeAll()
-        pokemonBulkPriceCache.removeAll()
     }
 
     private func installMemoryWarningObserverIfNeeded() {
@@ -3584,10 +3218,6 @@ actor CatalogCacheStore {
     private static let sealedPagePrefix = "sealed-v3|"
     private static let magicCardPageMaxAge: TimeInterval = 24 * 60 * 60
     private static let sortPriceMaxAge: TimeInterval = 24 * 60 * 60
-    private static let bulkPriceMaxAge: TimeInterval = 24 * 60 * 60
-    private static let pokemonSecondarySetsMaxAge: TimeInterval = 24 * 60 * 60
-    private static let pokemonBulkSetMatchMaxAge: TimeInterval = 30 * 24 * 60 * 60
-    private static let pokemonMissingBulkSetMatchMaxAge: TimeInterval = 6 * 60 * 60
     private static let cardPageLimit = 25 * 1_024 * 1_024
     private static let sealedPageLimit = 10 * 1_024 * 1_024
 
@@ -3681,92 +3311,6 @@ actor CatalogCacheStore {
         trim(magicPricesDirectory, maximumBytes: Self.cardPageLimit)
     }
 
-    func pokemonBulkPrices(for setID: String) -> Cached<PokemonBulkPriceMap>? {
-        let url = pokemonBulkPricesDirectory.appendingPathComponent(
-            filename(for: "pokemon-bulk-prices|\(setID.lowercased())")
-        )
-        guard let cached = load(
-            PokemonBulkPriceMap.self,
-            from: url,
-            maxAge: Self.bulkPriceMaxAge
-        ) else {
-            return nil
-        }
-        touch(url)
-        return cached
-    }
-
-    func storePokemonBulkPrices(_ prices: PokemonBulkPriceMap, for setID: String) {
-        store(
-            prices,
-            at: pokemonBulkPricesDirectory.appendingPathComponent(
-                filename(for: "pokemon-bulk-prices|\(setID.lowercased())")
-            )
-        )
-        trim(pokemonBulkPricesDirectory, maximumBytes: 10 * 1_024 * 1_024)
-    }
-
-    func invalidatePokemonPricing(for setIDs: Set<String>) {
-        guard !setIDs.isEmpty else { return }
-        for setID in setIDs {
-            let normalized = setID.lowercased()
-            let bulkURL = pokemonBulkPricesDirectory.appendingPathComponent(
-                filename(for: "pokemon-bulk-prices|\(normalized)")
-            )
-            let matchURL = pokemonBulkSetMatchesDirectory.appendingPathComponent(
-                filename(for: "pokemon-bulk-set-match|\(normalized)")
-            )
-            try? FileManager.default.removeItem(at: bulkURL)
-            try? FileManager.default.removeItem(at: matchURL)
-        }
-        try? FileManager.default.removeItem(at: pokemonSecondarySetsURL)
-    }
-
-    func pokemonSecondarySets() -> Cached<[PokemonCatalogSecondarySet]>? {
-        load(
-            [PokemonCatalogSecondarySet].self,
-            from: pokemonSecondarySetsURL,
-            maxAge: Self.pokemonSecondarySetsMaxAge
-        )
-    }
-
-    func storePokemonSecondarySets(_ sets: [PokemonCatalogSecondarySet]) {
-        store(sets, at: pokemonSecondarySetsURL)
-    }
-
-    func pokemonBulkSetMatch(for setID: String) -> Cached<PokemonBulkSetMatch>? {
-        let url = pokemonBulkSetMatchesDirectory.appendingPathComponent(
-            filename(for: "pokemon-bulk-set-match|\(setID.lowercased())")
-        )
-        guard let cached = load(
-            PokemonBulkSetMatch.self,
-            from: url,
-            maxAge: nil
-        ) else {
-            return nil
-        }
-        touch(url)
-        let maxAge = cached.value.secondarySetID == nil
-            ? Self.pokemonMissingBulkSetMatchMaxAge
-            : Self.pokemonBulkSetMatchMaxAge
-        let age = Date.now.timeIntervalSince(cached.storedAt)
-        return Cached(
-            value: cached.value,
-            storedAt: cached.storedAt,
-            isFresh: age >= 0 && age < maxAge
-        )
-    }
-
-    func storePokemonBulkSetMatch(_ match: PokemonBulkSetMatch, for setID: String) {
-        store(
-            match,
-            at: pokemonBulkSetMatchesDirectory.appendingPathComponent(
-                filename(for: "pokemon-bulk-set-match|\(setID.lowercased())")
-            )
-        )
-        trim(pokemonBulkSetMatchesDirectory, maximumBytes: 1 * 1_024 * 1_024)
-    }
-
     /// Sort prices are disposable ordering hints. They are never used as
     /// observation history, a checked-at value, or a price record.
     func sortPrices(for setID: String) -> Cached<[String: SortPriceHint]>? {
@@ -3855,11 +3399,6 @@ actor CatalogCacheStore {
 
     private var cardPagesDirectory: URL { root.appendingPathComponent("CardPages", isDirectory: true) }
     private var magicPricesDirectory: URL { root.appendingPathComponent("MagicPrices", isDirectory: true) }
-    private var pokemonBulkPricesDirectory: URL { root.appendingPathComponent("PokemonBulkPrices", isDirectory: true) }
-    private var pokemonSecondarySetsURL: URL { root.appendingPathComponent("PokemonSecondarySets.json") }
-    private var pokemonBulkSetMatchesDirectory: URL {
-        root.appendingPathComponent("PokemonBulkSetMatches", isDirectory: true)
-    }
     private var sealedPagesDirectory: URL { root.appendingPathComponent("SealedPages", isDirectory: true) }
     private var sortPricesDirectory: URL { root.appendingPathComponent("SortPrices", isDirectory: true) }
     private var legacyMagicSetDirectoryURL: URL { root.appendingPathComponent("Sets-magic.json") }

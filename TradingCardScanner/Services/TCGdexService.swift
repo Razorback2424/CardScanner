@@ -315,20 +315,6 @@ actor TCGdexArtworkRecovery {
     }
 }
 
-/// Set-wide price list for Browse. No production source is configured: the one
-/// provider with a set-wide query (api.pokemontcg.io) shuts down on 2027-03-01,
-/// so production uses exact TCGCSV and TCGdex prices.
-protocol PokemonBulkPriceSource: Sendable {
-    func fetchBulkPrices(
-        tcgdexSetID: String,
-        secondarySetID: String
-    ) async throws -> PokemonBulkPriceMap
-}
-
-protocol PokemonSecondarySetSource: Sendable {
-    func fetchSecondarySets() async throws -> [PokemonCatalogSecondarySet]
-}
-
 enum ScryfallError: LocalizedError {
     case invalidURL
     case cardNotFound

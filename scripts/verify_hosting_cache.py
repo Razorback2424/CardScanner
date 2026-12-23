@@ -237,13 +237,9 @@ def verify_static(firebase_path=DEFAULT_FIREBASE, rules_path=DEFAULT_RULES):
     if "**/.*" not in target.get("ignore", []):
         raise ValueError("firebase.json hosting ignore must exclude dotfiles (**/.*)")
 
-    # Preserve Firebase Functions and Firestore rules untouched.
-    functions = firebase_doc.get("functions")
-    if not isinstance(functions, list) or not any(
-            fn.get("source") == "pricing-proxy" and fn.get("codebase") == "pricing" for fn in functions):
-        raise ValueError("firebase.json must preserve the pricing-proxy Functions configuration")
-    if (firebase_doc.get("firestore") or {}).get("rules") != "pricing-proxy/firestore.rules":
-        raise ValueError("firebase.json must preserve the pricing-proxy Firestore rules")
+    # Pricing runs on Cloudflare. Paid Firebase services must not come back unnoticed.
+    if set(firebase_doc) != {"hosting"}:
+        raise ValueError("firebase.json must configure Hosting only")
 
     # The R2 publisher reads its own rules file. Until Firebase Hosting retires,
     # firebase.json must serve exactly the same headers for the rollback host.

@@ -103,6 +103,8 @@ enum GradedVariantBinding {
     ) -> GradedVariantBindingReceipt {
         let priceKey = PriceRecord.key(game: game, printingID: printingID,
             variantID: variantID, treatmentIDs: treatmentIDs)
+        // Expiry is judged now; the quote itself is dated when it was fetched.
+        let observedAt = variant.staleAsOf ?? fetchedAt
         let record = store.record(forKey: priceKey)
         let priorEvidence = record?.exactGradedQuoteEvidence
         if !variant.hasMarketPrice, record?.marketVariantID == variant.id,
@@ -117,7 +119,7 @@ enum GradedVariantBinding {
             let staleUpdate = variant.updatedAt.map { incoming in
                 prior.sourceUpdatedAt.map { incoming < $0 } ?? false
             } ?? false
-            if prior.checkedAt > fetchedAt || staleSale || staleUpdate {
+            if prior.checkedAt > observedAt || staleSale || staleUpdate {
                 return .init(quote: .unavailable(.justTCG), priceKey: priceKey, wasAccepted: false)
             }
         }
@@ -134,7 +136,7 @@ enum GradedVariantBinding {
                     source: .justTCG,
                     sourceVariantID: variant.id,
                     sourceUpdatedAt: variant.updatedAt,
-                    fetchedAt: fetchedAt
+                    fetchedAt: observedAt
                 )
             )
         } else {
@@ -150,13 +152,13 @@ enum GradedVariantBinding {
             printingID: printingID,
             variantID: variantID,
             marketVariantID: variant.id,
-            at: fetchedAt,
+            at: observedAt,
             treatmentIDs: treatmentIDs
         )
         store.updateRecordMetadata(forKey: priceKey) { record in
-            guard record.fetchedAt.map({ $0 <= fetchedAt }) ?? true else { return }
-            if wasAccepted, case .price = quote, record.fetchedAt == fetchedAt {
-                record.justTCGFetchedAt = fetchedAt
+            guard record.fetchedAt.map({ $0 <= observedAt }) ?? true else { return }
+            if wasAccepted, case .price = quote, record.fetchedAt == observedAt {
+                record.justTCGFetchedAt = observedAt
             }
             record.marketVariantID = variant.id
             record.gradedPrinting = variant.persistedPrinting
@@ -165,7 +167,7 @@ enum GradedVariantBinding {
         if wasAccepted, let lifecycle = lifecycle ?? (!variant.hasMarketPrice
             ? JustTCGQuoteLifecycle(status: nil, lastPrice: nil, lastSaleAt: nil, priceExpiresAt: nil) : nil) {
             store.recordExactGradedQuoteEvidence(.init(variantID: variant.id, lifecycle: lifecycle,
-                checkedAt: fetchedAt, sourceUpdatedAt: variant.updatedAt
+                checkedAt: observedAt, sourceUpdatedAt: variant.updatedAt
                     ?? (variant.quoteLifecycle == nil ? priorEvidence?.sourceUpdatedAt : nil),
                 marketPriceMissing: !variant.hasMarketPrice && !lifecycle.withdrawsCurrentQuote(at: fetchedAt)
                     ? true : nil), forKey: priceKey)

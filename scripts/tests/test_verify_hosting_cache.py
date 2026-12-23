@@ -82,12 +82,12 @@ class StaticHostingCacheVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "be active"):
             verify.verify_static(ROOT / "firebase.json", p3)
 
-        # 4. Removing Firebase Functions or Firestore config is rejected.
+        # 4. Any Firebase service besides Hosting is rejected.
         fb = json.loads((ROOT / "firebase.json").read_text())
-        del fb["firestore"]
+        fb["functions"] = [{"source": "pricing-proxy"}]
         p4 = self.root / "bad-fb.json"
         p4.write_text(json.dumps(fb))
-        with self.assertRaisesRegex(ValueError, "Firestore"):
+        with self.assertRaisesRegex(ValueError, "Hosting only"):
             verify.verify_static(p4, ROOT / "Config/Cloudflare/catalog-cache-rules.json")
 
     def test_cloudflare_contains_requires_infix_operator_and_rejects_function_syntax(self):

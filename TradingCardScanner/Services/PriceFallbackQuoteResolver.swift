@@ -559,7 +559,7 @@ final class PriceFallbackQuoteResolver {
                             source: .justTCG,
                             sourceVariantID: variant.variantId ?? lookup.value,
                             sourceUpdatedAt: variant.updatedAt,
-                            fetchedAt: .now
+                            fetchedAt: variant.staleAsOf ?? .now
                         )
                     )
                 )

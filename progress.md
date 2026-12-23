@@ -1,3 +1,13 @@
+# 2026-12-22 — Background price refresh runs again
+
+- The owner's iPhone log showed 20 background runs in a row that checked zero prices. iOS also builds the main screen when it wakes the app in the background. That screen opened storage first, so the refresh stopped with "store unavailable"; when the refresh won, `ContentView`'s launch cancelled it.
+- The main screen now starts only once it is shown, and reuses the collection a background run opened. A failed run records which step failed.
+- Reproduced both failures in the simulator with 25 owner cards from five games. With the fix, the same run checked and priced 25 of 25, and opening the app afterwards worked. A real background launch on a phone has not been observed yet: check Settings → Pricing after a night on the charger.
+- Same-day refreshes no longer add duplicate `PriceCheckDay` rows for TCGCSV-priced cards. A third of the owner's 144,437 rows were duplicates; totals were unaffected.
+- Pricing proxy, before launch: a quota refusal holds back only the lane that was refused, for at most 15 minutes. Answers past their freshness window keep their real date. The proxy never replays an expired "not found" and returns every finish of a card.
+- Pokémon scans retry again after the phone briefly loses its connection. Removing the Pokémon TCG API fallback on 2026-12-22 had turned that into "try again later" and blocked lookups for 30 seconds. `ScannerViewModelTests` catches it, but had been dropped from the earlier hand-listed test runs.
+- Removed the never-deployed Firebase pricing server and the Pokémon set-wide price path that only tests used.
+
 # 2026-12-22 — Lorcana sealed products can be saved
 
 - Browse listed 188 sealed Lorcana products with an Add button, but the catalog's save check accepted only raw cards, so every Add failed with a catalog error. CSV import refused them too.
