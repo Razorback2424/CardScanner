@@ -499,9 +499,14 @@ struct PriceObservationLog {
         ).observations
     }
 
-    func reconcileForComputation(learnedAt date: Date) -> (observations: [PriceObservation], succeeded: Bool) {
+    /// Returns the records alongside the observations they were reconciled
+    /// with. A caller that read the records again could see a price saved in
+    /// between, whose transition the returned observations do not contain.
+    func reconcileForComputation(
+        learnedAt date: Date
+    ) -> (records: [PriceRecord], observations: [PriceObservation], succeeded: Bool) {
         let result = synchronizeRecords(receivedAt: date, existingObservations: nil)
-        return (result.observations, result.succeeded)
+        return (result.records, result.observations, result.succeeded)
     }
 
     #if DEBUG
@@ -528,7 +533,7 @@ struct PriceObservationLog {
         existingObservations: [PriceObservation]?,
         fetchExistingObservations: (() throws -> [PriceObservation])? = nil,
         defaults: UserDefaults = .standard
-    ) -> (written: Int, observations: [PriceObservation], succeeded: Bool) {
+    ) -> (written: Int, records: [PriceRecord], observations: [PriceObservation], succeeded: Bool) {
         Self.backfillLock.lock()
         defer { Self.backfillLock.unlock() }
 
@@ -537,7 +542,7 @@ struct PriceObservationLog {
         do {
             allRecords = try context.fetch(FetchDescriptor<PriceRecord>())
             reviewCards = try context.fetch(FetchDescriptor<CollectedCard>())
-        } catch { return (0, [], false) }
+        } catch { return (0, [], [], false) }
         var recordsByKey: [String: PriceRecord] = [:]
         for record in allRecords {
             if let existing = recordsByKey[record.key],
@@ -563,7 +568,7 @@ struct PriceObservationLog {
                 // from that unknown baseline would duplicate every priced
                 // record while the computation is already reporting the store
                 // defect.
-                return (0, [], false)
+                return (0, [], [], false)
             }
         }
         var newestByInstrument: [String: PriceObservation] = [:]
@@ -794,13 +799,13 @@ struct PriceObservationLog {
                 // actor will retry on its next pass.
                 context.rollback()
                 index?.reload()
-                return (0, [], false)
+                return (0, [], [], false)
             }
         }
         if previousRulesVersion < PriceReadabilityRules.currentVersion {
             defaults.set(PriceReadabilityRules.currentVersion, forKey: PriceReadabilityRules.defaultsKey)
         }
-        return (written, observations, true)
+        return (written, allRecords, observations, true)
     }
 
     @discardableResult

@@ -394,6 +394,8 @@ struct StoreRevisionMonitor: View {
     @AppStorage("usesPriceFallback") private var usesPriceFallback = false
     @State private var saveGeneration: UInt = 0
     @State private var pendingTables: StoreRevisionTables = []
+    /// Set while saves that arrived together wait to become one change.
+    @State private var saveSignal: Task<Void, Never>?
     @State private var revisionWorker = BackgroundModelActorSlot<StoreRevisionModelActor>()
     @State private var lastFingerprintRead: (inputs: FullReadInputs, fingerprint: StoreRevisionFingerprint)?
     @State private var processedBulkGeneration: UInt = 0
@@ -465,11 +467,11 @@ struct StoreRevisionMonitor: View {
                 // A price-only checkpoint may have been suppressed earlier
                 // in this pass. Include it when a different save wakes us.
                 pendingTables.formUnion(passInFlight ? tables.union(.prices) : tables)
-                saveGeneration &+= 1
+                signalSave()
             }
             .onReceive(NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange).receive(on: RunLoop.main)) { _ in
                 pendingTables = .all
-                saveGeneration &+= 1
+                signalSave()
             }
             .task(id: observation) {
                 guard let storageToken else { return }
@@ -489,6 +491,7 @@ struct StoreRevisionMonitor: View {
                 guard !Task.isCancelled,
                       !writeCoordinator.isBulkWriteInFlight,
                       writeCoordinator.generation == bulkGeneration,
+                      saveSignal == nil,
                       saveGeneration == observation.saveGeneration,
                       storageGeneration.isCurrent(storageToken) else { return }
                 lastFingerprintRead = (fullReadInputs, fingerprint)
@@ -526,6 +529,19 @@ struct StoreRevisionMonitor: View {
                 }
                 schedulePendingForcedFallbackRetryIfNeeded()
             }
+    }
+
+    /// One logical edit saves several times within a frame, and SwiftUI skips a
+    /// `task(id:)` change it sees too often per frame. The skipped change was
+    /// the newest, so the running read saw itself outdated and nothing followed.
+    @MainActor
+    private func signalSave() {
+        guard saveSignal == nil else { return }
+        saveSignal = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(30))
+            saveSignal = nil
+            saveGeneration &+= 1
+        }
     }
 
     @MainActor

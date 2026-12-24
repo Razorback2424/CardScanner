@@ -163,6 +163,48 @@ final class PortfolioEligibilityIntegrationTests: XCTestCase {
             "The remote check must not become earlier local price knowledge")
     }
 
+    /// Launch recalculates the portfolio while a price check may be saving. A
+    /// price saved between the two reads must wait for the next pass rather
+    /// than value the collection with a change the history has not seen.
+    func testPriceSavedWhileThePortfolioIsBeingReadIsNotAnUnexplainedChange() async throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("mid-read-price-\(UUID()).store")
+        let container = try open(url)
+        let key = try seed(container, id: "mid-read")
+        let setup = ModelContext(container)
+        // A price without history makes the pass save, which is the point at
+        // which this test lets a price check finish.
+        let unowned = PriceRecord(key: "pokemon:mid-read:normal", game: .pokemon,
+                                  printingID: "mid-read", variantID: "normal")
+        _ = unowned.apply(.init(unitMarketPriceUSD: 1, currencyCode: "USD", source: .tcgplayer,
+            sourceVariantID: "", sourceUpdatedAt: nil, fetchedAt: epoch))
+        setup.insert(unowned)
+        try setup.save()
+
+        let checkedAt = epoch.addingTimeInterval(3 * 3600)
+        let finishPriceCheck: @Sendable () throws -> Void = {
+            let context = ModelContext(container)
+            guard let record = try context.fetch(FetchDescriptor<PriceRecord>(
+                predicate: #Predicate { $0.key == key })).first else { return }
+            _ = record.apply(.init(unitMarketPriceUSD: 52, currencyCode: "USD", source: .justTCG,
+                sourceVariantID: "eligibility-slab", sourceUpdatedAt: checkedAt, fetchedAt: checkedAt))
+            context.insert(PriceObservation(instrumentKey: key, kind: .marketUpdate, amount: Money(rounding: 52),
+                source: .justTCG, sourceVariantID: "eligibility-slab", marketVariantID: "eligibility-slab",
+                effectiveAt: checkedAt, receivedAt: checkedAt, isSourceStamped: true))
+            try context.save()
+        }
+
+        let during = await PortfolioComputationActor(modelContainer: container).compute(
+            epoch: epoch, liveInstant: .now, timeZoneIdentifier: zone.identifier,
+            reconciliationSave: finishPriceCheck)
+        XCTAssertEqual(during.replay.live?.attribution.currentValue, during.valuation.value)
+        XCTAssertEqual(during.valuation.value, money(50))
+
+        let after = await PortfolioComputationActor(modelContainer: container).compute(
+            epoch: epoch, liveInstant: .now, timeZoneIdentifier: zone.identifier)
+        XCTAssertEqual(after.replay.live?.attribution.currentValue, after.valuation.value)
+        XCTAssertEqual(after.valuation.value, money(52), "The next pass picks the new price up")
+    }
+
     func testSyncedFutureDeadlineWithdrawsAfterLocalReceiptAndSurvivesRepeatedReopen() async throws {
         for sourceStamped in [true, false] {
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("synced-expiry-\(UUID()).store")

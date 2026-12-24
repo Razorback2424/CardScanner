@@ -83,6 +83,7 @@ enum PortfolioReplaySnapshotBuilder {
         epoch: Date,
         through: Date,
         timeZone: TimeZone,
+        existingRecords: [PriceRecord]? = nil,
         existingObservations: [PriceObservation]? = nil
     ) -> Computation {
         let snapshot = make(
@@ -90,6 +91,7 @@ enum PortfolioReplaySnapshotBuilder {
             epoch: epoch,
             through: through,
             timeZone: timeZone,
+            existingRecords: existingRecords,
             existingObservations: existingObservations
         )
         let valuation = PortfolioEngine.currentValuation(
@@ -173,6 +175,7 @@ enum PortfolioReplaySnapshotBuilder {
         epoch: Date,
         through: Date,
         timeZone: TimeZone,
+        existingRecords: [PriceRecord]? = nil,
         existingObservations: [PriceObservation]? = nil
     ) -> Snapshot {
         let ledger = InventoryLedger(context: context)
@@ -215,6 +218,21 @@ enum PortfolioReplaySnapshotBuilder {
             artworkFilenameByCollectionKey = [:]
         }
 
+        // Records before observations. A price check can save between the two
+        // reads: an observation newer than its record still explains the value,
+        // while a record newer than its observation is an unexplained change.
+        let records: [PriceRecord]
+        if let existingRecords {
+            records = existingRecords
+        } else {
+            do {
+                records = try context.fetch(FetchDescriptor<PriceRecord>())
+            } catch {
+                records = []
+                defects.append(Self.unreadableDefect(for: "PriceRecord", error: error))
+            }
+        }
+
         // One materialisation of each table, reused. Fetching the observation
         // log twice — once to replay and once to value the collection — doubled
         // the dominant cost of the whole recomputation.
@@ -237,13 +255,6 @@ enum PortfolioReplaySnapshotBuilder {
             defects.append(LedgerIntegrityDefect(reason: .unreadableStore,
                 collectionKey: "price-observations", detail: "Stored price observation semantics are unsupported.",
                 canRepairQuantity: false))
-        }
-        let records: [PriceRecord]
-        do {
-            records = try context.fetch(FetchDescriptor<PriceRecord>())
-        } catch {
-            records = []
-            defects.append(Self.unreadableDefect(for: "PriceRecord", error: error))
         }
         let valuations = valuationIndex(
             observations: rows,
@@ -882,6 +893,7 @@ actor PortfolioComputationActor: BackgroundModelActor {
             epoch: epoch,
             through: effectiveThrough,
             timeZone: timeZone,
+            existingRecords: reconciliation.records,
             existingObservations: observations
         )
     }

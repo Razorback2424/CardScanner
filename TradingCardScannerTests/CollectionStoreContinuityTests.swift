@@ -910,10 +910,12 @@ final class CollectionStoreContinuityTests: XCTestCase {
         XCTAssertEqual(makeCount, 0)
 
         generation.suspend()
+        var reasons: [String] = []
         let transitionSession = await CollectionStorageHeadlessPreflight.prepare(
-            dependencies: dependencies
+            dependencies: dependencies, onUnavailable: { reasons.append($0) }
         )
         XCTAssertNil(transitionSession)
+        XCTAssertEqual(reasons, ["app is opening the store"])
         XCTAssertEqual(makeCount, 0)
     }
 

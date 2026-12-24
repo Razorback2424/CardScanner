@@ -176,7 +176,11 @@ private struct SettingsContentView: View {
                 } header: {
                     Text("Advanced")
                 } footer: {
+#if DEBUG || LOCAL_ONLY_SIGNING
                     Text("Storage usage, collection reports, catalog health, and support exports.")
+#else
+                    Text("Offline availability and collection reports.")
+#endif
                 }
 
                 Section {
@@ -557,6 +561,16 @@ private struct SettingsContentView: View {
         }
 #endif
 
+#if DEBUG || LOCAL_ONLY_SIGNING
+        catalogMaintenanceSections
+#endif
+    }
+
+#if DEBUG || LOCAL_ONLY_SIGNING
+    /// Catalog upkeep tools for the owner's own builds. The App Store build
+    /// leaves them out: they audit every game's catalog, not a collection.
+    @ViewBuilder
+    private var catalogMaintenanceSections: some View {
         Section {
             Button("Export Catalog Health Report", systemImage: "square.and.arrow.up") {
                 prepareCatalogHealthExport(scope: .fullCatalog(checkPrices: checkLiveCatalogPrices))
@@ -648,6 +662,7 @@ private struct SettingsContentView: View {
 
         ScannerStudyMetricsSection()
     }
+#endif
 
     private func refreshPriceCoverageGaps() {
         priceCoverageGaps = PriceCoverageGapLog.shared.currentGaps()

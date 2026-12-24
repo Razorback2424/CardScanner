@@ -1535,6 +1535,7 @@ struct CatalogCardDetailView: View {
         let generation = CollectionStorageGeneration.shared
         guard let token = generation.currentToken() else { return }
         let shouldContinue = generation.continuation(for: token)
+        let displayedPrice = displayedPriceToSave(for: resolved.variant)
         isWritePending = true
         Task { @MainActor in
             defer { isWritePending = false }
@@ -1542,7 +1543,7 @@ struct CatalogCardDetailView: View {
                 let writer = await ScannerCollectionWriter.makeBackground(modelContainer: container)
                 let receipt = try await CollectionExclusiveWrites.retryingIfRequired {
                     try await writer.addCatalog(details, resolved: resolved, pokemonPrintRun: printRun,
-                        shouldContinue: shouldContinue)
+                        displayedPrice: displayedPrice, shouldContinue: shouldContinue)
                 }
                 guard generation.isCurrent(token) else { return }
                 await projectionStore.rebuild(container: container)
@@ -1575,6 +1576,16 @@ struct CatalogCardDetailView: View {
                 addFailure = error.localizedDescription
             }
         }
+    }
+
+    /// The mapped quote the headline shows. JustTCG quotes are left out: they
+    /// are saved with their market identity by `queueFallbackPrice`.
+    private func displayedPriceToSave(for variant: PhysicalVariant?) -> PriceLookup? {
+        guard let variant, let lookup = mappedPrices[variant.id], let quote = lookup.usablePrice,
+              quote.source != .justTCG,
+              TCGCSVPriceMirror.hasValidCapture(source: quote.source, capturedAt: quote.fetchedAt)
+        else { return nil }
+        return lookup
     }
 
     private func queueFallbackPrice(

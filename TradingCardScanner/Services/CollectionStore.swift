@@ -577,6 +577,7 @@ actor ScannerCollectionWriter: BackgroundModelActor {
 
     func addCatalog(
         _ details: CatalogCardDetails, resolved: ResolvedVariant, pokemonPrintRun: PokemonPrintRun?,
+        displayedPrice: PriceLookup? = nil,
         shouldContinue: StorageGenerationContinuation
     ) throws -> (mutation: CollectionMutation, storageID: String, catalogLookup: PriceLookup, priceSaved: Bool) {
         let (mutation, storageID) = try performOwnershipWrite { context in
@@ -599,7 +600,9 @@ actor ScannerCollectionWriter: BackgroundModelActor {
             return (mutation, storageID)
         }
         let treatments = MagicTreatmentKeyCodec.storedIDs(from: details.card.magicTreatments(for: resolved.variant))
-        let lookup = CardPricing.price(for: details.card, variant: resolved.variant,
+        // The quote on screen can be newer than the one inside the card's
+        // details. Saving the older one made the price change on adding.
+        let lookup = displayedPrice ?? CardPricing.price(for: details.card, variant: resolved.variant,
             magicTreatments: details.card.magicTreatments(for: resolved.variant),
             pokemonPrintRun: pokemonPrintRun, at: details.retrievedAt)
         // Ownership has committed. A later price failure must return the

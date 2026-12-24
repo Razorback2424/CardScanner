@@ -1330,7 +1330,7 @@ final class ViewConstructionSmokeTests: XCTestCase {
             portfolio: portfolio,
             refresh: refresh,
             history: history,
-            onRefresh: {},
+            onRefresh: { .idle },
             onOpenCollectionSortedByPrice: {}
         )
         _ = PortfolioHistoryView(

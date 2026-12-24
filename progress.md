@@ -1,3 +1,14 @@
+# 2026-12-24 — Last new-user pass before launch
+
+- Walked through the App Store build as a new user on iPhone and iPad simulators: no cards, camera denied, offline, and largest text. Sealed products, listing photos and a first launch while offline were not covered.
+- The "Unexplained portfolio change" banner: a price saved while Portfolio was being read appeared in the value but not in the history. Both now come from one read. `testPriceSavedWhileThePortfolioIsBeingReadIsNotAnUnexplainedChange` failed before the fix.
+- Collection value could stay stale after adding a card. The several saves of one add changed a `task(id:)` too often within one frame, and SwiftUI skipped the newest change. `StoreRevisionMonitor` now groups saves that arrive together. `testSeveralSavesInOneFrameReachThePortfolioAsOneChange` failed before the fix.
+- Adding a card from its page saves the price on screen rather than the older one inside the card's details.
+- iPad Browse: filters open as a sheet instead of an inspector, which had blocked the New Release banner and leaked its title. The page no longer moves up after a visit to a set.
+- Largest text: the camera message, Browse buttons and set progress fit. Refresh on Portfolio reports its result. Browse, Guides and filter buttons have readable backgrounds before iOS 26.
+- Catalog Health, Price Audit, Browse Price Coverage and Study Metrics are left out of the App Store build and stay in local builds.
+- Open: background price refresh still fails on the owner's iPhone. A skipped run now records why the collection could not be opened. iOS 18 itself is untested; only its button styling was checked, on iOS 27.
+
 # 2026-12-22 — Background price refresh runs again
 
 - The owner's iPhone log showed 20 background runs in a row that checked zero prices. iOS also builds the main screen when it wakes the app in the background. That screen opened storage first, so the refresh stopped with "store unavailable"; when the refresh won, `ContentView`'s launch cancelled it.

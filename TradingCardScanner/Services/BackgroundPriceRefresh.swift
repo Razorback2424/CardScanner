@@ -59,7 +59,7 @@ enum BackgroundPriceRefresh {
         var changedPrices: Bool
         var failedCount: Int
         var ranPortfolioHistory: Bool
-        /// Which step failed, for Settings diagnostics and backups. Optional so
+        /// Which step failed or refused to open the collection, for Settings diagnostics and backups. Optional so
         /// older records still decode.
         var failedStep: String? = nil
 
@@ -495,7 +495,7 @@ enum BackgroundPriceRefresh {
                 changedPrices: changedPrices,
                 failedCount: failedCount,
                 ranPortfolioHistory: ranPortfolioHistory,
-                failedStep: outcome == .failed ? failedStep : nil
+                failedStep: outcome == .failed || outcome == .skippedUnavailableStore ? failedStep : nil
             )
             return success
         }
@@ -504,14 +504,16 @@ enum BackgroundPriceRefresh {
         guard allowsForeground || UIApplication.shared.applicationState == .background else {
             return finish(true, outcome: .skippedForeground)
         }
+        var unavailableReason: String?
         guard let storage = await CollectionStorageHeadlessPreflight.prepare(
-            dependencies: storageDependencies ?? .production()
+            dependencies: storageDependencies ?? .production(),
+            onUnavailable: { unavailableReason = $0 }
         ) else {
             // A fresh background process may not run the foreground bootstrap.
             // Without a previously proven manifest/checkpoint/store tuple, the
             // task must remain a no-op rather than minting or attaching data.
-            logger.info("Skipped scheduled price refresh because the collection store was unavailable")
-            return finish(true, outcome: .skippedUnavailableStore)
+            logger.info("Skipped scheduled price refresh because the collection store was unavailable: \(unavailableReason ?? "unknown", privacy: .public)")
+            return finish(true, outcome: .skippedUnavailableStore, failedStep: unavailableReason)
         }
         guard storage.isAuthoritative else {
             // A cached populated checkpoint is last-known state only. It must

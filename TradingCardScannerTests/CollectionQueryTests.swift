@@ -275,7 +275,7 @@ final class CollectionQueryTests: XCTestCase {
         XCTAssertEqual(presentation?.message, "Price mappings pending for 2 items")
         XCTAssertEqual(presentation?.isWarning, false)
         XCTAssertEqual(CollectionRefreshStatusResolver.presentation(for:
-            .init(status: .recentlyChecked, fallbackStatus: .idle))?.message, "No prices due for refresh")
+            .init(status: .recentlyChecked, fallbackStatus: .idle))?.message, "Prices are already up to date")
     }
 
     func testMissingPriceWithFallbackDisabledIsInformationalAndDoesNotHideFailures() throws {

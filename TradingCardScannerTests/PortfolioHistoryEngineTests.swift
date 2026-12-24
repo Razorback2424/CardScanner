@@ -128,7 +128,7 @@ final class PortfolioHistoryEngineTests: XCTestCase {
             await history.waitForPendingComputation()
             XCTAssertEqual(history.result?.isEmpty, !hasHistory)
             let screen = PortfolioView(portfolio: portfolio, refresh: PriceRefreshController(),
-                history: history, onRefresh: {}, onOpenCollectionSortedByPrice: {})
+                history: history, onRefresh: { .idle }, onOpenCollectionSortedByPrice: {})
                 .modelContainer(container)
             let controller = UIHostingController(rootView: screen)
             let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 430, height: 1300))

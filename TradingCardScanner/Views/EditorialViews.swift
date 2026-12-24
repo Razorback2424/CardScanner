@@ -375,7 +375,7 @@ struct EditorialFeedView: View {
                     .accessibilityLabel(showsSavedOnly ? "Showing saved articles" : "Saved articles")
                 }
                 .padding(.horizontal, 4)
-                .appPillGlass(interactive: true)
+                .appBarPillGlass()
             }
         }
     }
@@ -870,7 +870,7 @@ struct EditorialArticleView: View {
                     .accessibilityLabel("Share article")
                 }
                 .padding(.horizontal, 4)
-                .appPillGlass(interactive: true)
+                .appBarPillGlass()
             }
         }
     }

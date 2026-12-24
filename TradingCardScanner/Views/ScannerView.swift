@@ -423,6 +423,7 @@ private struct ScannerChrome: View {
     @State private var isSessionExpanded = false
     @State private var lens: CameraLens = .standard
     @State private var availableLenses: [CameraLens] = []
+    @State private var topBarHeight: CGFloat = 0
 
     var body: some View {
         GeometryReader { geometry in
@@ -467,7 +468,7 @@ private struct ScannerChrome: View {
         .padding(.bottom, 8)
         .contentWidthLimit(.standard)
         .overlay {
-            ScannerCameraIssueOverlay(state: scanner.uiState, onOpenBrowse: onOpenBrowse)
+            ScannerCameraIssueOverlay(state: scanner.uiState, topBarHeight: topBarHeight, onOpenBrowse: onOpenBrowse)
         }
         .animation(.spring(response: 0.32, dampingFraction: 0.86), value: model.receipt)
         .animation(.spring(response: 0.32, dampingFraction: 0.86), value: model.scanAcknowledgement)
@@ -519,6 +520,9 @@ private struct ScannerChrome: View {
             setScanLightLevel: scanner.setScanLightLevel
         )
         .equatable()
+        // Beyond this size the labels break mid-word and cover the viewfinder.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { topBarHeight = $0 }
         // Observe the confirmed camera values without observing per-frame scanner state.
         .onReceive(scanner.uiState.$lens) { if lens != $0 { lens = $0 } }
         .onReceive(scanner.uiState.$availableLenses) { if availableLenses != $0 { availableLenses = $0 } }
@@ -894,51 +898,63 @@ private struct ScannerSlabPromptView: View {
 
 private struct ScannerCameraIssueOverlay: View {
     @ObservedObject var state: CardScannerUIState
+    let topBarHeight: CGFloat
     let onOpenBrowse: () -> Void
     @Environment(\.openURL) private var openURL
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
+        let isLarge = dynamicTypeSize.isAccessibilitySize
         Group {
             if let issue = state.cameraIssue {
-                VStack(spacing: 14) {
-                    ViewThatFits(in: .vertical) {
-                        message(issue)
-                        ScrollView { message(issue) }
-                            .scrollBounceBehavior(.basedOnSize)
-                    }
-                    if issue == .permissionDenied {
-                        Button {
-                            guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
-                            openURL(url)
-                        } label: {
-                            Text("Open Settings")
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.large)
-                        .layoutPriority(1)
-                    }
-                    if issue.offersBrowse {
-                        Button(action: onOpenBrowse) {
-                            Text("Browse Cards")
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .buttonStyle(.bordered)
-                        .tint(.white)
-                        .controlSize(.large)
-                        .layoutPriority(1)
-                        .accessibilityIdentifier("scanner-issue-browse")
-                    }
-                }
-                .padding(.horizontal, 24)
-                .padding(.vertical, 22)
-                .frame(maxWidth: 340)
-                .appGlass(cornerRadius: 28)
-                .padding(30)
+                panel(issue)
+                    .frame(maxWidth: isLarge ? 560 : 340)
+                    .clipShape(.rect(cornerRadius: 28))
+                    .appGlass(cornerRadius: 28)
+                    // As large as the scan controls above it.
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                    .padding(.horizontal, isLarge ? 12 : 30)
+                    .padding(.bottom, isLarge ? 0 : 30)
+                    // Clear of the scan controls, which large text makes taller.
+                    .padding(.top, isLarge ? topBarHeight + 16 : 30)
             }
         }
+    }
+
+    private func panel(_ issue: CameraIssue) -> some View {
+        VStack(spacing: 14) {
+            // Only a message too tall for the screen scrolls, so the buttons
+            // always show.
+            ViewThatFits(in: .vertical) {
+                message(issue)
+                ScrollView { message(issue) }
+            }
+            if issue == .permissionDenied {
+                Button {
+                    guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+                    openURL(url)
+                } label: {
+                    Text("Open Settings")
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+            }
+            if issue.offersBrowse {
+                Button(action: onOpenBrowse) {
+                    Text("Browse Cards")
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .buttonStyle(.bordered)
+                .tint(.white)
+                .controlSize(.large)
+                .accessibilityIdentifier("scanner-issue-browse")
+            }
+        }
+        .padding(.horizontal, 24)
+        .padding(.vertical, 22)
     }
 
     private func message(_ issue: CameraIssue) -> some View {

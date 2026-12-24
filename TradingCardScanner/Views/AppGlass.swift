@@ -11,6 +11,18 @@ struct AppGlassBackground: ViewModifier {
     var isCapsule = false
     var isInteractive = false
     var fallbackTintOpacity = 0.36
+    /// The dark fallback suits white labels over the camera. Bars on ordinary
+    /// pages use adaptive label colours, so they need an adaptive surface.
+    var adaptsFallback = false
+
+    private var fallbackFill: Color {
+        if adaptsFallback { return Color(uiColor: .secondarySystemBackground) }
+        return tint?.opacity(fallbackTintOpacity) ?? Color.black.opacity(0.62)
+    }
+
+    private var fallbackStroke: Color {
+        adaptsFallback ? .primary.opacity(0.12) : .white.opacity(0.14)
+    }
 
     @ViewBuilder
     func body(content: Content) -> some View {
@@ -28,26 +40,28 @@ struct AppGlassBackground: ViewModifier {
             }
         } else if isCapsule {
             content
-                .background(
-                    tint?.opacity(fallbackTintOpacity) ?? Color.black.opacity(0.62),
-                    in: Capsule()
-                )
-                .overlay(Capsule().stroke(.white.opacity(0.14), lineWidth: 1))
+                .background(fallbackFill, in: Capsule())
+                .overlay(Capsule().stroke(fallbackStroke, lineWidth: 1))
         } else {
             content
                 .background(
-                    tint?.opacity(fallbackTintOpacity) ?? Color.black.opacity(0.62),
+                    fallbackFill,
                     in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .stroke(.white.opacity(0.14), lineWidth: 1)
+                        .stroke(fallbackStroke, lineWidth: 1)
                 )
         }
     }
 }
 
 extension View {
+    /// Page-bar pill: the same glass, readable in light and dark on iOS 18.
+    func appBarPillGlass() -> some View {
+        modifier(AppGlassBackground(isCapsule: true, isInteractive: true, adaptsFallback: true))
+    }
+
     func appGlass(cornerRadius: CGFloat = 18) -> some View {
         modifier(AppGlassBackground(cornerRadius: cornerRadius, tint: nil))
     }

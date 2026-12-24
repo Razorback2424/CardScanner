@@ -575,6 +575,63 @@ final class StoreRevisionMonitorTests: XCTestCase {
         await assertAttempts(computations, equals: before + 1)
     }
 
+    /// Adding a card saves several times within one frame. SwiftUI skips a
+    /// `task(id:)` change it sees too often per frame, which left Portfolio on
+    /// the value from before the add until something else changed. Saves that
+    /// arrive together must reach the monitor as one change.
+    func testSeveralSavesInOneFrameReachThePortfolioAsOneChange() async throws {
+        let container = try ModelContainer(for: CollectionStorageModelSchema.full,
+                                          configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
+        let context = container.mainContext
+        let card = monitorCard(game: .pokemon)
+        context.insert(card)
+        let price = PriceRecord(key: card.priceKey, game: .pokemon,
+                                printingID: card.providerID, variantID: card.variantID)
+        price.unitMarketPriceUSD = 1
+        price.lastCheckedAt = .now
+        context.insert(price)
+        try context.save()
+        let portfolio = PortfolioEngine(computationProvider: { container, epoch, now, timeZone in
+            await PortfolioComputationActor(modelContainer: container)
+                .compute(epoch: epoch, liveInstant: now, timeZoneIdentifier: timeZone)
+        })
+        let refresh = PriceRefreshController()
+        let signal = PriceRefreshCompletionSignal()
+        refresh.registerCompletionSignal(signal)
+        portfolio.start(context: context)
+        let restarts = MonitorAttemptCount()
+        let window = host(container: container, refresh: refresh, signal: signal,
+                          writes: DerivedStateWriteCoordinator(), scene: MonitorScene(), portfolio: portfolio,
+                          debounce: {
+                              await restarts.increment()
+                              try await Task.sleep(for: .milliseconds(300))
+                          })
+        defer { window.isHidden = true; window.rootViewController = nil }
+        for _ in 0..<100 where signal.generation == 0 || portfolio.isRecomputing {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        try await Task.sleep(for: .milliseconds(500))
+        let before = await restarts.value
+
+        for _ in 0..<4 {
+            card.quantity += 1
+            try context.save()
+            deliverSaveAndDraw(in: window)
+        }
+        for _ in 0..<100 where portfolio.summary?.copyCount != card.quantity {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        XCTAssertEqual(portfolio.summary?.copyCount, card.quantity)
+        let after = await restarts.value
+        XCTAssertEqual(after - before, 1)
+    }
+
+    private func deliverSaveAndDraw(in window: UIWindow) {
+        RunLoop.main.run(mode: .default, before: .now)
+        window.rootViewController?.view.setNeedsLayout()
+        window.layoutIfNeeded()
+    }
+
     private func assertAttempts(_ attempts: MonitorAttemptCount, equals expected: Int) async {
         let actual = await attempts.value
         XCTAssertEqual(actual, expected)

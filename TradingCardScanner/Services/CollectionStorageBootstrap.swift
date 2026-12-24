@@ -709,9 +709,20 @@ struct CollectionStorageHeadlessPreflightDependencies {
 
 @MainActor
 enum CollectionStorageHeadlessPreflight {
+    /// `onUnavailable` receives the check that refused, so a skipped background
+    /// run can be told apart from the others. It carries no user data.
     static func prepare(
-        dependencies: CollectionStorageHeadlessPreflightDependencies
+        dependencies: CollectionStorageHeadlessPreflightDependencies,
+        onUnavailable: (String) -> Void = { _ in }
     ) async -> HeadlessCollectionStorageSession? {
+        func unavailable(_ reason: String) -> HeadlessCollectionStorageSession? {
+            onUnavailable(reason)
+            return nil
+        }
+        func code(_ error: Error) -> String {
+            let error = error as NSError
+            return "\(error.domain) \(error.code)"
+        }
         if let activeSession = dependencies.storageGeneration.activeSession(),
            let token = dependencies.storageGeneration.currentToken() {
             TradingCardScannerApp.activeStorageMode = activeSession.mode
@@ -728,29 +739,29 @@ enum CollectionStorageHeadlessPreflight {
         guard dependencies.storageGeneration.mayCreateHeadlessSession else {
             // The process has a suspended/transitioning foreground session.
             // Do not reopen its store from a background callback.
-            return nil
+            return unavailable("app is opening the store")
         }
-        guard dependencies.paths.isStable else { return nil }
+        guard dependencies.paths.isStable else { return unavailable("no storage location") }
 
         let manifest: CollectionStoreManifest
         do {
             guard let loadedManifest = try dependencies.manifestStore.load() else {
-                return nil
+                return unavailable("no storage record")
             }
             manifest = loadedManifest
         } catch {
-            return nil
+            return unavailable("storage record: \(code(error))")
         }
 
         guard !manifest.storeFileIdentity.isEmpty else {
-            return nil
+            return unavailable("store identity not set")
         }
 
         let sidecar: String?
         do {
             sidecar = try dependencies.manifestStore.readStoreFileIdentity()
         } catch {
-            return nil
+            return unavailable("store identity: \(code(error))")
         }
         guard sidecar == manifest.storeFileIdentity,
               FileManager.default.fileExists(atPath: dependencies.paths.structuredStoreURL.path),
@@ -760,7 +771,7 @@ enum CollectionStorageHeadlessPreflight {
                       explicitStructuredStoreURL: dependencies.paths.structuredStoreURL
                   )
               )?.url.standardizedFileURL == dependencies.paths.structuredStoreURL.standardizedFileURL else {
-            return nil
+            return unavailable("store identity mismatch")
         }
 
         if manifest.attachmentState == .attached, dependencies.readinessProven {
@@ -781,12 +792,12 @@ enum CollectionStorageHeadlessPreflight {
                       currentRemoteGeneration: anchor.remoteGeneration
                   ),
                   checkpoint.readiness == .populated else {
-                return nil
+                return unavailable("iCloud not verified")
             }
             // G4 gate: the production restoration-readiness mechanism is not
             // proven, so a populated checkpoint is last-known state only. Do
             // not construct a non-authoritative second CloudKit container.
-            return nil
+            return unavailable("iCloud not verified")
         }
 
         let mode: CollectionStorageMode?
@@ -798,9 +809,12 @@ enum CollectionStorageHeadlessPreflight {
         } else {
             mode = dependencies.containerModeForManifest(manifest.attachmentState)
         }
-        guard let mode,
-              let container = try? dependencies.makeContainer(mode) else {
-            return nil
+        guard let mode else { return unavailable("iCloud not verified") }
+        let container: ModelContainer
+        do {
+            container = try dependencies.makeContainer(mode)
+        } catch {
+            return unavailable("open store: \(code(error))")
         }
         let isAuthoritative = true
         let session = CollectionStorageSession(
@@ -810,7 +824,7 @@ enum CollectionStorageHeadlessPreflight {
             isAuthoritative: isAuthoritative
         )
         guard dependencies.storageGeneration.mayCreateHeadlessSession else {
-            return nil
+            return unavailable("app is opening the store")
         }
         dependencies.storageGeneration.installReady(session: session)
         TradingCardScannerApp.activeStorageMode = mode

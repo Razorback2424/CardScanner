@@ -61,7 +61,7 @@ enum CollectionRefreshStatusResolver {
                 isTransient: false
             )
         case .recentlyChecked:
-            return fallbackPresentation ?? transient("No prices due for refresh")
+            return fallbackPresentation ?? transient("Prices are already up to date")
         case let .finished(summary):
             let updates = finishUpdates(for: summary)
             if summary.wasCancelled {
@@ -71,7 +71,7 @@ enum CollectionRefreshStatusResolver {
                 return warningWithFinishUpdates("Couldn’t refresh prices", updates)
             }
             if summary.providerUnreachable {
-                return warningWithFinishUpdates("Pricing provider unavailable", updates)
+                return warningWithFinishUpdates("Couldn’t reach the price service. Check your connection.", updates)
             }
             if summary.persistenceFailed {
                 return warningWithFinishUpdates("Some updates couldn’t be saved", updates)
@@ -159,21 +159,17 @@ private struct CollectionRefreshFeedback: Equatable {
     let presentation: CollectionRefreshStatusPresentation
 }
 
-/// A closed inspector still wraps its content in a UIKit split controller.
-/// Created in an inactive phone tab, that wrapper can lose the navigation
-/// stack's safe-area insets and touch handling on subsequent pushes/pops.
+/// A sheet on every device, never an inspector. A closed inspector still wraps
+/// its content in a UIKit split controller. That wrapper lost the navigation
+/// stack's safe-area insets and touch handling: on iPad, Browse sat too low,
+/// its New Release banner ignored taps, and pushed pages showed the hidden
+/// panel's title.
 struct CollectionFilterPresentation<Filters: View>: ViewModifier {
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Binding var isPresented: Bool
     let filters: Filters
 
-    @ViewBuilder
     func body(content: Content) -> some View {
-        if horizontalSizeClass == .regular {
-            content.inspector(isPresented: $isPresented) { filters }
-        } else {
-            content.sheet(isPresented: $isPresented) { filters }
-        }
+        content.sheet(isPresented: $isPresented) { filters }
     }
 }
 

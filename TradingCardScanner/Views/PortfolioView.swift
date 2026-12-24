@@ -178,7 +178,7 @@ struct PortfolioView: View {
     /// app-scoped `StoreRevisionMonitor` applies in `ContentView`.
     let refresh: PriceRefreshController
     @ObservedObject var history: PortfolioHistoryStore
-    let onRefresh: @MainActor () async -> Void
+    let onRefresh: @MainActor () async -> CollectionRefreshOutcome
     /// Lets the owner of the collection sort pick price order before "See all"
     /// pushes Collection.
     let onOpenCollectionSortedByPrice: @MainActor () -> Void
@@ -190,6 +190,9 @@ struct PortfolioView: View {
     var opensCollectionOnLaunch = false
     @State private var path = NavigationPath()
     @State private var isShowingSettings = false
+    /// What the last tap on Refresh did. Collection reports its own the same way.
+    @State private var refreshFeedback: CollectionRefreshStatusPresentation?
+    @State private var refreshFeedbackTask: Task<Void, Never>?
     @AppStorage(PortfolioShowcasePreference.cardsOnlyKey) private var showcaseCardsOnly = false
     @State private var contributorContext: PortfolioContributorContext?
     @State private var detailsDestination: PortfolioPush<PortfolioDetailsSnapshot>?
@@ -212,6 +215,22 @@ struct PortfolioView: View {
     /// ready, avoiding an empty frame or old totals under a new period label.
     private var activeHistoryResult: PortfolioHistoryResult? {
         history.result
+    }
+
+    /// Reports the result, then steps aside. A lasting problem keeps its own
+    /// marker on the Settings button.
+    private func refreshAndReport() async {
+        refreshFeedbackTask?.cancel()
+        refreshFeedback = nil
+        let outcome = await onRefresh()
+        guard let presentation = CollectionRefreshStatusResolver.presentation(for: outcome) else { return }
+        withAnimation(.easeIn(duration: 0.18)) { refreshFeedback = presentation }
+        UIAccessibility.post(notification: .announcement, argument: presentation.message)
+        refreshFeedbackTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(8))
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeOut(duration: 0.18)) { refreshFeedback = nil }
+        }
     }
 
     private var isStartingCollection: Bool {
@@ -348,7 +367,8 @@ struct PortfolioView: View {
             }
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    PortfolioRefreshButton(refresh: refresh, onRefresh: onRefresh)
+                    PortfolioRefreshButton(refresh: refresh, onRefresh: refreshAndReport)
+                        .disabled(isStartingCollection)
 
                     Button("Collection", systemImage: "rectangle.stack", action: openCollection)
                         .labelStyle(.iconOnly)
@@ -631,6 +651,15 @@ struct PortfolioView: View {
                 refresh: refresh,
                 isRecomputing: portfolio.isRecomputing
             )
+
+            if let refreshFeedback {
+                Text(refreshFeedback.message)
+                    .font(.subheadline)
+                    .foregroundStyle(refreshFeedback.isWarning ? PortfolioPalette.attention : .secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .transition(.opacity)
+                    .accessibilityIdentifier("portfolio-refresh-feedback")
+            }
 
             if portfolio.summary?.isMigrationDay == true {
                 Text("Tracking started today")

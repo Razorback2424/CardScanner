@@ -224,6 +224,35 @@ final class PricingTests: XCTestCase {
         XCTAssertNil(PriceStore(context: fresh).record(forKey: row.priceKey))
     }
 
+    /// The card page can show a newer quote than the one inside the card's
+    /// details. Adding saves the quote on screen, so the price does not jump.
+    @MainActor
+    func testCatalogAddSavesTheDisplayedPriceInsteadOfTheOlderCardPrice() async throws {
+        let card = try pokemonCard()
+        let resolved = ResolvedVariant(variant: .normal, resolution: .userConfirmed)
+        let set = CatalogSet(catalogID: .init(game: .pokemon, providerID: "sv08.5"), name: card.setName,
+            code: card.setCode, logoURL: nil, symbolURL: nil, cardCount: 1, releaseDate: nil, sortRank: 0)
+        let shown = NormalizedPrice(unitMarketPriceUSD: 115.42, currencyCode: "USD", source: .tcgCSV,
+            sourceVariantID: "shown", sourceUpdatedAt: nil, fetchedAt: Date.now.addingTimeInterval(-60))
+        for displayed in [PriceLookup.price(shown), nil] {
+            let (container, _) = try makePriceContext()
+            let writer = await ScannerCollectionWriter.makeBackground(modelContainer: container)
+            let receipt = try await writer.addCatalog(.init(card: card, set: set), resolved: resolved,
+                pokemonPrintRun: nil, displayedPrice: displayed, shouldContinue: { true })
+            XCTAssertTrue(receipt.priceSaved)
+            let context = ModelContext(container)
+            let row = try XCTUnwrap(context.fetch(FetchDescriptor<CollectedCard>()).first)
+            let saved = try PriceStore(context: context).selectedRecord(for: row)
+            if displayed == nil {
+                XCTAssertNotEqual(saved?.effectiveUnitMarketPriceUSD, 115.42)
+            } else {
+                XCTAssertEqual(receipt.catalogLookup, .price(shown))
+                XCTAssertEqual(saved?.effectiveUnitMarketPriceUSD, 115.42)
+                XCTAssertEqual(saved?.sourceRaw, PriceSource.tcgCSV.rawValue)
+            }
+        }
+    }
+
     @MainActor
     func testOwnedCatalogReconciliationUsesSelectedAliasAndReturnsCollectionProjection() async throws {
         for sourceOffset in [-86400.0, 86400.0] {

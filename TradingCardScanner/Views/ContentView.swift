@@ -136,7 +136,7 @@ struct ContentView: View {
                 portfolio: portfolio,
                 refresh: refresh,
                 history: history,
-                onRefresh: { _ = await refreshAllPrices() },
+                onRefresh: { await refreshAllPrices() },
                 onOpenCollectionSortedByPrice: { collectionSort = .priceHighToLow },
                 onOpenScanner: { selectedTab = .scan },
                 collectionDestination: { path in AnyView(collectionView(path: path)) },

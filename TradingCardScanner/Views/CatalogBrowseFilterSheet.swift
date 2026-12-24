@@ -393,7 +393,7 @@ struct BrowseFilterBar: View {
                 .padding(.horizontal, 14)
                 .frame(minHeight: 40)
                 .contentShape(Capsule())
-                .appPillGlass(interactive: true)
+                .appBarPillGlass()
                 .frame(minHeight: 44)
                 .accessibilityLabel("Clear all filters")
         }
@@ -441,7 +441,7 @@ private struct BrowseFilterPillView: View {
         // The same glass capsule as the toolbar's sort and filter buttons; a
         // chosen filter is marked the way they mark one, in the accent colour.
         .foregroundStyle(pill.isActive ? Color("RefreshAccent") : Color.primary)
-        .appPillGlass(interactive: true)
+        .appBarPillGlass()
         .frame(minHeight: 44)
     }
 }

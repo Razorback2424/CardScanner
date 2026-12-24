@@ -594,6 +594,7 @@ struct BrowseView: View {
     private static let pokemonReleaseOrderBackfillVersion = 1
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
@@ -645,7 +646,10 @@ struct BrowseView: View {
     @ScaledMetric(relativeTo: .title) private var gamesHeadingSize: CGFloat = 28
     @ScaledMetric(relativeTo: .body) private var searchFontSize: CGFloat = 16
     @ScaledMetric(relativeTo: .body) private var searchIconSize: CGFloat = 17
-    @ScaledMetric(relativeTo: .body) private var gearIconSize: CGFloat = 20
+    @ScaledMetric(relativeTo: .body) private var scaledBarIconSize: CGFloat = 20
+    /// Like the system's bar buttons, these stop growing before they outgrow
+    /// their 48 pt targets and overlap.
+    private var gearIconSize: CGFloat { min(scaledBarIconSize, 28) }
 
     init(
         catalog: any BrowseCatalogProviding = BrowseCatalog(),
@@ -685,6 +689,13 @@ struct BrowseView: View {
             contrast: colorSchemeContrast,
             displayScale: displayScale
         )
+    }
+
+    /// The masthead stands in for the bar. At regular width an empty bar stays:
+    /// iPadOS drops the tab bar's space when a page that hides its bar
+    /// reappears, which moved the page up after every visit to a set.
+    private var hidesNavigationBar: Bool {
+        recoveryGame == nil && horizontalSizeClass != .regular
     }
 
     private var eligibleGames: [CardGame] {
@@ -933,7 +944,9 @@ struct BrowseView: View {
         }
         .navigationTitle("Browse")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(recoveryGame == nil ? .hidden : .visible, for: .navigationBar)
+        .toolbar(removing: recoveryGame == nil ? .title : nil)
+        .toolbarBackground(recoveryGame == nil ? .hidden : .automatic, for: .navigationBar)
+        .toolbar(hidesNavigationBar ? .hidden : .visible, for: .navigationBar)
         .toolbar {
             if recoveryGame != nil {
                 ToolbarItemGroup(placement: .topBarTrailing) {
@@ -1067,7 +1080,7 @@ struct BrowseView: View {
                 .accessibilityLabel("Settings")
             }
             .padding(.horizontal, 4)
-            .appPillGlass(interactive: true)
+            .appBarPillGlass()
         }
         .frame(minHeight: 44)
     }
@@ -3393,6 +3406,7 @@ private struct CatalogSetGrid: View {
 }
 
 struct CatalogSetCardsView: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @EnvironmentObject private var projectionStore: CollectionProjectionStore
     @EnvironmentObject private var setCompletionStore: CatalogSetCompletionStore
     private let initialSet: CatalogSet
@@ -3608,7 +3622,8 @@ struct CatalogSetCardsView: View {
                             Text(headerSubtitle)
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(.secondary)
-                                .lineLimit(1)
+                                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -3856,6 +3871,12 @@ struct CatalogSetCardsView: View {
         let fraction = setProgress.fraction ?? 0
         let ringTrim = max(fraction, setProgress.owned > 0 ? 0.03 : 0)
 
+        // The ring only repeats the bar below it, so large text gets its room.
+        let isLarge = dynamicTypeSize.isAccessibilitySize
+        let countLayout = isLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 3))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 5))
+
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
@@ -3864,7 +3885,7 @@ struct CatalogSetCardsView: View {
                         .tracking(0.8)
                         .foregroundStyle(.secondary)
 
-                    HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    countLayout {
                         Text("\(setProgress.owned)")
                             .font(.title2.bold().monospacedDigit())
                             .foregroundStyle(.primary)
@@ -3878,14 +3899,14 @@ struct CatalogSetCardsView: View {
                             Text("· \(total - setProgress.owned) left")
                                 .font(.caption.monospacedDigit())
                                 .foregroundStyle(.secondary.opacity(0.8))
-                                .lineLimit(1)
+                                .lineLimit(isLarge ? nil : 1)
                         }
                     }
                 }
 
                 Spacer(minLength: 0)
 
-                if let percent = setProgress.fraction {
+                if !isLarge, let percent = setProgress.fraction {
                     ZStack {
                         Circle()
                             .stroke(Color.primary.opacity(0.10), lineWidth: 3.5)
