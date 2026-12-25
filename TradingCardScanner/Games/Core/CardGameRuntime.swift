@@ -279,7 +279,7 @@ struct CardGameRuntimeContainer: Sendable {
 
     @MainActor
     func configureCollectionAuthority(for container: ModelContainer, configurePricing: Bool = true) {
-        if configurePricing { PriceRefreshController.shared.configureGamePricing(makePriceQuoteService()) }
+        if configurePricing { PriceRefreshController.shared.configureGamePricing(makePriceQuoteService(), openedApp: container) }
         CollectionStore.configureGames(registry, for: container)
         CollectionStore.configureCatalogAdapters(
             catalogAdapters,
@@ -347,40 +347,25 @@ struct CardGameRuntimeContainer: Sendable {
         return adapters
     }
 
-    @MainActor private static var earlyPreparation: Task<CardGameRuntimeContainer, Never>?
-
-    /// Starts default registration while the process launches, before the
-    /// first frame schedules the launch task that consumes it.
-    @MainActor
-    static func startPreparingAppDefaults() {
-        guard earlyPreparation == nil else { return }
-        earlyPreparation = Task { await preparedAppDefaults() }
-    }
-
-    /// Consumes the early preparation once. Every other caller prepares afresh,
-    /// so a retry re-reads configuration and the bundled seeds.
-    @MainActor
-    static func takePreparedAppDefaults() async -> Self {
-        guard let early = earlyPreparation else { return await preparedAppDefaults() }
-        earlyPreparation = nil
-        return await early.value
-    }
-
-    /// Compile-time registration occurs once for the app session.
-    static func preparedAppDefaults() async -> Self {
+    /// Compile-time registration occurs once for the app session. A background
+    /// run names the games it needs, so it never decodes the other catalogs.
+    static func preparedAppDefaults(games: Set<CardGame>? = nil) async -> Self {
+        func includes(_ game: CardGame) -> Bool { games?.contains(game) ?? true }
         // Decode the independent bundled seeds side by side. `appDefaults()`
         // then finds each ready, or waits only for the one it needs next.
         // Lorcana remote authority launches from its v2 seed; decode only that.
-        #if DEBUG
-        if LorcanaCatalogV2Bootstrap.launchesFromSeed() {
+        if includes(.lorcana) {
+            #if DEBUG
+            if LorcanaCatalogV2Bootstrap.launchesFromSeed() {
+                Task.detached(priority: .userInitiated) { _ = LorcanaCatalogV2Seed.main }
+            } else {
+                Task.detached(priority: .userInitiated) { _ = LorcanaDiscoveryCatalog.bundledMarket }
+            }
+            #else
             Task.detached(priority: .userInitiated) { _ = LorcanaCatalogV2Seed.main }
-        } else {
-            Task.detached(priority: .userInitiated) { _ = LorcanaDiscoveryCatalog.bundledMarket }
+            #endif
         }
-        #else
-        Task.detached(priority: .userInitiated) { _ = LorcanaCatalogV2Seed.main }
-        #endif
-        if YuGiOhCatalogV2Bootstrap.isEnabled()
+        if includes(.yuGiOh), YuGiOhCatalogV2Bootstrap.isEnabled()
             || YuGiOhBundledLaunch.cachedManifest() == nil {
             Task.detached(priority: .userInitiated) { _ = try? YuGiOhCatalog.bundledHandle.loaded() }
         }
@@ -393,12 +378,15 @@ struct CardGameRuntimeContainer: Sendable {
 #else
         let preparesOnePieceEarly = true
 #endif
-        if preparesOnePieceEarly {
+        if includes(.onePiece), preparesOnePieceEarly {
             onePiece = Task.detached(priority: .userInitiated) {
                 Result { try measured(.onePiece) { try OnePieceCatalogBootstrap.configuredRuntime() } }
             }
         }
-        let base = await Task.detached(priority: .userInitiated) { baseAppDefaults() }.value
+        let base = await Task.detached(priority: .userInitiated) { baseAppDefaults(games: games) }.value
+        guard includes(.onePiece) else {
+            return try! Self(runtimes: base.modules, unavailableGames: base.unavailable)
+        }
         guard let prepared = await onePiece?.value else { return withOnePiece(base) }
         return withOnePiece(base, configuredRuntime: { try prepared.get() })
     }
@@ -415,14 +403,21 @@ struct CardGameRuntimeContainer: Sendable {
         withOnePiece(baseAppDefaults())
     }
 
-    /// Every bundled game except One Piece, in registration order.
-    private static func baseAppDefaults() -> (modules: [CardGameRuntime], unavailable: [CardGameDescriptor]) {
-        var modules = measured(.pokemon) { [PokemonGameRuntime().runtime] }
-        modules.append(measured(.magic) { MagicGameRuntime().runtime })
+    /// Every requested bundled game except One Piece, in registration order.
+    private static func baseAppDefaults(
+        games: Set<CardGame>? = nil
+    ) -> (modules: [CardGameRuntime], unavailable: [CardGameDescriptor]) {
+        func includes(_ game: CardGame) -> Bool { games?.contains(game) ?? true }
+        var modules: [CardGameRuntime] = []
         var unavailable: [CardGameDescriptor] = []
-        // A failed bundled Yu-Gi-Oh! load is cached with its handle; drop it so
-        // this preparation (launch or an explicit retry) reads the seed again.
-        YuGiOhCatalog.bundledStore.discardFailedLoad()
+        if includes(.pokemon) { modules.append(measured(.pokemon) { PokemonGameRuntime().runtime }) }
+        if includes(.magic) { modules.append(measured(.magic) { MagicGameRuntime().runtime }) }
+        if includes(.lorcana) { registerLorcana(&modules, &unavailable) }
+        if includes(.yuGiOh) { registerYuGiOh(&modules, &unavailable) }
+        return (modules, unavailable)
+    }
+
+    private static func registerLorcana(_ modules: inout [CardGameRuntime], _ unavailable: inout [CardGameDescriptor]) {
         do {
             modules.append(try measured(.lorcana) {
                 #if DEBUG
@@ -439,6 +434,12 @@ struct CardGameRuntimeContainer: Sendable {
                 .error("Lorcana discovery seed rejected; existing games remain available")
             unavailable.append(LorcanaDiscoveryCatalog.descriptor)
         }
+    }
+
+    private static func registerYuGiOh(_ modules: inout [CardGameRuntime], _ unavailable: inout [CardGameDescriptor]) {
+        // A failed bundled Yu-Gi-Oh! load is cached with its handle; drop it so
+        // this preparation (launch or an explicit retry) reads the seed again.
+        YuGiOhCatalog.bundledStore.discardFailedLoad()
         do {
             let runtime = try measured(.yuGiOh) { () throws -> CardGameRuntime in
                 if YuGiOhCatalogV2Bootstrap.isEnabled() {
@@ -468,7 +469,6 @@ struct CardGameRuntimeContainer: Sendable {
                 .error("Yu-Gi-Oh! seed rejected; existing games remain available: \(String(describing: error), privacy: .public)")
             unavailable.append(YuGiOhGameRuntime.descriptor)
         }
-        return (modules, unavailable)
     }
 
     /// Appends One Piece after the base games. `configuredRuntime` defaults to

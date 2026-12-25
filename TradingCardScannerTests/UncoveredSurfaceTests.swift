@@ -293,8 +293,11 @@ final class BackgroundPriceRefreshSurfaceTests: XCTestCase {
         let expiredID = UUID()
         let startedAt = Date(timeIntervalSince1970: 1_800_000_000)
         history.recordStart(id: expiredID, kind: .appRefresh, startedAt: startedAt)
+        history.recordStep(id: expiredID, "prices")
         history.markExpiredIfUnfinished(id: expiredID, expiredAt: startedAt.addingTimeInterval(28))
-        // A late completion callback must not overwrite a recorded expiration.
+        XCTAssertEqual(history.latestRecord()?.summaryText, "Expired")
+        // A late completion callback adds what was checked but must not
+        // overwrite a recorded expiration.
         history.recordFinish(
             id: expiredID,
             kind: .appRefresh,
@@ -309,7 +312,9 @@ final class BackgroundPriceRefreshSurfaceTests: XCTestCase {
         let expired = try XCTUnwrap(history.latestRecord())
         XCTAssertEqual(expired.id, expiredID)
         XCTAssertEqual(expired.outcome, .expired)
-        XCTAssertEqual(expired.summaryText, "Expired")
+        XCTAssertEqual(expired.finishedAt, startedAt.addingTimeInterval(28))
+        XCTAssertEqual(expired.failedStep, "prices")
+        XCTAssertEqual(expired.summaryText, "Expired · Checked 3")
         XCTAssertNil(history.latestCompletedProcessingDate())
 
         let completedID = UUID()

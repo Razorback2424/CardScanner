@@ -14,7 +14,7 @@ struct TradingCardScannerApp: App {
     @StateObject private var collectorTools = CollectorToolsStore.shared
     @Environment(\.scenePhase) private var scenePhase
     /// False while iOS has only woken the app in the background.
-    @State private var hasBeenOnScreen = false
+    @State private var hasStartedOpening = false
 
     init() {
         CollectionWriteSerializer.enforcesOwnershipRule =
@@ -22,11 +22,6 @@ struct TradingCardScannerApp: App {
         // Proxy builds: gap filling on by default; retire any saved customer key.
         PricingProxy.prepareAtLaunch()
         TCGplayerOutboundLink.prepareDistribution()
-        // Catalog registration is the slower half of launch preparation; start
-        // it now rather than when the first frame schedules the launch task.
-        PerformanceSignpost.measureLaunch("Launch.startCatalogPreparation") {
-            CardGameRuntimeContainer.startPreparingAppDefaults()
-        }
     }
 
     // Compatibility name for existing portfolio/status call sites. The
@@ -68,35 +63,35 @@ struct TradingCardScannerApp: App {
                     Task { await collectorTools.reconcile() }
                 }
             }
-            .onChange(of: scenePhase, initial: true) { _, phase in
-                if phase != .background { hasBeenOnScreen = true }
-            }
             // iOS also builds this screen when it wakes the app for a
             // background price refresh. Opening storage here would take it from
             // that refresh, and ContentView's launch would then cancel the run
-            // as if the app had been opened. The screen starts once it is shown
+            // as if the app had been opened. The app opens once it is shown
             // and reuses the collection the refresh already opened.
-            .task(id: hasBeenOnScreen) {
-                guard hasBeenOnScreen, runtimes == nil else { return }
-#if DEBUG && LOCAL_ONLY_SIGNING
-                if LorcanaReviewLaunch.isEnabled() {
-                    await storageBootstrap.start()
-                    guard !Task.isCancelled else { return }
-                    // Actual review authority is installed below, only after
-                    // checking the process-authoritative isolated container.
-                    self.runtimes = try? CardGameRuntimeContainer(runtimes: [])
-                    return
-                }
-#endif
-                async let prepared = CardGameRuntimeContainer.takePreparedAppDefaults()
-                let storageInterval = PerformanceSignpost.beginInterval("Launch.storageStart", id: PerformanceSignpost.makeID(), "")
-                await storageBootstrap.start()
-                PerformanceSignpost.endInterval("Launch.storageStart", storageInterval, "")
-                let runtimes = await prepared
-                guard !Task.isCancelled else { return }
-                self.runtimes = runtimes
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                guard phase != .background, !hasStartedOpening else { return }
+                hasStartedOpening = true
+                Task { await openCollection() }
             }
         }
+    }
+
+    private func openCollection() async {
+#if DEBUG && LOCAL_ONLY_SIGNING
+        if LorcanaReviewLaunch.isEnabled() {
+            await storageBootstrap.start()
+            // Actual review authority is installed below, only after
+            // checking the process-authoritative isolated container.
+            runtimes = try? CardGameRuntimeContainer(runtimes: [])
+            return
+        }
+#endif
+        // Catalog registration is the slower half; run it beside storage.
+        async let prepared = CardGameRuntimeContainer.preparedAppDefaults()
+        let storageInterval = PerformanceSignpost.beginInterval("Launch.storageStart", id: PerformanceSignpost.makeID(), "")
+        await storageBootstrap.start()
+        PerformanceSignpost.endInterval("Launch.storageStart", storageInterval, "")
+        runtimes = await prepared
     }
 }
 

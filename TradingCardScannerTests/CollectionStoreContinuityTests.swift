@@ -5,9 +5,18 @@ import XCTest
 
 private actor HeadlessPricingProbe {
     private(set) var preparations = 0
+    private(set) var preparedGames: Set<CardGame> = []
     private(set) var requests: [String] = []
-    func prepared() { preparations += 1 }
-    func record(_ key: String) { requests.append(key) }
+    private let afterRequest: @Sendable (Int) async -> Void
+    init(afterRequest: @escaping @Sendable (Int) async -> Void = { _ in }) { self.afterRequest = afterRequest }
+    func prepared(_ games: Set<CardGame>) {
+        preparations += 1
+        preparedGames = games
+    }
+    func record(_ key: String) async {
+        requests.append(key)
+        await afterRequest(requests.count)
+    }
 }
 
 private struct HeadlessVariantPolicy: GameVariantPolicy {
@@ -94,7 +103,7 @@ final class CollectionStoreContinuityTests: XCTestCase {
             let history = BackgroundPriceRefresh.HistoryStore(defaults: defaults)
             let success = await BackgroundPriceRefresh.run(kind, allowsForeground: true,
                 storageDependencies: dependencies, prepareRuntimes: {
-                    await probe.prepared()
+                    await probe.prepared($0)
                     return unbound
                 }, refreshController: controller, history: history)
             XCTAssertTrue(success)
@@ -110,6 +119,8 @@ final class CollectionStoreContinuityTests: XCTestCase {
             XCTAssertEqual(opens, 1)
             let preparations = await probe.preparations
             XCTAssertEqual(preparations, 1)
+            let preparedGames = await probe.preparedGames
+            XCTAssertEqual(preparedGames, Set(games), "Only owned games may be loaded")
             let requests = await probe.requests
             XCTAssertEqual(Set(requests), Set(expectedKeys))
             XCTAssertEqual(requests.count, 3)
@@ -140,7 +151,7 @@ final class CollectionStoreContinuityTests: XCTestCase {
         let empty = try CardGameRuntimeContainer(runtimes: [])
         let result = await BackgroundPriceRefresh.run(.processing, allowsForeground: true,
             storageDependencies: dependencies, prepareRuntimes: {
-                await probe.prepared()
+                await probe.prepared($0)
                 return empty
             }, refreshController: PriceRefreshController())
         XCTAssertTrue(result, "An unproven store remains a harmless no-op")
@@ -182,7 +193,7 @@ final class CollectionStoreContinuityTests: XCTestCase {
             let run = Task { @MainActor in
                 await BackgroundPriceRefresh.run(.processing, allowsForeground: true,
                     storageDependencies: dependencies, prepareRuntimes: {
-                        await probe.prepared()
+                        await probe.prepared($0)
                         if cancelsTask { withUnsafeCurrentTask { $0?.cancel() } }
                         else { await MainActor.run { generation.suspend() } }
                         return unbound
@@ -199,6 +210,138 @@ final class CollectionStoreContinuityTests: XCTestCase {
             XCTAssertNil(PriceStore(context: reopened.mainContext).record(forKey: key)?.invalidatedAt,
                 "Cancelled or stale preparation must not install quote authority")
         }
+    }
+
+    /// The open app has bound every game. A background run uses that pricing,
+    /// and one still preparing when the app opens must not replace it.
+    func testHeadlessPricingUsesAndNeverReplacesTheOpenAppsPricing() async throws {
+        for opensDuringPreparation in [false, true] {
+            let fixture = try makeHeadlessFixture(games: [.lorcana, .yuGiOh])
+            defer { fixture.remove() }
+            let appProbe = HeadlessPricingProbe()
+            let runProbe = HeadlessPricingProbe()
+            let controller = PriceRefreshController()
+            let appPricing = try headlessRuntimes([.lorcana, .yuGiOh], probe: appProbe).makePriceQuoteService()
+            let runRuntimes = try headlessRuntimes([.lorcana], probe: runProbe)
+            let openApp: @MainActor @Sendable () -> Void = {
+                guard let container = fixture.generation.activeSession()?.container else { return }
+                controller.configureGamePricing(appPricing, openedApp: container)
+            }
+            if !opensDuringPreparation {
+                let session = await CollectionStorageHeadlessPreflight.prepare(dependencies: fixture.dependencies)
+                XCTAssertNotNil(session)
+                openApp()
+            }
+            let result = await BackgroundPriceRefresh.run(.appRefresh, allowsForeground: true,
+                storageDependencies: fixture.dependencies, prepareRuntimes: {
+                    await runProbe.prepared($0)
+                    await openApp()
+                    return runRuntimes
+                }, refreshController: controller, history: fixture.history)
+            let container = try XCTUnwrap(fixture.generation.activeSession()?.container)
+            XCTAssertTrue(controller.hasOpenedAppPricing(for: container))
+            let preparations = await runProbe.preparations
+            let runRequests = await runProbe.requests
+            let appRequests = await appProbe.requests
+            XCTAssertTrue(runRequests.isEmpty)
+            XCTAssertEqual(result, !opensDuringPreparation)
+            XCTAssertEqual(preparations, opensDuringPreparation ? 1 : 0)
+            XCTAssertEqual(appRequests.count, opensDuringPreparation ? 0 : 2)
+        }
+    }
+
+    func testHeadlessPricingCutShortSavesAndReportsWhatItFetched() async throws {
+        let fixture = try makeHeadlessFixture(games: [.lorcana, .yuGiOh])
+        defer { fixture.remove() }
+        let controller = PriceRefreshController()
+        let runID = UUID()
+        let history = fixture.history
+        history.recordStart(id: runID, kind: .appRefresh)
+        // Expire the run while its second price is on the way, as iOS would.
+        let probe = HeadlessPricingProbe(afterRequest: { count in
+            guard count == 2 else { return }
+            await MainActor.run {
+                history.markExpiredIfUnfinished(id: runID)
+                _ = controller.cancelRefresh(onlyIfOwnedBy: .background, runID: runID)
+            }
+        })
+        let runtimes = try headlessRuntimes([.lorcana, .yuGiOh], probe: probe)
+        let result = await BackgroundPriceRefresh.run(.appRefresh, allowsForeground: true,
+            storageDependencies: fixture.dependencies, prepareRuntimes: { _ in runtimes },
+            refreshController: controller, runID: runID, history: history)
+        XCTAssertFalse(result)
+        let requests = await probe.requests
+        XCTAssertEqual(requests.count, 2)
+        let record = try XCTUnwrap(history.latestRecord())
+        XCTAssertEqual(record.outcome, .expired)
+        XCTAssertEqual(record.failedStep, "prices")
+        let container = try XCTUnwrap(fixture.generation.activeSession()?.container)
+        let saved = try ModelContext(container).fetch(FetchDescriptor<PriceRecord>())
+            .filter { $0.lastCheckedAt != nil }
+        XCTAssertEqual(saved.map(\.unitMarketPriceUSD), [8.16], "The price already fetched must be saved")
+        XCTAssertEqual(record.checkedCount, 1)
+        XCTAssertEqual(record.pricedCount, 1)
+    }
+
+    func testPreparingRequestedGamesLeavesTheOthersOut() async {
+        let one = await CardGameRuntimeContainer.preparedAppDefaults(games: [.pokemon])
+        XCTAssertEqual(one.registry.games(supporting: []), [.pokemon])
+        XCTAssertTrue(one.unavailableGames.isEmpty)
+        let none = await CardGameRuntimeContainer.preparedAppDefaults(games: [])
+        XCTAssertTrue(none.registry.games(supporting: []).isEmpty)
+    }
+
+    @MainActor
+    private struct HeadlessFixture {
+        let directory: URL
+        let suiteName: String
+        let generation: CollectionStorageGeneration
+        let dependencies: CollectionStorageHeadlessPreflightDependencies
+        let history: BackgroundPriceRefresh.HistoryStore
+        func remove() {
+            generation.suspend()
+            UserDefaults.standard.removePersistentDomain(forName: suiteName)
+            try? FileManager.default.removeItem(at: directory)
+        }
+    }
+
+    private func makeHeadlessFixture(games: [CardGame]) throws -> HeadlessFixture {
+        let directory = try makeDirectory()
+        let paths = makePaths(in: directory)
+        let manifestStore = CollectionStoreManifestStore(directoryURL: paths.collectionStorageDirectoryURL)
+        let identity = try manifestStore.ensureStoreFileIdentity()
+        do {
+            let seed = try CollectionStorageBootstrapDependencies.makeContainer(paths: paths, mode: .onDevice)
+            for game in games {
+                let providerID = "fixture-\(game.rawValue)"
+                seed.mainContext.insert(CollectedCard(collectionKey: "\(game.rawValue):\(providerID)#normal",
+                    game: game, providerID: providerID, name: "Headless fixture", setName: "Fixture",
+                    setCode: "FIX", cardNumber: "1", rarity: nil, imageURL: nil, thumbnailURL: nil,
+                    variant: .normal, variantResolution: .userConfirmed))
+            }
+            try seed.mainContext.save()
+        }
+        try manifestStore.save(.init(storeID: localStoreID, attachmentState: .neverAttached, storeFileIdentity: identity))
+        let generation = CollectionStorageGeneration()
+        let suiteName = "CollectionStoreContinuityTests.\(UUID().uuidString)"
+        return HeadlessFixture(directory: directory, suiteName: suiteName, generation: generation,
+            dependencies: .init(paths: paths, manifestStore: manifestStore,
+                accountAvailability: { .noAccount }, makeContainer: { mode in
+                    try CollectionStorageBootstrapDependencies.makeContainer(paths: paths, mode: mode)
+                }, storageGeneration: generation),
+            history: .init(defaults: try XCTUnwrap(UserDefaults(suiteName: suiteName))))
+    }
+
+    private func headlessRuntimes(_ games: [CardGame], probe: HeadlessPricingProbe) throws -> CardGameRuntimeContainer {
+        try CardGameRuntimeContainer(runtimes: games.map { game in
+            CardGameRuntime(descriptor: .init(game: game, displayName: game.rawValue, sortOrder: 0,
+                capabilities: [.pricing, .collectionWrite]),
+                variantPolicy: HeadlessVariantPolicy(), pricing: HeadlessPriceAdapter(game: game, probe: probe),
+                priceAuthority: .init(game: game, managedSources: [.tcgCSV], identityByPriceKey: [
+                    PriceRecord.key(game: game, printingID: "fixture-\(game.rawValue)", variantID: "normal"):
+                        "fixture:fixture-\(game.rawValue)"
+                ]))
+        })
     }
 
     private func makeDirectory() throws -> URL {

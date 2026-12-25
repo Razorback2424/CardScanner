@@ -59,8 +59,8 @@ enum BackgroundPriceRefresh {
         var changedPrices: Bool
         var failedCount: Int
         var ranPortfolioHistory: Bool
-        /// Which step failed or refused to open the collection, for Settings diagnostics and backups. Optional so
-        /// older records still decode.
+        /// Which step failed, ran out of time or refused to open the collection, for Settings diagnostics and
+        /// backups. Optional so older records still decode.
         var failedStep: String? = nil
 
         var summaryText: String {
@@ -75,6 +75,8 @@ enum BackgroundPriceRefresh {
                 return "Checked \(checkedCount) · No newer prices"
             case .noTargets:
                 return "All prices were already current"
+            case .expired where checkedCount > 0:
+                return "\(outcome.label) · Checked \(checkedCount)"
             default:
                 return outcome.label
             }
@@ -135,6 +137,17 @@ enum BackgroundPriceRefresh {
             saveLocked(current)
         }
 
+        /// Notes the step a run is on, so one that iOS stops says where.
+        func recordStep(id: UUID, _ step: String) {
+            lock.lock()
+            defer { lock.unlock() }
+            var current = loadLocked()
+            guard let index = current.firstIndex(where: { $0.id == id }),
+                  current[index].outcome == .running else { return }
+            current[index].failedStep = step
+            saveLocked(current)
+        }
+
         func recordFinish(
             id: UUID,
             kind: Kind,
@@ -152,16 +165,18 @@ enum BackgroundPriceRefresh {
             defer { lock.unlock() }
             var current = loadLocked()
             if let index = current.firstIndex(where: { $0.id == id }) {
-                // Expiration is terminal; do not overwrite it with a late finish.
-                if current[index].outcome == .expired { return }
-                current[index].finishedAt = finishedAt
-                current[index].outcome = outcome
+                // Expiration is terminal: a late finish adds only what the run
+                // managed to do, never a different outcome.
+                if current[index].outcome != .expired {
+                    current[index].finishedAt = finishedAt
+                    current[index].outcome = outcome
+                    current[index].failedStep = failedStep
+                }
                 current[index].checkedCount = checkedCount
                 current[index].pricedCount = pricedCount
                 current[index].changedPrices = changedPrices
                 current[index].failedCount = failedCount
                 current[index].ranPortfolioHistory = ranPortfolioHistory
-                current[index].failedStep = failedStep
             } else {
                 current.insert(
                     RunRecord(
@@ -261,6 +276,8 @@ enum BackgroundPriceRefresh {
     private static let appRefreshTargetLimit = 10
     static let overdueProcessingDelay: TimeInterval = 15 * 60
     static let retryProcessingDelay: TimeInterval = 60 * 60
+    /// How long an expired run may take to save what it already fetched.
+    private static let expirationGrace: TimeInterval = 2
     private static let logger = Logger(subsystem: identifierPrefix, category: "BackgroundPriceRefresh")
     private static var hasRegistered = false
     @MainActor private static var activeRuns: [UUID: Task<Bool, Never>] = [:]
@@ -428,7 +445,7 @@ enum BackgroundPriceRefresh {
             scheduleAppRefresh()
         }
 
-        let completion = TaskCompletion()
+        let completion = TaskCompletion(task)
         let work = Task { @MainActor in
             await run(kind, runID: runID, startedAt: startedAt, history: .shared)
         }
@@ -437,7 +454,7 @@ enum BackgroundPriceRefresh {
         Task { @MainActor in
             let success = await work.value
             activeRuns[runID] = nil
-            completion.finish(task, success: success)
+            completion.finish(success: success)
         }
         task.expirationHandler = {
             work.cancel()
@@ -445,10 +462,13 @@ enum BackgroundPriceRefresh {
             if kind == .processing {
                 scheduleProcessing(earliestBeginDate: Date.now.addingTimeInterval(retryProcessingDelay))
             }
-            // Completion is time-sensitive. Finish synchronously before the
-            // main-actor cancellation so an occupied refresh cannot make iOS
-            // record this task as abandoned.
-            completion.finish(task, success: false)
+            // Completing the task lets iOS suspend the app, so let the cancelled
+            // run save the prices it already fetched; it completes the task when
+            // it ends. The deadline keeps an occupied run from being recorded as
+            // abandoned.
+            DispatchQueue.global().asyncAfter(deadline: .now() + expirationGrace) {
+                completion.finish(success: false)
+            }
             Task { @MainActor in
                 // The controller owns an unstructured refresh task, so
                 // cancelling only the enclosing background task is insufficient.
@@ -464,10 +484,8 @@ enum BackgroundPriceRefresh {
         _ kind: Kind,
         allowsForeground: Bool = false,
         storageDependencies: CollectionStorageHeadlessPreflightDependencies? = nil,
-        prepareRuntimes: @Sendable () async -> CardGameRuntimeContainer = {
-            // Launch already started decoding the catalogs. Decoding them again
-            // would spend a short background window twice.
-            await CardGameRuntimeContainer.takePreparedAppDefaults()
+        prepareRuntimes: @Sendable (Set<CardGame>) async -> CardGameRuntimeContainer = {
+            await CardGameRuntimeContainer.preparedAppDefaults(games: $0)
         },
         refreshController: PriceRefreshController? = nil,
         runID: UUID = UUID(),
@@ -504,6 +522,7 @@ enum BackgroundPriceRefresh {
         guard allowsForeground || UIApplication.shared.applicationState == .background else {
             return finish(true, outcome: .skippedForeground)
         }
+        history.recordStep(id: runID, "collection")
         var unavailableReason: String?
         guard let storage = await CollectionStorageHeadlessPreflight.prepare(
             dependencies: storageDependencies ?? .production(),
@@ -530,25 +549,29 @@ enum BackgroundPriceRefresh {
             return finish(false, outcome: .preempted)
         }
         // A scheduler launch may never construct the foreground app root.
-        // Bind the enabled modules to this proven store before building price
-        // targets, including their catalog-owned quote authority.
-        let runtimes = await prepareRuntimes()
-        guard !Task.isCancelled, shouldContinue() else {
-            return finish(false, outcome: .preempted)
-        }
-        do {
-            let bound = try await runtimes.bound(to: container, configurePricing: false, isCurrent: {
-                !Task.isCancelled && shouldContinue()
-            })
-            guard !Task.isCancelled, shouldContinue() else {
-                return finish(false, outcome: .preempted)
+        // Bind the owned games to this proven store before building price
+        // targets, including their catalog-owned quote authority. An open app
+        // has already bound every game, and may do so while this run prepares.
+        if !refreshController.hasOpenedAppPricing(for: container) {
+            history.recordStep(id: runID, "catalogs")
+            let canBind: @MainActor @Sendable () -> Bool = {
+                !Task.isCancelled && shouldContinue() && !refreshController.hasOpenedAppPricing(for: container)
             }
-            refreshController.configureGamePricing(bound.makePriceQuoteService())
-        } catch {
-            logger.error("Background refresh could not bind catalogs: \(String(describing: type(of: error)), privacy: .public)")
-            return finish(false, outcome: Task.isCancelled || !shouldContinue() ? .preempted : .failed,
-                          failedStep: "catalogs")
+            do {
+                let games = try await PriceRefreshTargetModelActor.makeBackground(modelContainer: container).ownedGames()
+                guard canBind() else { return finish(false, outcome: .preempted) }
+                let runtimes = await prepareRuntimes(games)
+                guard canBind() else { return finish(false, outcome: .preempted) }
+                let bound = try await runtimes.bound(to: container, configurePricing: false, isCurrent: canBind)
+                guard canBind() else { return finish(false, outcome: .preempted) }
+                refreshController.configureGamePricing(bound.makePriceQuoteService())
+            } catch {
+                guard canBind() else { return finish(false, outcome: .preempted) }
+                logger.error("Background refresh could not bind catalogs: \(String(describing: type(of: error)), privacy: .public)")
+                return finish(false, outcome: .failed, failedStep: "catalogs")
+            }
         }
+        history.recordStep(id: runID, "prices")
         let migration = MagicTreatmentMigrationCoordinator.shared
         // Background Tasks has a small, non-renewable budget, and a scheduled
         // launch is normally a *fresh process* — so deferred Scryfall
@@ -617,6 +640,7 @@ enum BackgroundPriceRefresh {
         // publication run in the charging window or when the app opens.
         var ranPortfolioHistory = false
         if kind == .processing {
+            history.recordStep(id: runID, "portfolio history")
             // Do not call `start`: a background launch must never establish a new
             // portfolio epoch. It may only publish a close from an epoch the person
             // has already opened in the app.
@@ -696,9 +720,12 @@ enum BackgroundPriceRefresh {
 /// so a late success cannot overwrite an expiration failure.
 private final class TaskCompletion: @unchecked Sendable {
     private let lock = NSLock()
+    private let task: BGTask
     private var hasCompleted = false
 
-    func finish(_ task: BGTask, success: Bool) {
+    init(_ task: BGTask) { self.task = task }
+
+    func finish(success: Bool) {
         lock.lock()
         guard !hasCompleted else {
             lock.unlock()

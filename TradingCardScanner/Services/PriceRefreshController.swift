@@ -337,6 +337,9 @@ actor PriceRefreshModelActor: BackgroundModelActor {
     private var activeFallbackLastCommitAt = Date.distantPast
     private var activeFallbackStagedWrites = 0
     private var priceKeysWritten: Set<String> = []
+    /// What the latest pass checked and priced, including one that was cut short.
+    private(set) var passProgress = (checked: 0, priced: 0)
+    private var passKeys: Set<String> = []
     private var storageContinuation: StorageGenerationContinuation?
     private var pokemonFetchOverride: PriceRefreshPokemonFetchOverride?
     private var gradedLookupOverride: (@Sendable (GradedCardIdentity, CardGame) async throws -> GradedVariantLookupResult)?
@@ -373,6 +376,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
         shouldContinue: StorageGenerationContinuation?
     ) async -> PriceRefreshWorkOutcome {
         storageContinuation = shouldContinue
+        passProgress = (0, 0)
         guard shouldContinue?() ?? true else {
             return .cancelled(repairedFinishes: 0, backfilledFinishes: 0)
         }
@@ -488,6 +492,7 @@ actor PriceRefreshModelActor: BackgroundModelActor {
 
     private func rememberPriceKey(_ key: String) {
         priceKeysWritten.insert(key)
+        passKeys.insert(key)
     }
 
     private func takePriceDeltas(from store: PriceStore) -> [PriceDelta] {
@@ -518,6 +523,8 @@ actor PriceRefreshModelActor: BackgroundModelActor {
             )
         }
         var priced = 0
+        passKeys.removeAll()
+        defer { passProgress = (passKeys.intersection(targets.map(\.id)).count, priced) }
         var failed = 0
         var missingMappings = 0
         var latestSourceUpdate: Date?
@@ -1578,16 +1585,21 @@ actor PriceRefreshModelActor: BackgroundModelActor {
                 if case .unavailable = quote { deduplicatedCandidates.append(candidate) }
             } else { deduplicatedCandidates.append(candidate) }
         }
-        guard storageContinuation?() ?? true, !Task.isCancelled else {
+        guard storageContinuation?() ?? true else {
             store.discardPendingWrites()
             fallbackOutcome = "cancelled"
             return (0, false, false, 0)
         }
         if csvWriteCount > 0 {
             // The free lane has no paid-vendor identity store to checkpoint.
-            let saved = store.save { (storageContinuation?() ?? true) && !Task.isCancelled }
+            // Like the catalog lane, quotes already fetched survive a cancel.
+            let saved = store.save { storageContinuation?() ?? true }
             csvPersistenceFailed = csvPersistenceFailed || !saved
             if !saved { csvPriced = 0; csvChanged = false }
+        }
+        guard !Task.isCancelled else {
+            fallbackOutcome = "cancelled"
+            return (csvPriced, csvPersistenceFailed, csvChanged, csvFailures.count)
         }
         let eligibleCandidates = deduplicatedCandidates.filter {
             PriceRefreshController.permitsVendorWork(
@@ -2907,7 +2919,18 @@ enum PriceRefreshWorkOutcome: Sendable {
 final class PriceRefreshController: ObservableObject {
     static let shared = PriceRefreshController()
     private var gamePricing = PriceQuoteService()
-    func configureGamePricing(_ service: PriceQuoteService) { gamePricing = service }
+    private weak var openedAppContainer: ModelContainer?
+
+    /// `openedApp` is the collection the open app bound every game to. A
+    /// background run binds only the games it needs and leaves it out.
+    func configureGamePricing(_ service: PriceQuoteService, openedApp container: ModelContainer? = nil) {
+        gamePricing = service
+        openedAppContainer = container
+    }
+
+    /// Whether the open app already supplied pricing for this collection, so a
+    /// background run must neither load the catalogs again nor replace it.
+    func hasOpenedAppPricing(for container: ModelContainer) -> Bool { openedAppContainer === container }
 
     func hasStaleTargets(container: ModelContainer, usesPriceFallback: Bool) async -> Bool? {
         let pricing = gamePricing
@@ -3853,6 +3876,9 @@ final class PriceRefreshController: ObservableObject {
                 )
             case let .cancelled(repairedFinishes, backfilledFinishes):
                 requiresPortfolioReplay = true
+                let progress = await worker.passProgress
+                totalChecked += progress.checked
+                totalPriced += progress.priced
                 if shouldContinue?() ?? true,
                    let fingerprint = await worker.priceValuesFingerprint(),
                    shouldContinue?() ?? true {

@@ -123,6 +123,11 @@ actor PriceRefreshTargetModelActor: BackgroundModelActor {
         self.modelExecutor = modelExecutor
     }
 
+    /// The games a price check of this collection can involve.
+    func ownedGames() throws -> Set<CardGame> {
+        Set(try modelContext.fetch(FetchDescriptor<CollectedCard>()).map(\.cardGame))
+    }
+
     func hasStaleTargets(usesPriceFallback: Bool, pricing: PriceQuoteService? = nil, now: Date = .now) -> Bool? {
         guard let targets = try? PriceRefreshTargets.make(
             context: modelContext, usesPriceFallback: usesPriceFallback, includeImported: true

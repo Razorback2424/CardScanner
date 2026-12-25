@@ -132,6 +132,12 @@ struct TradeDraft {
     var isEmpty: Bool { entries.isEmpty && cash.values.allSatisfy(\.isZero) }
     var removedName: String? { removed?.entry.result.card.name }
 
+    /// A side's newest three cards for its stack, which draws the last one on
+    /// top. New scans are inserted first, so the order is reversed here.
+    static func stackEntries(_ entries: [TradeEntry], on side: TradeSide) -> [TradeEntry] {
+        entries.lazy.filter { $0.side == side }.prefix(3).reversed()
+    }
+
     func count(on side: TradeSide) -> Int {
         entries.lazy.filter { $0.side == side }.reduce(0) { $0 + $1.quantity }
     }
@@ -288,9 +294,8 @@ struct TradeScannerControls: View {
         let selected = model.tradeDraft.scanSide == side
         let leading = side == .give
         let shape = RoundedRectangle(cornerRadius: 19, style: .continuous)
-        // Entries are appended as they are scanned, so the newest is last.
         let stack = TradeSideStack(
-            entries: Array(entries.filter { $0.side == side }.suffix(3)),
+            entries: TradeDraft.stackEntries(entries, on: side),
             count: total.count,
             tint: side.tint
         )
@@ -1386,7 +1391,7 @@ private struct TradeReviewHero: View {
     private func sideColumn(_ side: TradeSide, total: TradeSideTotal) -> some View {
         VStack(spacing: 12) {
             TradeHeroStack(
-                entries: Array(entries.filter { $0.side == side }.suffix(3)),
+                entries: TradeDraft.stackEntries(entries, on: side),
                 count: total.count,
                 tint: side.tint
             )

@@ -1,3 +1,11 @@
+# 2026-12-24 — Background refresh setup, double startup, and trade stacks
+
+- Opening the app loaded every catalog and opened the collection twice. The launch task from 2026-12-22 was restarted by its own trigger. It now starts once: five catalog loads instead of ten in the App Store build. The separate early-preparation step is gone.
+- A background price run loads only the games in the collection, or none when the app is still in memory and has already loaded them. A run still preparing when the app opens stops and leaves the app's own setup in place.
+- When iOS ends a background run, the prices already fetched are saved before the app reports that it is finished, with a two-second limit. The run log keeps the step the run was on and how many cards it checked.
+- Trade stacks showed the oldest three cards on each side. They now show the newest three, with the latest scan on top.
+- Open: the owner's iPhone has not run the new background code yet. A collection that includes One Piece cards still loads that large catalog.
+
 # 2026-12-24 — Last new-user pass before launch
 
 - Walked through the App Store build as a new user on iPhone and iPad simulators: no cards, camera denied, offline, and largest text. Sealed products, listing photos and a first launch while offline were not covered.

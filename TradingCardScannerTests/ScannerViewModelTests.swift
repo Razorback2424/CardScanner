@@ -2612,6 +2612,20 @@ final class ScannerViewModelTests: XCTestCase {
         XCTAssertEqual(model.tradeDraft.entries.filter { $0.id != other }.map(\.unitPrice), [newer, newer])
     }
 
+    func testTradeStackShowsTheNewestThreeCardsWithTheLatestScanOnTop() async throws {
+        let model = try makeModel(variants: [.normal], priceCheckProvider: ScannerGatedPriceCheckProvider())
+        model.setPurpose(.tradeAnalyzer)
+        let scans = (0..<4).map { _ in UUID() }
+        for (index, scan) in scans.enumerated() {
+            confirm(model, scannerIdentifier(cardNumber: index.isMultiple(of: 2) ? "001" : "002"), encounterID: scan)
+            await assertEventually { model.tradeDraft.entries.count == index + 1 }
+        }
+        let entries = model.tradeDraft.entries
+        let side = try XCTUnwrap(entries.first?.side)
+        XCTAssertEqual(TradeDraft.stackEntries(entries, on: side).map(\.id), Array(scans.suffix(3)))
+        XCTAssertTrue(TradeDraft.stackEntries(entries, on: side.opposite).isEmpty)
+    }
+
     func testTradeCashBalancesBothDirectionsAndRetainsDraftAfterPurposeSwitch() async throws {
         let provider = ScannerGatedPriceCheckProvider()
         let model = try makeModel(variants: [.normal], priceCheckProvider: provider)
