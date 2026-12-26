@@ -1,3 +1,7 @@
+import SwiftData
+import SwiftUI
+import UIKit
+import Vision
 import XCTest
 @testable import TradingCardScanner
 
@@ -197,5 +201,328 @@ final class PortfolioHoldingRankingTests: XCTestCase {
         XCTAssertEqual(ranked.map(\.collectionKey), ["a-tied", "z-tied", "unpriced"])
         XCTAssertNil(ranked.last?.unitPrice)
         XCTAssertNil(ranked.last?.holdingValue)
+    }
+}
+
+private actor ContributorsPeriodProbe {
+    private var shouldPauseNext = false
+    private var started: CheckedContinuation<Void, Never>?
+    private var releasePending: CheckedContinuation<Void, Never>?
+    private var isPaused = false
+
+    func pauseNextCalculation() {
+        shouldPauseNext = true
+    }
+
+    func waitUntilPaused() async {
+        guard !isPaused else { return }
+        await withCheckedContinuation { started = $0 }
+    }
+
+    func release() {
+        isPaused = false
+        releasePending?.resume()
+        releasePending = nil
+    }
+
+    func waitIfNeeded() async {
+        guard shouldPauseNext else { return }
+        shouldPauseNext = false
+        isPaused = true
+        await withCheckedContinuation { continuation in
+            releasePending = continuation
+            started?.resume()
+            started = nil
+        }
+    }
+}
+
+final class PortfolioContributorsPeriodTests: XCTestCase {
+    private func makeResult(
+        range: PortfolioHistoryRange,
+        market: Money,
+        contributions: [String: Money] = [:],
+        movementDetails: [String: PortfolioContributionDetail] = [:],
+        hasEligibleMarketMovement: Bool = true,
+        coverage: PortfolioHistoryCoverage = PortfolioHistoryCoverage()
+    ) -> PortfolioHistoryResult {
+        PortfolioHistoryResult(
+            range: range,
+            points: [],
+            accounting: PortfolioHistoryAccounting(
+                anchorValue: Money(tenThousandths: 1_000_000),
+                endValue: Money(tenThousandths: 1_000_000) + market,
+                market: market,
+                added: .zero,
+                removed: .zero,
+                corrections: .zero,
+                pricingAdjustments: .zero,
+                unexplained: .zero
+            ),
+            performanceFactor: nil,
+            performanceAvailable: true,
+            coverage: coverage,
+            revisions: [],
+            trackingBeganDate: nil,
+            hasTwoPublishedPoints: true,
+            accountingInterval: PortfolioAccountingInterval(
+                anchorDate: Date(timeIntervalSince1970: 1_700_000_000),
+                includedClosedDays: [],
+                includesLiveDay: true,
+                liveDay: Date(timeIntervalSince1970: 1_700_086_400)
+            ),
+            contributions: contributions,
+            movementDetails: movementDetails,
+            hasEligibleMarketMovement: hasEligibleMarketMovement
+        )
+    }
+
+    @MainActor
+    private func makeContainer() throws -> ModelContainer {
+        let schema = Schema([
+            CollectedCard.self,
+            PriceRecord.self,
+            ProductIdentity.self,
+            CollectionActivity.self,
+            InventoryEvent.self,
+            ReferenceQuote.self,
+            PriceObservation.self,
+            PriceCheckDay.self,
+            PortfolioDailyClose.self,
+            LocalArtworkOverride.self
+        ])
+        let container = try ModelContainer(
+            for: schema,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        container.mainContext.insert(
+            PortfolioDailyClose(
+                date: Date(timeIntervalSince1970: 1_700_000_000),
+                revision: 1,
+                timeZoneIdentifier: "UTC",
+                closeValue: Money(tenThousandths: 1_000_000),
+                market: .zero,
+                flow: .zero,
+                corrections: .zero,
+                pricingAdjustment: .zero,
+                carriedForwardValue: .zero,
+                coverage: .complete,
+                refreshedInstrumentCount: 1,
+                carriedForwardInstrumentCount: 0,
+                pricedPositionCount: 1,
+                excludedCount: 0,
+                inputsFingerprint: "contributors-period-test",
+                revisionReason: nil
+            )
+        )
+        try container.mainContext.save()
+        return container
+    }
+
+    @MainActor
+    private func recognizedText(
+        in controller: UIHostingController<some View>,
+        window: UIWindow
+    ) throws -> String {
+        controller.view.frame = window.bounds
+        controller.view.setNeedsLayout()
+        controller.view.layoutIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.1))
+        let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
+            controller.view.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = false
+        try VNImageRequestHandler(cgImage: XCTUnwrap(image.cgImage), options: [:]).perform([request])
+        return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ")
+    }
+
+    func testContributorsContextResolvesLiveHistoryResultAndFallsBackWhenNil() throws {
+        let fallbackTotal = try XCTUnwrap(Money(rounding: 8.99))
+        let oneMonthTotal = try XCTUnwrap(Money(rounding: 42.50))
+        let fallback = PortfolioContributorContext(
+            id: "fallback-1d",
+            title: "Contributors · 1D",
+            total: fallbackTotal,
+            contributions: ["a": fallbackTotal],
+            movementDetails: [:],
+            hasEligibleMarketMovement: true,
+            coverageDescription: "Fallback coverage"
+        )
+
+        let resolvedNil = PortfolioContributorContext.resolve(
+            historyResult: nil,
+            fallback: fallback
+        )
+        XCTAssertEqual(resolvedNil, fallback)
+        XCTAssertEqual(resolvedNil.title, "Contributors · 1D")
+        XCTAssertEqual(resolvedNil.total, fallbackTotal)
+        XCTAssertEqual(resolvedNil.contributions, ["a": fallbackTotal])
+        XCTAssertEqual(resolvedNil.coverageDescription, "Fallback coverage")
+
+        let detail = PortfolioContributionDetail(
+            totalImpact: oneMonthTotal,
+            cumulativeUnitMovement: oneMonthTotal,
+            affectedQuantities: [1]
+        )
+        var coverage = PortfolioHistoryCoverage()
+        coverage.completeDays = 28
+        coverage.partialDays = 2
+        coverage.unknownDays = 1
+        let oneMonthResult = makeResult(
+            range: .oneMonth,
+            market: oneMonthTotal,
+            contributions: ["b": oneMonthTotal],
+            movementDetails: ["b": detail],
+            hasEligibleMarketMovement: true,
+            coverage: coverage
+        )
+
+        let resolvedLive = PortfolioContributorContext.resolve(
+            historyResult: oneMonthResult,
+            fallback: fallback
+        )
+        XCTAssertEqual(resolvedLive.title, "Contributors · 1M")
+        XCTAssertEqual(resolvedLive.total, oneMonthTotal)
+        XCTAssertEqual(resolvedLive.contributions, ["b": oneMonthTotal])
+        XCTAssertEqual(resolvedLive.movementDetails, ["b": detail])
+        XCTAssertTrue(resolvedLive.hasEligibleMarketMovement)
+        XCTAssertEqual(
+            resolvedLive.coverageDescription,
+            PortfolioContributorContext.coverageDescription(for: coverage)
+        )
+    }
+
+    @MainActor
+    func testContributorsContextStaysMatchedToCompletedPeriodWhileNewRangeComputes() async throws {
+        let previousRange = UserDefaults.standard.object(forKey: "portfolioHistoryRange")
+        defer { UserDefaults.standard.set(previousRange, forKey: "portfolioHistoryRange") }
+
+        let oneDayTotal = try XCTUnwrap(Money(rounding: 8.99))
+        let oneMonthTotal = try XCTUnwrap(Money(rounding: 42.50))
+        let container = try makeContainer()
+        let probe = ContributorsPeriodProbe()
+        let history = PortfolioHistoryStore { _, range in
+            await probe.waitIfNeeded()
+            let market = range == .oneDay ? oneDayTotal : oneMonthTotal
+            return self.makeResult(
+                range: range,
+                market: market,
+                contributions: ["card": market]
+            )
+        }
+        history.range = .oneDay
+        let fallback = PortfolioContributorContext(
+            id: "fallback",
+            title: "Fallback",
+            total: .zero,
+            contributions: [:],
+            movementDetails: [:],
+            hasEligibleMarketMovement: false,
+            coverageDescription: nil
+        )
+        let summary = PortfolioSummary(currentValue: Money(tenThousandths: 1_000_000), isAuthoritative: true)
+        history.recompute(
+            context: container.mainContext,
+            summary: summary,
+            factors: .init(),
+            contributions: .init(),
+            now: Date(timeIntervalSince1970: 1_700_086_400)
+        )
+        await history.waitForPendingComputation()
+
+        XCTAssertEqual(history.displayedRange, .oneDay)
+        let initialContext = PortfolioContributorContext.resolve(
+            historyResult: history.result,
+            fallback: fallback
+        )
+        XCTAssertEqual(initialContext.title, "Contributors · 1D")
+        XCTAssertEqual(initialContext.total, oneDayTotal)
+
+        await probe.pauseNextCalculation()
+        history.range = .oneMonth
+        await probe.waitUntilPaused()
+
+        XCTAssertEqual(history.range, .oneMonth)
+        XCTAssertEqual(history.displayedRange, .oneDay)
+        let midFlightContext = PortfolioContributorContext.resolve(
+            historyResult: history.result,
+            fallback: fallback
+        )
+        XCTAssertEqual(midFlightContext.title, "Contributors · 1D")
+        XCTAssertEqual(midFlightContext.total, oneDayTotal)
+
+        await probe.release()
+        await history.waitForPendingComputation()
+
+        XCTAssertEqual(history.displayedRange, .oneMonth)
+        let completedContext = PortfolioContributorContext.resolve(
+            historyResult: history.result,
+            fallback: fallback
+        )
+        XCTAssertEqual(completedContext.title, "Contributors · 1M")
+        XCTAssertEqual(completedContext.total, oneMonthTotal)
+    }
+
+    @MainActor
+    func testContributorsViewDisplaysPeriodPickerAndUpdatesWhenRangeChanges() async throws {
+        let previousRange = UserDefaults.standard.object(forKey: "portfolioHistoryRange")
+        defer { UserDefaults.standard.set(previousRange, forKey: "portfolioHistoryRange") }
+
+        let oneDayTotal = try XCTUnwrap(Money(rounding: 8.99))
+        let oneMonthTotal = try XCTUnwrap(Money(rounding: 42.00))
+        let container = try makeContainer()
+        let history = PortfolioHistoryStore { _, range in
+            let market = range == .oneDay ? oneDayTotal : oneMonthTotal
+            return self.makeResult(
+                range: range,
+                market: market,
+                contributions: ["former-card": market]
+            )
+        }
+        history.range = .oneDay
+        let summary = PortfolioSummary(currentValue: Money(tenThousandths: 1_000_000), isAuthoritative: true)
+        history.recompute(
+            context: container.mainContext,
+            summary: summary,
+            factors: .init(),
+            contributions: .init(),
+            now: Date(timeIntervalSince1970: 1_700_086_400)
+        )
+        await history.waitForPendingComputation()
+
+        let fallback = PortfolioContributorContext.historical(from: try XCTUnwrap(history.result))
+        let screen = NavigationStack {
+            PortfolioContributorsView(
+                fallbackContext: fallback,
+                holdings: [],
+                history: history,
+                onRemoved: { _ in }
+            )
+        }
+        .modelContainer(container)
+
+        let controller = UIHostingController(rootView: screen)
+        let window = UIWindow(frame: CGRect(origin: .zero, size: CGSize(width: 430, height: 932)))
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        defer {
+            window.isHidden = true
+            window.rootViewController = nil
+        }
+
+        let oneDayText = try recognizedText(in: controller, window: window)
+        for token in ["Contributors", "ALL", "8.99"] {
+            XCTAssertTrue(oneDayText.contains(token), "Expected '\(token)' in: \(oneDayText)")
+        }
+
+        history.range = .oneMonth
+        await history.waitForPendingComputation()
+
+        let oneMonthText = try recognizedText(in: controller, window: window)
+        XCTAssertTrue(oneMonthText.contains("42.00"), "Expected '42.00' in: \(oneMonthText)")
+        XCTAssertTrue(oneMonthText.contains("1M"), "Expected '1M' in: \(oneMonthText)")
+        XCTAssertFalse(oneMonthText.contains("8.99"), "Expected stale '8.99' to be replaced in: \(oneMonthText)")
     }
 }

@@ -169,7 +169,6 @@ enum PortfolioRoute: Hashable {
 struct PortfolioView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ScaledMetric(relativeTo: .subheadline) private var periodMinimumWidth: CGFloat = 44
     @ObservedObject var portfolio: PortfolioEngine
     /// Deliberately unobserved. A running refresh publishes progress on a
     /// one-second cadence, and observing it here re-evaluated the hero, the chart, the
@@ -424,7 +423,7 @@ struct PortfolioView: View {
             }
             .navigationDestination(item: $contributorContext) { context in
                 PortfolioContributorsView(
-                    context: context,
+                    fallbackContext: context,
                     holdings: portfolio.holdings,
                     history: history,
                     onRemoved: presentUndo(for:)
@@ -518,43 +517,12 @@ struct PortfolioView: View {
     }
 
     private var periodControl: some View {
-        let activeChange = activeHistoryResult?.accounting?.market ?? .zero
-        let ranges = PortfolioHistoryRange.allCases
-        return ViewThatFits(in: .horizontal) {
-            HStack(spacing: 0) {
-                ForEach(Array(ranges.enumerated()), id: \.element) { index, range in
-                    periodButton(range, activeChange: activeChange)
-                    if index < ranges.count - 1 { Spacer(minLength: 0) }
-                }
-            }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: periodMinimumWidth))], spacing: 4) {
-                ForEach(ranges, id: \.self) { range in
-                    periodButton(range, activeChange: activeChange)
-                }
-            }
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .contain)
-        .accessibilityHint("Choose the period used for the portfolio summary, chart, and movers.")
-    }
-
-    private func periodButton(_ range: PortfolioHistoryRange, activeChange: Money) -> some View {
-        let isSelected = range == history.displayedRange
-        return Button {
+        PortfolioPeriodControl(
+            displayedRange: history.displayedRange,
+            activeChange: activeHistoryResult?.accounting?.market ?? .zero
+        ) { range in
             historyRange = range
-        } label: {
-            Text(range.rawValue)
-                .font(.subheadline.weight(.semibold))
-                .fixedSize()
-                .foregroundStyle(isSelected ? PortfolioPalette.direction(activeChange) : .secondary)
-                .padding(.horizontal, 13)
-                .padding(.vertical, 6)
-                .background(isSelected ? PortfolioPalette.directionFill(activeChange) : .clear, in: Capsule())
-                .frame(minWidth: 44, minHeight: 44)
-                .contentShape(Rectangle())
         }
-        .accessibilityLabel(range.accessibilityName)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     /// The chart, Showcase and movers render for an authoritative summary, and
@@ -816,7 +784,7 @@ struct PortfolioView: View {
             }
             .imageScale(.small)
             let seeAll = Button("See all") {
-                contributorContext = historicalContext(from: active)
+                contributorContext = PortfolioContributorContext.historical(from: active)
             }
             .font(.subheadline.weight(.semibold))
             VStack(alignment: .leading, spacing: 12) {
@@ -1006,29 +974,9 @@ struct PortfolioView: View {
         )
     }
 
-    private func historicalContext(from result: PortfolioHistoryResult) -> PortfolioContributorContext {
-        PortfolioContributorContext(
-            id: "history-\(result.range.rawValue)-\(result.accountingInterval?.anchorDate.timeIntervalSinceReferenceDate ?? 0)",
-            title: "Contributors · \(result.range.rawValue)",
-            total: result.accounting?.market ?? .zero,
-            contributions: result.contributions,
-            movementDetails: result.movementDetails,
-            hasEligibleMarketMovement: result.hasEligibleMarketMovement,
-            coverageDescription: historyCoverageDescription(result.coverage)
-        )
-    }
-
     private func todayCoverageDescription(_ coverage: PortfolioCoverage?) -> String? {
         guard let coverage else { return nil }
         return "\(coverage.refreshed) of \(coverage.total) holdings checked today"
-    }
-
-    private func historyCoverageDescription(_ coverage: PortfolioHistoryCoverage) -> String {
-        var text = "Coverage: \(coverage.completeDays) complete · \(coverage.partialDays) partial · \(coverage.unknownDays) unknown days"
-        if let live = coverage.live {
-            text += "\nToday: \(live.refreshed) checked · \(live.carriedForward) carried forward"
-        }
-        return text
     }
 
 }
@@ -1073,7 +1021,55 @@ private struct PortfolioMoversInfoPopover: View {
     }
 }
 
-private struct PortfolioContributorContext: Identifiable, Hashable {
+private struct PortfolioPeriodControl: View {
+    @ScaledMetric(relativeTo: .subheadline) private var periodMinimumWidth: CGFloat = 44
+    let displayedRange: PortfolioHistoryRange
+    let activeChange: Money
+    var accessibilityHint: String = "Choose the period used for the portfolio summary, chart, and movers."
+    let onSelect: (PortfolioHistoryRange) -> Void
+
+    var body: some View {
+        let ranges = PortfolioHistoryRange.allCases
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 0) {
+                ForEach(Array(ranges.enumerated()), id: \.element) { index, range in
+                    periodButton(range)
+                    if index < ranges.count - 1 { Spacer(minLength: 0) }
+                }
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: periodMinimumWidth))], spacing: 4) {
+                ForEach(ranges, id: \.self) { range in
+                    periodButton(range)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .contain)
+        .accessibilityHint(accessibilityHint)
+    }
+
+    private func periodButton(_ range: PortfolioHistoryRange) -> some View {
+        let isSelected = range == displayedRange
+        return Button {
+            onSelect(range)
+        } label: {
+            Text(range.rawValue)
+                .font(.subheadline.weight(.semibold))
+                .fixedSize()
+                .foregroundStyle(isSelected ? PortfolioPalette.direction(activeChange) : .secondary)
+                .padding(.horizontal, 13)
+                .padding(.vertical, 6)
+                .background(isSelected ? PortfolioPalette.directionFill(activeChange) : .clear, in: Capsule())
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(range.accessibilityName)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+struct PortfolioContributorContext: Identifiable, Hashable {
     let id: String
     let title: String
     let total: Money
@@ -1084,6 +1080,34 @@ private struct PortfolioContributorContext: Identifiable, Hashable {
 
     static func == (lhs: Self, rhs: Self) -> Bool { lhs.id == rhs.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
+
+    static func historical(from result: PortfolioHistoryResult) -> PortfolioContributorContext {
+        PortfolioContributorContext(
+            id: "history-\(result.range.rawValue)-\(result.accountingInterval?.anchorDate.timeIntervalSinceReferenceDate ?? 0)",
+            title: "Contributors · \(result.range.rawValue)",
+            total: result.accounting?.market ?? .zero,
+            contributions: result.contributions,
+            movementDetails: result.movementDetails,
+            hasEligibleMarketMovement: result.hasEligibleMarketMovement,
+            coverageDescription: coverageDescription(for: result.coverage)
+        )
+    }
+
+    static func coverageDescription(for coverage: PortfolioHistoryCoverage) -> String {
+        var text = "Coverage: \(coverage.completeDays) complete · \(coverage.partialDays) partial · \(coverage.unknownDays) unknown days"
+        if let live = coverage.live {
+            text += "\nToday: \(live.refreshed) checked · \(live.carriedForward) carried forward"
+        }
+        return text
+    }
+
+    static func resolve(
+        historyResult: PortfolioHistoryResult?,
+        fallback: PortfolioContributorContext
+    ) -> PortfolioContributorContext {
+        guard let historyResult else { return fallback }
+        return .historical(from: historyResult)
+    }
 }
 
 private struct PortfolioContributionRowModel: Identifiable {
@@ -1354,14 +1378,22 @@ private struct PortfolioContributorPreview: View {
     }
 }
 
-private struct PortfolioContributorsView: View {
-    let context: PortfolioContributorContext
+struct PortfolioContributorsView: View {
+    let fallbackContext: PortfolioContributorContext
     let holdings: [PortfolioHoldingSnapshot]
-    let history: PortfolioHistoryStore
+    @ObservedObject var history: PortfolioHistoryStore
     let onRemoved: (RemovedCardSnapshot) -> Void
     @State private var order: PortfolioContributionOrder = .impact
 
+    private var displayContext: PortfolioContributorContext {
+        PortfolioContributorContext.resolve(
+            historyResult: history.result,
+            fallback: fallbackContext
+        )
+    }
+
     var body: some View {
+        let context = displayContext
         let rows = PortfolioContributionPresentation.sorted(
             PortfolioContributionPresentation.rows(
                 contributions: context.contributions,
@@ -1380,6 +1412,7 @@ private struct PortfolioContributorsView: View {
                         Text(PortfolioContributionPresentation.signed(context.total))
                             .font(.title2.bold().monospacedDigit())
                             .foregroundStyle(PortfolioContributionPresentation.color(context.total))
+                            .contentTransition(.numericText())
                     }
                     Spacer(minLength: 8)
                     PortfolioInfoButton(label: "About market movers") {
@@ -1390,6 +1423,15 @@ private struct PortfolioContributorsView: View {
                     }
                 }
                 .padding(.vertical, 4)
+
+                PortfolioPeriodControl(
+                    displayedRange: history.displayedRange,
+                    activeChange: context.total,
+                    accessibilityHint: "Choose the period used for portfolio contributors."
+                ) { range in
+                    history.range = range
+                }
+                .listRowInsets(EdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10))
             }
 
             Section {
