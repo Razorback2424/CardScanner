@@ -592,6 +592,153 @@ final class DetailDeletionRenderTests: XCTestCase {
         XCTAssertTrue(placeholderAppeared, "The removed-card placeholder should render after the sibling delete.")
     }
 
+    func testMarketChartRangesExcludeOneDayWhilePortfolioKeepsIt() {
+        XCTAssertEqual(PortfolioHistoryRange.allCases.first, .oneDay)
+        XCTAssertFalse(PortfolioHistoryRange.marketChartRanges.contains(.oneDay))
+        XCTAssertEqual(
+            PortfolioHistoryRange.marketChartRanges,
+            [.oneWeek, .oneMonth, .threeMonths, .oneYear, .all]
+        )
+    }
+
+    func testPortfolioImpactRowClarifiesPortfolioSourceAndPerCopyMath() throws {
+        let impact = PortfolioContributionDetail(
+            totalImpact: try XCTUnwrap(Money(rounding: 7.42)),
+            cumulativeUnitMovement: try XCTUnwrap(Money(rounding: 3.71)),
+            affectedQuantities: [2]
+        )
+        let added = Calendar(identifier: .gregorian).date(from: DateComponents(year: 2026, month: 12, day: 23))!
+
+        for size in [DynamicTypeSize.large, .accessibility5] {
+            let content = CardDetailPortfolioImpactView(
+                state: .recorded(impact),
+                range: .oneDay,
+                showsDisclosure: true
+            )
+            .padding(16).frame(width: 390).background(Color.black)
+            .environment(\.colorScheme, .dark).environment(\.dynamicTypeSize, size)
+            let text = try recognizeText(in: content)
+            XCTAssertTrue(text.localizedCaseInsensitiveContains("Your 2 copies"), text)
+            XCTAssertTrue(text.localizedCaseInsensitiveContains("Portfolio"), text)
+            XCTAssertTrue(text.localizedCaseInsensitiveContains("past day"), text)
+            XCTAssertTrue(text.contains("3.71"), text)
+            XCTAssertTrue(text.contains("7.42"), text)
+        }
+
+        let sinceContent = CardDetailPortfolioImpactView(
+            state: .recorded(impact),
+            range: .oneWeek,
+            ownedSince: added,
+            showsDisclosure: true
+        )
+        .padding(16).frame(width: 390).background(Color.black)
+        .environment(\.colorScheme, .dark)
+        let sinceText = try recognizeText(in: sinceContent)
+        XCTAssertTrue(sinceText.localizedCaseInsensitiveContains("Portfolio"), sinceText)
+        XCTAssertTrue(sinceText.localizedCaseInsensitiveContains("since"), sinceText)
+        XCTAssertTrue(sinceText.localizedCaseInsensitiveContains("each"), sinceText)
+        XCTAssertTrue(sinceText.contains("3.71"), sinceText)
+    }
+
+    func testMarketChangeLabelsMarketSourceForOneWeek() throws {
+        let now = Date.now
+        let day: TimeInterval = 86_400
+        let points = (0..<8).map { index in
+            JustTCGHistoryPoint(p: 100.0 + Double(index), t: now.addingTimeInterval(Double(index - 8) * day).timeIntervalSince1970)
+        }
+        let quote = PriceDisplay(amount: 113.50, source: .tcgplayer, sourceUpdatedAt: now, fetchedAt: now,
+                                 lastCheckedAt: now)
+        let model = PriceHistoryChartModel.market(points: points, range: .oneWeek, currentPrice: quote, now: now)
+        let content = CardDetailMarketChange(model: model, range: .oneWeek)
+            .padding(16).frame(width: 390).background(Color.black)
+            .environment(\.colorScheme, .dark)
+        let text = try recognizeText(in: content)
+        XCTAssertTrue(text.localizedCaseInsensitiveContains("market"), text)
+        XCTAssertTrue(text.localizedCaseInsensitiveContains("past week"), text)
+    }
+
+    func testMovementDetailsValueInitializerRendersHoldingBreakdown() throws {
+        let previousRange = UserDefaults.standard.object(forKey: "portfolioHistoryRange")
+        defer {
+            if let previousRange {
+                UserDefaults.standard.set(previousRange, forKey: "portfolioHistoryRange")
+            } else {
+                UserDefaults.standard.removeObject(forKey: "portfolioHistoryRange")
+            }
+        }
+        UserDefaults.standard.set(PortfolioHistoryRange.oneDay.rawValue, forKey: "portfolioHistoryRange")
+
+        let now = Date.now
+        let key = "test-holding-key"
+        let detail = PortfolioContributionDetail(
+            totalImpact: try XCTUnwrap(Money(rounding: 7.42)),
+            cumulativeUnitMovement: try XCTUnwrap(Money(rounding: 3.71)),
+            affectedQuantities: [2]
+        )
+        let result = PortfolioHistoryResult(
+            range: .oneDay,
+            points: [PortfolioHistoryPoint(displayDay: now, instant: now, value: try XCTUnwrap(Money(rounding: 227.00)), performanceFactor: 1, isLive: true)],
+            accounting: nil,
+            performanceFactor: 1,
+            performanceAvailable: true,
+            coverage: PortfolioHistoryCoverage(),
+            revisions: [],
+            trackingBeganDate: nil,
+            hasTwoPublishedPoints: false,
+            accountingInterval: nil,
+            contributions: [key: detail.totalImpact],
+            movementDetails: [key: detail],
+            hasEligibleMarketMovement: true
+        )
+        let history = PortfolioHistoryStore(launchResult: result)
+        let price = PriceDisplay(amount: 113.50, source: .tcgplayer, sourceUpdatedAt: now, fetchedAt: now, lastCheckedAt: now)
+        let content = MovementDetailsView(
+            collectionKey: key,
+            cardName: "Umbreon VMAX",
+            price: price,
+            history: history,
+            quantity: 2
+        )
+        .frame(width: 390, height: 640)
+        .background(Color.black)
+        .environment(\.colorScheme, .dark)
+        let controller = UIHostingController(rootView: content)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 640))
+        window.overrideUserInterfaceStyle = .dark
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        controller.view.frame = window.bounds
+        controller.view.backgroundColor = .black
+        controller.view.setNeedsLayout()
+        controller.view.layoutIfNeeded()
+        defer {
+            window.isHidden = true
+            window.rootViewController = nil
+        }
+        RunLoop.main.run(until: Date().addingTimeInterval(0.1))
+        let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
+            controller.view.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        let text = try recognizeText(in: image)
+        XCTAssertTrue(text.contains("Umbreon VMAX"), text)
+        XCTAssertTrue(text.contains("227.00"), text)
+        XCTAssertTrue(text.contains("3.71"), text)
+        XCTAssertTrue(text.contains("7.42"), text)
+    }
+
+    private func recognizeText<V: View>(in view: V) throws -> String {
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 2
+        return try recognizeText(in: try XCTUnwrap(renderer.uiImage))
+    }
+
+    private func recognizeText(in image: UIImage) throws -> String {
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        try VNImageRequestHandler(cgImage: XCTUnwrap(image.cgImage), options: [:]).perform([request])
+        return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ")
+    }
+
     private func pumpMainRunLoop() async throws {
         for _ in 0..<4 {
             await Task.yield()

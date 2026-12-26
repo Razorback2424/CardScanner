@@ -848,9 +848,22 @@ struct CatalogCardDetailView: View {
         let showsPrice = !isOnlyFinish && catalog.gameRegistry.supports(summary.game, .pricing) && !needsCatalogResolution
         let ownershipReady = catalogCardSelection == nil && projectionStore.isLoaded && !projectionStore.loadFailed
         let showControls = ownershipReady && (details.map(showsInlineQuantityControls) ?? false)
+        let holdingTotal: String? = (ownershipReady && slot.quantity > 1
+            && !slot.hasConflict && !slot.price.entriesDisagree)
+            ? slot.price.display.amount.map {
+                ($0 * Double(slot.quantity))
+                    .formatted(.currency(code: slot.price.display.currencyCode).precision(.fractionLength(2)))
+            }
+            : nil
         let price = Group {
             if showsPrice {
                 tilePrice(priceDisplay(for: variant, card: card, slot: slot))
+            }
+            if let holdingTotal {
+                Text("\(holdingTotal) total")
+                    .font(.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
             }
             if slot.hasConflict || slot.hasUnverifiedQualifiers {
                 Text("Copies need review").font(.caption2).foregroundStyle(.secondary)
@@ -893,7 +906,7 @@ struct CatalogCardDetailView: View {
                 .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
                 .accessibilityAction { historyVariantID = variant.id }
             ViewThatFits(in: .horizontal) {
-                if !dynamicTypeSize.isAccessibilitySize || !showsPrice || !ownershipReady {
+                if !dynamicTypeSize.isAccessibilitySize || (!showsPrice && holdingTotal == nil) || !ownershipReady {
                     HStack(spacing: 6) {
                         VStack(alignment: .leading, spacing: 2) { price }
                             .fixedSize(horizontal: true, vertical: false)
@@ -989,9 +1002,9 @@ struct CatalogCardDetailView: View {
         .disabled(isQuantityLocked || details?.collectionWriteUnavailableReason != nil)
     }
 
-    /// The selected finish's saved copies, one quiet line each. The holder's
-    /// own result lives here, beside the copy it belongs to, rather than
-    /// competing with the market change above.
+    /// The selected finish's saved copies, one quiet line each, followed by
+    /// any recorded Portfolio movement in its own tappable row so it never
+    /// competes with the market change above.
     @ViewBuilder
     private func copyLinks(for variant: PhysicalVariant, card: IdentifiedCard) -> some View {
         let slot = ownedSlot(for: variant, card: card)
@@ -999,7 +1012,7 @@ struct CatalogCardDetailView: View {
         VStack(spacing: 0) {
             ForEach(slot.copyKeys, id: \.self) { key in
                 if let row = projectionStore.snapshot?.rowsByCollectionKey[key], !UnverifiedReportKey.hasReport(key) {
-                    copyLine(label: finishLabel, key: key, row: row, isOnlyCopy: slot.copyKeys.count == 1,
+                    copyLine(label: finishLabel, row: row, isOnlyCopy: slot.copyKeys.count == 1,
                              isLinkedReport: false)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 4)
@@ -1009,7 +1022,7 @@ struct CatalogCardDetailView: View {
                     // A linked report still needs its own verify/undo controls.
                     NavigationLink { destination } label: {
                         HStack(spacing: 8) {
-                            copyLine(label: finishLabel, key: key, row: row, isOnlyCopy: slot.copyKeys.count == 1,
+                            copyLine(label: finishLabel, row: row, isOnlyCopy: slot.copyKeys.count == 1,
                                      isLinkedReport: UnverifiedReportKey.hasReport(key))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             Image(systemName: "chevron.right")
@@ -1023,27 +1036,48 @@ struct CatalogCardDetailView: View {
                     .buttonStyle(.plain)
                 }
             }
+            if let copyHistory {
+                let start = copyHistory.range.requestedStart(now: .now, calendar: .current, earliest: nil)
+                ForEach(slot.copyKeys, id: \.self) { key in
+                    if let row = projectionStore.snapshot?.rowsByCollectionKey[key] {
+                        let movement = copyHistory.movementState(for: key)
+                        if case .recorded = movement {
+                            let ownedSince: Date? = (copyHistory.range == .all || row.dateAdded >= start) ? row.dateAdded : nil
+                            NavigationLink {
+                                MovementDetailsView(
+                                    collectionKey: key,
+                                    cardName: card.name,
+                                    price: row.price,
+                                    history: copyHistory,
+                                    quantity: row.quantity,
+                                    marketplaceDestination: details.flatMap(marketDestination)
+                                )
+                            } label: {
+                                CardDetailPortfolioImpactView(
+                                    state: movement,
+                                    range: copyHistory.range,
+                                    ownedSince: ownedSince,
+                                    showsDisclosure: true
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .padding(.top, 6)
+                        }
+                    }
+                }
+            }
         }
     }
 
-    private func copyLine(label: String, key: String, row: CollectionRow, isOnlyCopy: Bool,
+    private func copyLine(label: String, row: CollectionRow, isOnlyCopy: Bool,
                           isLinkedReport: Bool) -> Text {
         let added = row.dateAdded.formatted(.dateTime.month(.abbreviated).day())
-        var line = Text(isLinkedReport ? "Linked \(label) copy · added \(added)"
-                        : isOnlyCopy ? "Added \(added)"
-                        : "\(label) copy added \(added)")
+        let text = isLinkedReport ? "Linked \(label) copy · added \(added)"
+            : isOnlyCopy ? "Added \(added)"
+            : "\(label) copy added \(added)"
+        return Text(text)
+            .font(.footnote)
             .foregroundStyle(.secondary)
-        if let copyHistory, case let .recorded(detail) = copyHistory.movementState(for: key) {
-            let start = copyHistory.range.requestedStart(now: .now, calendar: .current, earliest: nil)
-            let period = copyHistory.range == .all || row.dateAdded >= start
-                ? "since" : copyHistory.range.pastPeriodPhrase
-            line = line
-                + Text(" · ").foregroundStyle(.secondary)
-                + Text(PortfolioHistoryDisplay.signedCurrency(detail.totalImpact))
-                    .foregroundStyle(PortfolioPalette.direction(detail.totalImpact))
-                + Text(" \(period)").foregroundStyle(.secondary)
-        }
-        return line.font(.footnote)
     }
 
     private func copyDestination(_ key: String, personalOnly: Bool) -> CollectionCardDestination? {
@@ -1066,11 +1100,18 @@ struct CatalogCardDetailView: View {
             && variant != nil
         CardDetailListGroup {
             if showsPriceDetails, let variant {
-                let price = priceDisplay(for: variant, card: details.card, slot: ownedSlot(for: variant, card: details.card))
+                let slot = ownedSlot(for: variant, card: details.card)
+                let price = priceDisplay(for: variant, card: details.card, slot: slot)
+                let mentionsPortfolioImpact = catalogCardSelection == nil && copyHistory.map { history in
+                    slot.copyKeys.contains { key in
+                        if case .recorded = history.movementState(for: key) { return true }
+                        return false
+                    }
+                } == true
                 NavigationLink {
                     CardPriceDetailsView(attribution: price.detailAttribution, points: historyPoints,
                                          currentPrice: price.amount == nil ? nil : price,
-                                         mentionsPortfolioImpact: false)
+                                         mentionsPortfolioImpact: mentionsPortfolioImpact)
                 } label: {
                     CardDetailListRow(title: "Price details", systemImage: "chart.xyaxis.line")
                 }
@@ -1427,7 +1468,8 @@ struct CatalogCardDetailView: View {
                                    loadedPoints: $historyPoints,
                                    ownership: firstCopy.map { copy in
                                        PriceHistoryOwnership(since: copy.dateAdded,
-                                           tint: copyHistory?.movementState(for: copy.collectionKey).ownedTint)
+                                           tint: copyHistory?.movementState(for: copy.collectionKey).ownedTint,
+                                           tintRange: copyHistory?.range)
                                    })
                 .id(request)
                 // The panel insets its own rows; align them with the header.

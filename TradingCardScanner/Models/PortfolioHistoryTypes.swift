@@ -39,6 +39,13 @@ enum PortfolioHistoryRange: String, CaseIterable, Codable, Sendable {
     case oneYear = "1Y"
     case all = "ALL"
 
+    /// Ranges supported by the per-card JustTCG market history chart.
+    /// Provider history is daily (not intraday), so `1D` stays in Portfolio
+    /// replay rather than appearing on the card market chart.
+    static let marketChartRanges: [PortfolioHistoryRange] = [
+        .oneWeek, .oneMonth, .threeMonths, .oneYear, .all
+    ]
+
     var accessibilityName: String {
         switch self {
         case .oneDay: return "One day"

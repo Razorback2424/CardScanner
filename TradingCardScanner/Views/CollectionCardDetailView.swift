@@ -199,6 +199,7 @@ private struct CollectionCardDetailContent: View {
     @State private var isSharing = false
     @State private var chartSelection = PriceHistorySelection()
     @State private var marketHistory: [JustTCGHistoryPoint] = []
+    @State private var marketChartRange: PortfolioHistoryRange = .threeMonths
     @State private var marketPriceFallback: (request: CardMarketHistoryRequest, display: PriceDisplay)?
     @State private var marketHistoryError: String?
     @State private var marketHistoryRequiresKey = false
@@ -287,7 +288,7 @@ private struct CollectionCardDetailContent: View {
                             let historyModel = makePriceHistoryModel()
                             CardDetailValuationView(price: price, selection: chartSelection,
                                 latestObservation: marketHistory.last,
-                                model: historyModel, range: history.range)
+                                model: historyModel, range: marketChartRange)
                                 .id("card-price-valuation")
                             priceHistorySection(model: historyModel)
                             ownershipSection(model: historyModel)
@@ -1132,6 +1133,29 @@ private struct CollectionCardDetailContent: View {
 
             copyResultLine()
                 .padding(.horizontal, 4)
+
+            let movement = history.movementState(for: card.collectionKey)
+            if case .recorded = movement {
+                let start = history.range.requestedStart(now: .now, calendar: .current, earliest: nil)
+                let ownedSince: Date? = (history.range == .all || card.dateAdded >= start) ? card.dateAdded : nil
+                NavigationLink {
+                    MovementDetailsView(
+                        card: card,
+                        price: price,
+                        history: history,
+                        quantity: displayedQuantity
+                    )
+                } label: {
+                    CardDetailPortfolioImpactView(
+                        state: movement,
+                        range: history.range,
+                        ownedSince: ownedSince,
+                        showsDisclosure: true
+                    )
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 6)
+            }
         }
         .padding(.horizontal, 16)
         .padding(.top, 28)
@@ -1139,19 +1163,9 @@ private struct CollectionCardDetailContent: View {
 
     private func copyResultLine() -> some View {
         let added = card.dateAdded.formatted(.dateTime.month(.abbreviated).day())
-        var line = Text("Added \(added)").foregroundStyle(.secondary)
-        if case let .recorded(detail) = history.movementState(for: card.collectionKey) {
-            let start = history.range.requestedStart(now: .now, calendar: .current, earliest: nil)
-            let period = history.range == .all || card.dateAdded >= start
-                ? "since" : history.range.pastPeriodPhrase
-            line = line
-                + Text(" · ").foregroundStyle(.secondary)
-                + Text(PortfolioHistoryDisplay.signedCurrency(detail.totalImpact))
-                    .foregroundStyle(PortfolioPalette.direction(detail.totalImpact))
-                + Text(" \(period)").foregroundStyle(.secondary)
-        }
-        return line.font(.footnote)
-            .accessibilityIdentifier("card-portfolio-impact")
+        return Text("Added \(added)")
+            .font(.footnote)
+            .foregroundStyle(.secondary)
     }
 
     /// Reference material and the one exit action, as a quiet list:
@@ -1200,7 +1214,7 @@ private struct CollectionCardDetailContent: View {
     private func makePriceHistoryModel() -> PriceHistoryChartModel {
         let signpost = PerformanceSignpost.beginInterval("CardDetail.chartModel", id: PerformanceSignpost.makeID(),
                                                          "points=\(marketHistory.count)")
-        let model = PriceHistoryChartModel.market(points: marketHistory, range: history.range, currentPrice: price)
+        let model = PriceHistoryChartModel.market(points: marketHistory, range: marketChartRange, currentPrice: price)
         PerformanceSignpost.endInterval("CardDetail.chartModel", signpost, "samples=\(model.samples.count)")
         return model
     }
@@ -1318,10 +1332,11 @@ private struct CollectionCardDetailContent: View {
         VStack(spacing: 0) {
             MarketHistoryChartContent(model: model, hasHistory: !marketHistory.isEmpty,
                                       isLoading: isLoadingMarketHistory, error: marketHistoryError,
-                                      direction: model.direction, range: $history.range,
+                                      direction: model.direction, range: $marketChartRange,
                                       selection: chartSelection, requiresAPIKey: marketHistoryRequiresKey,
                                       ownership: PriceHistoryOwnership(since: card.dateAdded,
-                                                                       tint: movement.ownedTint),
+                                                                       tint: movement.ownedTint,
+                                                                       tintRange: history.range),
                                       retry: { marketHistoryRetry += 1 })
                 .accessibilityIdentifier("price-history-\(priceHistoryInstrumentKey)")
 
@@ -2128,6 +2143,7 @@ private struct CardDetailValuationView: View {
 /// How the market moved across the chart's visible range. The same for every
 /// viewer, owned or not; a holder's own result lives in the Your copy row.
 struct CardDetailMarketChange: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let model: PriceHistoryChartModel
     let range: PortfolioHistoryRange
 
@@ -2148,12 +2164,12 @@ struct CardDetailMarketChange: View {
                         .foregroundStyle(tint)
                         .monospacedDigit()
                 }
-                Text("· \(range.pastPeriodPhrase)")
+                Text("· market, \(range.pastPeriodPhrase)")
                     .foregroundStyle(.secondary)
                     .fontWeight(.medium)
             }
             .font(.body.weight(.semibold))
-            .lineLimit(1)
+            .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
             .minimumScaleFactor(0.8)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(accessibilityText(change, from: first.amount))
@@ -2286,6 +2302,7 @@ struct CardDetailPortfolioImpactView: View {
     let range: PortfolioHistoryRange
     /// Set only when the chart marks the day the card was added.
     var ownedSince: Date? = nil
+    var showsDisclosure = false
 
     var body: some View {
         if case let .recorded(detail) = state {
@@ -2304,14 +2321,22 @@ struct CardDetailPortfolioImpactView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                Text(PortfolioHistoryDisplay.signedCurrency(detail.totalImpact))
-                    .font(.system(.body, design: .rounded).weight(.bold).monospacedDigit())
-                    .foregroundStyle(PortfolioPalette.direction(detail.totalImpact))
-                    .lineLimit(1)
-                    .fixedSize()
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 7)
-                    .background(PortfolioPalette.directionFill(detail.totalImpact), in: Capsule())
+                HStack(spacing: 8) {
+                    Text(PortfolioHistoryDisplay.signedCurrency(detail.totalImpact))
+                        .font(.system(.body, design: .rounded).weight(.bold).monospacedDigit())
+                        .foregroundStyle(PortfolioPalette.direction(detail.totalImpact))
+                        .lineLimit(1)
+                        .fixedSize()
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 7)
+                        .background(PortfolioPalette.directionFill(detail.totalImpact), in: Capsule())
+                    if showsDisclosure {
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                            .accessibilityHidden(true)
+                    }
+                }
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
@@ -2332,10 +2357,12 @@ struct CardDetailPortfolioImpactView: View {
     }
 
     private func subtitle(for detail: PortfolioContributionDetail) -> String {
+        let period: String
         if let ownedSince {
-            return "Since you added it \(ownedSince.formatted(.dateTime.month(.abbreviated).day()))"
+            period = "Portfolio · since \(ownedSince.formatted(.dateTime.month(.abbreviated).day()))"
+        } else {
+            period = "Portfolio · \(range.pastPeriodPhrase)"
         }
-        let period = range.pastPeriodPhrase.prefix(1).uppercased() + range.pastPeriodPhrase.dropFirst()
         if let quantity = quantity(of: detail), quantity > 1 {
             return "\(period) · \(PortfolioHistoryDisplay.signedCurrency(detail.cumulativeUnitMovement)) each"
         }
@@ -2344,11 +2371,7 @@ struct CardDetailPortfolioImpactView: View {
     }
 
     private func accessibilityText(for detail: PortfolioContributionDetail) -> String {
-        var text = "\(title(for: detail)), \(subtitle(for: detail)): \(PortfolioHistoryDisplay.signedCurrency(detail.totalImpact))"
-        if let quantity = quantity(of: detail), quantity == 1 {
-            text += ", \(PortfolioHistoryDisplay.signedCurrency(detail.cumulativeUnitMovement)) each"
-        }
-        return text
+        "\(title(for: detail)), \(subtitle(for: detail)): \(PortfolioHistoryDisplay.signedCurrency(detail.totalImpact))"
     }
 }
 
@@ -2391,7 +2414,7 @@ private struct CardDetailRangeSelector: View {
     }
 
     private var rangeButtons: some View {
-        ForEach(PortfolioHistoryRange.allCases, id: \.self) { range in
+        ForEach(PortfolioHistoryRange.marketChartRanges, id: \.self) { range in
             Button {
                 onSelect(range)
             } label: {
@@ -3438,11 +3461,18 @@ struct MarketHistoryChartContent: View {
         let presentation = MarketHistoryPresentation(model: model, hasHistory: hasHistory,
                                                      isLoading: isLoading, error: error,
                                                      requiresAPIKey: requiresAPIKey)
+        let resolvedOwnership = ownership.map { value in
+            PriceHistoryOwnership(
+                since: value.since,
+                tint: (value.tintRange == nil || value.tintRange == range) ? value.tint : nil,
+                tintRange: value.tintRange
+            )
+        }
         VStack(alignment: .leading, spacing: 8) {
             switch presentation {
             case .chart:
                 PriceHistoryChartView(model: model, currencyCode: "USD", direction: direction, selection: selection,
-                                      ownership: ownership)
+                                      ownership: resolvedOwnership)
             case .singlePrice:
                 if let sample = model.samples.first {
                     VStack(spacing: 4) {
@@ -3622,6 +3652,7 @@ enum CardMarketHistoryFixture {
 struct PriceHistoryOwnership: Equatable {
     let since: Date
     let tint: Color?
+    var tintRange: PortfolioHistoryRange? = nil
 }
 
 struct PriceHistoryChartView: View {
@@ -4015,10 +4046,12 @@ private struct CardDetailSinglePricePoint: View {
 }
 
 struct MovementDetailsView: View {
-    let card: CollectedCard
+    let collectionKey: String
+    let cardName: String
     let price: PriceDisplay
     @ObservedObject var history: PortfolioHistoryStore
-    let quantity: Int?
+    private let displayedQuantity: Int
+    private let marketplaceDestination: TCGplayerLinkBuilder.Destination?
 
     init(
         card: CollectedCard,
@@ -4026,21 +4059,41 @@ struct MovementDetailsView: View {
         history: PortfolioHistoryStore,
         quantity: Int? = nil
     ) {
-        self.card = card
+        self.init(
+            collectionKey: card.collectionKey,
+            cardName: card.name,
+            price: price,
+            history: history,
+            quantity: quantity ?? card.quantity,
+            marketplaceDestination: TCGplayerLinkBuilder.destination(for: card)
+        )
+    }
+
+    init(
+        collectionKey: String,
+        cardName: String,
+        price: PriceDisplay,
+        history: PortfolioHistoryStore,
+        quantity: Int,
+        marketplaceDestination: TCGplayerLinkBuilder.Destination? = nil
+    ) {
+        self.collectionKey = collectionKey
+        self.cardName = cardName
         self.price = price
         self.history = history
-        self.quantity = quantity
+        self.displayedQuantity = quantity
+        self.marketplaceDestination = marketplaceDestination
     }
 
     private var state: PortfolioCardMovementState {
-        history.movementState(for: card.collectionKey)
+        history.movementState(for: collectionKey)
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(card.name)
+                    Text(cardName)
                         .font(.title2.bold())
                     Text("Market movement · \(history.range.rawValue)")
                         .foregroundStyle(.secondary)
@@ -4049,8 +4102,8 @@ struct MovementDetailsView: View {
                 positionSection
                 calculationSection
                 guidanceSection
-                if let destination = TCGplayerLinkBuilder.destination(for: card) {
-                    CardDetailMarketplaceButton(destination: destination)
+                if let marketplaceDestination {
+                    CardDetailMarketplaceButton(destination: marketplaceDestination)
                 }
             }
             .padding(20)
@@ -4136,10 +4189,6 @@ struct MovementDetailsView: View {
     private var currentHoldingValue: String {
         guard let amount = price.amount else { return "Unavailable" }
         return (amount * Double(displayedQuantity)).formatted(.currency(code: price.currencyCode))
-    }
-
-    private var displayedQuantity: Int {
-        quantity ?? card.quantity
     }
 
     private func signed(_ amount: Money) -> String {
