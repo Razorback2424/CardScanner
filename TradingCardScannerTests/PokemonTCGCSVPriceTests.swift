@@ -1017,7 +1017,8 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         XCTAssertNil(record.sourceUpdatedAt)
         let observations = try context.fetch(FetchDescriptor<PriceObservation>())
         XCTAssertEqual(observations.count, 1)
-        XCTAssertEqual(observations.first?.receivedAt, cached.fetchedAt)
+        XCTAssertEqual(observations.first?.effectiveAt, cached.fetchedAt)
+        XCTAssertEqual(observations.first?.receivedAt, missAt.addingTimeInterval(1))
     }
 
     @MainActor

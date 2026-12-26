@@ -214,4 +214,177 @@ final class DailyMarketFeedFreshnessTests: XCTestCase {
         XCTAssertEqual(record.unitMarketPriceUSD, 1.75)
         XCTAssertEqual(try observationCount(context), observationsBefore + 1, "A movement is still an observation")
     }
+
+    func testNewCaptureFetchedAfterMidnightAttributesMovementToTodayWithoutRewritingYesterdayClose() throws {
+        let (container, context) = try makeContext()
+        let timeZone = PortfolioCalendar.pinnedTimeZone() ?? .current
+        var calendar = PortfolioCalendar.calendar(in: timeZone)
+        calendar.timeZone = timeZone
+        let day1 = try XCTUnwrap(calendar.date(from: .init(year: 2026, month: 12, day: 25)))
+        let day1InitialCapture = day1.addingTimeInterval(1 * hour)
+        let day1AddedAt = day1.addingTimeInterval(2 * hour)
+        let day1LateCapture = day1.addingTimeInterval(13.25 * hour) // 13:15 local on Dec 25
+        let day2 = PortfolioCalendar.boundary(afterDay: day1, in: timeZone)
+        let day2At2AM = day2.addingTimeInterval(2 * hour) // 02:00 local on Dec 26
+        let day2At630AM = day2.addingTimeInterval(6.5 * hour) // 06:30 local on Dec 26
+        let day2At642AM = day2.addingTimeInterval(6.7 * hour) // 06:42 local on Dec 26
+
+        let card = CollectedCard(
+            collectionKey: "one-piece:\(printingID)#normal",
+            game: .onePiece,
+            providerID: printingID,
+            name: "Monkey D. Luffy",
+            setName: "Romance Dawn",
+            setCode: "OP01",
+            cardNumber: "001",
+            rarity: nil,
+            imageURL: nil,
+            thumbnailURL: nil,
+            variant: .normal,
+            variantResolution: .userConfirmed
+        )
+        context.insert(card)
+
+        let store = PriceStore(context: context)
+        XCTAssertTrue(store.store(
+            quote(10.00, capturedAt: day1InitialCapture),
+            game: .onePiece,
+            printingID: printingID,
+            variantID: "normal",
+            at: day1InitialCapture,
+            refreshCheckedAt: day1InitialCapture
+        ))
+        _ = InventoryLedger(context: context).record(
+            card,
+            kind: .acquire,
+            source: .scan,
+            deltaQuantity: 1,
+            occurredAt: day1AddedAt
+        )
+        try context.save()
+
+        // Overnight after midnight, the refresh downloads a newer capture whose
+        // server timestamp is still Dec 25 13:15 UTC.
+        XCTAssertTrue(store.store(
+            quote(6.66, capturedAt: day1LateCapture),
+            game: .onePiece,
+            printingID: printingID,
+            variantID: "normal",
+            at: day2At2AM,
+            refreshCheckedAt: day2At2AM
+        ))
+        try context.save()
+
+        let updatedRecord = try record(context)
+        XCTAssertEqual(updatedRecord.fetchedAt, day1LateCapture, "Freshness stays anchored to server capture time")
+        XCTAssertEqual(updatedRecord.lastSuccessfulCheckAt, day2At2AM)
+
+        let newestObservation = try XCTUnwrap(
+            PriceObservationLog(context: context).newestObservation(instrumentKey: key)
+        )
+        XCTAssertEqual(newestObservation.effectiveAt, day1LateCapture)
+        XCTAssertEqual(newestObservation.receivedAt, day2At2AM, "Local knowledge time must not backdate across midnight")
+        XCTAssertTrue(try checkDays(context).contains { $0.portfolioDay == day2 })
+
+        let computation = PortfolioReplaySnapshotBuilder.compute(
+            context: ModelContext(container),
+            epoch: day1,
+            through: day2At630AM,
+            timeZone: timeZone
+        )
+        let day1Replay = try XCTUnwrap(computation.replay.days.first { $0.displayDay == day1 })
+        XCTAssertEqual(day1Replay.closeValue, Money(rounding: 10.00))
+
+        let published = PortfolioPublishedClose(
+            date: day1Replay.displayDay,
+            revision: 1,
+            timeZoneIdentifier: timeZone.identifier,
+            closeValue: day1Replay.closeValue,
+            market: day1Replay.market,
+            flow: day1Replay.flow,
+            corrections: day1Replay.corrections,
+            newlyAddedValue: day1Replay.newlyAddedValue,
+            pricingAdjustment: day1Replay.pricingAdjustment,
+            carriedForwardValue: day1Replay.carriedForwardValue,
+            coverage: day1Replay.coverage.state,
+            refreshedInstrumentCount: day1Replay.coverage.refreshed,
+            carriedForwardInstrumentCount: day1Replay.coverage.carriedForward,
+            pricedPositionCount: day1Replay.pricedPositionCount,
+            excludedCount: day1Replay.excludedQuantity,
+            revisionReason: nil,
+            added: day1Replay.added,
+            removed: day1Replay.removed
+        )
+        let history = PortfolioHistoryEngine.calculate(
+            input: PortfolioHistoryInput(
+                closes: [published],
+                summary: PortfolioSummary(
+                    currentValue: computation.valuation.value,
+                    attribution: computation.replay.live?.attribution,
+                    closeDate: day1
+                ),
+                epoch: day1,
+                timeZoneIdentifier: timeZone.identifier,
+                now: day2At630AM,
+                contributions: computation.replay.contributionIndex
+            ),
+            range: .oneDay
+        )
+        let accounting = try XCTUnwrap(history.accounting)
+        XCTAssertEqual(accounting.anchorValue, Money(rounding: 10.00))
+        XCTAssertEqual(accounting.endValue, Money(rounding: 6.66))
+        XCTAssertEqual(accounting.market, Money(rounding: -3.34))
+        XCTAssertEqual(accounting.unexplained, .zero)
+
+        // Confirming the exact same capture later that morning writes no new observation
+        // and preserves the server capture time.
+        let observationsBeforeConfirm = try observationCount(context)
+        XCTAssertTrue(store.store(
+            quote(6.66, capturedAt: day1LateCapture),
+            game: .onePiece,
+            printingID: printingID,
+            variantID: "normal",
+            at: day2At642AM,
+            refreshCheckedAt: day2At642AM
+        ))
+        XCTAssertEqual(try observationCount(context), observationsBeforeConfirm)
+        XCTAssertEqual(try record(context).fetchedAt, day1LateCapture)
+    }
+
+    func testPreInvalidationTCGCSVCaptureCannotReviveWhenCheckedAfterInvalidation() throws {
+        let (container, context) = try makeContext(); _ = container
+        let store = PriceStore(context: context)
+        let t0 = Date(timeIntervalSinceReferenceDate: 820_000_000)
+        let t1 = t0.addingTimeInterval(hour)
+        let t2 = t0.addingTimeInterval(2 * hour)
+
+        XCTAssertTrue(store.store(
+            quote(12.00, capturedAt: t0),
+            game: .onePiece,
+            printingID: printingID,
+            variantID: "normal",
+            at: t0,
+            refreshCheckedAt: t0
+        ))
+        XCTAssertNotNil(PriceObservationLog(context: context).recordInvalidation(
+            instrumentKey: key,
+            source: .tcgCSV,
+            at: t1
+        ))
+        let observationsAfterInvalidation = try observationCount(context)
+
+        let accepted = store.store(
+            quote(15.00, capturedAt: t0),
+            game: .onePiece,
+            printingID: printingID,
+            variantID: "normal",
+            at: t2,
+            refreshCheckedAt: t2
+        )
+        XCTAssertFalse(accepted)
+        let current = try record(context)
+        XCTAssertTrue(current.isInvalidated)
+        XCTAssertNil(current.effectiveUnitMarketPriceUSD)
+        XCTAssertEqual(try observationCount(context), observationsAfterInvalidation)
+    }
 }

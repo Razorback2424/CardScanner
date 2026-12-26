@@ -472,12 +472,20 @@ struct PortfolioView: View {
         )
     }
 
+    private var isScrubbingMidnightAnchor: Bool {
+        guard let selected = selectedHistoryPoint, !selected.isLive,
+              let active = activeHistoryResult,
+              PortfolioHistoryDisplay.isMidnightAnchoredOneDay(active) else { return false }
+        return selected.id == active.points.first?.id
+    }
+
     private var portfolioValueAccessibilityLabel: String {
         PortfolioHeadlineAccessibility.label(
             selectedPoint: selectedHistoryPoint,
             currentValue: portfolio.summary?.currentValue,
             isRecomputing: portfolio.isRecomputing
-                || (portfolio.summary == nil && portfolio.integrityDefects.isEmpty)
+                || (portfolio.summary == nil && portfolio.integrityDefects.isEmpty),
+            isMidnightAnchor: isScrubbingMidnightAnchor
         )
     }
 
@@ -587,7 +595,9 @@ struct PortfolioView: View {
                 Text(
                     selectedHistoryPoint.isLive
                         ? "Today"
-                        : selectedHistoryPoint.displayDay.formatted(PortfolioCalendar.dayFormat(date: .abbreviated))
+                        : isScrubbingMidnightAnchor
+                            ? "Midnight"
+                            : selectedHistoryPoint.displayDay.formatted(PortfolioCalendar.dayFormat(date: .abbreviated))
                 )
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(.secondary)
@@ -596,19 +606,35 @@ struct PortfolioView: View {
                 .background(Color.secondary.opacity(0.12), in: Capsule())
                 .accessibilityHidden(true)
             } else if let summary = portfolio.summary, showsDashboard(summary),
-                      let accounting = activeHistoryResult?.accounting {
-                HStack(spacing: 8) {
-                    PortfolioAmountPill(
-                        amount: accounting.market,
-                        showsArrow: true
-                    )
-                    // Name the period beside the number so the change reads
-                    // without a glance down to the range control.
-                    if let range = activeHistoryResult?.range {
-                        Text(range.pastPeriodPhrase)
-                            .font(.system(size: 14, weight: .medium))
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
+                      let active = activeHistoryResult,
+                      let accounting = active.accounting {
+                let periodLabel = PortfolioHistoryDisplay.heroPeriodLabel(for: active)
+                Group {
+                    if dynamicTypeSize.isAccessibilitySize {
+                        VStack(alignment: .leading, spacing: 4) {
+                            PortfolioAmountPill(
+                                amount: accounting.market,
+                                showsArrow: true
+                            )
+                            Text(periodLabel)
+                                .font(.system(size: 14, weight: .medium))
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    } else {
+                        HStack(spacing: 8) {
+                            PortfolioAmountPill(
+                                amount: accounting.market,
+                                showsArrow: true
+                            )
+                            // Name the period beside the number so the change reads
+                            // without a glance down to the range control.
+                            Text(periodLabel)
+                                .font(.system(size: 14, weight: .medium))
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.85)
+                        }
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -773,10 +799,7 @@ struct PortfolioView: View {
     ) -> some View {
         if let active = activeHistoryResult {
             let total = active.accounting?.market ?? .zero
-            let periodDescription = active.range == .all
-                ? "all time"
-                : "the \(active.range.pastPeriodPhrase)"
-            let heading = Text("What changed over \(periodDescription)")
+            let heading = Text(PortfolioHistoryDisplay.moversHeading(for: active))
                 .font(.title3.weight(.bold))
                 .accessibilityAddTraits(.isHeader)
             let explanation = PortfolioInfoButton(label: "About market movers") {
@@ -1929,7 +1952,7 @@ struct PortfolioDetailsView: View {
     private func periodEvidence(_ result: PortfolioHistoryResult) -> some View {
         Section("\(result.range.rawValue) details") {
             if let accounting = result.accounting {
-                LabeledContent("Starting portfolio value", value: accounting.anchorValue.formatted())
+                LabeledContent(PortfolioHistoryDisplay.startingValueLabel(for: result), value: accounting.anchorValue.formatted())
                 LabeledContent("Current portfolio value", value: accounting.endValue.formatted())
                 LabeledContent("Portfolio value change", value: signed(accounting.totalChange))
                 if PortfolioHistoryDisplay.hasBreakdown(accounting) {

@@ -1344,8 +1344,13 @@ struct PriceStore {
         }
 
         let coverageDate: Date
+        let observationReceivedAt: Date
+        let isNewTCGCSVCapture: Bool
         let isClockRollbackRepair: Bool
         if case let .price(price) = lookup {
+            if let invalidatedAt = record.invalidatedAt, price.fetchedAt <= invalidatedAt {
+                return false
+            }
             // A delayed catalog/provider result cannot replace newer mutable
             // state or leave a false observation/coverage stamp behind.
             // A shared daily TCGCSV quote may predate a later catalog miss.
@@ -1356,7 +1361,33 @@ struct PriceStore {
                 && record.unitMarketPriceUSD == nil
             if !record.isInvalidated, !fillsCachedTCGCSVGap,
                record.isStale(price, now: date) { return true }
-            coverageDate = price.fetchedAt
+            isNewTCGCSVCapture = price.source == .tcgCSV
+                && price.retainedAfterRefreshFailure != true
+                && (record.source != .tcgCSV
+                    || record.fetchedAt != price.fetchedAt
+                    || record.unitMarketPriceUSD == nil)
+            let isNewStaleCachedQuote = price.source == .justTCG
+                && price.retainedAfterRefreshFailure != true
+                && price.fetchedAt < date
+                && (record.source != .justTCG
+                    || record.fetchedAt != price.fetchedAt
+                    || record.unitMarketPriceUSD == nil)
+            var resolvedReceivedAt = price.fetchedAt
+            if isNewTCGCSVCapture || isNewStaleCachedQuote {
+                let learnedAt = refreshCheckedAt ?? date
+                if learnedAt > price.fetchedAt && learnedAt <= date.addingTimeInterval(5 * 60) {
+                    resolvedReceivedAt = learnedAt
+                }
+            }
+            observationReceivedAt = resolvedReceivedAt
+            if isNewTCGCSVCapture,
+               let checkedAt = refreshCheckedAt,
+               checkedAt > price.fetchedAt,
+               checkedAt <= date.addingTimeInterval(5 * 60) {
+                coverageDate = checkedAt
+            } else {
+                coverageDate = price.fetchedAt
+            }
             isClockRollbackRepair = !record.isInvalidated
                 && record.fetchedAt.map { $0 > date.addingTimeInterval(5 * 60) } == true
             // TCGdex can freshly download an older upstream snapshot. Keep the
@@ -1378,6 +1409,8 @@ struct PriceStore {
         } else {
             if let checkedAt = record.lastCheckedAt, checkedAt > date { return true }
             coverageDate = date
+            observationReceivedAt = date
+            isNewTCGCSVCapture = false
             isClockRollbackRepair = false
         }
 
@@ -1387,6 +1420,7 @@ struct PriceStore {
             lookup,
             instrumentKey: key,
             marketVariantID: marketVariantID ?? record.marketVariantID,
+            receivedAt: observationReceivedAt,
             at: coverageDate
         )
 
@@ -1417,6 +1451,13 @@ struct PriceStore {
         switch lookup {
         case let .price(price):
             guard record.apply(price) else { return false }
+            if isNewTCGCSVCapture,
+               let checkedAt = refreshCheckedAt,
+               checkedAt > price.fetchedAt,
+               checkedAt <= date.addingTimeInterval(5 * 60) {
+                record.lastCheckedAt = max(checkedAt, priorCheck ?? .distantPast, record.lastCheckedAt ?? .distantPast)
+                record.lastSuccessfulCheckAt = max(checkedAt, record.lastSuccessfulCheckAt ?? .distantPast)
+            }
             record.lastFailureReasonRaw = nil
         case let .unavailable(source):
             record.applyUnavailable(source: source, at: date)

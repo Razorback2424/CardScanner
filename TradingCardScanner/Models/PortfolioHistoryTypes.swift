@@ -82,7 +82,7 @@ extension PortfolioHistoryRange {
     /// app's factual, second-person-free copy voice.
     var pastPeriodPhrase: String {
         switch self {
-        case .oneDay: return "past day"
+        case .oneDay: return "today"
         case .oneWeek: return "past week"
         case .oneMonth: return "past month"
         case .threeMonths: return "past 3 months"
@@ -93,7 +93,7 @@ extension PortfolioHistoryRange {
 
     var marketMovementPhrase: String {
         switch self {
-        case .oneDay: return "market movement past day"
+        case .oneDay: return "market movement today"
         case .oneWeek: return "market movement past week"
         case .oneMonth: return "market movement past month"
         case .threeMonths: return "market movement past 3 months"
@@ -484,6 +484,49 @@ struct PortfolioHistoryResult: Equatable, Sendable {
 /// is a time-weighted index, so its dollar projection is always anchored to the
 /// selected period's starting value.
 enum PortfolioHistoryDisplay {
+    static func isMidnightAnchoredOneDay(_ result: PortfolioHistoryResult) -> Bool {
+        result.range == .oneDay && result.trackingBeganDate == nil
+    }
+
+    static func heroPeriodLabel(for result: PortfolioHistoryResult) -> String {
+        if isMidnightAnchoredOneDay(result) {
+            if let accounting = result.accounting, !hasBreakdown(accounting) {
+                return "since midnight (\(accounting.anchorValue.formatted()))"
+            }
+            return "market since midnight"
+        }
+        if result.range == .oneDay, let anchorDate = result.trackingBeganDate {
+            return "since \(anchorDate.formatted(PortfolioCalendar.dayFormat(date: .abbreviated))) close"
+        }
+        return result.range.pastPeriodPhrase
+    }
+
+    static func moversHeading(for result: PortfolioHistoryResult) -> String {
+        if isMidnightAnchoredOneDay(result) {
+            return "What changed today"
+        }
+        if result.range == .oneDay, let anchorDate = result.trackingBeganDate {
+            return "What changed since \(anchorDate.formatted(PortfolioCalendar.dayFormat(date: .abbreviated)))"
+        }
+        if result.range == .all {
+            return "What changed over all time"
+        }
+        return "What changed over the \(result.range.pastPeriodPhrase)"
+    }
+
+    static func startingValueLabel(for result: PortfolioHistoryResult) -> String {
+        if isMidnightAnchoredOneDay(result) {
+            if let anchorDate = result.accountingInterval?.anchorDate {
+                return "Midnight close (\(anchorDate.formatted(PortfolioCalendar.dayFormat(date: .abbreviated))))"
+            }
+            return "Midnight close"
+        }
+        if let anchorDate = result.accountingInterval?.anchorDate {
+            return "Starting value (\(anchorDate.formatted(PortfolioCalendar.dayFormat(date: .abbreviated))) close)"
+        }
+        return "Starting portfolio value"
+    }
+
     /// User-facing copy for a selected range whose requested beginning predates
     /// the oldest close this device can prove. The chart remains useful, but it
     /// must not look as though the visible first point is the requested start.

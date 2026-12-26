@@ -185,7 +185,7 @@ final class DetailDeletionRenderTests: XCTestCase {
                 try VNImageRequestHandler(cgImage: XCTUnwrap(image.cgImage), options: [:]).perform([request])
                 let text = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ")
                 XCTAssertTrue(text.localizedCaseInsensitiveContains("Your copy"), text)
-                XCTAssertTrue(text.localizedCaseInsensitiveContains("past day"), text)
+                XCTAssertTrue(text.localizedCaseInsensitiveContains("today"), text)
                 XCTAssertTrue(text.contains("0.49"), text)
                 XCTAssertFalse(text.localizedCaseInsensitiveContains("No net movement"), text)
                 let attachment = XCTAttachment(image: image)
@@ -620,7 +620,7 @@ final class DetailDeletionRenderTests: XCTestCase {
             let text = try recognizeText(in: content)
             XCTAssertTrue(text.localizedCaseInsensitiveContains("Your 2 copies"), text)
             XCTAssertTrue(text.localizedCaseInsensitiveContains("Portfolio"), text)
-            XCTAssertTrue(text.localizedCaseInsensitiveContains("past day"), text)
+            XCTAssertTrue(text.localizedCaseInsensitiveContains("today"), text)
             XCTAssertTrue(text.contains("3.71"), text)
             XCTAssertTrue(text.contains("7.42"), text)
         }

@@ -836,8 +836,87 @@ final class PortfolioHistoryEngineTests: XCTestCase {
     }
 
     func testMarketMovementPhraseNamesTheSelectedRange() {
+        XCTAssertEqual(PortfolioHistoryRange.oneDay.pastPeriodPhrase, "today")
+        XCTAssertEqual(PortfolioHistoryRange.oneDay.marketMovementPhrase, "market movement today")
         XCTAssertEqual(PortfolioHistoryRange.oneWeek.marketMovementPhrase, "market movement past week")
         XCTAssertEqual(PortfolioHistoryRange.all.marketMovementPhrase, "market movement, all time")
+    }
+
+    func testMidnightAnchoredOneDayDisplayCopy() throws {
+        let midnightResult = PortfolioHistoryEngine.calculate(
+            input: input(
+                closes: [close(29, value: 5_945)],
+                currentValue: 5_944,
+                now: date(30, hour: 6),
+                attribution: .init(market: money(-1))
+            ),
+            range: .oneDay
+        )
+        XCTAssertTrue(PortfolioHistoryDisplay.isMidnightAnchoredOneDay(midnightResult))
+        XCTAssertEqual(
+            PortfolioHistoryDisplay.heroPeriodLabel(for: midnightResult),
+            "since midnight (\(money(5_945).formatted()))"
+        )
+        XCTAssertEqual(PortfolioHistoryDisplay.moversHeading(for: midnightResult), "What changed today")
+        XCTAssertEqual(
+            PortfolioHistoryDisplay.startingValueLabel(for: midnightResult),
+            "Midnight close (\(date(29).formatted(PortfolioCalendar.dayFormat(date: .abbreviated))))"
+        )
+
+        var midnightWithFlow = midnightResult
+        midnightWithFlow.accounting?.added = money(10)
+        XCTAssertEqual(PortfolioHistoryDisplay.heroPeriodLabel(for: midnightWithFlow), "market since midnight")
+
+        let olderAnchorResult = PortfolioHistoryEngine.calculate(
+            input: input(
+                closes: [close(28, value: 5_948)],
+                currentValue: 5_944,
+                now: date(30, hour: 6),
+                attribution: .init(market: money(-4))
+            ),
+            range: .oneDay
+        )
+        let olderDateLabel = date(28).formatted(PortfolioCalendar.dayFormat(date: .abbreviated))
+        XCTAssertFalse(PortfolioHistoryDisplay.isMidnightAnchoredOneDay(olderAnchorResult))
+        XCTAssertEqual(PortfolioHistoryDisplay.heroPeriodLabel(for: olderAnchorResult), "since \(olderDateLabel) close")
+        XCTAssertEqual(PortfolioHistoryDisplay.moversHeading(for: olderAnchorResult), "What changed since \(olderDateLabel)")
+        XCTAssertEqual(
+            PortfolioHistoryDisplay.startingValueLabel(for: olderAnchorResult),
+            "Starting value (\(olderDateLabel) close)"
+        )
+
+        let oneWeekResult = PortfolioHistoryEngine.calculate(
+            input: input(closes: [close(23, value: 100)], currentValue: 110, now: date(30, hour: 6)),
+            range: .oneWeek
+        )
+        XCTAssertEqual(PortfolioHistoryDisplay.heroPeriodLabel(for: oneWeekResult), "past week")
+        XCTAssertEqual(PortfolioHistoryDisplay.moversHeading(for: oneWeekResult), "What changed over the past week")
+        XCTAssertEqual(
+            PortfolioHistoryDisplay.startingValueLabel(for: oneWeekResult),
+            "Starting value (\(date(23).formatted(PortfolioCalendar.dayFormat(date: .abbreviated))) close)"
+        )
+
+        let allResult = PortfolioHistoryEngine.calculate(
+            input: input(closes: [close(1, value: 100)], currentValue: 110, now: date(30, hour: 6)),
+            range: .all
+        )
+        XCTAssertEqual(PortfolioHistoryDisplay.heroPeriodLabel(for: allResult), "all time")
+        XCTAssertEqual(PortfolioHistoryDisplay.moversHeading(for: allResult), "What changed over all time")
+        XCTAssertEqual(
+            PortfolioHistoryDisplay.startingValueLabel(for: allResult),
+            "Starting value (\(date(1).formatted(PortfolioCalendar.dayFormat(date: .abbreviated))) close)"
+        )
+
+        let anchorPoint = try XCTUnwrap(midnightResult.points.first)
+        XCTAssertEqual(
+            PortfolioHeadlineAccessibility.label(
+                selectedPoint: anchorPoint,
+                currentValue: money(5_944),
+                isRecomputing: false,
+                isMidnightAnchor: true
+            ),
+            "Collection value at midnight, \(money(5_945).formatted())"
+        )
     }
 
     func testAccountingAdjustmentsDoNotBecomeMarketContributors() {

@@ -35,6 +35,7 @@ enum PriceObservationRules {
         /// The provider's "current through" clock, or `nil` where it publishes
         /// none.
         var sourceUpdatedAt: Date?
+        var capturedAt: Date? = nil
         var receivedAt: Date
         var priceExpiresAt: Date? = nil
 
@@ -47,7 +48,7 @@ enum PriceObservationRules {
         /// What gets stored as `effectiveAt`. Falls back to knowledge time for
         /// providers with no clock, with `isSourceStamped` recording which of
         /// the two it is so nothing downstream mistakes one for the other.
-        var effectiveAt: Date { sourceUpdatedAt ?? receivedAt }
+        var effectiveAt: Date { sourceUpdatedAt ?? capturedAt ?? receivedAt }
     }
 
     /// The newest existing observation for the same instrument.
@@ -85,7 +86,9 @@ enum PriceObservationRules {
         if let previous,
            previous.value.amount == nil,
            (previous.receivedAt > candidate.receivedAt
-            || (previous.receivedAt == candidate.receivedAt && previous.kind != .eligibilityExpiry)) {
+            || (previous.receivedAt == candidate.receivedAt && previous.kind != .eligibilityExpiry)
+            || (previous.kind != .eligibilityExpiry
+                && candidate.capturedAt.map { previous.receivedAt >= $0 } == true)) {
             return .ignoredAfterInvalidation
         }
 
@@ -229,6 +232,7 @@ struct PriceObservationLog {
         instrumentKey: String,
         marketVariantID: String?,
         recordsCoverage: Bool = true,
+        receivedAt: Date? = nil,
         at date: Date
     ) -> PriceObservationRules.Decision {
         let decision: PriceObservationRules.Decision
@@ -251,7 +255,8 @@ struct PriceObservationLog {
                 ),
                 source: price.source,
                 sourceUpdatedAt: price.sourceUpdatedAt,
-                receivedAt: price.fetchedAt,
+                capturedAt: price.fetchedAt,
+                receivedAt: receivedAt ?? price.fetchedAt,
                 priceExpiresAt: price.expiresAt
             )
             decision = PriceObservationRules.decide(

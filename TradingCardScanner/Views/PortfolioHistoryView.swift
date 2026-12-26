@@ -36,9 +36,13 @@ enum PortfolioHeadlineAccessibility {
     static func label(
         selectedPoint: PortfolioHistoryPoint?,
         currentValue: Money?,
-        isRecomputing: Bool
+        isRecomputing: Bool,
+        isMidnightAnchor: Bool = false
     ) -> String {
         if let selectedPoint, !selectedPoint.isLive {
+            if isMidnightAnchor {
+                return "Collection value at midnight, \(selectedPoint.value.formatted())"
+            }
             let date = selectedPoint.displayDay.formatted(PortfolioCalendar.dayFormat(date: .complete))
             return "Collection value on \(date), \(selectedPoint.value.formatted())"
         }
@@ -119,13 +123,17 @@ struct PortfolioHistoryView: View {
             .overlay(alignment: .bottom) {
                 HStack {
                     if let firstPoint = result.points.first {
-                        Text(firstPoint.displayDay.formatted(PortfolioCalendar.dayFormat().month(.abbreviated).day()))
+                        Text(
+                            PortfolioHistoryDisplay.isMidnightAnchoredOneDay(result) && !firstPoint.isLive
+                                ? "Midnight"
+                                : firstPoint.displayDay.formatted(PortfolioCalendar.dayFormat().month(.abbreviated).day())
+                        )
                     }
                     Spacer()
                     if let lastPoint = result.points.last {
                         Text(
                             lastPoint.isLive
-                                ? "today"
+                                ? (PortfolioHistoryDisplay.isMidnightAnchoredOneDay(result) ? "now" : "today")
                                 : lastPoint.displayDay.formatted(PortfolioCalendar.dayFormat().month(.abbreviated).day())
                         )
                     }
@@ -327,10 +335,16 @@ private struct PortfolioChartDescriptor: AXChartDescriptorRepresentable {
                 value.formatted(.currency(code: "USD").precision(.fractionLength(2)))
             }
         )
-        let dateLabels = result.points.map {
-            $0.isLive
-                ? "Market movement today"
-                : "Market movement on \($0.displayDay.formatted(PortfolioCalendar.dayFormat(date: .abbreviated)))"
+        let firstPointID = result.points.first?.id
+        let isMidnightOneDay = PortfolioHistoryDisplay.isMidnightAnchoredOneDay(result)
+        let dateLabels = result.points.map { point in
+            if point.isLive {
+                return "Market movement today"
+            }
+            if isMidnightOneDay && point.id == firstPointID {
+                return "Market movement at midnight"
+            }
+            return "Market movement on \(point.displayDay.formatted(PortfolioCalendar.dayFormat(date: .abbreviated)))"
         }
         let xAxis = AXCategoricalDataAxisDescriptor(title: "Date", categoryOrder: dateLabels)
         let points = result.points.enumerated().compactMap { index, point -> AXDataPoint? in
