@@ -1,3 +1,12 @@
+# 2026-12-27 — Centering finds the card edge more precisely
+
+- Each card edge is now found as one straight line, the strongest color edge near Vision's outline. The old code compared the edge with pixels inside the artwork and often moved a good edge to a worse place. An inner frame that falls outside the card is no longer suggested.
+- On the owner's test set (23 hard listing images; two rigid-holder cards removed), 8 cards are within 2 points on both axes, up from 3. Rated confident but clearly wrong: 4, down from 8. These are not phone photos and don't show everyday accuracy.
+- `IMG_0347` and `IMG_0349` were re-marked from enlarged native pixels because the old lines missed the visible card edge by up to 30 px. The app is within 1 point of both, and `IMG_0347` is now enforced. Claude did the marking and had already seen the app's coordinates.
+- `IMG_0782` has a crowned top border and no straight reference. It now gets a suggested frame; its tests require that the frame sits inside the card and waits for confirmation, instead of requiring no frame.
+- Removed `testREQ044OuterRefinementRejectsBroadAmbiguousTransitions`, which required the old method to reject two left edges. `testREQ044SelectedOuterTracksPhysicalCardOnDevelopmentBacks` still checks the backs against their marked edges.
+- Open: wrong starting outlines (Shining Rayquaza, Victini and others) and borders thinner than 2% of the card (Lava Golem) still fail. The physical iPhone session in `docs/release/centering-v1-release-gate.md` has not been done.
+
 # 2026-12-24 — Background refresh setup, double startup, and trade stacks
 
 - Opening the app loaded every catalog and opened the collection twice. The launch task from 2026-12-22 was restarted by its own trigger. It now starts once: five catalog loads instead of ten in the App Store build. The separate early-preparation step is gone.

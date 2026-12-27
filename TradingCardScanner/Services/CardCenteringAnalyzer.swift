@@ -704,18 +704,11 @@ struct CardCenteringProfileFailureDiagnostic: Codable, Equatable {
 
 struct CardCenteringOuterRefinementDiagnostic: Codable, Equatable {
     let side: String
-    let acceptedOffsets: [Double]
-    let acceptedStrengths: [Double]
-    let acceptedTransitionWidths: [Double]
-    let acceptedContrastDeltas: [Double]
-    let minimumAccepted: Int
-    let maximumLocalOffset: Double
-    let maximumTransitionWidth: Double
-    let offsetMedian: Double?
-    let offsetMAD: Double?
-    let rejectionDistance: Double?
     let accepted: Bool
-    let reason: String?
+    let offset: Double
+    let maximumOffset: Double
+    let strength: Double
+    let support: Double
 }
 
 /// Candidate-level evidence for the revision-E perception spike. The analyzer
@@ -1851,6 +1844,13 @@ enum CardCenteringAnalyzer {
             }
         }
 #endif
+        // A frame outside the card is never a reading; leave it to be placed.
+        if let inner = detectedInnerQuad, !contains(detectedOuterQuad, inner.points) {
+            detectedInnerQuad = nil
+            detectedInnerReference = .none
+            detectedInnerSupport = 0
+            innerSource = .none
+        }
         if detectedInnerQuad == nil, !notes.contains(where: { $0.contains("inner reference") }) {
             notes.append(CardCenteringDetectionNote.noGradeableInnerReference)
         }
@@ -2271,376 +2271,164 @@ enum CardCenteringAnalyzer {
         return false
     }
 
-    /// Replaces a Vision region proposal with edge lines measured from the
-    /// working raster. Vision is good at proposing a card-shaped region, but it
-    /// is not the definition of the physical cut edge: its rectangle can settle
-    /// on a printed border, sleeve boundary, or a nearby high-contrast detail.
-    /// Each normal profile is searched around the proposal for the nearest
-    /// coherent 10--90% luminance transition. The accepted points are then fit
-    /// as four independent total-least-squares lines and intersected into a
-    /// quad. No image resampling or ground-truth information is used here.
+    /// Moves each side of a Vision proposal onto the strongest straight color
+    /// edge beside it. Vision places a card to within a percent or two, which is
+    /// too coarse for borders only a few percent wide. Every side is searched on
+    /// its own as a whole line, so grain, wear and glare on part of an edge
+    /// cannot pull it away, and near-ties go to the line closest to the proposal
+    /// because a shadow or sleeve can be as sharp as the cut edge. A side without
+    /// a usable edge keeps Vision's line.
     private static func refineOuterQuad(
         pixels: [Pixel],
         width: Int,
         height: Int,
         outer: CardCenteringQuad
     ) -> CardCenteringQuad? {
-        guard pixels.count == width * height,
-              width > 20,
-              height > 20,
-              outer.points.allSatisfy({ $0.x.isFinite && $0.y.isFinite }) else {
-            return nil
-        }
-
-        let center = midpoint(outer.points)
-        let shortEdge: Double = min(outer.rectifiedWidth, outer.rectifiedHeight)
+        guard pixels.count == width * height, width > 20, height > 20,
+              outer.points.allSatisfy({ $0.x.isFinite && $0.y.isFinite }) else { return nil }
+        let shortEdge = min(outer.rectifiedWidth, outer.rectifiedHeight)
         guard shortEdge.isFinite, shortEdge > 12 else { return nil }
-        // This pass is a local refinement of a credible Vision region, not a
-        // second unconstrained rectangle detector. A profile can legitimately
-        // find a nearby sub-pixel correction, but a large move is more likely
-        // to be an artwork/banner transition than the physical cut edge. Keep
-        // the replacement conservative and leave the original proposal in
-        // place when the evidence is not local to it.
-        let maximumLocalOffset = max(8.0, shortEdge * 0.02)
-        // A physical cut edge should be a localized transition. Broad
-        // transitions are commonly caused by a sleeve, glare, or artwork
-        // region and do not provide a safe sub-pixel edge replacement.
-        let maximumTransitionWidth = max(12.0, shortEdge * 0.02)
 
-        let outwardDistance = max(12, shortEdge * 0.08)
-        let inwardDistance = max(16, shortEdge * 0.12)
-        let depthSamples = 81
-        let alongProgress: [Double] = stride(from: 0.12, through: 0.88, by: 0.03).map { value in
-            value
-        }
-        let edgeSpecifications: [(Side, CardCenteringPoint, CardCenteringPoint)] = [
-            (.left, outer.topLeft, outer.bottomLeft),
-            (.top, outer.topLeft, outer.topRight),
+        let step = 0.5
+        let reach = Int((max(8, shortEdge * 0.02) / step).rounded())
+        let offsetCount = 2 * reach + 1
+        let progress = (0..<39).map { 0.1 + 0.8 * Double($0) / 38 }
+        // Past this contrast an edge is simply clear. Capping it keeps a few
+        // very bright pixels from outvoting an edge seen along the whole side.
+        let clearContrast = 0.15
+        let minimumContrast = 0.03
+        let center = midpoint(outer.points)
+        var lines: [GeometryLine] = []
+        var movedSide = false
+
+        for (side, start, end) in [
+            (Side.top, outer.topLeft, outer.topRight),
             (.right, outer.topRight, outer.bottomRight),
-            (.bottom, outer.bottomLeft, outer.bottomRight)
-        ]
-        var lines: [Side: GeometryLine] = [:]
-        var acceptedSideCount = 0
-
-        for (side, start, end) in edgeSpecifications {
-            let tangentX = end.x - start.x
-            let tangentY = end.y - start.y
-            let edgeLength = hypot(tangentX, tangentY)
-            guard edgeLength > 8 else { return nil }
-            let edgeMidpoint = interpolate(start, end, amount: 0.5)
-            var normalX = -tangentY / edgeLength
-            var normalY = tangentX / edgeLength
-            let towardCenterX = center.x - edgeMidpoint.x
-            let towardCenterY = center.y - edgeMidpoint.y
-            if normalX * towardCenterX + normalY * towardCenterY < 0 {
+            (.bottom, outer.bottomLeft, outer.bottomRight),
+            (.left, outer.topLeft, outer.bottomLeft)
+        ] {
+            let length = hypot(end.x - start.x, end.y - start.y)
+            guard length > 8 else { return nil }
+            var normalX = -(end.y - start.y) / length
+            var normalY = (end.x - start.x) / length
+            if normalX * (center.x - start.x) + normalY * (center.y - start.y) < 0 {
                 normalX = -normalX
                 normalY = -normalY
             }
-
-            let offsets = (0..<depthSamples).map { index in
-                -outwardDistance
-                    + (outwardDistance + inwardDistance)
-                    * Double(index) / Double(depthSamples - 1)
+            func point(_ row: Int, _ offset: Double) -> CardCenteringPoint {
+                CardCenteringPoint(
+                    x: start.x + (end.x - start.x) * progress[row] + normalX * offset,
+                    y: start.y + (end.y - start.y) * progress[row] + normalY * offset
+                )
             }
-            var acceptedOffsets: [Double] = []
-            var acceptedStrengths: [Double] = []
-            var acceptedTransitionWidths: [Double] = []
-            var acceptedContrastDeltas: [Double] = []
-            var acceptedPolarities: [Double] = []
-            var acceptedPoints: [CardCenteringPoint] = []
-            let candidateLedger = Self.activeCandidateLedger
-                ?? CandidateLedger(workingWidth: width, workingHeight: height)
-            func appendRefinementCandidate(
-                points: [CardCenteringPoint],
-                selected: Bool,
-                rejectionReason: String?
-            ) {
-                guard points.count > 1 else { return }
-                let fit = fitGeometryLine(points)
-                let geometry = [points.first!, points.last!].map { point in
-                    let residual = fit.a * point.x + fit.b * point.y - fit.c
-                    return CardCenteringPoint(x: point.x - fit.a * residual, y: point.y - fit.b * residual)
+            func color(_ row: Int, _ offset: Double) -> Pixel {
+                samplePixel(pixels, width: width, height: height, at: point(row, offset))
+            }
+            let contrast = progress.indices.map { row in
+                // Samples every 0.25 px keep both derivative radii on the grid.
+                let samples = (0...(2 * (offsetCount - 1) + 12)).map {
+                    color(row, (Double($0) - 6) * step / 2 - Double(reach) * step)
                 }
-                candidateLedger.append(
+                return (0..<offsetCount).map { index -> Double in
+                    let middle = 2 * index + 6
+                    func change(_ channel: KeyPath<Pixel, Float>) -> Double {
+                        Double(samples[middle + 6][keyPath: channel] + samples[middle + 3][keyPath: channel]
+                            - samples[middle - 6][keyPath: channel] - samples[middle - 3][keyPath: channel]) / 2
+                    }
+                    let (red, green, blue) = (change(\.l), change(\.a), change(\.b))
+                    return (red * red + green * green + blue * blue).squareRoot()
+                }
+            }
+
+            let maximumTilt = max(1, Int(length * 0.012 / step))
+            var best = (score: -1.0, first: reach, last: reach)
+            for first in 0..<offsetCount {
+                for last in max(0, first - maximumTilt)...min(offsetCount - 1, first + maximumTilt) {
+                    var total = 0.0
+                    for row in progress.indices {
+                        let index = Double(first) + Double(last - first) * progress[row]
+                        total += min(clearContrast, contrast[row][Int(index.rounded())])
+                    }
+                    let distance = abs(Double(first + last) / 2 - Double(reach)) / Double(reach)
+                    let score = total / Double(progress.count) * (1 - 0.3 * distance)
+                    if score > best.score { best = (score, first, last) }
+                }
+            }
+
+            var edgePoints: [CardCenteringPoint] = []
+            var strengths: [Double] = []
+            var polarity = 0.0
+            for row in progress.indices {
+                let line = Double(best.first) + Double(best.last - best.first) * progress[row]
+                let nearby = max(0, Int(line.rounded()) - 4)...min(offsetCount - 1, Int(line.rounded()) + 4)
+                guard let peak = nearby.max(by: { contrast[row][$0] < contrast[row][$1] }),
+                      contrast[row][peak] >= minimumContrast else { continue }
+                var position = Double(peak)
+                if peak > 0, peak < offsetCount - 1 {
+                    let (before, at, after) = (contrast[row][peak - 1], contrast[row][peak], contrast[row][peak + 1])
+                    let curvature = before - 2 * at + after
+                    if curvature < 0 { position += min(1, max(-1, 0.5 * (before - after) / curvature)) }
+                }
+                let offset = (position - Double(reach)) * step
+                edgePoints.append(point(row, offset))
+                strengths.append(contrast[row][peak])
+                polarity += luminance(color(row, offset + 1.5)) - luminance(color(row, offset - 1.5))
+            }
+
+            let minimumPoints = progress.count * 2 / 5
+            var line = fitGeometryLine([start, end])
+            let accepted = edgePoints.count >= minimumPoints
+            if accepted {
+                line = fitGeometryLine(edgePoints)
+                for _ in 0..<2 {
+                    let residuals = edgePoints.map { abs(line.a * $0.x + line.b * $0.y - line.c) }
+                    let limit = max(1, 2.5 * median(residuals))
+                    let kept = zip(edgePoints, residuals).filter { $0.1 <= limit }.map(\.0)
+                    guard kept.count >= minimumPoints else { break }
+                    edgePoints = kept
+                    line = fitGeometryLine(edgePoints)
+                }
+                movedSide = true
+            }
+            lines.append(line)
+            if edgePoints.count > 1 {
+                activeCandidateLedger?.append(
                     family: "outer",
                     side: String(describing: side),
-                    source: "outer_refinement.normal_profile",
-                    workingGeometry: geometry,
-                    support: Double(points.count) / Double(max(alongProgress.count, 1)),
-                    transitionStrength: median(acceptedStrengths),
-                    transitionWidth: acceptedTransitionWidths.isEmpty
-                        ? nil
-                        : median(acceptedTransitionWidths),
+                    source: "outer_refinement.line_fit",
+                    workingGeometry: [edgePoints.first!, edgePoints.last!].map { point in
+                        let residual = line.a * point.x + line.b * point.y - line.c
+                        return CardCenteringPoint(x: point.x - line.a * residual, y: point.y - line.b * residual)
+                    },
+                    support: Double(edgePoints.count) / Double(progress.count),
+                    transitionStrength: median(strengths),
                     proposedSemanticRole: "physical_outer_candidate",
-                    selected: selected,
-                    rejectionReason: rejectionReason,
-                    observedPoints: points,
-                    polarity: acceptedPolarities.isEmpty ? nil : median(acceptedPolarities)
+                    selected: accepted,
+                    rejectionReason: accepted ? nil : "too_little_edge",
+                    observedPoints: edgePoints,
+                    polarity: polarity >= 0 ? 1 : -1
                 )
-            }
-
-            for progress in alongProgress {
-                let edgePoint = interpolate(start, end, amount: progress)
-                let values = offsets.map { offset in
-                    luminance(samplePixel(
-                        pixels,
-                        width: width,
-                        height: height,
-                        at: CardCenteringPoint(
-                            x: edgePoint.x + normalX * offset,
-                            y: edgePoint.y + normalY * offset
-                        )
-                    ))
-                }
-                let smoothed = values.indices.map { index in
-                    let lower = max(0, index - 1)
-                    let upper = min(values.count - 1, index + 1)
-                    return values[lower...upper].reduce(0, +) / Double(upper - lower + 1)
-                }
-                let outside = median(Array(smoothed.prefix(10)))
-                let inside = median(Array(smoothed.suffix(10)))
-                let delta = inside - outside
-                guard abs(delta) >= 0.015 else { continue }
-
-                let lowerTarget = outside + delta * 0.10
-                let upperTarget = outside + delta * 0.90
-                var candidates: [(offset: Double, strength: Double, width: Double, contrast: Double)] = []
-                for index in 1..<(smoothed.count - 1) {
-                    let previous = smoothed[index - 1]
-                    let current = smoothed[index]
-                    let next = smoothed[index + 1]
-                    let gradientValue: Double = abs(next - previous)
-                    let leftGradient: Double = abs(current - previous)
-                    let rightGradient: Double = abs(next - current)
-                    guard gradientValue >= leftGradient,
-                          gradientValue >= rightGradient,
-                          let lowerCrossing = crossing(
-                              values: smoothed,
-                              positions: offsets,
-                              target: lowerTarget,
-                              near: index,
-                              radius: 12
-                          ),
-                          let upperCrossing = crossing(
-                              values: smoothed,
-                              positions: offsets,
-                              target: upperTarget,
-                              near: index,
-                              radius: 12
-                          ) else {
-                        continue
-                    }
-                    let transitionOffset: Double = (lowerCrossing + upperCrossing) / 2
-                    let transitionWidth: Double = abs(upperCrossing - lowerCrossing)
-                    guard transitionOffset >= offsets.first!, transitionOffset <= offsets.last!,
-                          transitionWidth <= maximumTransitionWidth else {
-                        continue
-                    }
-                    candidates.append((transitionOffset, gradientValue, transitionWidth, abs(delta)))
-                }
-                guard let selected = candidates.min(by: { lhs, rhs in
-                    if abs(lhs.offset - rhs.offset) > 0.5 {
-                        return abs(lhs.offset) < abs(rhs.offset)
-                    }
-                    return lhs.strength > rhs.strength
-                }) else {
-                    continue
-                }
-                acceptedOffsets.append(selected.offset)
-                acceptedStrengths.append(selected.strength)
-                acceptedTransitionWidths.append(selected.width)
-                acceptedContrastDeltas.append(selected.contrast)
-                acceptedPolarities.append(delta > 0 ? 1 : -1)
-                acceptedPoints.append(CardCenteringPoint(
-                    x: edgePoint.x + normalX * selected.offset,
-                    y: edgePoint.y + normalY * selected.offset
-                ))
-            }
-
-            let minimumAccepted = max(8, Int(Double(alongProgress.count) * 0.45))
-            guard acceptedOffsets.count >= minimumAccepted else {
-                appendRefinementCandidate(
-                    points: acceptedPoints,
-                    selected: false,
-                    rejectionReason: "too_few_accepted_offsets"
-                )
-#if DEBUG
-                outerRefinementDiagnosticSink?(CardCenteringOuterRefinementDiagnostic(
-                    side: String(describing: side),
-                    acceptedOffsets: acceptedOffsets,
-                    acceptedStrengths: acceptedStrengths,
-                    acceptedTransitionWidths: acceptedTransitionWidths,
-                    acceptedContrastDeltas: acceptedContrastDeltas,
-                    minimumAccepted: minimumAccepted,
-                    maximumLocalOffset: maximumLocalOffset,
-                    maximumTransitionWidth: maximumTransitionWidth,
-                    offsetMedian: nil,
-                    offsetMAD: nil,
-                    rejectionDistance: nil,
-                    accepted: false,
-                    reason: "too_few_accepted_offsets"
-                ))
-#endif
-                lines[side] = fitGeometryLine([start, end])
-                continue
-            }
-            let offsetMedian = median(acceptedOffsets)
-            let offsetMAD = median(acceptedOffsets.map { abs($0 - offsetMedian) })
-            let rejectionDistance = max(3, offsetMAD * 3)
-            // A sleeve edge is a soft, broad transition; a synthetic artwork
-            // edge is a sharp, high-gradient transition. Keep the accepted
-            // transition localized before allowing it to replace the Vision
-            // proposal.
-            guard abs(offsetMedian) <= maximumLocalOffset else {
-                appendRefinementCandidate(
-                    points: acceptedPoints,
-                    selected: false,
-                    rejectionReason: "median_offset_outside_local_guard"
-                )
-#if DEBUG
-                outerRefinementDiagnosticSink?(CardCenteringOuterRefinementDiagnostic(
-                    side: String(describing: side),
-                    acceptedOffsets: acceptedOffsets,
-                    acceptedStrengths: acceptedStrengths,
-                    acceptedTransitionWidths: acceptedTransitionWidths,
-                    acceptedContrastDeltas: acceptedContrastDeltas,
-                    minimumAccepted: minimumAccepted,
-                    maximumLocalOffset: maximumLocalOffset,
-                    maximumTransitionWidth: maximumTransitionWidth,
-                    offsetMedian: offsetMedian,
-                    offsetMAD: offsetMAD,
-                    rejectionDistance: rejectionDistance,
-                    accepted: false,
-                    reason: "median_offset_outside_local_guard"
-                ))
-#endif
-                lines[side] = fitGeometryLine([start, end])
-                continue
-            }
-            let filteredPoints = zip(acceptedOffsets, acceptedPoints).compactMap { offset, point in
-                abs(offset - offsetMedian) <= rejectionDistance ? point : nil
-            }
-            guard filteredPoints.count >= minimumAccepted else {
-                appendRefinementCandidate(
-                    points: filteredPoints,
-                    selected: false,
-                    rejectionReason: "too_few_offsets_after_mad_filter"
-                )
-#if DEBUG
-                outerRefinementDiagnosticSink?(CardCenteringOuterRefinementDiagnostic(
-                    side: String(describing: side),
-                    acceptedOffsets: acceptedOffsets,
-                    acceptedStrengths: acceptedStrengths,
-                    acceptedTransitionWidths: acceptedTransitionWidths,
-                    acceptedContrastDeltas: acceptedContrastDeltas,
-                    minimumAccepted: minimumAccepted,
-                    maximumLocalOffset: maximumLocalOffset,
-                    maximumTransitionWidth: maximumTransitionWidth,
-                    offsetMedian: offsetMedian,
-                    offsetMAD: offsetMAD,
-                    rejectionDistance: rejectionDistance,
-                    accepted: false,
-                    reason: "too_few_offsets_after_mad_filter"
-                ))
-#endif
-                lines[side] = fitGeometryLine([start, end])
-                continue
             }
 #if DEBUG
             outerRefinementDiagnosticSink?(CardCenteringOuterRefinementDiagnostic(
                 side: String(describing: side),
-                acceptedOffsets: acceptedOffsets,
-                acceptedStrengths: acceptedStrengths,
-                acceptedTransitionWidths: acceptedTransitionWidths,
-                acceptedContrastDeltas: acceptedContrastDeltas,
-                minimumAccepted: minimumAccepted,
-                maximumLocalOffset: maximumLocalOffset,
-                maximumTransitionWidth: maximumTransitionWidth,
-                offsetMedian: offsetMedian,
-                offsetMAD: offsetMAD,
-                rejectionDistance: rejectionDistance,
-                accepted: true,
-                reason: nil
+                accepted: accepted,
+                offset: (Double(best.first + best.last) / 2 - Double(reach)) * step,
+                maximumOffset: Double(reach) * step,
+                strength: strengths.isEmpty ? 0 : median(strengths),
+                support: Double(edgePoints.count) / Double(progress.count)
             ))
 #endif
-            appendRefinementCandidate(
-                points: filteredPoints,
-                selected: true,
-                rejectionReason: nil
-            )
-            lines[side] = fitGeometryLine(filteredPoints)
-            acceptedSideCount += 1
         }
 
-        guard acceptedSideCount > 0 else { return nil }
-        guard let top = lines[.top],
-              let left = lines[.left],
-              let right = lines[.right],
-              let bottom = lines[.bottom],
-              let topLeft = intersection(top, left),
-              let topRight = intersection(top, right),
-              let bottomRight = intersection(bottom, right),
-              let bottomLeft = intersection(bottom, left) else {
-            return nil
-        }
-        let refined = CardCenteringQuad(
-            topLeft: topLeft,
-            topRight: topRight,
-            bottomRight: bottomRight,
-            bottomLeft: bottomLeft
+        guard movedSide,
+              let topLeft = intersection(lines[0], lines[3]),
+              let topRight = intersection(lines[0], lines[1]),
+              let bottomRight = intersection(lines[2], lines[1]),
+              let bottomLeft = intersection(lines[2], lines[3]) else { return nil }
+        return CardCenteringQuad(
+            topLeft: topLeft, topRight: topRight, bottomRight: bottomRight, bottomLeft: bottomLeft
         )
-        guard refined.points.allSatisfy({ point in
-            point.x.isFinite && point.y.isFinite
-                && point.x >= -Double(width) * 0.08
-                && point.x <= Double(width) * 1.08
-                && point.y >= -Double(height) * 0.08
-                && point.y <= Double(height) * 1.08
-        }) else {
-            return nil
-        }
-        let area = abs(polygonArea(refined.points))
-        let originalArea = abs(polygonArea(outer.points))
-        let aspect = refined.rectifiedAspectRatio
-        let shortToLongAspect = aspect > 1 ? 1 / aspect : aspect
-        let aspectResidual = abs(shortToLongAspect - (5.0 / 7.0)) / (5.0 / 7.0)
-        guard area >= originalArea * 0.70,
-              area <= originalArea * 1.30,
-              aspectResidual <= 0.10,
-              parallelismResidual(for: refined) <= 4.0 else {
-            return nil
-        }
-        return refined
-    }
-
-    private static func crossing(
-        values: [Double],
-        positions: [Double],
-        target: Double,
-        near index: Int,
-        radius: Int
-    ) -> Double? {
-        guard values.count == positions.count, values.count >= 2 else { return nil }
-        let lower = max(0, index - radius)
-        let upper = min(values.count - 2, index + radius)
-        var best: (distance: Int, position: Double)?
-        for segment in lower...upper {
-            let first = values[segment] - target
-            let second = values[segment + 1] - target
-            guard first == 0 || second == 0 || first * second < 0 else { continue }
-            let amount: Double
-            if abs(second - first) <= .ulpOfOne {
-                amount = 0
-            } else {
-                amount = min(max(-first / (second - first), 0), 1)
-            }
-            let position = positions[segment]
-                + (positions[segment + 1] - positions[segment]) * amount
-            let distance = min(abs(segment - index), abs(segment + 1 - index))
-            if best == nil || distance < best!.distance {
-                best = (distance, position)
-            }
-        }
-        return best?.position
     }
 
     private static func luminance(_ pixel: Pixel) -> Double {

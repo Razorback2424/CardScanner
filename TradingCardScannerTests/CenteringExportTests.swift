@@ -3692,29 +3692,10 @@ final class CardCenteringAnalyzerTests: XCTestCase {
             diagnostics.outerRefinementDiagnosticSink = { reports.append($0) }
             defer { diagnostics.outerRefinementDiagnosticSink = nil }
             _ = try diagnostics.analyze(data)
-            func median(_ values: [Double]) -> String {
-                guard !values.isEmpty else { return "nil" }
-                let sorted = values.sorted()
-                let middle = sorted.count / 2
-                let value = sorted.count.isMultiple(of: 2)
-                    ? (sorted[middle - 1] + sorted[middle]) / 2
-                    : sorted[middle]
-                return String(format: "%.3f", value)
-            }
             for report in reports {
-                let offsetMedianText = report.offsetMedian.map { String(format: "%.2f", $0) } ?? "nil"
-                let mad = report.offsetMAD.map { String(format: "%.2f", $0) } ?? "nil"
-                print(
-                    "E-D-SYNTH name=\(name) side=\(report.side) "
-                        + "accepted=\(report.accepted) "
-                        + "median=\(offsetMedianText) mad=\(mad) "
-                        + "width=\(median(report.acceptedTransitionWidths)) "
-                        + "contrast=\(median(report.acceptedContrastDeltas)) "
-                        + "strength=\(median(report.acceptedStrengths)) "
-                        + "count=\(report.acceptedOffsets.count)/\(report.minimumAccepted) "
-                        + "guard=\(String(format: "%.2f", report.maximumLocalOffset)) "
-                        + "reason=\(report.reason ?? "none")"
-                )
+                print("E-D-SYNTH name=\(name) side=\(report.side) accepted=\(report.accepted) "
+                    + String(format: "offset=%.2f of %.2f strength=%.3f support=%.2f",
+                             report.offset, report.maximumOffset, report.strength, report.support))
             }
         }
     }
@@ -3729,6 +3710,27 @@ final class CardCenteringAnalyzerTests: XCTestCase {
             cardRect: CGRect(x: 10, y: 10, width: 480, height: 680),
             borders: (20, 25, 60, 55)
         ), offCenter, "fills frame")
+    }
+
+    /// Artwork as bright as the table must not hide or shift the card edge.
+    /// The edge used to be judged against pixels past the border, in the art.
+    func testCardEdgeDoesNotDependOnTheArtwork() throws {
+        let table = UIColor(white: 0.55, alpha: 1)
+        for (canvas, card) in [
+            (CGSize(width: 800, height: 1000), CGRect(x: 160, y: 150, width: 480, height: 680)),
+            (CGSize(width: 500, height: 700), CGRect(x: 10, y: 10, width: 480, height: 680)),
+            (CGSize(width: 1000, height: 1300), CGRect(x: 150, y: 150, width: 650, height: 910))
+        ] {
+            let analysis = try CardCenteringAnalyzer.analyze(syntheticCard(
+                canvas: canvas, cardRect: card, borders: (25, 30, 25, 30), background: table, artFill: table
+            ))
+            let mapping = try XCTUnwrap(analysis.coordinateMapping)
+            let outer = mapping.nativeQuad(fromWorking: analysis.measurement.geometryOuterQuad)
+            XCTAssertEqual(outer.topLeft.x, card.minX, accuracy: 1.25)
+            XCTAssertEqual(outer.topLeft.y, card.minY, accuracy: 1.25)
+            XCTAssertEqual(outer.bottomRight.x, card.maxX, accuracy: 1.25)
+            XCTAssertEqual(outer.bottomRight.y, card.maxY, accuracy: 1.25)
+        }
     }
 
     /// A photographed card sits well inside the frame. The outer edges used to

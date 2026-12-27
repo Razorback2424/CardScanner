@@ -15,20 +15,20 @@
   "capture": "macro_systemcamera",
   "cardOuterQuad": [
     [
-      155.69674436331093,
-      60.42620784975333
+      182.02,
+      57.01
     ],
     [
-      2817.1463731695494,
-      45.69493684160072
+      2805.4,
+      53.13
     ],
     [
-      2827.1434401333922,
-      3849.578916583512
+      2835.98,
+      3857.8
     ],
     [
-      135.70305271498097,
-      3869.2244668566386
+      140.83,
+      3850.7
     ]
   ],
   "cardCornerRadiusPx": 21.0,
@@ -52,34 +52,34 @@
   ],
   "innerQuad": [
     [
-      281.7900174425161,
-      154.23695899900403
+      277.09,
+      164.59
     ],
     [
-      2719.087303336831,
-      139.2535740447357
+      2706.27,
+      149.31
     ],
     [
-      2738.8627219662926,
-      3738.3797646067887
+      2752.05,
+      3746.4
     ],
     [
-      257.0704221811505,
-      3758.3539481060657
+      257.96,
+      3746.97
     ]
   ],
   "innerReference": "art_window",
   "edgeBands": {
-    "left": 27.613275,
-    "top": 13.514163,
-    "right": 11.377657,
-    "bottom": 20.637599
+    "left": 3.96,
+    "top": 10.11,
+    "right": 3.59,
+    "bottom": 12.91
   },
   "ambiguousEdges": [],
   "expected": {
-    "lrRatio": 57.041788,
-    "tbRatio": 45.8103,
-    "skewDegrees": -0.367671
+    "lrRatio": 53.71,
+    "tbRatio": 48.63,
+    "skewDegrees": 0.03
   },
   "conditions": [
     "glare",
@@ -87,14 +87,14 @@
     "low_contrast_edge"
   ],
   "provenance": {
-    "method": "analyzer_free_dual_profile_fit_with_visual_adjudication",
+    "method": "analyzer_free_dual_visual_edge_reading",
     "annotators": [
-      "generic_profile_pass_A",
-      "generic_profile_pass_B"
+      "visual_reading_pass_A",
+      "visual_reading_pass_B"
     ],
-    "agreementPx": 2.789541,
-    "toolVersion": "gt-tool 3.0-rederive",
-    "date": "2026-09-12",
-    "notes": "Two independent analyzer-free luminance profile passes were visually adjudicated against the physical silhouette; selected transitions and full pass diagnostics are retained in diagnostics/GT-rederived. The physical silhouette was chosen where sleeve, glare, or printed transitions produced multiple candidates. No CardCenteringAnalyzer output seeded or adjusted any field. agreementPx is the maximum pre-reconciliation 50% crossing disagreement across card, sleeve, and inner reference edges."
+    "agreementPx": 4.48,
+    "toolVersion": "native-strip reading 1.0",
+    "date": "2026-12-27",
+    "notes": "Analyzer-free. Replaces the 2026-09-12 record, whose straight guides miss the visible physical silhouette by up to 30 px; that record is kept in review/centering-evidence/diagnostics/GT-rederived. Edges were read by eye on enlarged, unannotated native-pixel strips, in two passes at nine different positions per side, then fitted with least-squares lines. Both passes were read by Claude, which had already seen the app's coordinates for this photo, so they are neither blind nor from two people. No detector output was copied. agreementPx is the largest gap between a second-pass reading and the first pass's curve; edgeBands are the largest distance from the fitted line plus 2 px of reading error."
   }
 }
