@@ -234,7 +234,7 @@ struct UnresolvedScanDetailView: View {
     @ViewBuilder
     private func candidateRow(_ candidate: PokemonCatalogCardIdentity) -> some View {
         HStack(spacing: 12) {
-            AsyncImage(url: candidate.thumbnailURL) { image in
+            AsyncImage(url: candidate.artworkURL) { image in
                 image.resizable().scaledToFit()
             } placeholder: {
                 RoundedRectangle(cornerRadius: 6)

@@ -439,6 +439,20 @@ final class ScanParserTests: XCTestCase {
         XCTAssertFalse(PokemonNameMatcher.agrees(cardName: "Pikachu VMAX", readings: ["Pikachu"]))
     }
 
+    /// Diamond & Pearl-era titles include a level that most catalog names omit.
+    func testPrintedLevelIsNotPartOfAPokemonName() {
+        for reading in ["Palkia LV.X", "palkia lvx", "palkia iv z", "palkia i x", "Palkia LV.42"] {
+            XCTAssertTrue(PokemonNameMatcher.agrees(cardName: "Palkia", readings: [reading]), reading)
+            XCTAssertFalse(PokemonNameMatcher.agrees(cardName: "Dialga", readings: [reading]), reading)
+        }
+        XCTAssertTrue(PokemonNameMatcher.agrees(cardName: "Luxray GL LV.X", readings: ["luxray gl iv x"]))
+        // Suffixes that do name a different card are kept, and a level alone is not a name.
+        XCTAssertFalse(PokemonNameMatcher.agrees(cardName: "Origin Forme Palkia", readings: ["Origin Forme Palkia VSTAR"]))
+        XCTAssertFalse(PokemonNameMatcher.agrees(cardName: "Mewtwo", readings: ["Mewtwo EX"]))
+        XCTAssertEqual(PokemonNameMatcher.matches(["Porygon", "Porygon-Z"], readings: ["Porygon-Z LV.X"]), [1])
+        XCTAssertFalse(PokemonNameMatcher.agrees(cardName: "Palkia", readings: ["LV.X", "hp 120"]))
+    }
+
     func testDenominatorInferencePreservesClassicFooterCollisions() {
         let registry = PokemonCatalogRegistry.bundledSeed
         let profile = PokemonScanProfile(

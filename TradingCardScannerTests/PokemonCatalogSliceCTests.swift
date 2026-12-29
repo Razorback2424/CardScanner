@@ -376,6 +376,60 @@ final class PokemonCatalogSliceCTests: XCTestCase {
         XCTAssertEqual(Set(stray.map(\.providerID)), ["bw3-92", "ex5-92"])
     }
 
+    /// Readings from a real scan of the 30th Classic Palkia LV.X. The original
+    /// prints the same title and `106/106`, so the collector must be asked.
+    func testPalkiaLevelXOffersTheOriginalAndThe30thClassicReprint() async throws {
+        let loaded = await PokemonChecklistStore().bundledSnapshot()
+        let snapshot = try XCTUnwrap(loaded)
+        let number = PokemonPrintedNumberEvidence(localID: "106", denominator: 106, scheme: .officialSet)
+        let parsed = PokemonHistoricalScanParser.parse(number: number, titleLines: [
+            "hp 120", "hp 120 c", "hp 120 g", "hp120", "hp120 v", "level up", "palkia i x", "palkia iv z"
+        ])
+        guard case let .pokemonHistorical(evidence)? = parsed?.legacyIdentity else {
+            return XCTFail("Expected historical Pokémon evidence")
+        }
+        let candidates = PokemonOfflineCardFactory.candidates(in: snapshot, number: number)
+        XCTAssertGreaterThan(candidates.count, 2, "Unrelated cards also print 106/106")
+        guard case let .ambiguous(matches) = PokemonHistoricalIdentityResolver.resolve(
+            evidence, candidateSetIDs: candidates.map(\.setID), in: candidates) else {
+            return XCTFail("Expected a choice between the two Palkia LV.X printings")
+        }
+        XCTAssertEqual(Set(matches.map(\.providerID)), ["dp4-106", "30th-c-022"])
+        XCTAssertEqual(matches.map(\.name), ["Palkia", "Palkia"])
+        XCTAssertTrue(matches.allSatisfy { $0.artworkURL != nil })
+    }
+
+    /// Needs attention lists these rows directly, so none may show the folded
+    /// matching name, and every 30th Classic row has a reviewed picture.
+    func testReprintCandidatesShowCatalogNamesAndArtwork() async throws {
+        let loaded = await PokemonChecklistStore().bundledSnapshot()
+        let snapshot = try XCTUnwrap(loaded)
+        let celebrations = try XCTUnwrap(snapshot.entry(forProviderID: "cel25cc"))
+        var catalogNames = Dictionary(
+            try XCTUnwrap(snapshot.checklist(for: celebrations.set.catalogID)).map { ($0.providerID, $0.name) },
+            uniquingKeysWith: { first, _ in first })
+        catalogNames["30th-c-008"] = "Pikachu & Zekrom GX"
+        catalogNames["30th-c-015"] = "Erika's Jigglypuff"
+        catalogNames["30th-c-023"] = "M Gardevoir EX"
+
+        var count = 0
+        let registry = PokemonCatalogRegistry.bundledSeed
+        for member in registry.membershipDescriptors.flatMap({ $0.membershipRecognition?.members ?? [] }) {
+            let number = PokemonPrintedNumberEvidence(localID: member.printedLocalID,
+                denominator: member.printedDenominator, scheme: .officialSet)
+            let card = try XCTUnwrap(PokemonOfflineCardFactory.candidates(in: snapshot, number: number)
+                .first { $0.providerID == member.providerCardID }, member.providerCardID)
+            XCTAssertNotEqual(card.name, member.canonicalName, member.providerCardID)
+            XCTAssertEqual(CatalogIdentityNormalization.canonicalText(card.name), member.canonicalName)
+            if let expected = catalogNames[card.providerID] { XCTAssertEqual(card.name, expected) }
+            if card.setID == "30th-c" { XCTAssertNotNil(card.artworkURL, card.providerID) }
+            count += 1
+        }
+        XCTAssertEqual(count, 54)
+        XCTAssertEqual(PokemonCatalogRegistry.reprintDisplayName(
+            providerID: "30th-c-022", canonicalName: "dialga"), "dialga")
+    }
+
     func testBirthdayPikachuDoesNotInventTheSupplierDenominator() throws {
         let registry = PokemonCatalogRegistry.bundledSeed
         XCTAssertNil(registry.membershipRecognition(forProviderSetID: "cel25cc"),

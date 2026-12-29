@@ -265,38 +265,6 @@ struct PokemonCatalogRegistry: Sendable {
         // until a signed release has downloaded. A parity test checks these
         // rows against publisher/catalog-input.json. Resolving a chosen card
         // still requires its downloaded checklist or a live provider response.
-        let classicMembers: [(id: String, name: String, number: String, denominator: Int)] = [
-            ("001", "charizard", "4", 102),
-            ("002", "delcatty", "5", 109),
-            ("003", "metagross", "11", 113),
-            ("004", "genesect ex", "11", 101),
-            ("005", "misty", "18", 132),
-            ("006", "dark tyranitar", "19", 109),
-            ("007", "sneasel", "25", 111),
-            ("008", "pikachu and zekrom gx", "33", 181),
-            ("009", "greninja break", "41", 122),
-            ("010", "uxie", "43", 146),
-            ("011", "crobat g", "47", 127),
-            ("012", "raikou", "50", 185),
-            ("013", "buzzwole gx", "57", 111),
-            ("014", "pikachu", "58", 102),
-            ("015", "erika s jigglypuff", "69", 132),
-            ("016", "rayquaza ex", "85", 124),
-            ("017", "solgaleo gx", "89", 149),
-            ("018", "gengar", "94", 102),
-            ("019", "darkrai and cresselia legend", "99", 102),
-            ("020", "darkrai and cresselia legend", "100", 102),
-            ("021", "n", "101", 101),
-            ("022", "palkia", "106", 106),
-            ("023", "m gardevoir ex", "106", 160),
-            ("024", "shining celebi", "106", 105),
-            ("025", "scizor ex", "108", 115),
-            ("026", "mew vmax", "114", 264),
-            ("027", "arceus vstar", "123", 172),
-            ("028", "zacian v", "138", 202),
-            ("029", "lugia", "149", 147),
-            ("030", "magikarp", "203", 193)
-        ]
         let classic = PokemonCatalogSetDescriptor(
             providerSetID: "30th-c",
             displayName: "30th Celebration Classic Collection",
@@ -316,7 +284,7 @@ struct PokemonCatalogRegistry: Sendable {
                 members: classicMembers.map { member in
                     .init(
                         providerCardID: "30th-c-\(member.id)",
-                        canonicalName: member.name,
+                        canonicalName: CatalogIdentityNormalization.canonicalText(member.name),
                         printedLocalID: member.number,
                         printedDenominator: member.denominator
                     )
@@ -335,6 +303,82 @@ struct PokemonCatalogRegistry: Sendable {
 }
 
 extension PokemonCatalogRegistry {
+    private typealias ReprintMember = (id: String, name: String, number: String, denominator: Int)
+
+    private static let classicMembers: [ReprintMember] = [
+        ("001", "Charizard", "4", 102),
+        ("002", "Delcatty", "5", 109),
+        ("003", "Metagross", "11", 113),
+        ("004", "Genesect EX", "11", 101),
+        ("005", "Misty", "18", 132),
+        ("006", "Dark Tyranitar", "19", 109),
+        ("007", "Sneasel", "25", 111),
+        ("008", "Pikachu & Zekrom GX", "33", 181),
+        ("009", "Greninja BREAK", "41", 122),
+        ("010", "Uxie", "43", 146),
+        ("011", "Crobat G", "47", 127),
+        ("012", "Raikou", "50", 185),
+        ("013", "Buzzwole GX", "57", 111),
+        ("014", "Pikachu", "58", 102),
+        ("015", "Erika's Jigglypuff", "69", 132),
+        ("016", "Rayquaza EX", "85", 124),
+        ("017", "Solgaleo GX", "89", 149),
+        ("018", "Gengar", "94", 102),
+        ("019", "Darkrai & Cresselia LEGEND", "99", 102),
+        ("020", "Darkrai & Cresselia LEGEND", "100", 102),
+        ("021", "N", "101", 101),
+        ("022", "Palkia", "106", 106),
+        ("023", "M Gardevoir EX", "106", 160),
+        ("024", "Shining Celebi", "106", 105),
+        ("025", "Scizor ex", "108", 115),
+        ("026", "Mew VMAX", "114", 264),
+        ("027", "Arceus VSTAR", "123", 172),
+        ("028", "Zacian V", "138", 202),
+        ("029", "Lugia", "149", 147),
+        ("030", "Magikarp", "203", 193)
+    ]
+
+    private static let celebrationsMembers: [ReprintMember] = [
+        ("CC001", "Blastoise", "2", 102),
+        ("CC002", "Charizard", "4", 102),
+        ("CC003", "Venusaur", "15", 102),
+        ("CC004", "Imposter Professor Oak", "73", 102),
+        ("CC005", "Dark Gyarados", "8", 82),
+        ("CC006", "Here Comes Team Rocket!", "15", 82),
+        ("CC007", "Rocket's Zapdos", "15", 132),
+        ("CC009", "Cleffa", "20", 111),
+        ("CC010", "Shining Magikarp", "66", 64),
+        ("CC011", "Team Magma's Groudon", "9", 95),
+        ("CC012", "Rocket's Admin.", "86", 109),
+        ("CC013", "Mew ex", "88", 92),
+        ("CC014", "Gardevoir ex", "93", 101),
+        ("CC015", "Umbreon ☆", "17", 17),
+        ("CC016", "Claydol", "15", 106),
+        ("CC017", "Luxray GL LV.X", "109", 111),
+        ("CC018", "Garchomp C LV.X", "145", 147),
+        ("CC019", "Donphan", "107", 123),
+        ("CC020", "Reshiram", "113", 114),
+        ("CC021", "Zekrom", "114", 114),
+        ("CC022", "Mewtwo EX", "54", 99),
+        ("CC023", "Xerneas EX", "97", 146),
+        ("CC024", "M Rayquaza EX", "76", 108),
+        ("CC025", "Tapu Lele GX", "60", 145)
+    ]
+
+    /// Signed membership carries folded names for matching (`palkia`). This is
+    /// the printed-style name to show for the same card, keyed by provider ID.
+    private static let reprintDisplayNames = Dictionary(uniqueKeysWithValues:
+        classicMembers.map { ("30th-c-\($0.id)", $0.name) }
+            + celebrationsMembers.map { ("cel25cc-\($0.id.lowercased())", $0.name) })
+
+    /// A signed name that disagrees with the reviewed one is shown as signed.
+    static func reprintDisplayName(providerID: String, canonicalName: String) -> String {
+        guard let name = reprintDisplayNames[providerID.lowercased()],
+              CatalogIdentityNormalization.canonicalText(name)
+                == CatalogIdentityNormalization.canonicalText(canonicalName) else { return canonicalName }
+        return name
+    }
+
     /// Historical reprint products that print each card's original number.
     /// Historical sets are outside the signed catalog's discovery scope, so
     /// these are read only by the historical identity resolver and are never
@@ -348,32 +392,6 @@ extension PokemonCatalogRegistry {
     /// fractions. Birthday Pikachu prints only `24`; its supplier's `24/53`
     /// field is not physical evidence and is deliberately excluded.
     static let celebrationsClassicDescriptor: PokemonCatalogSetDescriptor = {
-        let members: [(id: String, name: String, number: String, denominator: Int)] = [
-            ("CC001", "Blastoise", "2", 102),
-            ("CC002", "Charizard", "4", 102),
-            ("CC003", "Venusaur", "15", 102),
-            ("CC004", "Imposter Professor Oak", "73", 102),
-            ("CC005", "Dark Gyarados", "8", 82),
-            ("CC006", "Here Comes Team Rocket!", "15", 82),
-            ("CC007", "Rocket's Zapdos", "15", 132),
-            ("CC009", "Cleffa", "20", 111),
-            ("CC010", "Shining Magikarp", "66", 64),
-            ("CC011", "Team Magma's Groudon", "9", 95),
-            ("CC012", "Rocket's Admin.", "86", 109),
-            ("CC013", "Mew ex", "88", 92),
-            ("CC014", "Gardevoir ex", "93", 101),
-            ("CC015", "Umbreon ☆", "17", 17),
-            ("CC016", "Claydol", "15", 106),
-            ("CC017", "Luxray GL LV.X", "109", 111),
-            ("CC018", "Garchomp C LV.X", "145", 147),
-            ("CC019", "Donphan", "107", 123),
-            ("CC020", "Reshiram", "113", 114),
-            ("CC021", "Zekrom", "114", 114),
-            ("CC022", "Mewtwo EX", "54", 99),
-            ("CC023", "Xerneas EX", "97", 146),
-            ("CC024", "M Rayquaza EX", "76", 108),
-            ("CC025", "Tapu Lele GX", "60", 145)
-        ]
         return PokemonCatalogSetDescriptor(
             providerSetID: "cel25cc",
             displayName: "Celebrations Classic Collection",
@@ -390,7 +408,7 @@ extension PokemonCatalogRegistry {
             symbolURL: nil,
             parentProviderSetID: "cel25",
             membershipRecognition: PokemonCatalogMembershipRecognition(
-                members: members.map { member in
+                members: celebrationsMembers.map { member in
                     .init(
                         providerCardID: "cel25cc-\(member.id)",
                         canonicalName: CatalogIdentityNormalization.canonicalText(member.name),

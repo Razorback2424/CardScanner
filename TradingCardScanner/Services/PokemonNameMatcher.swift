@@ -50,6 +50,7 @@ enum PokemonNameMatcher {
 
     private static func normalizedName(_ raw: String) -> String {
         let canonical = CatalogIdentityNormalization.canonicalText(raw)
+            .replacingOccurrences(of: printedLevel, with: "", options: .regularExpression)
         // Providers append the Delta Species symbol to original titles but
         // omit it on Classic reprints. It cannot distinguish those printings:
         // both carry the same title and collector-number footer.
@@ -58,6 +59,12 @@ enum PokemonNameMatcher {
         }
         return reviewedEquivalents[canonical] ?? canonical
     }
+
+    /// Diamond & Pearl and Platinum cards print a level beside the name
+    /// (`Palkia LV.X`, `Blaziken LV.47`). Providers omit it from most names,
+    /// and the footer already separates the printings, so it is not name
+    /// evidence. Vision reads the small `LV.X` as `lv x`, `iv z` or `i x`.
+    private static let printedLevel = #"(?<=\S) (?:[li1][vyu]? ?[xz]|[li1][vyu] ?[0-9]{1,3})$"#
 
     /// Reviewed spellings that cannot distinguish two printings sharing one
     /// footer. Providers name the Celebrations reprint of Base Set `73/102`

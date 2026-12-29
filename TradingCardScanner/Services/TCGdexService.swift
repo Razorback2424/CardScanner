@@ -928,6 +928,16 @@ struct PokemonCatalogCardIdentity: Equatable, Hashable, Sendable {
         hasher.combine(name)
     }
 
+    /// Classic reprints have no provider artwork, so fall back to the same
+    /// reviewed product image their collection row uses.
+    var artworkURL: URL? {
+        CatalogCardArtworkSource(
+            game: .pokemon, setCode: nil, collectorNumber: nil,
+            thumbnailURL: thumbnailURL, imageURL: nil, prefersFullSize: false,
+            providerID: providerID, providerSetID: setID
+        ).primaryURL
+    }
+
     /// Short, collector-facing copy for the identity choice bar. Full set
     /// names remain on the resolved card; this label only has to make two
     /// legitimate printings easy to distinguish under a thumb.
@@ -1115,7 +1125,8 @@ enum PokemonHistoricalIdentityResolver {
                         setID: descriptor.providerSetID,
                         setName: descriptor.displayName ?? descriptor.providerSetID,
                         localID: member.printedLocalID,
-                        name: member.canonicalName,
+                        name: PokemonCatalogRegistry.reprintDisplayName(
+                            providerID: member.providerCardID, canonicalName: member.canonicalName),
                         releaseYear: descriptor.releaseDate.flatMap(FlexibleDate.parse).map {
                             Calendar(identifier: .gregorian).component(.year, from: $0)
                         }
