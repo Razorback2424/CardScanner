@@ -468,6 +468,27 @@ final class PokemonCatalogSliceCTests: XCTestCase {
         ))
     }
 
+    func testEnergyHeaderResolvesOneEnergyAndAsksWhenTheNumberIsShared() throws {
+        func resolve(_ localID: String, _ total: Int, _ cards: [(String, String)]) -> PokemonHistoricalIdentityResolution {
+            PokemonHistoricalIdentityResolver.resolve(
+                .init(number: .init(localID: localID, denominator: total, scheme: .officialSet), titleCandidates: ["energy"]),
+                candidateSetIDs: cards.map(\.0),
+                in: cards.map { set, name in
+                    PokemonCatalogCardIdentity(providerID: "\(set)-\(localID)", setID: set, setName: set,
+                                               localID: localID, name: name, releaseYear: nil)
+                }
+            )
+        }
+        guard case let .unique(card) = resolve("106", 106, [
+            ("ex9", "Fighting Energy"), ("dp4", "Palkia"), ("xy2", "Pokémon Fan Club")
+        ]) else { return XCTFail("Only one Energy is numbered 106/106") }
+        XCTAssertEqual(card.providerID, "ex9-106")
+        guard case let .ambiguous(cards) = resolve("127", 132, [
+            ("dp3", "Potion"), ("gym1", "Fighting Energy"), ("gym2", "Fighting Energy")
+        ]) else { return XCTFail("Two sets share this Energy number") }
+        XCTAssertEqual(cards.map(\.providerID), ["gym1-127", "gym2-127"])
+    }
+
     func testBundledClassicPikachuKeepsBaseSetScanAmbiguousAndAvailableAsChoice() {
         let registry = PokemonCatalogRegistry.bundledSeed
         let number = PokemonPrintedNumberEvidence(

@@ -892,7 +892,10 @@ enum PokemonHistoricalScanParser {
         // Two letters is not a name; it is a fragment of one — unless it is
         // one of the reviewed complete titles above.
         guard title.count >= 3 || reviewedShortTitles.contains(title) else { return nil }
-        guard !furniture.contains(title) else { return nil }
+        // Energy cards print "ENERGY" in capitals as their whole title; the
+        // same word in mixed case is a scrap of rules text.
+        let isEnergyHeader = title == PokemonNameMatcher.energyHeader && !raw.contains(where: \.isLowercase)
+        guard isEnergyHeader || !furniture.contains(title) else { return nil }
         guard !title.hasPrefix("illus") else { return nil }
         guard !title.hasPrefix("evolves from") else { return nil }
         // The copyright line: a year beside a rights holder. Either alone is not

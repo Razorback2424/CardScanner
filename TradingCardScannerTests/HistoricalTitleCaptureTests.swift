@@ -76,6 +76,18 @@ final class HistoricalTitleCaptureTests: XCTestCase {
         }
     }
 
+    /// "ENERGY" is an Energy card's whole printed title. In mixed case the word
+    /// is a scrap of rules text.
+    func testEnergyHeaderIsATitleOnlyInCapitals() {
+        guard case let .pokemonHistorical(evidence)? = PokemonHistoricalScanParser.parse(
+            number: number, titleLines: ["ENERGY"]
+        )?.legacyIdentity else { return XCTFail("Energy cards print no other title") }
+        XCTAssertEqual(evidence.titleCandidates, ["energy"])
+        for line in ["Energy", "energy", "Energy."] {
+            XCTAssertNil(PokemonHistoricalScanParser.parse(number: number, titleLines: [line]), line)
+        }
+    }
+
     /// A frame that is all furniture yields no evidence at all, so nothing
     /// confirms and the prompt stays up while the user moves the camera.
     func testAFrameOfPureFurnitureYieldsNoEvidence() {

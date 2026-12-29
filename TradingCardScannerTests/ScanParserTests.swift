@@ -453,6 +453,47 @@ final class ScanParserTests: XCTestCase {
         XCTAssertFalse(PokemonNameMatcher.agrees(cardName: "Palkia", readings: ["LV.X", "hp 120"]))
     }
 
+    /// The professor is printed separately in small type OCR may miss.
+    func testParenthesizedQualifierIsOptional() {
+        let name = "Professor's Research (Professor Magnolia)"
+        for reading in ["Professor's Research", "Professors Researeh", "Professor's Research Professor Magnolia"] {
+            XCTAssertTrue(PokemonNameMatcher.agrees(cardName: name, readings: [reading]), reading)
+        }
+        XCTAssertTrue(PokemonNameMatcher.agrees(cardName: "Boss's Orders (Giovanni)", readings: ["Boss's Orders"]))
+        XCTAssertFalse(PokemonNameMatcher.agrees(cardName: name, readings: ["Professor Magnolia"]))
+        XCTAssertFalse(PokemonNameMatcher.agrees(cardName: name, readings: ["Boss's Orders"]))
+    }
+
+    /// Bottom halves wrap the title; top halves show it only in the sideways
+    /// title and the sentence naming the other half. 101/102 prints "Dialga & Palkia".
+    func testTwoPokemonLegendNeedsBothNamesInAnyOrder() {
+        let name = "Palkia & Dialga LEGEND"
+        for readings in [["Dialga &", "Palkia LEGEND"], ["Dialga &", "PalkiaLEGEND"],
+                         ["with the other half of Dialga & Palkia LEGEND."]] {
+            XCTAssertEqual(PokemonNameMatcher.matches(["Psychic Energy", name], readings: readings), [1])
+        }
+        for readings in [["Palkia LEGEND"], ["Dialga"], ["LEGEND"]] {
+            XCTAssertFalse(PokemonNameMatcher.agrees(cardName: name, readings: readings))
+        }
+        XCTAssertFalse(PokemonNameMatcher.agrees(cardName: "Dialga & Palkia GX", readings: ["Dialga &", "Palkia"]))
+    }
+
+    /// The header fits every Energy sharing a number, never another card, and
+    /// gives way to any name that was read.
+    func testEnergyHeaderMatchesEveryEnergyOnlyWithoutAName() {
+        let header = ["energy"]
+        XCTAssertEqual(PokemonNameMatcher.matches(["Fighting Energy", "Palkia", "Pokémon Fan Club"], readings: header), [0])
+        XCTAssertEqual(PokemonNameMatcher.matches(["Darkness Energy", "Aqua Energy", "Lanturn"], readings: header), [0, 1])
+        XCTAssertEqual(PokemonNameMatcher.matches(["Fighting Energy", "Palkia"], readings: ["energy", "palkia"]), [1])
+        for name in ["Holon Energy FF", "Blend Energy Grass Fire Psychic Darkness", "Rainbow Energy δ"] {
+            XCTAssertTrue(PokemonNameMatcher.agrees(cardName: name, readings: header), name)
+        }
+        for name in ["Energy Switch", "Energy Removal 2", "Super Energy Removal", "Ancient Booster Energy Capsule",
+                     "Team Galactic's Invention G-101 Energy Gain"] {
+            XCTAssertFalse(PokemonNameMatcher.agrees(cardName: name, readings: header), name)
+        }
+    }
+
     func testDenominatorInferencePreservesClassicFooterCollisions() {
         let registry = PokemonCatalogRegistry.bundledSeed
         let profile = PokemonScanProfile(

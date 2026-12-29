@@ -12,38 +12,66 @@ enum PokemonNameMatcher {
     /// of a name with at least three characters suppresses fuzzy matches, so a
     /// near spelling cannot compete with a name that OCR read exactly.
     static func matches(_ names: [String], readings: [String]) -> [Int] {
-        let normalizedNames = names.map(normalizedName)
+        let printedNames = names.map(Self.printedNames)
         let normalizedReadings = readings
             .map(normalizedName)
             .filter { !$0.isEmpty }
 
-        let exact = normalizedNames.indices.filter { index in
-            let name = normalizedNames[index]
-            guard !name.isEmpty else { return false }
-            let compactName = compact(name)
-            return normalizedReadings.contains { reading in
-                reading == name || compact(reading) == compactName
-            }
+        let compactReadings = normalizedReadings.map(compact)
+        let exact = printedNames.indices.filter { index in
+            printedNames[index].contains { compactReadings.contains(compact($0)) }
+                || namesBothLegendPokemon(printedNames[index], compactReadings: compactReadings)
         }
         // A one- or two-letter title (`N`, `AZ`) can also be stray OCR from a
         // different card. It may identify that card, but it must not suppress
         // a longer name OCR read approximately: keep both so the result stays
         // ambiguous instead of silently choosing the short title.
-        if exact.contains(where: { compact(normalizedNames[$0]).count >= 3 }) { return exact }
-        guard !exact.isEmpty else { return fuzzyMatches(normalizedNames, readings: normalizedReadings) }
-        return Array(Set(exact + fuzzyMatches(normalizedNames, readings: normalizedReadings))).sorted()
+        if exact.contains(where: { compact(printedNames[$0][0]).count >= 3 }) { return exact }
+        let matches = Array(Set(exact + fuzzyMatches(printedNames, readings: normalizedReadings))).sorted()
+        guard matches.isEmpty, normalizedReadings.contains(energyHeader) else { return matches }
+        return printedNames.indices.filter { index in
+            printedNames[index].contains { $0.range(of: energyCardName, options: .regularExpression) != nil }
+        }
     }
 
-    private static func fuzzyMatches(_ normalizedNames: [String], readings normalizedReadings: [String]) -> [Int] {
-        normalizedNames.indices.filter { index in
-            let name = compact(normalizedNames[index])
-            guard name.count >= 5 else { return false }
-            let maximumDistance = name.count <= 7 ? 1 : 2
-            return normalizedReadings.contains { reading in
-                let reading = compact(reading)
-                guard reading.count >= 5 else { return false }
-                return damerauLevenshteinDistance(name, reading, limit: maximumDistance)
-                    <= maximumDistance
+    /// The only text in an Energy card's title band. Basic Energy prints no
+    /// other name; a special Energy prints its own below the art. The header
+    /// therefore agrees with every Energy sharing the number, and only when no
+    /// name was read, so a shared number stays ambiguous instead of guessed.
+    static let energyHeader = "energy"
+    private static let energyCardName = #"\S energy(?: (?:ff|gl|wp))?$|^(?:blend|unit) energy "#
+
+    /// Two-Pokémon LEGEND titles wrap over two lines, and the top half prints
+    /// its title sideways with only "with the other half of Kyogre & Groudon
+    /// LEGEND" readable. Seeing both names in any order identifies the title.
+    private static func namesBothLegendPokemon(_ printedNames: [String], compactReadings: [String]) -> Bool {
+        guard let title = printedNames.first, title.hasSuffix(" legend") else { return false }
+        let pokemon = title.dropLast(" legend".count).components(separatedBy: " and ").map(compact)
+        return pokemon.count == 2 && pokemon.allSatisfy { name in
+            compactReadings.contains { $0.contains(name) }
+        }
+    }
+
+    /// The catalog name, then the title without a parenthesized qualifier:
+    /// "Professor's Research (Professor Magnolia)" prints the professor
+    /// separately in small type, which OCR may miss.
+    private static func printedNames(_ raw: String) -> [String] {
+        var titles = [raw]
+        if raw.hasSuffix(")"), let qualifier = raw.firstIndex(of: "(") { titles.append(String(raw[..<qualifier])) }
+        return titles.map(normalizedName).filter { !$0.isEmpty }
+    }
+
+    private static func fuzzyMatches(_ printedNames: [[String]], readings normalizedReadings: [String]) -> [Int] {
+        printedNames.indices.filter { index in
+            printedNames[index].map(compact).contains { name in
+                guard name.count >= 5 else { return false }
+                let maximumDistance = name.count <= 7 ? 1 : 2
+                return normalizedReadings.contains { reading in
+                    let reading = compact(reading)
+                    guard reading.count >= 5 else { return false }
+                    return damerauLevenshteinDistance(name, reading, limit: maximumDistance)
+                        <= maximumDistance
+                }
             }
         }
     }
