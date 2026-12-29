@@ -277,6 +277,10 @@ final class MagicHistoricalRecognitionTests: XCTestCase {
         XCTAssertEqual(MagicHistoricalTitleVocabulary.match("Birds of Daradise"), "Birds of Paradise")
         XCTAssertEqual(MagicHistoricalTitleVocabulary.match("Erhnam Dinn"), "Erhnam Djinn")
         XCTAssertNil(MagicHistoricalTitleVocabulary.match("Charizard"))
+        for (read, title) in [("Dandan", "Dandân"), ("Dandân", "Dandân"), ("Seance", "Séance"), ("Deja Vu", "Déjà Vu"),
+                              ("Saute", "Sauté"), ("Juzam Djinm", "Juzám Djinn"), ("Juzäm Djinn", "Juzám Djinn")] {
+            XCTAssertEqual(MagicHistoricalTitleVocabulary.match(read), title, read)
+        }
         for (title, number) in [("Counterspell", "42/350"), ("Tarmogoyf", "153/180"), ("Island", "237/249"), ("Dismember", "57/175")] {
             let result = MagicHistoricalLiveOCR.parse(lines: [
                 .init(text: title, boundingBox: CGRect(x: 0.1, y: 0.9, width: 0.5, height: 0.03)),

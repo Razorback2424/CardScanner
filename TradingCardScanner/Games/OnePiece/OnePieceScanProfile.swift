@@ -29,13 +29,19 @@ struct OnePieceScanProfile: Sendable {
     let generation: String
     let customWords: [String]
     private let expression: NSRegularExpression
+    /// Prefixes by look-alike shape, so `OPO1` and `0P0I` still read as `OP01`.
+    private let prefixesByShape: [String: [String]]
     private let languageConfirmation: OnePieceLanguageConfirmation
 
     init(registry: OnePieceCatalogRegistry, languageConfirmation: OnePieceLanguageConfirmation = .unconfirmed) {
         generation = registry.generation
         customWords = registry.recognitionPrefixes
         self.languageConfirmation = languageConfirmation
-        let prefixes = customWords.sorted { $0.count > $1.count }.map(NSRegularExpression.escapedPattern).joined(separator: "|")
+        prefixesByShape = Dictionary(grouping: customWords, by: ScanText.codeShape)
+        let glyphs: [Character: String] = ["0": "[0O]", "1": "[1IL]", "5": "[5S]", "8": "[8B]", "2": "[2Z]"]
+        let prefixes = prefixesByShape.keys.sorted { ($1.count, $0) < ($0.count, $1) }.map { shape in
+            shape.map { glyphs[$0] ?? NSRegularExpression.escapedPattern(for: String($0)) }.joined()
+        }.joined(separator: "|")
         expression = try! NSRegularExpression(pattern: prefixes.isEmpty ? "(?!)" :
             "(?<![A-Z0-9])(" + prefixes + ")[\\t ]*[-‐‑–—][\\t ]*([0-9OIL]{3})(?![A-Z0-9])")
     }
@@ -53,7 +59,9 @@ struct OnePieceScanProfile: Sendable {
             let text = line.text.uppercased()
             let nsText = text as NSString
             for match in expression.matches(in: text, range: NSRange(location: 0, length: nsText.length)) {
-                let prefix = nsText.substring(with: match.range(at: 1))
+                let printed = nsText.substring(with: match.range(at: 1))
+                let known = prefixesByShape[ScanText.codeShape(printed)] ?? []
+                guard let prefix = known.contains(printed) ? printed : known.count == 1 ? known[0] : nil else { continue }
                 let numeric = nsText.substring(with: match.range(at: 2))
                     .replacingOccurrences(of: "O", with: "0")
                     .replacingOccurrences(of: "I", with: "1")

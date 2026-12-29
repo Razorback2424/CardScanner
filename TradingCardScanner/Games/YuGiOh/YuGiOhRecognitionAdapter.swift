@@ -4,6 +4,12 @@ struct YuGiOhRecognitionAdapter: GameRecognitionAdapter {
     static let underArtRegion = SupplementalTextRegion(id: "yugioh.under-art",
         cardRelativeRect: CGRect(x: 0.03, y: 0.20, width: 0.94, height: 0.11))
     let catalog: YuGiOhCatalog
+    /// Built only once a read code is not in the catalog as printed.
+    private let codesByShape: LoadOnce<[String: [String]]>
+    init(catalog: YuGiOhCatalog) {
+        self.catalog = catalog
+        codesByShape = LoadOnce { Dictionary(grouping: catalog.printingsByCode.keys, by: ScanText.codeShape) }
+    }
     var game: CardGame { .yuGiOh }
     var customWords: [String] { [] }
     /// Yu-Gi-Oh search accepts the printed set code across every set.
@@ -40,7 +46,7 @@ struct YuGiOhRecognitionAdapter: GameRecognitionAdapter {
             for match in Self.codeExpression.matches(in: text as String, range: NSRange(location: 0, length: text.length)) {
                 let literal = text.substring(with: match.range(at: 1)) + "-" + text.substring(with: match.range(at: 2))
                 if catalog.printingsByCode[literal] != nil { codes.insert(literal); continue }
-                codes.formUnion(readings(literal).filter { catalog.printingsByCode[$0] != nil })
+                codes.formUnion(codesByShape.get()[ScanText.codeShape(literal)] ?? [])
             }
         }
         guard codes.count <= 1 else { return .ambiguous }
@@ -86,20 +92,6 @@ struct YuGiOhRecognitionAdapter: GameRecognitionAdapter {
         if first { observations.append(.observed(.yugiohFirstEdition)) }
         if limited { observations.append(.observed(.yugiohLimited)) }
         return observations.isEmpty ? .unreadable : .merged(observations)
-    }
-    private func readings(_ code: String) -> Set<String> {
-        let substitutions: [Character: Character] = ["O":"0", "0":"O", "I":"1", "L":"1", "S":"5", "5":"S", "B":"8", "8":"B", "Z":"2", "2":"Z"]
-        let chars = Array(code)
-        let positions = chars.indices.filter { substitutions[chars[$0]] != nil }
-        guard positions.count <= 6 else { return [] }
-        var values: Set<String> = [code]
-        for index in positions {
-            for value in Array(values) {
-                var changed = Array(value); changed[index] = substitutions[changed[index]]!
-                values.insert(String(changed))
-            }
-        }
-        return values
     }
     static func identifier(code: String, generation: String) throws -> ScanIdentifier {
         try .init(game: .yuGiOh, namespace: "printed-set-code", fields: [.init(key: "code", value: code)],

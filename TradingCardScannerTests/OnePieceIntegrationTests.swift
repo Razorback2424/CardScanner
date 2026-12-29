@@ -2412,13 +2412,14 @@ final class OnePieceIntegrationTests: XCTestCase {
     func testRegistryDerivedRecognitionKeepsNumericRepairAndLanguageConservative() throws {
         let registry = try registry()
         let profile = OnePieceScanProfile(registry: registry)
-        for text in ["OP01-12O", "op01-120", "OP01 – 120"] {
+        for text in ["OP01-12O", "op01-120", "OP01 – 120", "OPO1-120", "0P0I-120", "OP0L-12O"] {
             guard case let .identified(subject) = profile.identify([.init(text: text)]) else { return XCTFail(text) }
             XCTAssertEqual(subject.identifier.fields.first(where: { $0.key == "number" })?.value, "OP01-120")
             XCTAssertEqual(subject.identifier.fields.first(where: { $0.key == "language" })?.value, "unknown")
             XCTAssertEqual(subject.identifier.catalogGeneration, registry.generation)
         }
-        XCTAssertEqual(profile.identify([.init(text: "OP0I-120")]), .nothing)
+        XCTAssertEqual(profile.identify([.init(text: "OP7I-120")]), .nothing)
+        XCTAssertEqual(profile.identify([.init(text: "XOPO1-120")]), .nothing)
         XCTAssertEqual(profile.identify([.init(text: "DON-001")]), .nothing)
         guard case let .identified(unknown) = profile.identify([.init(text: "OP01-999")]) else {
             return XCTFail("A supported series must preserve an uncataloged printed number")

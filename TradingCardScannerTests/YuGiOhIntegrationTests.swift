@@ -2422,6 +2422,19 @@ final class YuGiOhRecognitionTests: XCTestCase {
         XCTAssertEqual(adapter.identify([.init(text: "123/198")]), .nothing)
         XCTAssertEqual(adapter.identify([.init(text: "0123 R MKM • EN")]), .nothing)
     }
+    /// Every look-alike misread of a printed code returns to that code, and no
+    /// two real codes share a shape, so the repair never has to guess.
+    func testLookAlikeCodeMisreadsReturnToTheOnlyCodeWithThatShape() throws {
+        let catalog = try YuGiOhCatalog.bundled.get()
+        let shapes = Dictionary(grouping: catalog.printingsByCode.keys, by: ScanText.codeShape)
+        XCTAssertEqual(shapes.values.filter { $0.count > 1 }, [])
+        let recognizer = YuGiOhRecognitionAdapter(catalog: catalog)
+        for (read, code) in [("1OC-000", "IOC-000"), ("LOC-O00", "IOC-000"), ("L1OV-EN001", "LIOV-EN001"),
+                             ("SBL5-ENO11", "SBLS-EN011"), ("L0B-001", "LOB-001")] {
+            guard case let .identified(subject) = recognizer.identify([.init(text: read)]) else { XCTFail(read); continue }
+            XCTAssertEqual(subject.identifier.displayIdentifier, code)
+        }
+    }
     func testPasscodesRejectOnlyContradictions() throws {
         let adapter = YuGiOhRecognitionAdapter(catalog: try YuGiOhFixture.catalog())
         for passcode in ["", "66011101"] {

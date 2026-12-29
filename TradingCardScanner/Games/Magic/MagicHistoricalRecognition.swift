@@ -194,18 +194,25 @@ enum MagicHistoricalTitleVocabulary {
               artifact.schemaVersion == 1 else { return [:] }
         return Dictionary(artifact.titles.map { (normalizedTitle($0), $0) }, uniquingKeysWith: { a, _ in a })
     }()
-    private static let buckets = Dictionary(grouping: names.keys) {
+    /// Vision often drops the accents in titles such as "Dandân" and "Déjà Vu".
+    private static let namesWithoutAccents = Dictionary(names.map { (withoutAccents($0), $1) }, uniquingKeysWith: { a, _ in a })
+    private static func withoutAccents(_ key: String) -> String {
+        key.folding(options: .diacriticInsensitive, locale: Locale(identifier: "en_US_POSIX"))
+    }
+    private static let buckets = Dictionary(grouping: namesWithoutAccents.keys) {
         "\($0.first.map(String.init) ?? ""):\($0.count)"
     }
     static func match(_ raw: String) -> String? {
-        let key = normalizedTitle(raw)
-        if let exact = names[key] { return exact }
+        let normalized = normalizedTitle(raw)
+        if let exact = names[normalized] { return exact }
+        let key = withoutAccents(normalized)
+        if let exact = namesWithoutAccents[key] { return exact }
         guard key.count >= 7 else { return nil }
         let candidates = (-1...1).flatMap { delta in
             buckets["\(key.first.map(String.init) ?? ""):\(key.count + delta)"] ?? []
         }
         let matches = candidates.filter { oneEditApart(key, $0) }
-        return matches.count == 1 ? names[matches[0]] : nil
+        return matches.count == 1 ? namesWithoutAccents[matches[0]] : nil
     }
     private static func oneEditApart(_ a: String, _ b: String) -> Bool {
         let a = Array(a), b = Array(b)

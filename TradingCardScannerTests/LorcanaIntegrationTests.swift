@@ -68,7 +68,14 @@ final class LorcanaIntegrationTests: XCTestCase {
         XCTAssertEqual(try identity("2O7/2O4 en 1", registry: registry).displayIdentifier, "207/204 EN 1")
         // Unknown tokens are kept literally and cannot borrow a known print.
         XCTAssertEqual(try identity("207/P1 EN 1", registry: registry).displayIdentifier, "207/P1 EN 1")
-        XCTAssertEqual(try identity("207/204 EN I", registry: registry).displayIdentifier, "207/204 EN I")
+        XCTAssertEqual(try identity("207/204 EN IS", registry: registry).displayIdentifier, "207/204 EN IS")
+        // A set marker with exactly one known look-alike is that set.
+        for text in ["207/204 EN I", "207/204 • EN • l", "2O7/2O4 EN I"] {
+            XCTAssertEqual(try identity(text, registry: registry).displayIdentifier, "207/204 EN 1", text)
+        }
+        XCTAssertEqual(try identity("207/204 FR I", registry: registry).displayIdentifier, "207/204 FR I")
+        let twoDigits = try self.registry([family(marker: "10"), family(marker: "1", alias: "first")])
+        XCTAssertEqual(try identity("207/204 EN IO", registry: twoDigits).displayIdentifier, "207/204 EN 10")
         XCTAssertEqual(LorcanaRecognitionAdapter(registry: registry).identify([.init(text: "2O7/204 EN 99")]), .nothing)
         let tokenRegistry = try self.registry([family(denominator: "LIL")])
         XCTAssertEqual(try identity("207/LIL EN 1", registry: tokenRegistry).displayIdentifier, "207/LIL EN 1")

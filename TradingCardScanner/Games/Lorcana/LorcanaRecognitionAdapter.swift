@@ -25,10 +25,10 @@ struct LorcanaRecognitionAdapter: GameRecognitionAdapter {
                 let number = text.substring(with: match.range(at: 1))
                 var denominator = text.substring(with: match.range(at: 2))
                 let language = text.substring(with: match.range(at: 3)).lowercased()
-                let marker = text.substring(with: match.range(at: 4))
+                let marker = knownMarker(text.substring(with: match.range(at: 4)), language: language)
                 let denominators = registry.denominatorsByScope["\(language):\(marker)"]
                 // Confusions are only repaired in numeric positions of a known
-                // footer scope. Promo tokens and release markers stay literal.
+                // footer scope. Promo tokens stay literal.
                 if let denominators {
                     if !denominators.contains(denominator),
                        LorcanaPrintedIdentity.matches(denominator, "[0-9OILSBZ]+"),
@@ -68,6 +68,18 @@ struct LorcanaRecognitionAdapter: GameRecognitionAdapter {
         guard let footer = found.first,
               let identifier = try? Self.identifier(footer, generation: registry.generation) else { return .nothing }
         return .identified(ScanSubject(identifier: identifier))
+    }
+
+    /// `EN • I` is set 1. Left literal, the scan became a set that does not
+    /// exist and was filed as missing from the catalog. A marker without exactly
+    /// one known look-alike stays literal, so a future set is never rewritten.
+    private func knownMarker(_ read: String, language: String) -> String {
+        let scope = "\(language):"
+        guard registry.denominatorsByScope[scope + read] == nil else { return read }
+        let shape = ScanText.codeShape(read)
+        let known = registry.denominatorsByScope.keys.filter { $0.hasPrefix(scope) }
+            .map { String($0.dropFirst(scope.count)) }.filter { ScanText.codeShape($0) == shape }
+        return known.count == 1 ? known[0] : read
     }
 
     /// Lorcana search accepts `5/204`, alone or with a name.

@@ -565,6 +565,22 @@ enum ScanText {
             .replacingOccurrences(of: "L", with: "1"))
     }
 
+    /// One spelling for a printed code whichever way its look-alike glyphs were
+    /// read. Two codes with the same shape cannot be told apart, so a caller
+    /// may repair a misread only when exactly one known code has that shape.
+    static func codeShape(_ text: String) -> String {
+        String(text.map { character in
+            switch character {
+            case "O": return "0"
+            case "I", "L": return "1"
+            case "S": return "5"
+            case "B": return "8"
+            case "Z": return "2"
+            default: return character
+            }
+        })
+    }
+
     static func pokemonLocalID(digits: String, suffix: String, minimumDigits: Int = 0) -> String? {
         guard let number = normalizedInteger(digits), number > 0 else { return nil }
         let numeric = minimumDigits > 0
