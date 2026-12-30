@@ -766,7 +766,23 @@
    "physicalReleaseEvidence": "https://cards.disneylorcana.com/en-US/"
   }
  ],
- "holds": [],
+ "holds": [
+  {
+   "sourceCardID": "tcgcsv:71:729853",
+   "reason": "heldSerialized",
+   "detail": "Numbered Hades deferred by Sean, Dec 29, 2026, until after launch."
+  },
+  {
+   "sourceCardID": "tcgcsv:71:729854",
+   "reason": "heldSerialized",
+   "detail": "Numbered Hades deferred by Sean, Dec 29, 2026, until after launch."
+  },
+  {
+   "sourceCardID": "tcgcsv:71:729855",
+   "reason": "heldSerialized",
+   "detail": "Numbered Hades deferred by Sean, Dec 29, 2026, until after launch."
+  }
+ ],
  "sharedFooterPrintings": [
   {
    "printedIdentifier": "26/P2 • EN • 7",
