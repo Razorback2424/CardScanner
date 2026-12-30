@@ -152,6 +152,32 @@ enum GradedLabelParser {
         let boundingBox: CGRect?
     }
 
+    /// Grades 8.5 and below mean the same thing at every grader on this scale,
+    /// printed either abbreviated or spelled out.
+    private static let ordinaryGradeWords: [GradedGradeWord] = [
+        GradedGradeWord(["NM", "MT"], label: "NM-MT", grades: 8...8.5),
+        GradedGradeWord(["NEAR", "MINT"], label: "NM", grades: 7...7.5),
+        GradedGradeWord(["NM"], label: "NM", grades: 7...7.5),
+        GradedGradeWord(["EX", "MT"], label: "EX-MT", grades: 6...6.5),
+        GradedGradeWord(["EX", "NM"], label: "EX/NM", grades: 6...6.5),
+        GradedGradeWord(["EXCELLENT"], label: "EX", grades: 5...5.5),
+        GradedGradeWord(["EX"], label: "EX", grades: 5...5.5),
+        GradedGradeWord(["VG", "EX"], label: "VG-EX", grades: 4...4.5),
+        GradedGradeWord(["VERY", "GOOD"], label: "VG", grades: 3...3.5),
+        GradedGradeWord(["VG"], label: "VG", grades: 3...3.5),
+        GradedGradeWord(["GOOD"], label: "Good", grades: 2...2.5),
+        GradedGradeWord(["FAIR"], label: "Fair", grades: 1.5...1.5),
+        GradedGradeWord(["FR"], label: "Fair", grades: 1.5...1.5),
+        GradedGradeWord(["POOR"], label: "Poor", grades: 1...1),
+        GradedGradeWord(["PR"], label: "PR", grades: 1...1)
+    ]
+
+    /// Single words that also occur in card names and set text, so they count
+    /// as a grade only beside a grade number.
+    private static let ambiguousNameTokens: Set<String> = [
+        "EX", "NM", "VG", "EXCELLENT", "GOOD", "FAIR", "FR", "POOR", "PR", "PERFECT"
+    ]
+
     /// Longest grade phrases come first. This prevents `GEM MINT` from being
     /// reduced to the shorter `MINT` match when both are present.
     private static let specs: [GradingLabelSpec] = [
@@ -161,16 +187,8 @@ enum GradedLabelParser {
             gradeWords: [
                 GradedGradeWord(["AUTHENTIC"], label: "Authentic"),
                 GradedGradeWord(["GEM", "MT"], label: "Gem Mint", grades: 10...10),
-                GradedGradeWord(["NM", "MT"], label: "NM-MT", grades: 8...8.5),
-                GradedGradeWord(["EX", "MT"], label: "EX-MT", grades: 6...6.5),
-                GradedGradeWord(["VG", "EX"], label: "VG-EX", grades: 4...4.5),
-                GradedGradeWord(["MINT"], label: "Mint", grades: 9...9),
-                GradedGradeWord(["GOOD"], label: "Good", grades: 2...2.5),
-                GradedGradeWord(["NM"], label: "NM", grades: 7...7.5),
-                GradedGradeWord(["EX"], label: "EX", grades: 5...5.5),
-                GradedGradeWord(["VG"], label: "VG", grades: 3...3.5),
-                GradedGradeWord(["PR"], label: "PR", grades: 1...1)
-            ],
+                GradedGradeWord(["MINT"], label: "Mint", grades: 9...9)
+            ] + ordinaryGradeWords,
             requiresGradeWord: true,
             numberPosition: .afterWord,
             certDigits: 8...9,
@@ -184,14 +202,8 @@ enum GradedLabelParser {
                 GradedGradeWord(["GEM", "MINT"], label: "Gem Mint", grades: 9.5...9.5),
                 GradedGradeWord(["GEM", "MT"], label: "Gem Mint", grades: 9.5...9.5),
                 GradedGradeWord(["PRISTINE"], label: "Pristine", grades: 10...10),
-                GradedGradeWord(["NM", "MT"], label: "NM-MT", grades: 8...8.5),
-                GradedGradeWord(["EX", "MT"], label: "EX-MT", grades: 6...6.5),
-                GradedGradeWord(["VG", "EX"], label: "VG-EX", grades: 4...4.5),
-                GradedGradeWord(["MINT"], label: "Mint", grades: 9...9),
-                GradedGradeWord(["NM"], label: "NM", grades: 7...7.5),
-                GradedGradeWord(["EX"], label: "EX", grades: 5...5.5),
-                GradedGradeWord(["VG"], label: "VG", grades: 3...3.5)
-            ],
+                GradedGradeWord(["MINT"], label: "Mint", grades: 9...9)
+            ] + ordinaryGradeWords,
             requiresGradeWord: true,
             numberPosition: .beforeWord,
             certDigits: 10...10,
@@ -201,14 +213,16 @@ enum GradedLabelParser {
             company: .cgc,
             companyTokens: [["CGC"], ["CERTIFIED", "GUARANTY", "COMPANY"]],
             gradeWords: [
+                GradedGradeWord(["AUTHENTIC", "ALTERED"], label: "Authentic Altered"),
+                GradedGradeWord(["AUTHENTIC"], label: "Authentic"),
+                GradedGradeWord(["PERFECT"], label: "Perfect", grades: 10...10),
                 GradedGradeWord(["PRISTINE"], label: "Pristine", grades: 10...10),
                 // Both the older blue 9.5 and current 10 say Gem Mint.
                 GradedGradeWord(["GEM", "MINT"], label: "Gem Mint", grades: 9.5...10),
                 GradedGradeWord(["NM", "MINT"], label: "NM/Mint", grades: 8...8.5),
                 GradedGradeWord(["MINT+"], label: "Mint+", grades: 9.5...9.5),
-                GradedGradeWord(["MINT"], label: "Mint", grades: 9...9),
-                GradedGradeWord(["NM"], label: "NM", grades: 7...7.5)
-            ],
+                GradedGradeWord(["MINT"], label: "Mint", grades: 9...9)
+            ] + ordinaryGradeWords,
             requiresGradeWord: true,
             numberPosition: .afterWord,
             certDigits: 9...10,
@@ -218,12 +232,13 @@ enum GradedLabelParser {
             company: .sgc,
             companyTokens: [["SGC"], ["SPORTSCARD", "GUARANTY"]],
             gradeWords: [
+                GradedGradeWord(["AUTHENTIC"], label: "Authentic"),
                 GradedGradeWord(["PRISTINE"], label: "Pristine", grades: 10...10),
                 GradedGradeWord(["GEM"], label: "Gem", grades: 10...10),
                 GradedGradeWord(["MT+"], label: "MT+", grades: 9.5...9.5),
                 GradedGradeWord(["MT"], label: "MT", grades: 9...9),
                 GradedGradeWord(["MINT"], label: "Mint", grades: 9...9.5)
-            ],
+            ] + ordinaryGradeWords,
             requiresGradeWord: true,
             numberPosition: .beforeWord,
             certDigits: 9...10,
@@ -249,10 +264,8 @@ enum GradedLabelParser {
             gradeWords: [
                 GradedGradeWord(["PRISTINE"], label: "Pristine", grades: 10...10),
                 GradedGradeWord(["GEM", "MINT"], label: "Gem Mint", grades: 9.5...9.5),
-                GradedGradeWord(["MINT"], label: "Mint", grades: 9...9),
-                GradedGradeWord(["NM", "MT"], label: "NM-MT", grades: 8...8.5),
-                GradedGradeWord(["NM"], label: "NM", grades: 7...7.5)
-            ],
+                GradedGradeWord(["MINT"], label: "Mint", grades: 9...9)
+            ] + ordinaryGradeWords,
             requiresGradeWord: true,
             numberPosition: .beforeWord,
             certDigits: 9...10,
@@ -374,6 +387,11 @@ enum GradedLabelParser {
         }
 
         let selectedWord = nearbyWordMatches.sorted { lhs, rhs in
+            // A numbered grade outranks "Authentic", which a label can also
+            // print about the card or its autograph.
+            if (lhs.word.numericRange == nil) != (rhs.word.numericRange == nil) {
+                return lhs.word.numericRange != nil
+            }
             let lhsHasAdjacentNumber = numericCandidates.contains {
                 gradeNumberBelongsToWord(
                     $0.0.position, word: lhs.location, spec: spec, in: parsedLines
@@ -399,7 +417,8 @@ enum GradedLabelParser {
             return proximity(lhs.location, to: companyLocations)
                 < proximity(rhs.location, to: companyLocations)
         }.first { match in
-            let isAmbiguousNameToken = ["EX", "NM", "VG"].contains(match.word.tokens.joined(separator: " "))
+            let isAmbiguousNameToken = match.word.tokens.count == 1
+                && ambiguousNameTokens.contains(match.word.tokens[0])
             return !isAmbiguousNameToken || numericCandidates.contains {
                 gradeNumberBelongsToWord(
                     $0.0.position, word: match.location, spec: spec, in: parsedLines
@@ -420,7 +439,10 @@ enum GradedLabelParser {
             return true
         }
 
-        let selectedNumber = gradeNumberCandidates.sorted { lhs, rhs in
+        // "Authentic" is a complete nonnumeric grade, so a number near it is
+        // something else on the label.
+        let isAuthentic = selectedWord.map { $0.word.numericRange == nil } ?? false
+        let selectedNumber = isAuthentic ? nil : gradeNumberCandidates.sorted { lhs, rhs in
             gradeNumberScore(
                 lhs.0, companyLocations: companyLocations,
                 wordLocation: selectedWord?.location, spec: spec, in: parsedLines
@@ -432,10 +454,9 @@ enum GradedLabelParser {
 
         guard selectedWord != nil || selectedNumber != nil else { return nil }
         guard !spec.requiresGradeWord || selectedWord != nil else { return nil }
-        // "Authentic" is a complete nonnumeric grade. Other supported grade
-        // words need their printed number before they can identify or price a
+        // Other supported grade words need their printed number before they can identify or price a
         // slab; glare over that number must not save an incomplete grade.
-        guard selectedNumber != nil || selectedWord?.word.label == "Authentic" else { return nil }
+        guard selectedNumber != nil || isAuthentic else { return nil }
         // Reject contradictory evidence after selection. Filtering numbers by
         // the word first could silently substitute a collector/subgrade value.
         if let range = selectedWord?.word.numericRange,

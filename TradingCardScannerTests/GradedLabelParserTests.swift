@@ -41,7 +41,8 @@ final class GradedLabelParserTests: XCTestCase {
             "BGS 9 GEM MINT", "BGS 1 BLACK LABEL", "BGS 8 NM",
             "CGC GEM MINT 1", "CGC PRISTINE 9.5", "CGC MINT+ 9",
             "SGC 1 GEM", "SGC 10 MT", "BCCG 9 MINT", "BCCG 10 NEAR MINT", "BVG 1 PRISTINE",
-            "TAG 1 PRISTINE 123456"
+            "TAG 1 PRISTINE 123456",
+            "CGC NEAR MINT 9", "SGC 6 EX", "PSA FAIR 2", "CGC PERFECT 9", "SGC GOOD", "CGC POOR"
         ] {
             XCTAssertNil(GradedLabelParser.parse([RecognizedLine(text: text)]), text)
         }
@@ -68,12 +69,38 @@ final class GradedLabelParserTests: XCTestCase {
             ("BCCG 10 MINT", "10", "Mint"),
             ("BCCG 9 NEAR MINT OR BETTER", "9", "NM"),
             ("BVG 9.5 GEM MINT", "9.5", "Gem Mint"),
-            ("TAG 10 PRISTINE 123456", "10", "Pristine")
+            ("TAG 10 PRISTINE 123456", "10", "Pristine"),
+            ("CGC PERFECT 10", "10", "Perfect"), ("CGC NEAR MINT+ 7.5", "7.5", "NM"),
+            ("CGC EX/NM 6", "6", "EX/NM"), ("CGC EXCELLENT 5", "5", "EX"),
+            ("CGC VG/EX+ 4.5", "4.5", "VG-EX"), ("CGC VERY GOOD 3", "3", "VG"),
+            ("CGC GOOD 2", "2", "Good"), ("CGC FAIR 1.5", "1.5", "Fair"), ("CGC POOR 1", "1", "Poor"),
+            ("SGC 8.5 NM/MT+", "8.5", "NM-MT"), ("SGC 7 NM", "7", "NM"), ("SGC 6 EX/NM", "6", "EX/NM"),
+            ("SGC 5 EX", "5", "EX"), ("SGC 4 VG/EX", "4", "VG-EX"), ("SGC 3 VG", "3", "VG"),
+            ("SGC 2 GOOD", "2", "Good"), ("SGC 1.5 FAIR", "1.5", "Fair"), ("SGC 1 POOR", "1", "Poor"),
+            ("PSA FR 1.5", "1.5", "Fair"), ("PSA PR 1", "1", "PR"),
+            ("BGS 2 GOOD", "2", "Good"), ("BGS 1 POOR", "1", "Poor"),
+            ("BVG 6 EX-MT", "6", "EX-MT"), ("BVG 5 EX", "5", "EX"),
+            // A grade-like word in the card text never replaces the grade.
+            ("SGC 9 MINT FAIR TRADE", "9", "Mint")
         ] {
             let evidence = try XCTUnwrap(GradedLabelParser.parse([RecognizedLine(text: text)]), text)
             XCTAssertEqual(evidence.grade.value, value, text)
             XCTAssertEqual(evidence.grade.label, label, text)
         }
+    }
+
+    func testAuthenticHasNoNumberAndYieldsToANumberedGrade() throws {
+        for (text, value, label) in [
+            ("PSA AUTHENTIC", nil, "Authentic"), ("CGC AUTHENTIC", nil, "Authentic"),
+            ("CGC AUTHENTIC ALTERED", nil, "Authentic Altered"),
+            ("SGC AUTHENTIC 4 CHARIZARD", nil, "Authentic"),
+            ("CGC PRISTINE 10 AUTHENTIC", "10", "Pristine")
+        ] as [(String, String?, String)] {
+            let evidence = try XCTUnwrap(GradedLabelParser.parse([RecognizedLine(text: text)]), text)
+            XCTAssertEqual(evidence.grade, CardGrade(value: value, label: label), text)
+        }
+        XCTAssertNil(GradedLabelParser.parse([RecognizedLine(text: "CGC PRISTINE AUTHENTIC")]),
+                     "A numbered grade whose number is unreadable is not an Authentic slab")
     }
 
     func testPSARequiresAnEightOrNineDigitCertificate() throws {

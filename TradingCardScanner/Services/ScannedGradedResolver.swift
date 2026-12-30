@@ -216,6 +216,11 @@ struct ScannedGradedResolver: ScannedGradedResolving, Sendable {
         return unlabeled[0]
     }
 
+    private static let spelledOutGrades = [
+        "NEAR MINT": "NM", "EX NM": "EX MT", "EXCELLENT": "EX",
+        "VERY GOOD": "VG", "FR": "FAIR", "PR": "POOR"
+    ]
+
     private static func normalizedLabel(_ value: String?) -> String? {
         guard let value else { return nil }
         let tokens = value.uppercased()
@@ -229,7 +234,7 @@ struct ScannedGradedResolver: ScannedGradedResolving, Sendable {
         label = label.replacingOccurrences(of: "VG EXCELLENT", with: "VG EX")
         label = label.replacingOccurrences(of: "MINT PLUS", with: "MINT+")
         label = label.replacingOccurrences(of: "MINT +", with: "MINT+")
-        return label
+        return spelledOutGrades[label] ?? label
     }
 
     private static func isBlackLabel(_ value: String?) -> Bool {

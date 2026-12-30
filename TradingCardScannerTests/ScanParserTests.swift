@@ -328,6 +328,21 @@ final class ScanParserTests: XCTestCase {
         }
     }
 
+    func testLetteredPromosAndPromoMisreadsResolveToTheirOwnCard() throws {
+        for (text, expected) in [("XY150a", "XY150a"), ("XY67A", "XY67a"), ("XY 200a", "XY200a"),
+                                 ("\u{0425}\u{0423}198\u{0430}", "XY198a"), ("XY150", "XY150"),
+                                 ("HGS503", "HGSS03"), ("SVP EN) 186", "186")] {
+            guard case let .pokemonPromo(_, localID, _)? = ScanParser.parsePokemon([text])?.legacyIdentity else {
+                XCTFail(text); continue
+            }
+            XCTAssertEqual(localID, expected, text)
+        }
+        // Only the letters that were really printed count.
+        for text in ["XY150b", "XY151a", "SM150a", "XY150ab"] {
+            XCTAssertNil(ScanParser.parsePokemon([text]), text)
+        }
+    }
+
     func testPromoPrefixesDoNotDiscardASeparatedDenominator() {
         for prefix in PokemonPromoCodeMap.codes {
             for footer in ["\(prefix) 001/198", "\(prefix) 001 /198", "\(prefix) 001 / 198"] {
@@ -1323,6 +1338,22 @@ final class ScanParserTests: XCTestCase {
         for lines in [["2025", "SLD • EN"], ["© 2025 WIZARDS", "SLD • EN"],
                       ["C 2025", "SLD • EN"], ["R 2025 WIZARDS SLD • EN"]] {
             XCTAssertNil(profile.parse(lines), "Copyright text must not become a collector: \(lines)")
+        }
+    }
+
+    func testMagicRejoinsASetCodeReadWithSpaces() {
+        let profile = MagicScanProfile(definitions: ["M19", "MH1", "PMH1", "SOI", "C15"].map { .init(code: $0, printedSize: nil) })
+        for (lines, expected) in [
+            (["290/280 C", "M 19 • EN ZACK STELLA"], "M19 290 EN"), (["193/342 U", "C 15 * EN"], "C15 193 EN"),
+            (["001 M", "M H1 • EN"], "MH1 1 EN"), (["270/297 R", "SO I ★ EN"], "SOI 270 EN"),
+            (["0017 M 19 • EN"], "M19 17 EN"),
+            // A rarity letter before a complete code is not part of the code.
+            (["001 P MH1 • EN"], "MH1 1 EN")
+        ] {
+            XCTAssertEqual(profile.parse(lines)?.displayIdentifier, expected, "\(lines)")
+        }
+        for lines in [["290/280 C", "M 19 ZACK EN"], ["290/280 C", "M 19 • FR"], ["290/280 C", "M 18 • EN"]] {
+            XCTAssertNil(profile.parse(lines), "\(lines)")
         }
     }
 

@@ -2418,6 +2418,13 @@ final class OnePieceIntegrationTests: XCTestCase {
             XCTAssertEqual(subject.identifier.fields.first(where: { $0.key == "language" })?.value, "unknown")
             XCTAssertEqual(subject.identifier.catalogGeneration, registry.generation)
         }
+        for (text, number) in [("OP01-120G", "OP01-120"), ("STO1-012C30", "ST01-012"), ("ST01-O12I\u{011E}", "ST01-012"),
+                               ("EB99: 001 kR", "EB99-001"), ("ST 01-012 SE 1", "ST01-012"),
+                               ("\u{041E}\u{0420}01-120", "OP01-120")] {
+            guard case let .identified(subject) = profile.identify([.init(text: text)]) else { XCTFail(text); continue }
+            XCTAssertEqual(subject.identifier.displayIdentifier, number, text)
+        }
+        XCTAssertEqual(profile.identify([.init(text: "OP01-1203")]), .nothing)
         XCTAssertEqual(profile.identify([.init(text: "OP7I-120")]), .nothing)
         XCTAssertEqual(profile.identify([.init(text: "XOPO1-120")]), .nothing)
         XCTAssertEqual(profile.identify([.init(text: "DON-001")]), .nothing)

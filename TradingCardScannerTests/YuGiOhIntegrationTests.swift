@@ -2435,6 +2435,17 @@ final class YuGiOhRecognitionTests: XCTestCase {
             XCTAssertEqual(subject.identifier.displayIdentifier, code)
         }
     }
+    func testCodeWithoutItsHyphenNeedsAnExactKnownCode() throws {
+        let recognizer = YuGiOhRecognitionAdapter(catalog: try YuGiOhCatalog.bundled.get())
+        for (read, code) in [("LON037", "LON-037"), ("LOB 001", "LOB-001"), ("SDZW EN004", "SDZW-EN004"),
+                             ("T\u{0420}3-012", "TP3-012")] {
+            guard case let .identified(subject) = recognizer.identify([.init(text: read)]) else { XCTFail(read); continue }
+            XCTAssertEqual(subject.identifier.displayIdentifier, code)
+        }
+        for read in ["LON999", "LONO37", "ATK 1000 DEF 1000", "XLON037"] {
+            XCTAssertEqual(recognizer.identify([.init(text: read)]), .nothing, read)
+        }
+    }
     func testPasscodesRejectOnlyContradictions() throws {
         let adapter = YuGiOhRecognitionAdapter(catalog: try YuGiOhFixture.catalog())
         for passcode in ["", "66011101"] {

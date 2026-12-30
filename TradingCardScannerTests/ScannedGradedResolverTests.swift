@@ -190,7 +190,11 @@ final class ScannedGradedResolverTests: XCTestCase {
             (vendor: "NM-MT", scanned: "NM MT"),
             (vendor: "EX-MT", scanned: "EX MT"),
             (vendor: "VG-EXCELLENT", scanned: "VG EX"),
-            (vendor: "MINT PLUS", scanned: "MINT+")
+            (vendor: "MINT PLUS", scanned: "MINT+"),
+            (vendor: "NM", scanned: "NEAR MINT"),
+            (vendor: "EX-MT", scanned: "EX/NM"),
+            (vendor: "Very Good", scanned: "VG"),
+            (vendor: "Poor", scanned: "PR")
         ]
 
         for (index, labels) in aliases.enumerated() {

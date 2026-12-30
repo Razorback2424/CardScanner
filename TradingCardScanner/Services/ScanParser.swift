@@ -22,7 +22,7 @@ struct RecognizedLine: Equatable, Sendable {
         alternatives: [String] = [],
         sourcePixelRect: CGRect? = nil
     ) {
-        self.text = text
+        self.text = ScanText.latinized(text)
         self.boundingBox = boundingBox
         self.confidence = confidence
         self.alternatives = alternatives
@@ -557,6 +557,19 @@ struct HistoricalNumberConfirmationWindow {
 /// Small pieces both game parsers need. Every one of these runs inside the OCR
 /// loop, so nothing here may compile a regular expression per call.
 enum ScanText {
+    /// Vision sometimes returns a Cyrillic letter that is drawn exactly like a
+    /// Latin one (`ОР16`, `ХУ198`). Cards here are English, so read it as Latin.
+    static func latinized(_ text: String) -> String {
+        guard text.unicodeScalars.contains(where: { (0x0400...0x04FF).contains($0.value) }) else { return text }
+        return String(text.map { cyrillicLookAlikes[$0] ?? $0 })
+    }
+
+    private static let cyrillicLookAlikes = Dictionary(uniqueKeysWithValues: zip(
+        "\u{0410}\u{0412}\u{0415}\u{041A}\u{041C}\u{041D}\u{041E}\u{0420}\u{0421}\u{0422}\u{0423}\u{0425}\u{0406}\u{0408}\u{0405}"
+            + "\u{0430}\u{0435}\u{043E}\u{0440}\u{0441}\u{0443}\u{0445}\u{0456}\u{0458}\u{0455}",
+        "ABEKMHOPCTYXIJS" + "aeopcyxijs"
+    ))
+
     /// Vision confuses O/0 and I/L/1 in the tiny numeric strip. Nothing else.
     static func normalizedInteger(_ text: String) -> Int? {
         Int(text
@@ -1000,12 +1013,13 @@ struct PokemonScanProfile: Sendable {
 
         let promoAlternation = promoPrefixes
             .sorted { $0.count > $1.count }
-            .map(NSRegularExpression.escapedPattern(for:))
+            // Vision can read the tiny S as 5 (`HGS503`).
+            .map { NSRegularExpression.escapedPattern(for: $0).replacingOccurrences(of: "S", with: "[S5]") }
             .joined(separator: "|")
         self.promoRegex = try! NSRegularExpression(
             pattern: promoAlternation.isEmpty
                 ? "(?!)"
-                : #"(?<![A-Z0-9])("# + promoAlternation + #")\s*(?:EN\s*)?([0-9OIL]{2,3})(?![A-Z0-9]|\s*/)"#,
+                : #"(?<![A-Z0-9])("# + promoAlternation + #")\s*(?:EN\)?\s*)?([0-9OIL]{2,3})([A-Z]?)(?![A-Z0-9]|\s*/)"#,
             options: []
         )
         let energyCodes = registry.descriptors.filter { $0.recognitionKind == .energy && $0.scanEnabled }
@@ -1196,15 +1210,19 @@ struct PokemonScanProfile: Sendable {
         let range = NSRange(text.startIndex..<text.endIndex, in: text)
         return promoRegex.matches(in: text, options: [], range: range).compactMap { match in
             guard let prefixRange = Range(match.range(at: 1), in: text),
-                  let numberRange = Range(match.range(at: 2), in: text) else { return nil }
-            let prefix = String(text[prefixRange])
+                  let numberRange = Range(match.range(at: 2), in: text),
+                  let letterRange = Range(match.range(at: 3), in: text) else { return nil }
+            let prefix = text[prefixRange].replacingOccurrences(of: "5", with: "S")
             guard let definition = registry.pokemonPromoSetDefinition(forPrefix: prefix),
                   registry.isScanEnabled(forProviderSetID: definition.tcgdexSetID),
                   let number = ScanText.normalizedInteger(String(text[numberRange])),
                   number > 0 else { return nil }
+            let letter = text[letterRange].lowercased()
+            let localID = definition.catalogLocalID(number: number) + letter
+            guard letter.isEmpty || PokemonPromoCodeMap.letteredLocalIDs.contains(localID) else { return nil }
             return .pokemonPromo(
                 prefix: prefix,
-                localID: definition.catalogLocalID(number: number),
+                localID: localID,
                 setDefinition: definition
             )
         }
@@ -1296,6 +1314,10 @@ struct MagicScanProfile: Sendable {
         pattern: #"^\s*([A-Z])\s+(?=[0-9OIL★])"#,
         options: []
     )
+    private static let splitSetCodeRegex = try! NSRegularExpression(
+        pattern: #"(?<![A-Z0-9])((?:[A-Z0-9]{1,4} ){1,3}[A-Z0-9]{1,4})(?=\s*[•·*★]\s*EN(?![A-Z]))"#,
+        options: []
+    )
     private static let englishMarkerRegex = try! NSRegularExpression(
         pattern: #"(?<![A-Z])EN(?![A-Z])"#,
         options: []
@@ -1341,7 +1363,7 @@ struct MagicScanProfile: Sendable {
     func hasModernFooterEvidence(_ lines: [RecognizedLine]) -> Bool {
         // These observations are already from the footer ROI. Their bounds
         // are relative to that crop, not the whole card: EN can be near its top.
-        let footer = lines.map { $0.text.uppercased() }.joined(separator: " ")
+        let footer = lines.map { joiningSplitSetCode(in: $0.text.uppercased()) }.joined(separator: " ")
         return containsEnglishMarker(in: footer)
             && !ScanText.matchedSubstrings(setCodeRegex, in: footer).isEmpty
     }
@@ -1353,10 +1375,10 @@ struct MagicScanProfile: Sendable {
         let normalizedLines = recognizedLines
             .map {
                 RecognizedLine(
-                    text: $0.text
+                    text: joiningSplitSetCode(in: $0.text
                         .uppercased()
                         .replacingOccurrences(of: "\n", with: " ")
-                        .trimmingCharacters(in: .whitespacesAndNewlines),
+                        .trimmingCharacters(in: .whitespacesAndNewlines)),
                     boundingBox: $0.boundingBox
                 )
             }
@@ -1387,6 +1409,20 @@ struct MagicScanProfile: Sendable {
         }
         if unique.count > 1 { return .ambiguous }
         return rejectedCollectorInMagicFooter ? .spatiallyRejectedCollector : .nothing
+    }
+
+    /// Vision can put a space inside a set code (`M 19 • EN`). The code always
+    /// sits directly before the separator and language, so only those pieces
+    /// are joined, and only when together they spell a known code.
+    private func joiningSplitSetCode(in text: String) -> String {
+        guard let match = Self.splitSetCodeRegex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)),
+              let range = Range(match.range(at: 1), in: text) else { return text }
+        let pieces = text[range].split(separator: " ")
+        for count in 1...pieces.count where definitions[pieces.suffix(count).joined()] != nil {
+            return text.replacingCharacters(in: range,
+                with: (pieces.dropLast(count).map(String.init) + [pieces.suffix(count).joined()]).joined(separator: " "))
+        }
+        return text
     }
 
     /// Vision may split `SPM ★ EN` into three observations. Strip only that

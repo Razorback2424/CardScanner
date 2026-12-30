@@ -6,8 +6,13 @@ struct YuGiOhRecognitionAdapter: GameRecognitionAdapter {
     let catalog: YuGiOhCatalog
     /// Built only once a read code is not in the catalog as printed.
     private let codesByShape: LoadOnce<[String: [String]]>
+    /// Printed codes by their letters and digits alone, for a lost hyphen.
+    private let codesWithoutHyphen: LoadOnce<[String: [String]]>
     init(catalog: YuGiOhCatalog) {
         self.catalog = catalog
+        codesWithoutHyphen = LoadOnce {
+            Dictionary(grouping: catalog.printingsByCode.keys) { $0.replacingOccurrences(of: "-", with: "") }
+        }
         codesByShape = LoadOnce { Dictionary(grouping: catalog.printingsByCode.keys, by: ScanText.codeShape) }
     }
     var game: CardGame { .yuGiOh }
@@ -47,6 +52,18 @@ struct YuGiOhRecognitionAdapter: GameRecognitionAdapter {
                 let literal = text.substring(with: match.range(at: 1)) + "-" + text.substring(with: match.range(at: 2))
                 if catalog.printingsByCode[literal] != nil { codes.insert(literal); continue }
                 codes.formUnion(codesByShape.get()[ScanText.codeShape(literal)] ?? [])
+            }
+        }
+        if codes.isEmpty {
+            // Vision can lose the hyphen (`LON037`). Only an exact known code counts.
+            for line in codeLines {
+                let pieces = line.text.uppercased().split { !$0.isLetter && !$0.isNumber }.map(String.init)
+                for (index, piece) in pieces.enumerated() {
+                    codes.formUnion(codesWithoutHyphen.get()[piece] ?? [])
+                    if index + 1 < pieces.count {
+                        codes.formUnion(codesWithoutHyphen.get()[piece + pieces[index + 1]] ?? [])
+                    }
+                }
             }
         }
         guard codes.count <= 1 else { return .ambiguous }

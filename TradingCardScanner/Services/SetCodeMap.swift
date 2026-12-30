@@ -49,6 +49,10 @@ enum PokemonPromoCodeMap {
         "MEP": .init(printedPrefix: "MEP", tcgdexSetID: "mep", catalogLocalIDPrefix: "", localIDPadWidth: 3)
     ]
 
+    /// The only English promos that print a letter after the number. Each is a
+    /// different card from the plain number, so no other letter is accepted.
+    static let letteredLocalIDs: Set<String> = ["XY67a", "XY150a", "XY177a", "XY198a", "XY200a"]
+
     static var codes: [String] { definitions.keys.sorted() }
 }
 
