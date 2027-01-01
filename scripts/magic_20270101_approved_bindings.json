@@ -1,0 +1,141 @@
+{
+  "approvalDate": "2027-01-01",
+  "entries": {
+    "012c7eda-59d5-4ba7-9e03-09e6af4fb7cf": {
+      "finish": "foil",
+      "groupID": 2576,
+      "illustrationID": "80434143-a35b-479c-94a8-365e780ad83b",
+      "marketplaceSHA256": "5dd0812de7a03ebd0c5fa39784d1e6032dc8815921bc3688c4ac4cf071f2044c",
+      "name": "Idolized",
+      "number": "7193",
+      "productID": 739620,
+      "set": "sld",
+      "sources": [
+        "https://cards.scryfall.io/normal/front/0/1/012c7eda-59d5-4ba7-9e03-09e6af4fb7cf.jpg?1796524284",
+        "https://www.tcgplayer.com/product/739620/magic-secret-lair-drop-series-idolized-7193",
+        "https://tcgplayer-cdn.tcgplayer.com/product/739620_200w.jpg"
+      ],
+      "vendorNumbers": [
+        "7193"
+      ],
+      "vendorTitle": "Idolized (7193)"
+    },
+    "1956cebe-bb71-45cc-b4ff-72ee3bb95c81": {
+      "finish": "foil",
+      "groupID": 3079,
+      "illustrationID": "4a052142-c193-49d9-874b-a07cde81226d",
+      "marketplaceSHA256": "65cedab5f63604fd379ebba85eea4bf761f6faedc147d183eeb61442f184c900",
+      "name": "Inquisitor Greyfax",
+      "number": "173",
+      "productID": 285791,
+      "set": "40k",
+      "sources": [
+        "https://cards.scryfall.io/normal/front/1/9/1956cebe-bb71-45cc-b4ff-72ee3bb95c81.jpg?1783920807",
+        "https://www.tcgplayer.com/product/285791/magic-universes-beyond-warhammer-40000-inquisitor-greyfax",
+        "https://tcgplayer-cdn.tcgplayer.com/product/285791_200w.jpg"
+      ],
+      "supersededProductID": 286677,
+      "vendorNumbers": [
+        "173"
+      ],
+      "vendorTitle": "Inquisitor Greyfax"
+    },
+    "1c2f9c66-2332-4543-aaf3-087b0f3059b7": {
+      "finish": "foil",
+      "groupID": 2576,
+      "illustrationID": "80434143-a35b-479c-94a8-365e780ad83b",
+      "marketplaceSHA256": "5dd0812de7a03ebd0c5fa39784d1e6032dc8815921bc3688c4ac4cf071f2044c",
+      "name": "Idolized",
+      "number": "7197",
+      "productID": 739624,
+      "set": "sld",
+      "sources": [
+        "https://cards.scryfall.io/normal/front/1/c/1c2f9c66-2332-4543-aaf3-087b0f3059b7.jpg?1797602154",
+        "https://www.tcgplayer.com/product/739624/magic-secret-lair-drop-series-idolized-7197-autographed",
+        "https://tcgplayer-cdn.tcgplayer.com/product/739624_200w.jpg"
+      ],
+      "vendorNumbers": [
+        "7197"
+      ],
+      "vendorTitle": "Idolized (7197) (Autographed)"
+    },
+    "2be2b832-95fc-407e-8c11-4b4a3a170188": {
+      "finish": "foil",
+      "groupID": 2576,
+      "illustrationID": "fe7a731d-c520-4191-9498-2f019e2f514f",
+      "marketplaceSHA256": "5dd0812de7a03ebd0c5fa39784d1e6032dc8815921bc3688c4ac4cf071f2044c",
+      "name": "Idolized",
+      "number": "7194",
+      "productID": 739621,
+      "set": "sld",
+      "sources": [
+        "https://cards.scryfall.io/normal/front/2/b/2be2b832-95fc-407e-8c11-4b4a3a170188.jpg?1796479803",
+        "https://www.tcgplayer.com/product/739621/magic-secret-lair-drop-series-idolized-7194",
+        "https://tcgplayer-cdn.tcgplayer.com/product/739621_200w.jpg"
+      ],
+      "vendorNumbers": [
+        "7194"
+      ],
+      "vendorTitle": "Idolized (7194)"
+    },
+    "36151d9e-7145-4cfd-bebc-9590866a6aad": {
+      "finish": "foil",
+      "groupID": 2576,
+      "illustrationID": "9e793753-c9c0-4b63-864b-e5e4a0fb0015",
+      "marketplaceSHA256": "5dd0812de7a03ebd0c5fa39784d1e6032dc8815921bc3688c4ac4cf071f2044c",
+      "name": "Idolized",
+      "number": "7195",
+      "productID": 739622,
+      "set": "sld",
+      "sources": [
+        "https://cards.scryfall.io/normal/front/3/6/36151d9e-7145-4cfd-bebc-9590866a6aad.jpg?1797624150",
+        "https://www.tcgplayer.com/product/739622/magic-secret-lair-drop-series-idolized-7195",
+        "https://tcgplayer-cdn.tcgplayer.com/product/739622_200w.jpg"
+      ],
+      "vendorNumbers": [
+        "7195"
+      ],
+      "vendorTitle": "Idolized (7195)"
+    },
+    "37a9336b-c9ac-4548-9b40-28b218722732": {
+      "finish": "foil",
+      "groupID": 24766,
+      "illustrationID": "6104e473-0a2b-4d1e-aa96-965433dd1ed7",
+      "marketplaceSHA256": "70a4840e6934aaa5959c81b7bd4f660eca5e46d88e88d9225a14c0a2b4dd80a3",
+      "name": "Mountain",
+      "number": "566",
+      "productID": 726438,
+      "set": "trk",
+      "sources": [
+        "https://cards.scryfall.io/normal/front/3/7/37a9336b-c9ac-4548-9b40-28b218722732.jpg?1796776207",
+        "https://www.tcgplayer.com/product/726438/magic-star-trek-mountain-0566-surge-foil",
+        "https://tcgplayer-cdn.tcgplayer.com/product/726438_200w.jpg"
+      ],
+      "supersededProductID": 729670,
+      "vendorNumbers": [
+        "566"
+      ],
+      "vendorTitle": "Mountain (0566) (Surge Foil)"
+    },
+    "be21dd2e-64a9-440e-ac53-1827c39aee6d": {
+      "finish": "foil",
+      "groupID": 2576,
+      "illustrationID": "a8ace47f-ff7b-4e86-aac5-f3f24c4f6398",
+      "marketplaceSHA256": "5dd0812de7a03ebd0c5fa39784d1e6032dc8815921bc3688c4ac4cf071f2044c",
+      "name": "Idolized",
+      "number": "7192",
+      "productID": 739619,
+      "set": "sld",
+      "sources": [
+        "https://cards.scryfall.io/normal/front/b/e/be21dd2e-64a9-440e-ac53-1827c39aee6d.jpg?1797299126",
+        "https://www.tcgplayer.com/product/739619/magic-secret-lair-drop-series-idolized-7192",
+        "https://tcgplayer-cdn.tcgplayer.com/product/739619_200w.jpg"
+      ],
+      "vendorNumbers": [
+        "7192"
+      ],
+      "vendorTitle": "Idolized (7192)"
+    }
+  },
+  "tcgcsvBuild": "2026-12-31T20:06:16+0000"
+}

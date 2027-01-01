@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from build_magic_catalog import build_magic_v2, image_url, load_and_reassemble_magic_v2, migration_rows
@@ -93,6 +94,26 @@ class MagicV2BuilderTests(unittest.TestCase):
             {"id": uuid(110), "setCode": "tst", "collectorNumber": "12★", "label": "Original"},
             {"id": uuid(111), "setCode": "tst", "collectorNumber": "12★", "label": "Etched variation"},
         ]}}
+
+    def test_rebuild_carries_only_matching_approved_marketplace_binding(self):
+        card = {**self.cards[0], "finishes": ["foil"], "illustration_id": uuid(999)}
+        card.pop("tcgplayer_id")
+        card_id = card["id"]
+        binding = {"set": "tst", "number": "12★", "name": card["name"], "finish": "foil",
+                   "illustrationID": uuid(999), "productID": 789}
+        with tempfile.TemporaryDirectory() as folder, patch(
+            "build_magic_catalog.approved_bindings", return_value={card_id: binding}
+        ):
+            root = Path(folder)
+            for name, expected in (("matching", 789), ("changed", None)):
+                source, target = root / name, root / f"{name}-tree"
+                printing = card if expected else {**card, "illustration_id": uuid(998)}
+                capture(source, self.sets, [printing])
+                manifest, shards, _ = build_magic_v2(source, self.descriptors, {})
+                write_sharded_tree(target, manifest=manifest, shard_bytes_by_path=shards, write_immutable_manifest=False)
+                rebuilt = load_and_reassemble_magic_v2(target)["printings"][card_id]
+                self.assertEqual(rebuilt.get("tcgplayer_id"), expected)
+                self.assertEqual(rebuilt["finishes"], ["foil"])
 
     def test_deterministic_build_reassembles_and_has_source_parity(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -19,6 +19,7 @@ import argparse
 import base64
 from collections import Counter, defaultdict
 import csv
+from datetime import date, datetime, timezone
 import gzip
 import json
 from pathlib import Path
@@ -29,6 +30,7 @@ import zlib
 
 from build_magic_catalog import bulk_rows, capture_receipt, directory_rows, scope_exclusion
 import catalog_exceptions
+from magic_approved_bindings import approved_bindings, matches_printing, matches_product
 from magic_double_sided_tokens import vendor_numbers
 from one_piece_tcgcsv_capture import TCGCSVSnapshot
 from reconcile_magic_catalog import (
@@ -474,6 +476,7 @@ def load_protected_tables(
         "derivedProducts": {k.lower(): v for k, v in derived.items()},
         "derivedBySet": dict(derived_by_set),
         "vendorHolds": vendor_holds,
+        "approvedBindings": approved_bindings(),
     }
 
 
@@ -490,6 +493,17 @@ def require_protected_swift_tables(
     # 1. MagicVendorHolds: no card in the set may still carry an active vendor hold.
     for card_id in sorted(proposed_cards):
         held_pids = protected["vendorHolds"].get(card_id.lower())
+        binding = protected.get("approvedBindings", {}).get(card_id.lower())
+        proposed = proposed_cards[card_id]
+        if held_pids and binding and "supersededProductID" in binding:
+            bound = proposed.get("boundProduct", {})
+            if (bound.get("batch") == "owner-20270101"
+                    and proposed.get("ordinaryProductID") == binding["productID"]
+                    and proposed.get("collectorNumber") == binding["number"]
+                    and proposed.get("finishes") == [binding["finish"]]
+                    and proposed.get("ordinaryLanes") == ["Foil"]
+                    and matches_product(capture_products.get(binding["productID"]), binding)):
+                held_pids = held_pids - {binding["supersededProductID"]}
         if held_pids:
             raise ValueError(
                 f"Cannot certify {code}: card {card_id} has active MagicVendorHolds entries {sorted(held_pids)}"
@@ -1062,6 +1076,21 @@ def evaluate_printing(
         ordinary_id = inherited_variant["productID"]
 
     applied_bind_product = None
+    superseded_product = None
+    binding = protected.get("approvedBindings", {}).get(card_id)
+    if binding and matches_printing(printing, binding):
+        product = market.products.get(binding["productID"])
+        if matches_product(product, binding) and market.lanes_for(binding["productID"]) == ["Foil"]:
+            ordinary_id = binding["productID"]
+            etched_id = None
+            superseded_product = binding.get("supersededProductID")
+            applied_bind_product = {
+                "productID": ordinary_id,
+                "groupID": binding["groupID"],
+                "title": binding["vendorTitle"],
+                "reason": "approvedExactFoilBinding",
+                "batch": "owner-20270101",
+            }
     if (
         ro_pin_matches
         and research_override["action"] == "bindProduct"
@@ -1145,8 +1174,9 @@ def evaluate_printing(
 
     # 2. Vendor hold check (Swift table OR unreviewed disagreement / absent from capture)
     held_reasons: list[str] = []
-    if card_id in protected["vendorHolds"]:
-        held_reasons.append(f"active MagicVendorHolds {sorted(protected['vendorHolds'][card_id])}")
+    held_products = protected["vendorHolds"].get(card_id, set()) - {superseded_product}
+    if held_products:
+        held_reasons.append(f"active MagicVendorHolds {sorted(held_products)}")
     for pid in sorted(seen_pids):
         product = market.products.get(pid)
         if product is None:
@@ -1274,6 +1304,7 @@ def evaluate_printing(
             ro_unpriced_etched = allowed
     elif (
         applied_bind_product is not None
+        and research_override is not None
         and research_override["change"].get("acceptUnpricedFinishes")
     ):
         ro_unpriced_pid = ordinary_id
@@ -1295,6 +1326,7 @@ def evaluate_printing(
         pinned_lane_source = lane_override
     elif (
         applied_bind_product is not None
+        and research_override is not None
         and research_override["change"].get("ignoreExtraMarketLane")
     ):
         pinned_ignored_lane = research_override["change"]["ignoreExtraMarketLane"].lower()
@@ -1442,6 +1474,35 @@ def evaluate_printing(
     return proposed_card, open_rows
 
 
+def partition_unreleased_rows(rows, printings, directory, as_of):
+    """Defer physical-card exceptions until release without changing certification."""
+    future = {}
+    for printing in printings:
+        if not (released_at := printing.get("released_at")):
+            continue
+        release = date.fromisoformat(released_at)
+        if release <= as_of:
+            continue
+        token = (directory[printing["set"].lower()].get("set_type") == "token"
+                 or printing.get("layout") in {"token", "double_faced_token", "emblem", "double_faced_emblem"}
+                 or printing.get("type_line", "").startswith("Token"))
+        future[printing["id"]] = (released_at, token)
+
+    open_rows, deferred, protected = [], [], []
+    for entry in rows:
+        if entry["identity"] not in future:
+            open_rows.append(entry)
+            continue
+        released_at, token = future[entry["identity"]]
+        observation = {**entry, "evidence": {**entry["evidence"], "releasedAt": released_at}}
+        if token or entry["reason"] == "vendorHold":
+            open_rows.append(entry)
+            protected.append(observation)
+        else:
+            deferred.append(observation)
+    return open_rows, deferred, protected
+
+
 def assess_all(
     scryfall_dir: Path,
     tcgcsv_dir: Path,
@@ -1453,6 +1514,7 @@ def assess_all(
     research_overrides_path: Path | tuple[Path, ...] | list[Path] | None = None,
     seed_dir: Path | None = None,
     protected: dict | None = None,
+    as_of: date | None = None,
 ) -> dict:
     """Assess every in-scope English paper Magic set offline against TCGCSV products & prices."""
     receipt = capture_receipt(scryfall_dir)
@@ -1611,6 +1673,10 @@ def assess_all(
             statuses[code] = "pending"
         all_rows.extend(set_rows)
 
+    as_of = as_of or datetime.now(timezone.utc).date()
+    all_rows, unreleased, protected_future = partition_unreleased_rows(
+        all_rows, in_scope_printings, directory, as_of
+    )
     tier_breakdown: dict[str, Counter] = {
         "scanEnabled": Counter(),
         "browseEnabled": Counter(),
@@ -1634,6 +1700,9 @@ def assess_all(
             "totalInScopeSets": len(cards_by_set),
             "certifiableSets": sorted(c for c, s in statuses.items() if s == "certifiable"),
             "blockedByProtectedTable": blocked_by_guard,
+            "openCountAsOf": as_of.isoformat(),
+            "unreleasedRows": unreleased,
+            "unreleasedProtectedRows": protected_future,
         },
         "statuses": statuses,
         "flagsBySet": flags_by_set,
@@ -1991,6 +2060,8 @@ def main(argv: list[str] | None = None) -> int:
         cmd.add_argument("--tcgcsv", type=Path, required=True, help="Completed TCGCSV category 1 capture (or root)")
         cmd.add_argument("--ledger", type=Path, required=True, help="Reason-coded ledger output path")
         cmd.add_argument("--csv", type=Path, default=None, help="Optional research CSV export path")
+        if name == "report-all":
+            cmd.add_argument("--as-of", type=date.fromisoformat, help="UTC date for replaying the open count")
         if name == "certify-all":
             cmd.add_argument("--revision", required=True, help="Revision name for new certificates")
             cmd.add_argument("--certificates", type=Path, default=None)
@@ -2006,7 +2077,7 @@ def main(argv: list[str] | None = None) -> int:
             rows = export_vendor_holds_csv(args.output, ledger_path=args.ledger)
             print(f"Exported {len(rows)} held vendor-disagreement row(s) to {args.output}")
         elif args.command == "report-all":
-            result = assess_all(args.scryfall, args.tcgcsv)
+            result = assess_all(args.scryfall, args.tcgcsv, as_of=args.as_of)
             catalog_exceptions.write_ledger(args.ledger, result["rows"], source=result["source"])
             if args.csv is not None:
                 csv_rows = [entry for row in result["rows"] for entry in _row_to_csv_entries(row)]

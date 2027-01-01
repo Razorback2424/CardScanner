@@ -1,4 +1,5 @@
 import csv
+from datetime import date
 import gzip
 import hashlib
 import json
@@ -90,6 +91,40 @@ def _card(card_id, set_code="tst", name="Test Card", number="1", finishes=("nonf
 
 
 class CertifyMagicFinishCoverageTests(unittest.TestCase):
+    def test_approved_foil_binding_preserves_the_obsolete_runtime_hold(self):
+        protected = cert.load_protected_tables(ROOT)
+        card_id = "1956cebe-bb71-45cc-b4ff-72ee3bb95c81"
+        binding = protected["approvedBindings"][card_id]
+        pid = binding["productID"]
+        self.assertEqual(protected["vendorHolds"][card_id], {286677})
+        self.assertEqual(len(protected["approvedBindings"]), 7)
+        self.assertNotIn(739907, {entry["productID"] for entry in protected["approvedBindings"].values()})
+        printing = _card(card_id, "40k", binding["name"], "173", ("foil",),
+                         illustration_id=binding["illustrationID"],
+                         tcgplayer_id=285791, tcgplayer_etched_id=286677)
+        product = {"productId": pid, "groupId": binding["groupID"], "name": binding["vendorTitle"],
+                   "extendedData": [{"name": "Number", "value": "173"}]}
+        market = cert.MagicTCGCSVMarket.__new__(cert.MagicTCGCSVMarket)
+        market.products = {pid: product}
+        market.price_lanes = {pid: {"Foil"}}
+        market.priced_lanes = {pid: {"Foil"}}
+        market.groups = {}
+        market.products_by_group = {}
+        args = (printing, {"name": "Warhammer 40,000 Commander"}, market, protected, {}, None,
+                {"browseEnabled": True, "scanEnabled": False})
+        proposal, rows = cert.evaluate_printing(*args)
+        self.assertEqual(proposal["ordinaryProductID"], 285791)
+        self.assertIsNone(proposal["etchedProductID"])
+        self.assertNotIn("vendorHold", {entry["reason"] for entry in rows})
+        cert.require_protected_swift_tables(protected, "40k", {card_id: proposal}, market.products)
+
+        product["extendedData"][0]["value"] = "179"
+        proposal, rows = cert.evaluate_printing(*args)
+        self.assertEqual(proposal["etchedProductID"], 286677)
+        self.assertIn("vendorHold", {entry["reason"] for entry in rows})
+        with self.assertRaisesRegex(ValueError, "MagicVendorHolds"):
+            cert.require_protected_swift_tables(protected, "40k", {card_id: proposal}, market.products)
+
     def test_load_protected_tables_reads_neo_neon_ink_and_vendor_holds(self):
         protected = cert.load_protected_tables(ROOT)
         self.assertEqual(len(protected["modelledTreatments"]), 31)
@@ -1880,6 +1915,31 @@ class CertifyMagicFinishCoverageTests(unittest.TestCase):
                 self.assertIsInstance(json.loads(item["candidates"]), list)
                 facts = json.loads(item["scryfallFacts"])
                 self.assertEqual(set(facts), {"finishes", "promo_types", "frame_effects"})
+
+
+class UnreleasedOpenCountTests(unittest.TestCase):
+    def test_printing_returns_on_release_date_and_protected_rows_remain_open(self):
+        directory = {"new": {"set_type": "expansion"}, "token": {"set_type": "token"}}
+        printings = [
+            {"id": CARD_A, "set": "new", "released_at": "2027-02-05"},
+            {"id": CARD_B, "set": "token", "released_at": "2027-02-05"},
+            {"id": CARD_C, "set": "new", "layout": "double_faced_token", "released_at": "2027-02-05"},
+        ]
+        held = cert.catalog_exceptions.row("magic", "new", CARD_A, "vendorHold")
+        group = cert.catalog_exceptions.row("magic", "new", "set:new", "noMarketplaceGroup")
+        finish = cert.catalog_exceptions.row("magic", "new", CARD_A, "finishNotListed")
+        tokens = [cert.catalog_exceptions.row("magic", code, identity, "noMarketplaceID")
+                  for code, identity in (("token", CARD_B), ("new", CARD_C))]
+        rows = [held, group, finish, *tokens]
+        pending, unreleased, protected = cert.partition_unreleased_rows(
+            rows, printings, directory, date(2027, 2, 4)
+        )
+        self.assertEqual(pending, [held, group, *tokens])
+        self.assertEqual([row["reason"] for row in unreleased], ["finishNotListed"])
+        self.assertEqual(unreleased[0]["evidence"]["releasedAt"], "2027-02-05")
+        self.assertEqual(len(protected), 3)
+        self.assertEqual(cert.partition_unreleased_rows(rows, printings, directory, date(2027, 2, 5)),
+                         (rows, [], []))
 
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@ from catalog_sharding import (
     build_manifest_payload, canonical_bytes, limits_for_game, parse_iso_utc, sha256_hex,
     validate_manifest_payload, validate_signed_envelope_bytes, verify_sharded_tree, write_sharded_tree,
 )
+from magic_approved_bindings import approved_bindings, matches_printing
 
 
 POLICY_VERSION = "magic-catalog-1"
@@ -281,11 +282,15 @@ def build_magic_v2(source, descriptors, families, *, revision=1, previous=None, 
     memberships = defaultdict(set)
     cards, printings = {}, {}
     excluded = Counter()
+    bindings = approved_bindings()
     for row in bulk_rows(source):
         if reason := scope_exclusion(row):
             excluded[reason] += 1
             continue
         printing, card = compact_printing(row)
+        if (binding := bindings.get(printing["id"])) and matches_printing(row, binding):
+            printing["tcgplayer_id"] = binding["productID"]
+            printing.pop("tcgplayer_etched_id", None)
         validate_printing(printing)
         code, identity, key = printing["set"], printing["id"], card["id"]
         if code not in metadata or metadata[code]["scryfallSetID"] != row["set_id"] or identity in printings:
