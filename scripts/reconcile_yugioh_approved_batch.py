@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Apply the Jan 1 Yu-Gi-Oh! owner decisions to the pinned review ledger."""
+
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+import catalog_exceptions
+
+
+APPROVAL = Path(__file__).with_name("yugioh_20270101_approved_rows.json")
+
+
+def pinned_bytes(path, expected):
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest() != expected:
+        raise ValueError(f"Approved input changed: {path}")
+    return raw
+
+
+def reconcile(rows, seed, approval):
+    approved = {
+        (code, reason)
+        for rules in approval["closureRules"].values()
+        for code, reasons in rules.items()
+        for reason in reasons
+    }
+    storage = {
+        code: category
+        for category, codes in approval["storageDeferrals"].items()
+        for code in codes
+    }
+    by_key = {(entry["identity"], entry["reason"]): entry for entry in rows}
+    closed_codes = {code for code, _ in approved}
+    storage_rows = sum(code in storage for code, _ in by_key)
+    if (len(rows) != 1344 or len(approved) != 470 or len(closed_codes) != 362
+            or len(storage) != 57 or storage_rows != 113
+            or not approved <= by_key.keys() or closed_codes & storage.keys()
+            or not closed_codes <= set(seed["incompleteCodes"])
+            or len(set(seed["autoEligibleCodes"])) != 720
+            or any(entry["game"] != "yugioh" for entry in rows)):
+        raise ValueError("Approved Yu-Gi-Oh! baseline or decision counts differ")
+    if any(code in closed_codes and (code, reason) not in approved for code, reason in by_key):
+        raise ValueError("An approved code still has an unapproved reason")
+
+    pending = []
+    for key, entry in by_key.items():
+        if key in approved:
+            continue
+        if category := storage.get(entry["identity"]):
+            entry = {**entry, "evidence": {**entry["evidence"], "storageDeferral": {
+                "category": category, "status": "deferredUntilAfterLaunch",
+                "approvedBy": "Sean", "approvedOn": approval["approvalDate"],
+            }}}
+        pending.append(entry)
+    pending_keys = {(entry["identity"], entry["reason"]) for entry in pending}
+    if len(pending) != 874 or pending_keys != by_key.keys() - approved:
+        raise ValueError("Approved Yu-Gi-Oh! replay changed another reason")
+    return pending, dict(sorted(Counter(reason for _, reason in approved).items()))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("ledger", "seed", "capture", "australian-evidence", "output"):
+        parser.add_argument(f"--{name}", type=Path, required=True)
+    args = parser.parse_args(argv)
+    try:
+        if args.output.exists() or args.output.is_symlink():
+            raise ValueError("Use a new output path for the ledger")
+        raw_approval = APPROVAL.read_bytes()
+        approval = json.loads(raw_approval)
+        for base, pins in ((args.capture, approval["captureSHA256"]),
+                           (args.australian_evidence, approval["australianCaptureSHA256"])):
+            for name, expected in pins.items():
+                pinned_bytes(base / name, expected)
+        baseline = json.loads(pinned_bytes(args.ledger, approval["ledgerSHA256"]))
+        seed = json.loads(pinned_bytes(args.seed, approval["seedSHA256"]))
+        rows = baseline["rows"]
+        catalog_exceptions.validate(rows)
+        pending, reasons = reconcile(rows, seed, approval)
+        document = catalog_exceptions.write_ledger(args.output, pending, source={
+            **baseline["source"],
+            "approvalSHA256": sha256(raw_approval).hexdigest(),
+            "baselineLedgerSHA256": approval["ledgerSHA256"],
+            "signedSeedSHA256": approval["seedSHA256"],
+            "closedByReason": reasons,
+            "storageDeferredRows": 113,
+        })
+        print(json.dumps(document["summary"], sort_keys=True))
+    except (KeyError, OSError, TypeError, ValueError) as error:
+        print(f"Yu-Gi-Oh! approved batch: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
