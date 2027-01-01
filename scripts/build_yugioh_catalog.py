@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT))
 from yugioh_edition_galleries import inventory_hash
 from yugioh_official_inventory import RULE as FAMILY_RULE, extract as extract_inventory, extract_release_calendar, norm
 import catalog_exceptions
+from reconcile_yugioh_approved_batch import APPROVAL as RECONCILIATION_APPROVAL, apply_to_rebuild
 LANES = {"1st Edition": "yugioh1stEdition", "Unlimited": "yugiohUnlimited", "Limited": "yugiohLimited"}
 RARITIES = set("UR SR SCR SE UTR ULR PUR PCR PSR QCSR QCR GR STR CR R C SP SSP MSR ESR GSR PGR".split())
 # Exact numbered releases from the Konami redemption program.
@@ -737,6 +738,9 @@ def build(groups, products, prices, cards, aliases, reviews, captured_at, floor=
         seed["referencePrintings"] = references
     if reference_inventory:
         seed["referenceInventory"] = {"url": reference_inventory["url"], "sha256": reference_inventory["sha256"]}
+    reviewed_codes = apply_to_rebuild(
+        seed, incomplete, products, cards, reference_inventory, json.loads(RECONCILIATION_APPROVAL.read_bytes())
+    )
     seed["generation"] = "yugioh-en-" + hashlib.sha256(packed(seed)).hexdigest()[:12]
     validate_output(seed)
     stats = {"groups": len(groups), "products": sum(map(len, products.values())), "printings": len(rows), "codes": len(families),
@@ -753,6 +757,8 @@ def build(groups, products, prices, cards, aliases, reviews, captured_at, floor=
     stats["quotePairs"] = sum(m["q"] is not None for x in rows for m in x["m"])
     stats["referencePrintings"] = len(references)
     stats["referencePrintingsWithEditionEvidence"] = sum(bool(row["e"]) for row in references)
+    if reviewed_codes:
+        stats["reviewedCorrespondenceCodes"] = len(reviewed_codes)
     return seed, stats, exceptions, incomplete
 
 def read_price_receipts(paths):

@@ -2,7 +2,7 @@
 """Apply the Jan 1 Yu-Gi-Oh! owner decisions to the pinned review ledger."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -12,6 +12,63 @@ import catalog_exceptions
 
 
 APPROVAL = Path(__file__).with_name("yugioh_20270101_approved_rows.json")
+
+
+def evidence_fingerprints(codes, seed, products, cards, reference_inventory):
+    """Fingerprint the exact code's source rows and physical printing family."""
+    source = defaultdict(list)
+    market = defaultdict(list)
+    printings = defaultdict(list)
+    references = {}
+    for card in cards:
+        for entry in card.get("card_sets", []):
+            code = entry["set_code"]
+            if code in codes:
+                source[code].append((card["id"], card["name"], entry["set_name"], entry["set_rarity"]))
+    for group in products.values():
+        for product in group:
+            numbers = tuple(sorted(field["value"].strip().upper()
+                                   for field in product.get("extendedData", []) if field["name"] == "Number"))
+            if not codes.intersection(numbers):
+                continue
+            rarities = tuple(sorted(field["value"].strip()
+                                   for field in product["extendedData"] if field["name"] == "Rarity"))
+            observation = (product["productId"], product.get("groupId"), product.get("categoryId"),
+                           product["name"], numbers, rarities)
+            for code in codes.intersection(numbers):
+                market[code].append(observation)
+    for release in (reference_inventory or {}).get("releases", []):
+        for code, passcode, name, rarity in release["rows"]:
+            if code in codes:
+                references[code] = (release["groupID"], release.get("sourceSHA256"), passcode, name, rarity)
+    for entry in seed["printings"] + seed.get("referencePrintings", []):
+        if (code := entry["c"]) in codes:
+            canonical = seed["cards"][entry["k"]]
+            printings[code].append((entry["g"], entry.get("p") or 0, entry["pn"], entry["r"],
+                                    entry.get("art") or "", canonical["sourceID"], canonical["n"],
+                                    entry.get("ir") or ""))
+    return {
+        code: sha256(json.dumps([sorted(source[code]), sorted(market[code]), sorted(printings[code]),
+                                 references.get(code)], ensure_ascii=False).encode()).hexdigest()
+        for code in codes
+    }
+
+
+def apply_to_rebuild(seed, incomplete, products, cards, reference_inventory, approval):
+    """Resolve only the reviewed reasons whose exact evidence survives this rebuild."""
+    rules = {code: reasons for entries in approval["closureRules"].values() for code, reasons in entries.items()}
+    rules.update(approval.get("placeholderFollowup", {}))
+    fingerprints = evidence_fingerprints(set(rules), seed, products, cards, reference_inventory)
+    passed = {code for code, expected in approval["codeEvidenceSHA256"].items()
+              if fingerprints[code] == expected}
+    for code in passed:
+        incomplete[code].difference_update(rules[code])
+    resolved = passed - {code for code, reasons in incomplete.items() if reasons}
+    for entry in seed["printings"] + seed.get("referencePrintings", []):
+        if entry["c"] in resolved and entry.get("p") is not None:
+            entry["correspondence"] = "exactOrScopedTaxonomy"
+    seed["incompleteCodes"] = sorted(code for code, reasons in incomplete.items() if reasons)
+    return passed
 
 
 def pinned_bytes(path, expected):

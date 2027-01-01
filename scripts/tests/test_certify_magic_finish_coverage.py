@@ -91,6 +91,40 @@ def _card(card_id, set_code="tst", name="Test Card", number="1", finishes=("nonf
 
 
 class CertifyMagicFinishCoverageTests(unittest.TestCase):
+    def test_approved_foil_binding_preserves_the_obsolete_runtime_hold(self):
+        protected = cert.load_protected_tables(ROOT)
+        card_id = "1956cebe-bb71-45cc-b4ff-72ee3bb95c81"
+        binding = protected["approvedBindings"][card_id]
+        pid = binding["productID"]
+        self.assertEqual(protected["vendorHolds"][card_id], {286677})
+        self.assertEqual(len(protected["approvedBindings"]), 7)
+        self.assertNotIn(739907, {entry["productID"] for entry in protected["approvedBindings"].values()})
+        printing = _card(card_id, "40k", binding["name"], "173", ("foil",),
+                         illustration_id=binding["illustrationID"],
+                         tcgplayer_id=285791, tcgplayer_etched_id=286677)
+        product = {"productId": pid, "groupId": binding["groupID"], "name": binding["vendorTitle"],
+                   "extendedData": [{"name": "Number", "value": "173"}]}
+        market = cert.MagicTCGCSVMarket.__new__(cert.MagicTCGCSVMarket)
+        market.products = {pid: product}
+        market.price_lanes = {pid: {"Foil"}}
+        market.priced_lanes = {pid: {"Foil"}}
+        market.groups = {}
+        market.products_by_group = {}
+        args = (printing, {"name": "Warhammer 40,000 Commander"}, market, protected, {}, None,
+                {"browseEnabled": True, "scanEnabled": False})
+        proposal, rows = cert.evaluate_printing(*args)
+        self.assertEqual(proposal["ordinaryProductID"], 285791)
+        self.assertIsNone(proposal["etchedProductID"])
+        self.assertNotIn("vendorHold", {entry["reason"] for entry in rows})
+        cert.require_protected_swift_tables(protected, "40k", {card_id: proposal}, market.products)
+
+        product["extendedData"][0]["value"] = "179"
+        proposal, rows = cert.evaluate_printing(*args)
+        self.assertEqual(proposal["etchedProductID"], 286677)
+        self.assertIn("vendorHold", {entry["reason"] for entry in rows})
+        with self.assertRaisesRegex(ValueError, "MagicVendorHolds"):
+            cert.require_protected_swift_tables(protected, "40k", {card_id: proposal}, market.products)
+
     def test_load_protected_tables_reads_neo_neon_ink_and_vendor_holds(self):
         protected = cert.load_protected_tables(ROOT)
         self.assertEqual(len(protected["modelledTreatments"]), 31)

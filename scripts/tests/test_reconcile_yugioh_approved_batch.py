@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import catalog_exceptions
-from reconcile_yugioh_approved_batch import APPROVAL, pinned_bytes, reconcile
+from reconcile_yugioh_approved_batch import APPROVAL, apply_to_rebuild, evidence_fingerprints, pinned_bytes, reconcile
 
 
 class ApprovedBatchTests(unittest.TestCase):
@@ -64,3 +64,33 @@ class ApprovedBatchTests(unittest.TestCase):
             changed.write_text("{}")
             with self.assertRaisesRegex(ValueError, "Approved input changed"):
                 pinned_bytes(changed, "0" * 64)
+
+    def test_rebuild_keeps_only_pinned_reasons_closed(self):
+        code = "TBC1-EN001"
+        seed = {"cards": [{"sourceID": 17, "n": "Fixture Card"}],
+                "printings": [{"id": "existing", "c": code, "g": 7, "p": 55, "k": 0,
+                               "pn": "Fixture Card", "r": "Ultra Rare"}],
+                "incompleteCodes": [code], "autoEligibleCodes": ["OTHER-EN001"]}
+        products = {7: [{"productId": 55, "groupId": 7, "categoryId": 2, "name": "Fixture Card",
+                         "extendedData": [{"name": "Number", "value": code},
+                                          {"name": "Rarity", "value": "Ultra Rare"}]}]}
+        cards = [{"id": 17, "name": "Fixture Card",
+                  "card_sets": [{"set_code": code, "set_name": "Fixture Set", "set_rarity": "Ultra Parallel Rare"}]}]
+        reason = "printingCorrespondenceGap"
+        approval = {"closureRules": {"Parallel foil label": {code: [reason]}},
+                    "codeEvidenceSHA256": evidence_fingerprints({code}, seed, products, cards, None)}
+        incomplete = {code: {reason, "nameMismatch"}}
+        self.assertEqual(apply_to_rebuild(seed, incomplete, products, cards, None, approval), {code})
+        self.assertEqual(seed["incompleteCodes"], [code])
+        self.assertEqual(incomplete[code], {"nameMismatch"})
+
+        incomplete[code] = {reason}
+        apply_to_rebuild(seed, incomplete, products, cards, None, approval)
+        self.assertEqual(seed["incompleteCodes"], [])
+        self.assertEqual(seed["printings"][0]["id"], "existing")
+        self.assertEqual(seed["autoEligibleCodes"], ["OTHER-EN001"])
+
+        products[7][0]["extendedData"][1]["value"] = "Rare"
+        incomplete[code] = {reason}
+        self.assertEqual(apply_to_rebuild(seed, incomplete, products, cards, None, approval), set())
+        self.assertEqual(seed["incompleteCodes"], [code])

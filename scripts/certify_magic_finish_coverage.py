@@ -30,6 +30,7 @@ import zlib
 
 from build_magic_catalog import bulk_rows, capture_receipt, directory_rows, scope_exclusion
 import catalog_exceptions
+from magic_approved_bindings import approved_bindings, matches_printing, matches_product
 from magic_double_sided_tokens import vendor_numbers
 from one_piece_tcgcsv_capture import TCGCSVSnapshot
 from reconcile_magic_catalog import (
@@ -475,6 +476,7 @@ def load_protected_tables(
         "derivedProducts": {k.lower(): v for k, v in derived.items()},
         "derivedBySet": dict(derived_by_set),
         "vendorHolds": vendor_holds,
+        "approvedBindings": approved_bindings(),
     }
 
 
@@ -491,6 +493,17 @@ def require_protected_swift_tables(
     # 1. MagicVendorHolds: no card in the set may still carry an active vendor hold.
     for card_id in sorted(proposed_cards):
         held_pids = protected["vendorHolds"].get(card_id.lower())
+        binding = protected.get("approvedBindings", {}).get(card_id.lower())
+        proposed = proposed_cards[card_id]
+        if held_pids and binding and "supersededProductID" in binding:
+            bound = proposed.get("boundProduct", {})
+            if (bound.get("batch") == "owner-20270101"
+                    and proposed.get("ordinaryProductID") == binding["productID"]
+                    and proposed.get("collectorNumber") == binding["number"]
+                    and proposed.get("finishes") == [binding["finish"]]
+                    and proposed.get("ordinaryLanes") == ["Foil"]
+                    and matches_product(capture_products.get(binding["productID"]), binding)):
+                held_pids = held_pids - {binding["supersededProductID"]}
         if held_pids:
             raise ValueError(
                 f"Cannot certify {code}: card {card_id} has active MagicVendorHolds entries {sorted(held_pids)}"
@@ -1063,6 +1076,21 @@ def evaluate_printing(
         ordinary_id = inherited_variant["productID"]
 
     applied_bind_product = None
+    superseded_product = None
+    binding = protected.get("approvedBindings", {}).get(card_id)
+    if binding and matches_printing(printing, binding):
+        product = market.products.get(binding["productID"])
+        if matches_product(product, binding) and market.lanes_for(binding["productID"]) == ["Foil"]:
+            ordinary_id = binding["productID"]
+            etched_id = None
+            superseded_product = binding.get("supersededProductID")
+            applied_bind_product = {
+                "productID": ordinary_id,
+                "groupID": binding["groupID"],
+                "title": binding["vendorTitle"],
+                "reason": "approvedExactFoilBinding",
+                "batch": "owner-20270101",
+            }
     if (
         ro_pin_matches
         and research_override["action"] == "bindProduct"
@@ -1146,8 +1174,9 @@ def evaluate_printing(
 
     # 2. Vendor hold check (Swift table OR unreviewed disagreement / absent from capture)
     held_reasons: list[str] = []
-    if card_id in protected["vendorHolds"]:
-        held_reasons.append(f"active MagicVendorHolds {sorted(protected['vendorHolds'][card_id])}")
+    held_products = protected["vendorHolds"].get(card_id, set()) - {superseded_product}
+    if held_products:
+        held_reasons.append(f"active MagicVendorHolds {sorted(held_products)}")
     for pid in sorted(seen_pids):
         product = market.products.get(pid)
         if product is None:
@@ -1275,6 +1304,7 @@ def evaluate_printing(
             ro_unpriced_etched = allowed
     elif (
         applied_bind_product is not None
+        and research_override is not None
         and research_override["change"].get("acceptUnpricedFinishes")
     ):
         ro_unpriced_pid = ordinary_id
@@ -1296,6 +1326,7 @@ def evaluate_printing(
         pinned_lane_source = lane_override
     elif (
         applied_bind_product is not None
+        and research_override is not None
         and research_override["change"].get("ignoreExtraMarketLane")
     ):
         pinned_ignored_lane = research_override["change"]["ignoreExtraMarketLane"].lower()
