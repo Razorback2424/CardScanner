@@ -49,6 +49,7 @@ MARKER = "https://tcgcsv.com/last-updated.txt"
 GROUP_LINKS = Path("publisher/pokemon-finish-coverage-groups.json")
 CONVENTIONS = Path("publisher/pokemon-finish-conventions.json")
 REVIEWED_OBJECTS = Path("publisher/pokemon-reviewed-physical-objects.json")
+SIGNED_SNAPSHOT = Path("TradingCardScanner/PokemonCatalogRelease/pokemon-catalog-snapshot.json")
 REPORT_VERSION = 2
 FIRST_REVISION = "initial"
 STANDARD = (
@@ -166,6 +167,71 @@ def checklist(root, set_id, *, aggregate_evidence=None, snapshot=None):
     for card in cards.values():
         card["checklist"] = sorted(card["checklist"])
     return cards, sources, entries[0]["set"]["name"]
+
+
+# PhysicalVariant.pokemonFoilPattern: provider foil spellings the app folds onto its own finish IDs.
+FOIL_FINISHES = {"pokeball": "pokeBall", "masterball": "masterBall", "duskball": "duskBall",
+                 "friendball": "friendBall", "quickball": "quickBall", "loveball": "loveBall", "wave": "waveFoil"}
+
+
+def signed_finishes(card):
+    """The finishes the app shows for one signed provider card, before certificates and reviewed overlays.
+
+    Mirrors TCGdexCard.catalogVariantsWithoutCertification: broad flags, then each standard-size English
+    variants_detailed object, with stamped objects replacing their plain finish when a stamp is what tells two
+    objects apart, and a broad Holo dropped when every holo object is Cosmos.
+    """
+    def base(detail):
+        if foil := (detail.get("foil") or "").strip():
+            return FOIL_FINISHES.get(foil.lower().replace("-", ""), foil)
+        return detail["type"] if detail.get("type") in {"normal", "holo", "reverse", "firstEdition"} else None
+
+    def stamps(detail):
+        return sorted({stamp.lower() for stamp in detail.get("stamp") or []} - {"1st-edition"})
+
+    def subtype(detail):
+        return (detail.get("subtype") or "").lower()
+
+    flags = card.get("variants") or {}
+    details = [detail for detail in card.get("variants_detailed") or []
+               if (detail.get("size") or "").lower() != "jumbo"
+               and (detail.get("languages") is None or "en" in {code.lower() for code in detail["languages"]})]
+    by_base = defaultdict(list)
+    for detail in details:
+        by_base[base(detail)].append(detail)
+    stamped, replaced = set(), set()
+    for finish, group in by_base.items():
+        if finish and any(map(stamps, group)) and len({(*stamps(d), "|", subtype(d)) for d in group}) > 1:
+            replaced.add(finish)
+            stamped.update(f"pokemonStamp|{finish}|{','.join(stamps(d))}|{subtype(d)}" if stamps(d) else finish
+                           for d in group)
+    finishes = {finish for finish in ("normal", "holo", "reverse", "firstEdition") if flags.get(finish)}
+    finishes = ((finishes | set(by_base)) - replaced - {None}) | stamped
+    holos = [detail for detail in details if detail.get("type") == "holo"]
+    if (flags.get("holo") and not card.get("hasPlainHoloLane") and "holo" not in stamped and holos
+            and all((detail.get("foil") or "").lower() == "cosmos" for detail in holos)):
+        finishes.discard("holo")
+    return finishes
+
+
+def signed_checklist(document, set_id):
+    """checklist()'s card rows for a set only the signed catalog snapshot carries (promos, POP, trainer kits).
+
+    Returns (cards, display name, official count). Every signed checklist row must have exactly one input card.
+    """
+    entries = [entry for entry in document["entries"] if entry["providerSetID"] == set_id]
+    rows = document["checklists"].get(set_id)
+    if len(entries) != 1 or not rows:
+        raise ValueError(f"Set {set_id} is absent from the signed catalog snapshot")
+    cards = {}
+    for card in document["checklistInputs"][set_id]["cards"]:
+        if card["setID"] != set_id or card["id"] in cards or not local_number(card["localId"]):
+            raise ValueError(f"Foreign or inconsistent signed card {card['id']}")
+        cards[card["id"]] = {"number": card["localId"], "name": card["name"], "checklist": sorted(signed_finishes(card))}
+    if sorted((row["providerCardID"], row["localID"], row["name"]) for row in rows) != sorted(
+            (card_id, card["number"], card["name"]) for card_id, card in cards.items()):
+        raise ValueError(f"Signed checklist and provider cards differ for {set_id}")
+    return cards, entries[0]["displayName"], entries[0].get("officialCount")
 
 
 def numbered_products(raw_products, raw_prices, group_id, *, unnumbered=False):
