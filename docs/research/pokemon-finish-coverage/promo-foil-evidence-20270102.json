@@ -1,0 +1,3586 @@
+{
+ "schemaVersion": 1,
+ "reviewed": "2027-01-02",
+ "approval": "Owner approved the 266 proven promo foils on 2027-01-02, and on the same day chose to leave Normal unflagged on the Sun & Moon promos.",
+ "notes": [
+  "Each source states the foil in words: a per-product checklist, product contents text or a news report. A price lane was never used as proof.",
+  "Normal is never removed. On XY and BW promos it is flagged for review.",
+  "On 91 SM promos Normal is not flagged, because a saved Normal copy takes its live price from the same catalog record and a flag would stop its updates.",
+  "SM65 and SM86 also exist as non-holo prints, so they keep both finishes."
+ ],
+ "cards": [
+  {
+   "cardID": "bwp-BW01",
+   "name": "Snivy",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    89377
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Tinsel Holofoil"
+  },
+  {
+   "cardID": "bwp-BW02",
+   "name": "Tepig",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    89881
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Tinsel Holofoil"
+  },
+  {
+   "cardID": "bwp-BW03",
+   "name": "Oshawott",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    87892
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Tinsel Holofoil"
+  },
+  {
+   "cardID": "bwp-BW06",
+   "name": "Snivy",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    89379
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW07",
+   "name": "Tepig",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    89883
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW08",
+   "name": "Oshawott",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    87894
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW09",
+   "name": "Zoroark",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90751
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW10",
+   "name": "Axew",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    83666
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW11",
+   "name": "Pansage",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    87934
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW12",
+   "name": "Zorua",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90760
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW17",
+   "name": "Ducklett",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    84992
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW18",
+   "name": "Darumaka",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    84720
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW19",
+   "name": "Zoroark",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90752
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW20",
+   "name": "Serperior",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    89071
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Tinsel Holofoil"
+  },
+  {
+   "cardID": "bwp-BW21",
+   "name": "Emboar",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    85183
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Tinsel Holofoil"
+  },
+  {
+   "cardID": "bwp-BW22",
+   "name": "Samurott",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    88909
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Tinsel Holofoil"
+  },
+  {
+   "cardID": "bwp-BW23",
+   "name": "Reshiram",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    88706
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW24",
+   "name": "Zekrom",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90734
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW26",
+   "name": "Axew",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    83669
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW27",
+   "name": "Litwick",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    86810
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW32",
+   "name": "Victini",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90346
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Tinsel Holofoil"
+  },
+  {
+   "cardID": "bwp-BW36",
+   "name": "Reshiram-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    88714
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-black-white-spring-2012-ex-kyurem-collector-tin/"
+  },
+  {
+   "cardID": "bwp-BW37",
+   "name": "Kyurem-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    86567
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-black-white-spring-2012-ex-kyurem-collector-tin/"
+  },
+  {
+   "cardID": "bwp-BW38",
+   "name": "Zekrom-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90741
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-black-white-spring-2012-ex-kyurem-collector-tin/"
+  },
+  {
+   "cardID": "bwp-BW39",
+   "name": "Battle City",
+   "minimum": [
+    "reverse"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    83739
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Parallel Holofoil"
+  },
+  {
+   "cardID": "bwp-BW41",
+   "name": "Thundurus",
+   "minimum": [
+    "reverse"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    89904
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Mirror Parallel Holofoil"
+  },
+  {
+   "cardID": "bwp-BW42",
+   "name": "Tornadus",
+   "minimum": [
+    "reverse"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    89975
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Mirror Parallel Holofoil"
+  },
+  {
+   "cardID": "bwp-BW44",
+   "name": "Kyurem",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    86562
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW49",
+   "name": "Lilligant",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    86795
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW52",
+   "name": "Lillipup",
+   "minimum": [
+    "reverse"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    86801
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Mirror Parallel Holofoil"
+  },
+  {
+   "cardID": "bwp-BW56",
+   "name": "Empoleon",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    85202
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW57",
+   "name": "Haxorus",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    86035
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW58",
+   "name": "Black Kyurem",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    83852
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW59",
+   "name": "White Kyurem",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90587
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW61",
+   "name": "Keldeo-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    86437
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-spring-2013-power-tins-keldeo-ex-black-kyurem-ex-white-kyurem-ex"
+  },
+  {
+   "cardID": "bwp-BW62",
+   "name": "Black Kyurem-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    83855
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-spring-2013-power-tins-keldeo-ex-black-kyurem-ex-white-kyurem-ex"
+  },
+  {
+   "cardID": "bwp-BW63",
+   "name": "White Kyurem-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90590
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-spring-2013-power-tins-keldeo-ex-black-kyurem-ex-white-kyurem-ex"
+  },
+  {
+   "cardID": "bwp-BW64",
+   "name": "Drifblim",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    84950
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Smooth Cosmos Holofoil / Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW66",
+   "name": "Ninetales",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    87779
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Smooth Cosmos Holofoil / Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW67",
+   "name": "Ampharos",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    83548
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Smooth Cosmos Holofoil / Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW70",
+   "name": "Virizion",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90389
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cracked Ice Holofoil"
+  },
+  {
+   "cardID": "bwp-BW71",
+   "name": "Terrakion",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    89889
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cracked Ice Holofoil"
+  },
+  {
+   "cardID": "bwp-BW72",
+   "name": "Cobalion",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    84379
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cracked Ice Holofoil"
+  },
+  {
+   "cardID": "bwp-BW73",
+   "name": "Darkrai",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    84703
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-black-white-team-plasma-box-sealed/"
+  },
+  {
+   "cardID": "bwp-BW74",
+   "name": "Giratina",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    85739
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-black-white-team-plasma-box-sealed/"
+  },
+  {
+   "cardID": "bwp-BW76",
+   "name": "Electrode",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    85164
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW79",
+   "name": "Landorus",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    86594
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW80",
+   "name": "Druddigon",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    84983
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil / Tinsel Holofoil"
+  },
+  {
+   "cardID": "bwp-BW81",
+   "name": "Thundurus-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    89908
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-team-plasma-tins-lugia-ex-deoxys-ex-thundurus-ex"
+  },
+  {
+   "cardID": "bwp-BW82",
+   "name": "Deoxys-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    84776
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-team-plasma-tins-lugia-ex-deoxys-ex-thundurus-ex"
+  },
+  {
+   "cardID": "bwp-BW83",
+   "name": "Lugia-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    86914
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-team-plasma-tins-lugia-ex-deoxys-ex-thundurus-ex"
+  },
+  {
+   "cardID": "bwp-BW86",
+   "name": "Genesect",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    85664
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW87",
+   "name": "Leafeon",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    91600
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW88",
+   "name": "Flareon",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    91599
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW89",
+   "name": "Vaporeon",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90289
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW90",
+   "name": "Glaceon",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    85748
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW91",
+   "name": "Jolteon",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    86348
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW92",
+   "name": "Espeon",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    85326
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW93",
+   "name": "Umbreon",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90150
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW94",
+   "name": "Eevee",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    85095
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW97",
+   "name": "Eevee",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    85096
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "bwp-BW98",
+   "name": "Mew",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    87406
+   ],
+   "source": "Bulbapedia, Black & White TCG Series merchandise (rev 4674107)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM01",
+   "name": "Rowlet",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    126031
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-lunala-alola-collection/"
+  },
+  {
+   "cardID": "smp-SM02",
+   "name": "Litten",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    126030
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-lunala-alola-collection/"
+  },
+  {
+   "cardID": "smp-SM03",
+   "name": "Popplio",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    126029
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-lunala-alola-collection/"
+  },
+  {
+   "cardID": "smp-SM06",
+   "name": "Rockruff",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    127511
+   ],
+   "source": "Bulbapedia, Rockruff (SM Promo 6) (rev 3349709)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Rockruff_(SM_Promo_6)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM07",
+   "name": "Pikipek",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    127512
+   ],
+   "source": "Bulbapedia, Pikipek (SM Promo 7) (rev 4608447)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Pikipek_(SM_Promo_7)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM09",
+   "name": "Togedemaru",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    127514
+   ],
+   "source": "Bulbapedia, Togedemaru (Sun & Moon 53) (rev 3091632)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Togedemaru_(Sun_&_Moon_53)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM15",
+   "name": "Zygarde",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    129313
+   ],
+   "source": "TCGplayer product text, Zygarde Complete Forme Pin Collection",
+   "url": "https://www.tcgplayer.com/product/455776"
+  },
+  {
+   "cardID": "smp-SM22",
+   "name": "Rowlet",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    130683
+   ],
+   "source": "Bulbapedia, Rowlet (Sun & Moon 9) (rev 4277960)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Rowlet_(Sun_&_Moon_9)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM23",
+   "name": "Litten",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    130684
+   ],
+   "source": "Bulbapedia, Litten (Sun & Moon 24) (rev 4124469)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Litten_(Sun_&_Moon_24)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM24",
+   "name": "Popplio",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    130685
+   ],
+   "source": "Bulbapedia, Popplio (Sun & Moon 39) (rev 4235500)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Popplio_(Sun_&_Moon_39)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM25",
+   "name": "Lurantis",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    133829
+   ],
+   "source": "Bulbapedia, Lurantis (SM Promo 25) (rev 4339240)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Lurantis_(SM_Promo_25)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM26",
+   "name": "Tsareena",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    139096
+   ],
+   "source": "Bulbapedia, Tsareena (Sun & Moon 20) (rev 4480791)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Tsareena_(Sun_&_Moon_20)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM27",
+   "name": "Turtonator",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    131294
+   ],
+   "source": "pokebeach.com",
+   "url": "https://www.pokebeach.com/2017/03/guardians-rising-promo-blisters-feature-vikavolt-and-turtonator"
+  },
+  {
+   "cardID": "smp-SM28",
+   "name": "Vikavolt",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    131293
+   ],
+   "source": "pokebeach.com",
+   "url": "https://www.pokebeach.com/2017/03/guardians-rising-promo-blisters-feature-vikavolt-and-turtonator"
+  },
+  {
+   "cardID": "smp-SM29",
+   "name": "Mimikyu",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    129894
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-sun-moon-mimikyu-pin-collection/"
+  },
+  {
+   "cardID": "smp-SM30",
+   "name": "Tapu Koko",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    131733
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-sun-moon-tapu-koko-figure-collection/"
+  },
+  {
+   "cardID": "smp-SM31",
+   "name": "Tapu Koko",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    132239
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-sun-moon-tapu-koko-pin-collection/"
+  },
+  {
+   "cardID": "smp-SM40",
+   "name": "Jangmo-o",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    139097
+   ],
+   "source": "TCGplayer product text, Burning Shadows Single Pack Blister [Jangmo-o]",
+   "url": "https://www.tcgplayer.com/product/136597"
+  },
+  {
+   "cardID": "smp-SM41",
+   "name": "Komala",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    139101
+   ],
+   "source": "Bulbapedia, Komala (Guardians Rising 114) (rev 3097786)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Komala_(Guardians_Rising_114)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM42",
+   "name": "Cosmog",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    139100
+   ],
+   "source": "Bulbapedia, Cosmog (Sun & Moon 64) (rev 4277952)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Cosmog_(Sun_&_Moon_64)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM43",
+   "name": "Alolan Meowth",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    139099
+   ],
+   "source": "Bulbapedia, Alolan Meowth (SM Promo 43) (rev 4424434)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Alolan_Meowth_(SM_Promo_43)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM45",
+   "name": "Tapu Lele",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    173399
+   ],
+   "source": "TCGplayer product text, Celestial Storm 3 Pack Booster Blister [Tapu Lele]",
+   "url": "https://www.tcgplayer.com/product/170276"
+  },
+  {
+   "cardID": "smp-SM52",
+   "name": "Golisopod",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    162606
+   ],
+   "source": "Bulbapedia, Golisopod (Guardians Rising 9) (rev 2939956)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Golisopod_(Guardians_Rising_9)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM54",
+   "name": "Lucario",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    153452
+   ],
+   "source": "Bulbapedia, Lucario (Burning Shadows 71) (rev 3821957)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Lucario_(Burning_Shadows_71)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM55",
+   "name": "Decidueye",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    164460
+   ],
+   "source": "Bulbapedia, Decidueye (Sun & Moon 11) (rev 2939959)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Decidueye_(Sun_&_Moon_11)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "smp-SM64",
+   "name": "Silvally",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    152606
+   ],
+   "source": "TCGplayer product text, Silvally Figure Collection",
+   "url": "https://www.tcgplayer.com/product/152601"
+  },
+  {
+   "cardID": "smp-SM65",
+   "name": "Alolan Raichu",
+   "minimum": [
+    "holo",
+    "normal"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    156111
+   ],
+   "source": "TCGplayer product text, Alolan Raichu Figure Collection",
+   "url": "https://www.tcgplayer.com/product/155504",
+   "normalProductIDs": [
+    219106,
+    219107
+   ]
+  },
+  {
+   "cardID": "smp-SM70",
+   "name": "Shining Ho-Oh",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    146979
+   ],
+   "source": "TCGplayer product text, Shining Legends Elite Trainer Box",
+   "url": "https://www.tcgplayer.com/product/145847"
+  },
+  {
+   "cardID": "smp-SM76",
+   "name": "Pikachu",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    146980
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-shining-legends-pikachu-pin-box/"
+  },
+  {
+   "cardID": "smp-SM77",
+   "name": "Mewtwo",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    146982
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-shining-legends-mewtwo-pin-box/"
+  },
+  {
+   "cardID": "smp-SM79",
+   "name": "Shining Celebi",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    148427
+   ],
+   "source": "TCGplayer product text, Shining Legends Super-Premium Collection [Ho-Oh GX]",
+   "url": "https://www.tcgplayer.com/product/148412"
+  },
+  {
+   "cardID": "smp-SM81",
+   "name": "Pikachu",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    148426
+   ],
+   "source": "TCGplayer product text, Shining Legends Super-Premium Collection [Ho-Oh GX]",
+   "url": "https://www.tcgplayer.com/product/148412"
+  },
+  {
+   "cardID": "smp-SM82",
+   "name": "Shining Lugia",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    148428
+   ],
+   "source": "TCGplayer product text, Shining Legends Super-Premium Collection [Ho-Oh GX]",
+   "url": "https://www.tcgplayer.com/product/148412"
+  },
+  {
+   "cardID": "smp-SM83",
+   "name": "Zorua",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    149385
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-shining-legends-zoroark-gx-collection/"
+  },
+  {
+   "cardID": "smp-SM85",
+   "name": "Marshadow",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    152610
+   ],
+   "source": "TCGplayer product text, Marshadow Figure Collection",
+   "url": "https://www.tcgplayer.com/product/152602"
+  },
+  {
+   "cardID": "smp-SM86",
+   "name": "Pikachu",
+   "minimum": [
+    "holo",
+    "normal"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    152608
+   ],
+   "source": "Bulbapedia, Pikachu (Alolan Raichu Half Deck 14) (rev 3951922)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Pikachu_(Alolan_Raichu_Half_Deck_14)",
+   "foilPattern": "Cosmos Holofoil",
+   "normalProductIDs": [
+    228812
+   ]
+  },
+  {
+   "cardID": "smp-SM87",
+   "name": "Latias",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    152609
+   ],
+   "source": "TCGplayer product text, Shining Legends Collector Chest",
+   "url": "https://www.tcgplayer.com/product/152603"
+  },
+  {
+   "cardID": "smp-SM88",
+   "name": "Latios",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    152607
+   ],
+   "source": "TCGplayer product text, Shining Legends Collector Chest",
+   "url": "https://www.tcgplayer.com/product/152603"
+  },
+  {
+   "cardID": "smp-SM89",
+   "name": "Zoroark",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    154718
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-shining-legends-zoroark-pin-box/"
+  },
+  {
+   "cardID": "smp-SM93",
+   "name": "Marshadow",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    155597
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-shining-legends-marshadow-pin-box/"
+  },
+  {
+   "cardID": "smp-SM98",
+   "name": "Pikachu",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    166411
+   ],
+   "source": "TCGplayer product text, Pikachu Sidekick Collection",
+   "url": "https://www.tcgplayer.com/product/166409"
+  },
+  {
+   "cardID": "smp-SM99",
+   "name": "Mimikyu",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    166412
+   ],
+   "source": "TCGplayer product text, Mimikyu Sidekick Collection",
+   "url": "https://www.tcgplayer.com/product/166410"
+  },
+  {
+   "cardID": "smp-SM105",
+   "name": "Lycanroc",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    162604
+   ],
+   "source": "TCGplayer product text, Spring 2018 Collector's Chest Tin",
+   "url": "https://www.tcgplayer.com/product/162044"
+  },
+  {
+   "cardID": "smp-SM106",
+   "name": "Dawn Wings Necrozma",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    162605
+   ],
+   "source": "TCGplayer product text, Spring 2018 Collector's Chest Tin",
+   "url": "https://www.tcgplayer.com/product/162044"
+  },
+  {
+   "cardID": "smp-SM107",
+   "name": "Dusk Mane Necrozma",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    162603
+   ],
+   "source": "TCGplayer product text, Spring 2018 Collector's Chest Tin",
+   "url": "https://www.tcgplayer.com/product/162044"
+  },
+  {
+   "cardID": "smp-SM119",
+   "name": "Exeggcute",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    168026
+   ],
+   "source": "TCGplayer product text, Forbidden Light Single Pack Blister [Exeggcute]",
+   "url": "https://www.tcgplayer.com/product/164301"
+  },
+  {
+   "cardID": "smp-SM120",
+   "name": "Rockruff",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    168030
+   ],
+   "source": "TCGplayer product text, Forbidden Light Single Pack Blister [Rockruff]",
+   "url": "https://www.tcgplayer.com/product/164302"
+  },
+  {
+   "cardID": "smp-SM123",
+   "name": "Dawn Wings Necrozma",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    168093
+   ],
+   "source": "TCGplayer product text, Dusk Mane Necrozma Premium Collection",
+   "url": "https://www.tcgplayer.com/product/164315"
+  },
+  {
+   "cardID": "smp-SM124",
+   "name": "Dusk Mane Necrozma",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    168100
+   ],
+   "source": "TCGplayer product text, Dusk Mane Necrozma Premium Collection",
+   "url": "https://www.tcgplayer.com/product/164315"
+  },
+  {
+   "cardID": "smp-SM135",
+   "name": "Latias",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    175564
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-dragon-majesty-latias-pin-collection/"
+  },
+  {
+   "cardID": "smp-SM136",
+   "name": "Latios",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    175563
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-dragon-majesty-latios-pin-collection/"
+  },
+  {
+   "cardID": "smp-SM140",
+   "name": "Salamence",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    180530
+   ],
+   "source": "TCGplayer product text, Dragon Majesty Special Collection: Salamence GX",
+   "url": "https://www.tcgplayer.com/product/180522"
+  },
+  {
+   "cardID": "smp-SM142",
+   "name": "Kyurem",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    180528
+   ],
+   "source": "TCGplayer product text, Dragon Majesty Special Collection: White Kyurem GX",
+   "url": "https://www.tcgplayer.com/product/180526"
+  },
+  {
+   "cardID": "smp-SM143",
+   "name": "Moltres",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    180519
+   ],
+   "source": "TCGplayer product text, Fall 2018 Collector Chest",
+   "url": "https://www.tcgplayer.com/product/180518"
+  },
+  {
+   "cardID": "smp-SM144",
+   "name": "Articuno",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    180520
+   ],
+   "source": "TCGplayer product text, Fall 2018 Collector Chest",
+   "url": "https://www.tcgplayer.com/product/180518"
+  },
+  {
+   "cardID": "smp-SM145",
+   "name": "Zapdos",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    180521
+   ],
+   "source": "TCGplayer product text, Fall 2018 Collector Chest",
+   "url": "https://www.tcgplayer.com/product/180518"
+  },
+  {
+   "cardID": "smp-SM153",
+   "name": "Rowlet",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    181000
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-trading-card-game-sun-moon-lost-thunder-rowlet-blister-pack-1-booster-pack-promo-card-coin/"
+  },
+  {
+   "cardID": "smp-SM154",
+   "name": "Salandit",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    181560
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-sun-moon-lost-thunder-checklane-blister-rowlet-salandit"
+  },
+  {
+   "cardID": "smp-SM157",
+   "name": "Pikachu",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    179377
+   ],
+   "source": "TCGplayer product text, Pikachu & Eevee Poke Ball Collection",
+   "url": "https://www.tcgplayer.com/product/179376"
+  },
+  {
+   "cardID": "smp-SM158",
+   "name": "Charizard",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    183966
+   ],
+   "source": "facetofacegames.com",
+   "url": "https://facetofacegames.com/en-us/products/pokemon-tcg-sun-moon-team-up-build-battle-box"
+  },
+  {
+   "cardID": "smp-SM161",
+   "name": "Jirachi",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    183968
+   ],
+   "source": "facetofacegames.com",
+   "url": "https://facetofacegames.com/en-us/products/pokemon-tcg-sun-moon-team-up-build-battle-box"
+  },
+  {
+   "cardID": "smp-SM170",
+   "name": "Detective Pikachu",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    190940
+   ],
+   "source": "Bulbapedia, SM Black Star Promos list",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/SM_Black_Star_Promos_(TCG)",
+   "foilPattern": "Cosmos Holo"
+  },
+  {
+   "cardID": "smp-SM177",
+   "name": "Meltan",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    185247
+   ],
+   "source": "TCGplayer product text, Melmetal GX Box",
+   "url": "https://www.tcgplayer.com/product/185246"
+  },
+  {
+   "cardID": "smp-SM190",
+   "name": "Detective Pikachu",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    189805
+   ],
+   "source": "Bulbapedia, SM Black Star Promos list",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/SM_Black_Star_Promos_(TCG)",
+   "foilPattern": "Sheen Holo"
+  },
+  {
+   "cardID": "smp-SM194",
+   "name": "Detective Pikachu",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    185254
+   ],
+   "source": "TCGplayer product text, Detective Pikachu Special Case File - 3 Pack Booster Blister",
+   "url": "https://www.tcgplayer.com/product/190325"
+  },
+  {
+   "cardID": "smp-SM208",
+   "name": "Vikavolt",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    197889
+   ],
+   "source": "otakumart.co.nz",
+   "url": "https://otakumart.co.nz/products/sun-moon-unified-minds-build-battle-box"
+  },
+  {
+   "cardID": "smp-SM209",
+   "name": "Stakataka",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    197888
+   ],
+   "source": "otakumart.co.nz",
+   "url": "https://otakumart.co.nz/products/sun-moon-unified-minds-build-battle-box"
+  },
+  {
+   "cardID": "smp-SM211",
+   "name": "Charizard GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    197874
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-hidden-fates-charizard-gx-collector-tin/"
+  },
+  {
+   "cardID": "smp-SM212",
+   "name": "Gyarados GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    197875
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-hidden-fates-gyrados-gx-collector-tin/"
+  },
+  {
+   "cardID": "smp-SM213",
+   "name": "Raichu GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    197876
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-hidden-fates-raichu-gx-collector-tin/"
+  },
+  {
+   "cardID": "smp-SM214",
+   "name": "Mewtwo",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    197855
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-shining-legends-mewtwo-pin-collection/"
+  },
+  {
+   "cardID": "smp-SM215",
+   "name": "Mew",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    197854
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-hidden-fates-mew-pin-collection/"
+  },
+  {
+   "cardID": "smp-SM216",
+   "name": "Porygon-Z GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    198531
+   ],
+   "source": "TCGplayer product text, Porygon-Z GX Box",
+   "url": "https://www.tcgplayer.com/product/198521"
+  },
+  {
+   "cardID": "smp-SM217",
+   "name": "Trevenant & Dusknoir GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    198534
+   ],
+   "source": "TCGplayer product text, Pale Moon GX Box",
+   "url": "https://www.tcgplayer.com/product/198528"
+  },
+  {
+   "cardID": "smp-SM222",
+   "name": "Mismagius",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    204985
+   ],
+   "source": "TCGplayer product text, Cosmic Eclipse Single Pack Blister [Mismagius]",
+   "url": "https://www.tcgplayer.com/product/199768"
+  },
+  {
+   "cardID": "smp-SM223",
+   "name": "Terrakion",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    204984
+   ],
+   "source": "TCGplayer product text, Cosmic Eclipse Single Pack Blister [Terrakion]",
+   "url": "https://www.tcgplayer.com/product/199769"
+  },
+  {
+   "cardID": "smp-SM224",
+   "name": "Celebi",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    204973
+   ],
+   "source": "TCGplayer product text, Cosmic Eclipse 3 Pack Blister [Celebi]",
+   "url": "https://www.tcgplayer.com/product/199767"
+  },
+  {
+   "cardID": "smp-SM225",
+   "name": "Victini",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    204966
+   ],
+   "source": "TCGplayer product text, Cosmic Eclipse 3 Pack Blister [Victini]",
+   "url": "https://www.tcgplayer.com/product/199766"
+  },
+  {
+   "cardID": "smp-SM226",
+   "name": "Charizard",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    205171
+   ],
+   "source": "TCGplayer product text, Fall 2019 Collector's Chest Tin",
+   "url": "https://www.tcgplayer.com/product/200142"
+  },
+  {
+   "cardID": "smp-SM227",
+   "name": "Pikachu",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    205170
+   ],
+   "source": "TCGplayer product text, Fall 2019 Collector's Chest Tin",
+   "url": "https://www.tcgplayer.com/product/200142"
+  },
+  {
+   "cardID": "smp-SM228",
+   "name": "Armored Mewtwo",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    205169
+   ],
+   "source": "TCGplayer product text, Fall 2019 Collector's Chest Tin",
+   "url": "https://www.tcgplayer.com/product/200142"
+  },
+  {
+   "cardID": "smp-SM229",
+   "name": "Venusaur & Snivy GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    205162
+   ],
+   "source": "TCGplayer product text, TAG TEAM Generations Premium Collection",
+   "url": "https://www.tcgplayer.com/product/200172"
+  },
+  {
+   "cardID": "smp-SM230",
+   "name": "Charizard & Braixen GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    205163
+   ],
+   "source": "TCGplayer product text, TAG TEAM Generations Premium Collection",
+   "url": "https://www.tcgplayer.com/product/200172"
+  },
+  {
+   "cardID": "smp-SM232",
+   "name": "Pikachu GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    200273
+   ],
+   "source": "TCGplayer product text, Pikachu GX & Eevee GX Special Collection",
+   "url": "https://www.tcgplayer.com/product/199772"
+  },
+  {
+   "cardID": "smp-SM233",
+   "name": "Eevee GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    200272
+   ],
+   "source": "TCGplayer product text, Pikachu GX & Eevee GX Special Collection",
+   "url": "https://www.tcgplayer.com/product/199772"
+  },
+  {
+   "cardID": "smp-SM234",
+   "name": "Pikachu",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    200275
+   ],
+   "source": "TCGplayer product text, Pikachu GX & Eevee GX Special Collection",
+   "url": "https://www.tcgplayer.com/product/199772"
+  },
+  {
+   "cardID": "smp-SM235",
+   "name": "Eevee",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    200276
+   ],
+   "source": "TCGplayer product text, Pikachu GX & Eevee GX Special Collection",
+   "url": "https://www.tcgplayer.com/product/199772"
+  },
+  {
+   "cardID": "smp-SM236",
+   "name": "Alolan Sandslash GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    207496
+   ],
+   "source": "TCGplayer product text, Alolan Sandslash GX Box",
+   "url": "https://www.tcgplayer.com/product/205384"
+  },
+  {
+   "cardID": "smp-SM239",
+   "name": "Carracosta GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    211451
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-trading-card-game-espeon-deoxys-gx-tag-team-powers-collection-8-booster-packs-7-promo-cards/"
+  },
+  {
+   "cardID": "smp-SM240",
+   "name": "Espeon & Deoxys GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    211455
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-trading-card-game-espeon-deoxys-gx-tag-team-powers-collection-8-booster-packs-7-promo-cards/"
+  },
+  {
+   "cardID": "smp-SM241",
+   "name": "Umbreon & Darkrai GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    211452
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-trading-card-game-espeon-deoxys-gx-tag-team-powers-collection-8-booster-packs-7-promo-cards/"
+  },
+  {
+   "cardID": "smp-SM242",
+   "name": "Eevee GX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    211456
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-trading-card-game-espeon-deoxys-gx-tag-team-powers-collection-8-booster-packs-7-promo-cards/"
+  },
+  {
+   "cardID": "smp-SM243",
+   "name": "Regigigas",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": false,
+   "productIDs": [
+    211626
+   ],
+   "source": "Bulbapedia, Sun & Moon TCG Series merchandise (rev 4690828)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Sun_%26_Moon_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY01",
+   "name": "Chespin",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    84270
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Sheen Holofoil"
+  },
+  {
+   "cardID": "xyp-XY02",
+   "name": "Fennekin",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    85410
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Sheen Holofoil"
+  },
+  {
+   "cardID": "xyp-XY03",
+   "name": "Froakie",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    85568
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Sheen Holofoil"
+  },
+  {
+   "cardID": "xyp-XY05",
+   "name": "Xerneas",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90670
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY06",
+   "name": "Yveltal",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90698
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY07",
+   "name": "Xerneas EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90673
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-black-white-spring-2014-legends-of-kalos-yveltal-collector-tin/"
+  },
+  {
+   "cardID": "xyp-XY08",
+   "name": "Yveltal EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    90701
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-black-white-spring-2014-legends-of-kalos-yveltal-collector-tin/"
+  },
+  {
+   "cardID": "xyp-XY09",
+   "name": "Garchomp EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96369
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-black-white-garchomp-ex-box/"
+  },
+  {
+   "cardID": "xyp-XY11",
+   "name": "Skiddo",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96372
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY12",
+   "name": "Honedge",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96373
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY14",
+   "name": "Trevenant",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96376
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY15",
+   "name": "Slurpuff",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96377
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY16",
+   "name": "Gogoat",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96378
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY17",
+   "name": "Charizard EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96379
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-charizard-ex-box/"
+  },
+  {
+   "cardID": "xyp-XY18",
+   "name": "Chesnaught EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96380
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-2014-kalos-power-tin-set-chesnaught-delphox-and-greninja"
+  },
+  {
+   "cardID": "xyp-XY19",
+   "name": "Delphox EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96381
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-2014-kalos-power-tin-set-chesnaught-delphox-and-greninja"
+  },
+  {
+   "cardID": "xyp-XY20",
+   "name": "Greninja EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96382
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-2014-kalos-power-tin-set-chesnaught-delphox-and-greninja"
+  },
+  {
+   "cardID": "xyp-XY22",
+   "name": "Darkrai",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96385
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY23",
+   "name": "Shiftry",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96386
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY24",
+   "name": "Greninja",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96387
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY25",
+   "name": "Krookodile EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96388
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-xy-krookodile-ex-box/"
+  },
+  {
+   "cardID": "xyp-XY26",
+   "name": "Pyroar",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96389
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Sheen Holofoil"
+  },
+  {
+   "cardID": "xyp-XY28",
+   "name": "Venusaur EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96391
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-blastoise-ex-charizard-ex-and-venusaur-ex-2014-fall-tin"
+  },
+  {
+   "cardID": "xyp-XY29",
+   "name": "Charizard EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96392
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-blastoise-ex-charizard-ex-and-venusaur-ex-2014-fall-tin"
+  },
+  {
+   "cardID": "xyp-XY30",
+   "name": "Blastoise EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96393
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-blastoise-ex-charizard-ex-and-venusaur-ex-2014-fall-tin"
+  },
+  {
+   "cardID": "xyp-XY31",
+   "name": "Xerneas",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96394
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Sheen Holofoil"
+  },
+  {
+   "cardID": "xyp-XY32",
+   "name": "Yveltal",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96395
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Sheen Holofoil"
+  },
+  {
+   "cardID": "xyp-XY34",
+   "name": "Metagross EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96397
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mega-metagross-ex-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY35",
+   "name": "M Metagross EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96398
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mega-metagross-ex-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY36",
+   "name": "Treecko",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96419
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Sheen Holofoil"
+  },
+  {
+   "cardID": "xyp-XY37",
+   "name": "Torchic",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96420
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Sheen Holofoil"
+  },
+  {
+   "cardID": "xyp-XY38",
+   "name": "Mudkip",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96421
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Sheen Holofoil"
+  },
+  {
+   "cardID": "xyp-XY40",
+   "name": "Ditto",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96415
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY43",
+   "name": "Diancie EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96416
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-xy-mega-diancie-ex-premium-collection-box/"
+  },
+  {
+   "cardID": "xyp-XY44",
+   "name": "M Diancie EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96417
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-xy-mega-diancie-ex-premium-collection-box/"
+  },
+  {
+   "cardID": "xyp-XY45",
+   "name": "Gallade EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    96418
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-xy-gallade-ex-box/"
+  },
+  {
+   "cardID": "xyp-XY47",
+   "name": "Heliolisk",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    100505
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY48",
+   "name": "Meowstic",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    100506
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY49",
+   "name": "Regirock",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    100507
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY50",
+   "name": "Pangoro",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    100508
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY51",
+   "name": "Kyogre",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    98732
+   ],
+   "source": "gogts.net",
+   "url": "https://gogts.net/pokemon-ccg-primal-groudon-primal-kyogre-collection/"
+  },
+  {
+   "cardID": "xyp-XY52",
+   "name": "Groudon",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    98733
+   ],
+   "source": "gogts.net",
+   "url": "https://gogts.net/pokemon-ccg-primal-groudon-primal-kyogre-collection/"
+  },
+  {
+   "cardID": "xyp-XY56",
+   "name": "Blissey",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    108593
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY57",
+   "name": "Fearow",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    108594
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY58",
+   "name": "Malamar",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    104053
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY59",
+   "name": "Salamence",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    108595
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY61",
+   "name": "Flygon EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    98734
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-xy-flygon-ex-box/"
+  },
+  {
+   "cardID": "xyp-XY62",
+   "name": "Absol EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    100512
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-xy-mega-absol-ex-premium-collection-box/"
+  },
+  {
+   "cardID": "xyp-XY63",
+   "name": "M Absol EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    100513
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-xy-mega-absol-ex-premium-collection-box/"
+  },
+  {
+   "cardID": "xyp-XY64",
+   "name": "Rayquaza",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    100514
+   ],
+   "source": "TCGplayer product text, Mega Rayquaza Collection",
+   "url": "https://www.tcgplayer.com/product/100500"
+  },
+  {
+   "cardID": "xyp-XY65",
+   "name": "Latios",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    102804
+   ],
+   "source": "Bulbapedia, XY TCG Series merchandise (rev 4674072)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/XY_TCG_Series_merchandise",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY66",
+   "name": "Rayquaza EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    100515
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-xy-rayquaza-ex-box/"
+  },
+  {
+   "cardID": "xyp-XY67",
+   "name": "Jirachi",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    108596
+   ],
+   "source": "Bulbapedia, Jirachi (XY Promo 67) (rev 3200915)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Jirachi_(XY_Promo_67)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY84",
+   "name": "Pikachu EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    108614
+   ],
+   "source": "otakumart.co.nz",
+   "url": "https://otakumart.co.nz/products/xy-breakthrough-legendary-collection-pikachu-ex"
+  },
+  {
+   "cardID": "xyp-XY86",
+   "name": "M Blaziken EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    108616
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mega-blaziken-ex-mega-evolution-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY87",
+   "name": "M Swampert EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    108617
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mega-swampert-ex-mega-evolution-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY92",
+   "name": "Sableye",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    108621
+   ],
+   "source": "Bulbapedia, Sableye (XY Promo 92) (rev 4579878)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Sableye_(XY_Promo_92)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY93",
+   "name": "Celebi",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    108622
+   ],
+   "source": "Bulbapedia, Celebi (XY Promo 93) (rev 3553285)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Celebi_(XY_Promo_93)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY95",
+   "name": "Pikachu",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    114004
+   ],
+   "source": "Bulbapedia, Pikachu (XY Promo 95) (rev 4480781)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Pikachu_(XY_Promo_95)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY96",
+   "name": "Umbreon",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    114005
+   ],
+   "source": "Bulbapedia, Umbreon (XY Promo 96) (rev 3385059)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Umbreon_(XY_Promo_96)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY97",
+   "name": "Aerodactyl EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    114007
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mega-aerodactyl-ex-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY100",
+   "name": "Mewtwo",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    108623
+   ],
+   "source": "Bulbapedia, Mewtwo (XY Promo 100) (rev 4557337)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Mewtwo_(XY_Promo_100)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY101",
+   "name": "Mewtwo",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    108624
+   ],
+   "source": "Bulbapedia, Mewtwo (XY Promo 100) (rev 4557337)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Mewtwo_(XY_Promo_100)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY102",
+   "name": "Aurorus EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    114010
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-aurorus-ex-box/"
+  },
+  {
+   "cardID": "xyp-XY103",
+   "name": "Mawile EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    118859
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mega-mawile-ex-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY104",
+   "name": "M Mawile EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    118860
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mega-mawile-ex-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY106",
+   "name": "Gyarados EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    117701
+   ],
+   "source": "gogts.net",
+   "url": "https://gogts.net/pokemon-tcg-triple-power-tin/"
+  },
+  {
+   "cardID": "xyp-XY107",
+   "name": "Mewtwo EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    117702
+   ],
+   "source": "gogts.net",
+   "url": "https://gogts.net/pokemon-tcg-triple-power-tin/"
+  },
+  {
+   "cardID": "xyp-XY108",
+   "name": "Machamp EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    117703
+   ],
+   "source": "gogts.net",
+   "url": "https://gogts.net/pokemon-tcg-triple-power-tin/"
+  },
+  {
+   "cardID": "xyp-XY109",
+   "name": "Gyarados",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    177110
+   ],
+   "source": "gogts.net",
+   "url": "https://gogts.net/pokemon-tcg-shiny-mega-gyarados-collection/"
+  },
+  {
+   "cardID": "xyp-XY110",
+   "name": "Mew",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    114006
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mew-mythical-collection-box/"
+  },
+  {
+   "cardID": "xyp-XY113",
+   "name": "Manaphy",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    118861
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-manaphy-mythical-collection-box/"
+  },
+  {
+   "cardID": "xyp-XY115",
+   "name": "Shaymin",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    120115
+   ],
+   "source": "facetofacegames.com",
+   "url": "https://facetofacegames.com/products/pokemon-tcg-mythical-pokemon-collection-shaymin"
+  },
+  {
+   "cardID": "xyp-XY117",
+   "name": "Victini",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    123437
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-victini-mythical-collection-box/"
+  },
+  {
+   "cardID": "xyp-XY125",
+   "name": "Mewtwo EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    123435
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mew-mewtwo-super-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY126",
+   "name": "Mew EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    123434
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mew-mewtwo-super-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY131",
+   "name": "Pansear",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    118872
+   ],
+   "source": "pokebeach.com",
+   "url": "https://www.pokebeach.com/2016/03/gastly-and-pansear-fates-collide-one-pack-blister-promos"
+  },
+  {
+   "cardID": "xyp-XY132",
+   "name": "Gastly",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    118873
+   ],
+   "source": "pokebeach.com",
+   "url": "https://www.pokebeach.com/2016/03/gastly-and-pansear-fates-collide-one-pack-blister-promos"
+  },
+  {
+   "cardID": "xyp-XY133",
+   "name": "Ash Greninja EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    118871
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-ash-greninja-ex-box/"
+  },
+  {
+   "cardID": "xyp-XY139",
+   "name": "Floette",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    123479
+   ],
+   "source": "pokebeach.com",
+   "url": "https://www.pokebeach.com/2016/07/steam-siege-one-pack-blisters-feature-floette-and-lucario"
+  },
+  {
+   "cardID": "xyp-XY140",
+   "name": "Lucario",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    134921
+   ],
+   "source": "pokebeach.com",
+   "url": "https://www.pokebeach.com/2016/07/steam-siege-one-pack-blisters-feature-floette-and-lucario"
+  },
+  {
+   "cardID": "xyp-XY148",
+   "name": "Shaymin EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    121947
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-xy-generations-elite-trainer-box-shaymin-ex/"
+  },
+  {
+   "cardID": "xyp-XY152",
+   "name": "Zygarde",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    121955
+   ],
+   "source": "TCGplayer product text, Zygarde Collection Box",
+   "url": "https://www.tcgplayer.com/product/121391"
+  },
+  {
+   "cardID": "xyp-XY153",
+   "name": "Ho Oh",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    121948
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-ho-oh-lugia-break-evolution-box-sealed/"
+  },
+  {
+   "cardID": "xyp-XY154",
+   "name": "Ho-Oh BREAK",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    121949
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-ho-oh-lugia-break-evolution-box-sealed/"
+  },
+  {
+   "cardID": "xyp-XY155",
+   "name": "Wobbuffet BREAK",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    121963
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-ho-oh-lugia-break-evolution-box-sealed/"
+  },
+  {
+   "cardID": "xyp-XY156",
+   "name": "Lugia",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    121950
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-ho-oh-lugia-break-evolution-box-sealed/"
+  },
+  {
+   "cardID": "xyp-XY157",
+   "name": "Beedrill EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    125565
+   ],
+   "source": "otakumart.co.nz",
+   "url": "https://otakumart.co.nz/products/xy-evolutions-premium-collection-mega-beedrill-ex"
+  },
+  {
+   "cardID": "xyp-XY158",
+   "name": "M Beedrill-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    125566
+   ],
+   "source": "otakumart.co.nz",
+   "url": "https://otakumart.co.nz/products/xy-evolutions-premium-collection-mega-beedrill-ex"
+  },
+  {
+   "cardID": "xyp-XY160",
+   "name": "Black Kyurem",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    125159
+   ],
+   "source": "TCGplayer product text, XY - Evolutions 3 Pack Blister [Black Kyurem]",
+   "url": "https://www.tcgplayer.com/product/224946"
+  },
+  {
+   "cardID": "xyp-XY161",
+   "name": "Braixen",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    125160
+   ],
+   "source": "TCGplayer product text, XY - Evolutions 3 Pack Blister [Braixen]",
+   "url": "https://www.tcgplayer.com/product/224945"
+  },
+  {
+   "cardID": "xyp-XY162",
+   "name": "Greninja",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    126210
+   ],
+   "source": "Bulbapedia, Greninja (XY Promo 162) (rev 4145010)",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Greninja_(XY_Promo_162)",
+   "foilPattern": "Cosmos Holofoil"
+  },
+  {
+   "cardID": "xyp-XY164",
+   "name": "Volcanion",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    125251
+   ],
+   "source": "TCGplayer product text, Autumn 2016 Collector Chest",
+   "url": "https://www.tcgplayer.com/product/169636"
+  },
+  {
+   "cardID": "xyp-XY165",
+   "name": "Magearna",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    125252
+   ],
+   "source": "TCGplayer product text, Autumn 2016 Collector Chest",
+   "url": "https://www.tcgplayer.com/product/169636"
+  },
+  {
+   "cardID": "xyp-XY166",
+   "name": "M Gengar-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    125253
+   ],
+   "source": "TCGplayer product text, Autumn 2016 Collector Chest",
+   "url": "https://www.tcgplayer.com/product/169636"
+  },
+  {
+   "cardID": "xyp-XY167",
+   "name": "Garchomp-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    126562
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mega-garchomp-ex-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY168",
+   "name": "M Garchomp-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    126563
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mega-garchomp-ex-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY170",
+   "name": "Salamence EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    126565
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mega-salamence-ex-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY171",
+   "name": "M Salamence-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    126566
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mega-salamence-ex-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY173",
+   "name": "Volcanion EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    123455
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-battle-heart-tin-set-magearna-ex-pikachu-ex-volcanion-ex"
+  },
+  {
+   "cardID": "xyp-XY174",
+   "name": "Pikachu-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    123454
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-battle-heart-tin-set-magearna-ex-pikachu-ex-volcanion-ex"
+  },
+  {
+   "cardID": "xyp-XY175",
+   "name": "Magearna-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    123453
+   ],
+   "source": "totalcards.net",
+   "url": "https://totalcards.net/products/pokemon-battle-heart-tin-set-magearna-ex-pikachu-ex-volcanion-ex"
+  },
+  {
+   "cardID": "xyp-XY178",
+   "name": "Absol",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    158183
+   ],
+   "source": "TCGplayer product text, Alola Trio Pin Blister",
+   "url": "https://www.tcgplayer.com/product/668362"
+  },
+  {
+   "cardID": "xyp-XY179",
+   "name": "Snorlax",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    126028
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-snorlax-gx-box/"
+  },
+  {
+   "cardID": "xyp-XY180",
+   "name": "Arcanine BREAK",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    126559
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-arcanine-crobat-mandibuzz-break-evolution-box-sealed/"
+  },
+  {
+   "cardID": "xyp-XY181",
+   "name": "Crobat BREAK",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    126560
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-arcanine-crobat-mandibuzz-break-evolution-box-sealed/"
+  },
+  {
+   "cardID": "xyp-XY182",
+   "name": "Mandibuzz BREAK",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    126561
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-arcanine-crobat-mandibuzz-break-evolution-box-sealed/"
+  },
+  {
+   "cardID": "xyp-XY183",
+   "name": "Mewtwo-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    125254
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-trading-card-game-xy-mewtwo-ex-box-4-booster-packs-promo-card-oversize-card/"
+  },
+  {
+   "cardID": "xyp-XY184",
+   "name": "Giratina",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    126558
+   ],
+   "source": "TCGplayer product text, XY 3 Pack Blister [Giratina]",
+   "url": "https://www.tcgplayer.com/product/276609"
+  },
+  {
+   "cardID": "xyp-XY198",
+   "name": "M Camerupt-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    129898
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-mega-camerupt-ex-premium-collection/"
+  },
+  {
+   "cardID": "xyp-XY200",
+   "name": "M Sharpedo-EX",
+   "minimum": [
+    "holo"
+   ],
+   "normalNeedsReview": true,
+   "productIDs": [
+    129901
+   ],
+   "source": "toywiz.com",
+   "url": "https://toywiz.com/pokemon-sun-moon-mega-sharpedo-ex-premium-collection/"
+  }
+ ]
+}

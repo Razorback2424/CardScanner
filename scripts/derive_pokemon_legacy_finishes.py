@@ -22,6 +22,7 @@ from certify_pokemon_finish_coverage import (
 )
 from market_price_feeds import digest, validate_response
 
+REVIEWED_PROMOS = Path("docs/research/pokemon-finish-coverage/promo-foil-evidence-20270102.json")
 REVIEWED_SETS = {"sma", "xya"}  # Already covered by dedicated physical evidence.
 STANDARD = {"normal", "holo", "reverse"}
 TRAIT_NAMES = {"Ω": "Omega", "α": "Alpha", "Δ": "Delta"}
@@ -35,6 +36,21 @@ ASCENDED_REVERSE_PATTERNS = {
     "pokeball": "pokeBall", "duskball": "duskBall", "friendball": "friendBall",
     "quickball": "quickBall", "loveball": "loveBall", "team-rocket": "team-rocket", "energy": "energy",
 }
+
+
+def reviewed_promo_evidence(repo):
+    """Owner-approved promo foils, as legacy evidence rows. These signed-only sets are outside the derived scope."""
+    path = repo / REVIEWED_PROMOS
+    rows = {}
+    for card in read_json(path)["cards"] if path.is_file() else []:
+        set_id, number = card["cardID"].split("-", 1)
+        minimum, flagged = card["minimum"], card["normalNeedsReview"]
+        if (card["cardID"] in rows or not minimum or not set(minimum) <= STANDARD or len(set(minimum)) != len(minimum)
+                or type(flagged) is not bool or (flagged and "normal" in minimum)
+                or not card["productIDs"] or not card["source"] or not card["url"].startswith("https://")):
+            raise ValueError(f"Invalid reviewed promo evidence for {card['cardID']}")
+        rows[card["cardID"]] = {"setID": set_id, "number": number, "minimum": minimum, "normalNeedsReview": flagged}
+    return rows
 
 
 def capture_files(evidence, receipt):
@@ -538,6 +554,10 @@ def derive(repo, evidence, foil_evidence, reverse_evidence, released_evidence=No
                 "setID": set_id, "number": row["number"], "minimum": row["minimum"],
                 "normalNeedsReview": "normal" not in row["minimum"],
             }
+    promos = reviewed_promo_evidence(repo)
+    if overlap := promos.keys() & output.keys():
+        raise ValueError(f"Reviewed promo evidence overlaps the derived scope: {sorted(overlap)[:5]}")
+    output.update(promos)
     alternate_provenance = {"alternateMarketEvidence": alternate_receipt} if alternate_receipt else {}
     linked_provenance = {"linkedMarketEvidence": detail_receipts} if detail_receipts else {}
     return {

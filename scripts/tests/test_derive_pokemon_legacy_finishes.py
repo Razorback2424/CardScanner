@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from certify_pokemon_finish_coverage import ROOT, SNAPSHOT, read_json, write_json
 from derive_pokemon_legacy_finishes import (
     alternate_market_products, apply_unnumbered_energy, ascended_reverse_aggregate, cosmos_holo_aggregate,
-    derive, linked_market_products, match_cards,
+    REVIEWED_PROMOS, derive, linked_market_products, match_cards, reviewed_promo_evidence,
 )
 from market_price_feeds import digest
 
@@ -101,6 +101,34 @@ class PokemonFinishProjectionTests(unittest.TestCase):
             with self.subTest(resource=resource):
                 self.assertIn(resource, manifest_resources)
                 self.assertEqual(digest((snapshot / resource).read_bytes()), expected)
+
+    def test_bundled_promo_foils_match_their_reviewed_evidence(self):
+        bundled = read_json(ROOT / SNAPSHOT / "legacy-finish-evidence.json")["cards"]
+        reviewed = reviewed_promo_evidence(ROOT)
+        promos = {card_id: row for card_id, row in bundled.items() if row["setID"] in {"bwp", "smp", "xyp"}}
+        self.assertEqual(promos, reviewed)
+        self.assertEqual(len(reviewed), 266)
+        # A flag blocks the Normal price, and only the Sun & Moon promos have one to lose.
+        self.assertEqual({row["setID"] for row in reviewed.values() if row["normalNeedsReview"]}, {"bwp", "xyp"})
+        self.assertFalse([card_id for card_id, row in reviewed.items()
+                          if row["setID"] != "smp" and not row["normalNeedsReview"]])
+        self.assertEqual({card_id for card_id, row in reviewed.items() if "reverse" in row["minimum"]},
+                         {"bwp-BW39", "bwp-BW41", "bwp-BW42", "bwp-BW52"})
+        self.assertEqual({card_id for card_id, row in reviewed.items() if "normal" in row["minimum"]},
+                         {"smp-SM65", "smp-SM86"})
+
+    def test_reviewed_promo_evidence_refuses_a_flag_on_a_proven_normal(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            card = {"cardID": "xyp-XY01", "minimum": ["holo"], "normalNeedsReview": True, "productIDs": [1],
+                    "source": "checklist", "url": "https://example.com/a"}
+            write_json(root / REVIEWED_PROMOS, {"cards": [card]})
+            self.assertEqual(reviewed_promo_evidence(root), {"xyp-XY01": {
+                "setID": "xyp", "number": "XY01", "minimum": ["holo"], "normalNeedsReview": True}})
+            for change in ({"minimum": ["holo", "normal"]}, {"minimum": []}, {"url": ""}):
+                write_json(root / REVIEWED_PROMOS, {"cards": [{**card, **change}]})
+                with self.assertRaisesRegex(ValueError, "Invalid reviewed promo evidence"):
+                    reviewed_promo_evidence(root)
 
     def test_derive_binds_repairs_to_the_explicit_baseline_without_git(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -834,6 +834,28 @@ persistent cache, background artwork worker, completion retry loop, schema
 migration, or speculative performance optimization was introduced. Measure
 remaining launch/OCR/projection/rendering work before changing it.
 
+### RF-15 — Keep a saved Normal card's price while its finish is under review
+
+**Status:** open, not started — 2027-01-02. Found by reading the code and live
+TCGdex records, not by a device or app test.
+
+- **Problem:** flagging Normal for review blocks every Normal quote
+  (`CardPricing.signedPriceIsBlocked` for signed variants,
+  `PokemonVariantRules.requiresPhysicalReview` for the finish-evidence file). A
+  saved Normal card keeps its finish and its last stored price, but the price
+  stops updating.
+- **Who it affects:** Sun & Moon promos. TCGdex files their Holofoil price on a
+  record typed `normal`, and the app reads it as that record's only price. XY
+  and BW promos have no such price, so a flag costs them nothing.
+- **Current workaround:** 91 SM promos list Holo but leave Normal unflagged, so
+  a scan asks Normal or Holo.
+- **Fix:** a card already saved as Normal keeps quoting from its own catalog
+  record while the flag still keeps Normal out of new scans. Never borrow a
+  price from a different product.
+- **Done when:** tests cover a saved, a newly scanned and a never-priced Normal
+  card on a flagged SM promo. Then the 91 can be flagged in a later catalog
+  revision. Older app versions would still stop updating, so ship the app first.
+
 ## Closed cleanup
 
 `PortfolioHistoryMode` was removed because the product exposes one history
