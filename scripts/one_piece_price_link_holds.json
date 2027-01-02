@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "approval": "Sean, 2027-01-02: leave out promo links whose photo does not match or cannot be settled; keep the card without a price",
+  "holds": [
+    {
+      "productID": 590986,
+      "printingID": "E56003F5-D026-51D6-8E97-B8092E151F97",
+      "number": "EB01-006",
+      "detail": "The listing photo has gold lettering and border; Bandai's image of this prize is silver"
+    },
+    {
+      "productID": 590988,
+      "printingID": "E51602FE-4C4E-5E1A-B4C0-5CDF71386FFC",
+      "number": "EB01-012",
+      "detail": "The listing photo has gold lettering and border; Bandai's image of this prize is silver"
+    },
+    {
+      "productID": 619216,
+      "printingID": "AB0051E8-A1F9-5A59-B84D-8E13E380C749",
+      "number": "OP09-050",
+      "detail": "The listing photo has no CHAMPIONSHIP 25-26 stamp; Bandai's image of this prize does"
+    },
+    {
+      "productID": 619217,
+      "printingID": "6278B0C9-8806-5EAB-BCB8-3767EF603C53",
+      "number": "OP09-076",
+      "detail": "The listing photo has no CHAMPIONSHIP 25-26 stamp; Bandai's image of this prize does"
+    },
+    {
+      "productID": 619218,
+      "printingID": "A03A0DB1-9F1D-57C9-8EF3-474C5DB851D3",
+      "number": "OP09-065",
+      "detail": "The listing photo has no CHAMPIONSHIP 25-26 stamp; Bandai's image of this prize does"
+    }
+  ]
+}

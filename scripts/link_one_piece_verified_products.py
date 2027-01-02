@@ -15,7 +15,9 @@ A mapping is added only when every gate passes:
 * the product still exists once in the same marketplace group, with that one number;
 * its title is unchanged from the title reviewed as evidence (event listings keep
   only the card name, so those titles must be the plain card title); and
-* its only price lane is the printing's finish.
+* its only price lane is the printing's finish; and
+* no photo review holds it (``one_piece_price_link_holds.json``): the listing's own
+  photo must show the same printing as the catalog image.
 
 Everything else stays open with one reason code. The script never changes an
 existing mapping, identity, finish or certification. It writes builder inputs
@@ -35,6 +37,7 @@ from one_piece_tcgcsv_capture import TCGCSVSnapshot
 from review_one_piece_base_market_mappings import base_title_matches
 
 
+HOLDS = Path(__file__).with_name("one_piece_price_link_holds.json")
 LANES = {"normal": "Normal", "foil": "Foil"}
 EVENT_ROLE = "marketplace-event-stamp-listing"
 SOURCE_GROUP = re.compile(r"https://tcgcsv\.com/tcgplayer/68/([1-9][0-9]*)/products")
@@ -71,7 +74,16 @@ def evidence_group(observation):
     return int(match[1]) if match else None
 
 
-def decide(printing, card, observations, claims, aliases, market):
+def load_holds(path=HOLDS):
+    """Return {product ID: held row}. Each row names one printing, its card number and why it is held."""
+    rows = json.loads(path.read_text())["holds"]
+    holds = {row["productID"]: row for row in rows}
+    if len(holds) != len(rows) or any(not row[key] for row in rows for key in ("printingID", "number", "detail")):
+        raise ValueError("Every held price link needs its own product, printing, number and detail")
+    return holds
+
+
+def decide(printing, card, observations, claims, aliases, market, holds):
     """Return (mapping evidence, None) or (None, reason, detail) for one unmapped verified printing."""
     variants = printing.get("supportedVariantIDs") or []
     if len(variants) != 1 or variants[0] not in LANES:
@@ -89,6 +101,10 @@ def decide(printing, card, observations, claims, aliases, market):
         return None, "marketEvidenceMismatch", f"Product {pid} was reviewed for another finish or number"
     if (claims.get(pid, set()) | aliases.get(pid, set())) != {printing["id"]}:
         return None, "sharedMarketProduct", f"Product {pid} is claimed by another printing"
+    if held := holds.get(pid):
+        if (held["printingID"], held["number"]) != (printing["id"], card["printedNumber"]):
+            raise ValueError(f"The hold on product {pid} names another printing")
+        return None, "photoNotConfirmed", f"Product {pid}: {held['detail']}"
     found = market.products.get(pid, [])
     if len(found) != 1:
         return None, "marketProductMissing", f"Product {pid} is not in the retained capture exactly once"
@@ -108,7 +124,7 @@ def decide(printing, card, observations, claims, aliases, market):
     return (product, lane, proof), None, None
 
 
-def link(release, market):
+def link(release, market, holds):
     registry = release["registry"]
     observations = {row["id"]: row for row in release["observations"]}
     cards = {row["id"]: row for row in registry["canonicalCards"]}
@@ -125,7 +141,7 @@ def link(release, market):
         number, variant = card["printedNumber"], (printing.get("supportedVariantIDs") or [None])[0]
         code = printing.get("releaseID") or number.split("-")[0]
         before.append(catalog_exceptions.row("one-piece", code, printing["id"], "verifiedWithoutPriceLink", number))
-        found, reason, detail = decide(printing, card, observations, claims, aliases, market)
+        found, reason, detail = decide(printing, card, observations, claims, aliases, market, holds)
         if reason:
             after.append(catalog_exceptions.row("one-piece", code, printing["id"], reason, f"{number}: {detail}"))
             continue
@@ -170,7 +186,7 @@ def main():
         parser.error("Use a new output directory")
     release, payload_sha = load_release(args.release)
     market = Market(args.market_captures)
-    before, after, added = link(release, market)
+    before, after, added = link(release, market, load_holds())
     args.output.mkdir(parents=True)
     for name in ("registry", "observations", "inventories"):
         (args.output / f"{name}.json").write_text(json.dumps(release[name], ensure_ascii=False, sort_keys=True))

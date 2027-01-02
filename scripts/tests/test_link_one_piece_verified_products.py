@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from link_one_piece_verified_products import link
+from link_one_piece_verified_products import HOLDS, link, load_holds
 
 URL = "https://tcgcsv.com/tcgplayer/68/23737/products"
 
@@ -45,21 +45,21 @@ def release():
 class LinkVerifiedProductTests(unittest.TestCase):
     def reason(self, document, market):
         original = deepcopy(document["registry"])
-        before, after, added = link(document, market)
+        before, after, added = link(document, market, {})
         self.assertEqual((len(before), len(added)), (1, 0))
         self.assertEqual(document["registry"], original)
         return after[0]["reason"]
 
     def test_links_the_exact_product_the_printing_was_verified_against(self):
         document = release()
-        before, after, added = link(document, FakeMarket(product()))
+        before, after, added = link(document, FakeMarket(product()), {})
         self.assertEqual((len(before), after, len(added)), (1, [], 1))
         mapping, = document["registry"]["printings"][0]["marketMappings"]
         self.assertEqual((mapping["productID"], mapping["providerVariantID"], mapping["variantID"]),
                          ("575936", "Normal", "normal"))
         fields = document["observations"][-1]["printedEvidence"]
         self.assertEqual((fields["stamp"], fields["retailerEvidenceID"]), ("Pre-Release gold stamp", "listing"))
-        self.assertEqual(link(document, FakeMarket(product())), ([], [], []))
+        self.assertEqual(link(document, FakeMarket(product()), {}), ([], [], []))
 
     def test_holds_every_market_disagreement(self):
         cases = {
@@ -85,6 +85,19 @@ class LinkVerifiedProductTests(unittest.TestCase):
         other = dict(deepcopy(document["registry"]["printings"][0]), id="OTHER", status="provisional")
         document["registry"]["printings"].append(other)
         self.assertEqual(self.reason(document, FakeMarket(product())), "sharedMarketProduct")
+
+    def test_a_photo_hold_keeps_the_printing_and_adds_no_link(self):
+        held = {575936: {"productID": 575936, "printingID": "STAMPED", "number": "OP08-056", "detail": "no stamp"}}
+        document = release()
+        before, after, added = link(document, FakeMarket(product()), held)
+        self.assertEqual((len(before), [row["reason"] for row in after], added), (1, ["photoNotConfirmed"], []))
+        self.assertEqual(document, release())
+        held[575936]["printingID"] = "OTHER"
+        with self.assertRaisesRegex(ValueError, "names another printing"):
+            link(release(), FakeMarket(product()), held)
+
+    def test_reviewed_holds_are_complete(self):
+        self.assertEqual(load_holds(HOLDS)[619216]["number"], "OP09-050")
 
 
 if __name__ == "__main__":
