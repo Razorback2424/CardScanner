@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2027-01-02-signed",
+  "setID": "2024sv",
+  "setName": "McDonald's Collection 2024",
+  "tcgplayerGroupID": 24163,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2027-01-02T15:25:04+00:00",
+  "sourceBuild": "2027-01-01T20:05:48+0000",
+  "checklistSources": {
+    "signed-checklist.json": "b65e6693b5e08cc173bfa12511668a1a9de2a8fa3877c874b28e0ccf2e38208e"
+  },
+  "finishEvidenceSHA256": "57d05ed9cea7e51fe1eedc348fb54e011470d3ef755d2e97b644607fc630cdbe",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/24163/products",
+      "sha256": "0dab46bb9c1b9c40fd8d06b8491db3ffdef90ef187c17d85930af20fb49b5403"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/24163/prices",
+      "sha256": "3f5d8f8eb4456ad056b0c5f24ca8f77b575feb3442392063b27b1896cbdbc903"
+    }
+  },
+  "cards": {
+    "2024sv-1": {
+      "number": "1",
+      "name": "Charizard",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 614370,
+          "name": "Charizard",
+          "number": "001/015",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-2": {
+      "number": "2",
+      "name": "Pikachu",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 614371,
+          "name": "Pikachu",
+          "number": "002/015",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-3": {
+      "number": "3",
+      "name": "Miraidon",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 614372,
+          "name": "Miraidon",
+          "number": "003/015",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-4": {
+      "number": "4",
+      "name": "Jigglypuff",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 614373,
+          "name": "Jigglypuff",
+          "number": "004/015",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-5": {
+      "number": "5",
+      "name": "Hatenna",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 614374,
+          "name": "Hatenna",
+          "number": "005/015",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-6": {
+      "number": "6",
+      "name": "Dragapult",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 614375,
+          "name": "Dragapult",
+          "number": "006/015",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-7": {
+      "number": "7",
+      "name": "Quagsire",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 614376,
+          "name": "Quagsire",
+          "number": "007/015",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-8": {
+      "number": "8",
+      "name": "Koraidon",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 614377,
+          "name": "Koraidon",
+          "number": "008/015",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-9": {
+      "number": "9",
+      "name": "Umbreon",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 614378,
+          "name": "Umbreon",
+          "number": "009/015",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-10": {
+      "number": "10",
+      "name": "Hydreigon",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 614379,
+          "name": "Hydreigon",
+          "number": "010/015",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-11": {
+      "number": "11",
+      "name": "Roaring Moon",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 614380,
+          "name": "Roaring Moon",
+          "number": "011/015",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-12": {
+      "number": "12",
+      "name": "Dragonite",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 614381,
+          "name": "Dragonite",
+          "number": "012/015",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-13": {
+      "number": "13",
+      "name": "Eevee",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 614382,
+          "name": "Eevee",
+          "number": "013/015",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-14": {
+      "number": "14",
+      "name": "Rayquaza",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 614383,
+          "name": "Rayquaza",
+          "number": "014/015",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2024sv-15": {
+      "number": "15",
+      "name": "Drampa",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 614384,
+          "name": "Drampa",
+          "number": "015/015",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "resolutions": {}
+}

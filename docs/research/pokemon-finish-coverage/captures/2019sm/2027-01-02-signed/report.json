@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2027-01-02-signed",
+  "setID": "2019sm",
+  "setName": "McDonald's Collection 2019",
+  "tcgplayerGroupID": 2555,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2027-01-02T15:25:02+00:00",
+  "sourceBuild": "2027-01-01T20:05:48+0000",
+  "checklistSources": {
+    "signed-checklist.json": "faf71bf16a3a5246db42cbe7db7a398060e8629a0cda57292dfb2487b07a9ebd"
+  },
+  "finishEvidenceSHA256": "57d05ed9cea7e51fe1eedc348fb54e011470d3ef755d2e97b644607fc630cdbe",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2555/products",
+      "sha256": "552bbaf509923d34ea228994593bb463a02ade9cf22969e0d5331415bdf1f076"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2555/prices",
+      "sha256": "ad0215a875ce358738ee09d1de07a42a5033619d53093177ac50c6c44e24da38"
+    }
+  },
+  "cards": {
+    "2019sm-1": {
+      "number": "1",
+      "name": "Caterpie",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 200960,
+          "name": "Caterpie - 1/12",
+          "number": "001/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2019sm-2": {
+      "number": "2",
+      "name": "Alolan Exeggutor",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 200961,
+          "name": "Alolan Exeggutor - 2/12",
+          "number": "002/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2019sm-3": {
+      "number": "3",
+      "name": "Magmar",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 200963,
+          "name": "Magmar - 3/12",
+          "number": "003/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2019sm-4": {
+      "number": "4",
+      "name": "Alolan Sandshrew",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 200964,
+          "name": "Alolan Sandshrew - 4/12",
+          "number": "004/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2019sm-5": {
+      "number": "5",
+      "name": "Lapras",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 200966,
+          "name": "Lapras - 5/12",
+          "number": "005/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2019sm-6": {
+      "number": "6",
+      "name": "Pikachu",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 200967,
+          "name": "Pikachu - 6/12",
+          "number": "006/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2019sm-7": {
+      "number": "7",
+      "name": "Gastly",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 200969,
+          "name": "Gastly - 7/12",
+          "number": "007/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2019sm-8": {
+      "number": "8",
+      "name": "Mankey",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 200971,
+          "name": "Mankey - 8/12",
+          "number": "008/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2019sm-9": {
+      "number": "9",
+      "name": "Onix",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 200973,
+          "name": "Onix - 9/12",
+          "number": "009/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2019sm-10": {
+      "number": "10",
+      "name": "Alolan Meowth",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 200975,
+          "name": "Alolan Meowth - 10/12",
+          "number": "010/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2019sm-11": {
+      "number": "11",
+      "name": "Alolan Dugtrio",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 200976,
+          "name": "Alolan Dugtrio - 11/12",
+          "number": "011/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2019sm-12": {
+      "number": "12",
+      "name": "Eevee",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 200977,
+          "name": "Eevee - 12/12",
+          "number": "012/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "resolutions": {}
+}

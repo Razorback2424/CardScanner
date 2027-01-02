@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2027-01-02-signed",
+  "setID": "2021swsh",
+  "setName": "McDonald's Collection 2021",
+  "tcgplayerGroupID": 2782,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2027-01-02T15:25:02+00:00",
+  "sourceBuild": "2027-01-01T20:05:48+0000",
+  "checklistSources": {
+    "signed-checklist.json": "cdba1924c0e5b55135a5cd82643fc08e7a8fafaa7d136678d326a988dcc47bdf"
+  },
+  "finishEvidenceSHA256": "57d05ed9cea7e51fe1eedc348fb54e011470d3ef755d2e97b644607fc630cdbe",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2782/products",
+      "sha256": "c96a691b25afe94ba2c06609fb79588e5a57f5df403850aad95bc0b80fb9aefa"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2782/prices",
+      "sha256": "5c6d60f5cc66c3fb8da70316a4b163ad9d44b730096b6539fd101b60d27a580f"
+    }
+  },
+  "cards": {
+    "2021swsh-1": {
+      "number": "1",
+      "name": "Bulbasaur",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232316,
+          "name": "Bulbasaur - 1/25",
+          "number": "001/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-2": {
+      "number": "2",
+      "name": "Chikorita",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232317,
+          "name": "Chikorita - 2/25",
+          "number": "002/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-3": {
+      "number": "3",
+      "name": "Treecko",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232318,
+          "name": "Treecko - 3/25",
+          "number": "003/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-4": {
+      "number": "4",
+      "name": "Turtwig",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232319,
+          "name": "Turtwig - 4/25",
+          "number": "004/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-5": {
+      "number": "5",
+      "name": "Snivy",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232320,
+          "name": "Snivy - 5/25",
+          "number": "005/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-6": {
+      "number": "6",
+      "name": "Chespin",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232321,
+          "name": "Chespin - 6/25",
+          "number": "006/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-7": {
+      "number": "7",
+      "name": "Rowlet",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232322,
+          "name": "Rowlet - 7/25",
+          "number": "007/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-8": {
+      "number": "8",
+      "name": "Grookey",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232323,
+          "name": "Grookey - 8/25",
+          "number": "008/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-9": {
+      "number": "9",
+      "name": "Charmander",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232324,
+          "name": "Charmander - 9/25",
+          "number": "009/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-10": {
+      "number": "10",
+      "name": "Cyndaquil",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232325,
+          "name": "Cyndaquil - 10/25",
+          "number": "010/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-11": {
+      "number": "11",
+      "name": "Torchic",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232326,
+          "name": "Torchic - 11/25",
+          "number": "011/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-12": {
+      "number": "12",
+      "name": "Chimchar",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232327,
+          "name": "Chimchar - 12/25",
+          "number": "012/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-13": {
+      "number": "13",
+      "name": "Tepig",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232328,
+          "name": "Tepig - 13/25",
+          "number": "013/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-14": {
+      "number": "14",
+      "name": "Fennekin",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232329,
+          "name": "Fennekin - 14/25",
+          "number": "014/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-15": {
+      "number": "15",
+      "name": "Litten",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232341,
+          "name": "Litten - 15/25",
+          "number": "015/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-16": {
+      "number": "16",
+      "name": "Scorbunny",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232330,
+          "name": "Scorbunny - 16/25",
+          "number": "016/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-17": {
+      "number": "17",
+      "name": "Squirtle",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232331,
+          "name": "Squirtle - 17/25",
+          "number": "017/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-18": {
+      "number": "18",
+      "name": "Totodile",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232332,
+          "name": "Totodile - 18/25",
+          "number": "018/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-19": {
+      "number": "19",
+      "name": "Mudkip",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232333,
+          "name": "Mudkip - 19/25",
+          "number": "019/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-20": {
+      "number": "20",
+      "name": "Piplup",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232334,
+          "name": "Piplup - 20/25",
+          "number": "020/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-21": {
+      "number": "21",
+      "name": "Oshawott",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232335,
+          "name": "Oshawott - 21/25",
+          "number": "021/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-22": {
+      "number": "22",
+      "name": "Froakie",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232336,
+          "name": "Froakie - 22/25",
+          "number": "022/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-23": {
+      "number": "23",
+      "name": "Popplio",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232337,
+          "name": "Popplio - 23/25",
+          "number": "023/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-24": {
+      "number": "24",
+      "name": "Sobble",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232338,
+          "name": "Sobble - 24/25",
+          "number": "024/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2021swsh-25": {
+      "number": "25",
+      "name": "Pikachu",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 232339,
+          "name": "Pikachu - 25/25",
+          "number": "025/025",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "resolutions": {}
+}
