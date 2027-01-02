@@ -3,10 +3,21 @@ import tempfile
 import unittest
 
 from test_build_magic_catalog import capture, uuid
+from build_magic_catalog import reviewed_card_exclusion
 from reconcile_magic_catalog import name_agrees, reconcile, redispose, reviewed_group_witness
 
 
 class MagicReconciliationTests(unittest.TestCase):
+    def test_reviewed_card_exclusion_needs_the_exact_card_and_scryfalls_oversized_mark(self):
+        card = {"id": uuid(1), "set": "o8ed", "collector_number": "208", "name": "Orcish Spy", "oversized": True}
+        reviews = {uuid(1): {"set": "o8ed", "number": "208", "name": "Orcish Spy", "type": "oversized"}}
+        self.assertEqual(reviewed_card_exclusion(card, reviews), "oversized")
+        for change in ({"oversized": False}, {"id": uuid(2)}, {"collector_number": "209"},
+                       {"name": "Other"}, {"set": "o9ed"}):
+            self.assertIsNone(reviewed_card_exclusion({**card, **change}, reviews), change)
+        with self.assertRaisesRegex(ValueError, "Unsupported Magic card exclusion"):
+            reviewed_card_exclusion(card, {uuid(1): {**reviews[uuid(1)], "type": "notSold"}})
+
     def test_holds_only_the_product_with_clear_identity_disagreement(self):
         base = {"object": "card", "name": "Printed Title", "collector_number": "42", "set": "abc",
                 "lang": "en", "digital": False, "games": ["paper"], "finishes": ["nonfoil"], "layout": "normal"}
