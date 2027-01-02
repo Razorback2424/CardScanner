@@ -25,7 +25,7 @@ class LorcanaDiscoveryBuilderTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             builder.footer('1/204 • FR • 1')
 
-    def build_fixture(self, mutate=None, evidence=None, published=None):
+    def build_fixture(self, mutate=None, evidence=None, published=None, **reviews):
         source = dict(metadata=dict(language='en', formatVersion='2.4.0', generatedOn='2026-10-10T17:54:17'),
                       sets={'1': dict(name='The First Chapter', prereleaseDate='2023-08-18', releaseDate='2023-09-01',
                                       cardCounts=dict(total=1))}, cards=[dict(id=1, setCode='1', fullIdentifier='1/204 • EN • 1',
@@ -43,11 +43,36 @@ class LorcanaDiscoveryBuilderTests(unittest.TestCase):
             (path / 'groups.json').write_text(json.dumps(groups))
             (path / '1.json').write_text(json.dumps(products))
             evidence_path = None
-            if evidence or published:
+            if evidence or published or reviews:
                 evidence_path = path / 'evidence.json'
                 evidence_path.write_text(json.dumps(dict(schemaVersion=1, records=evidence or [],
-                                                        publishedCards=published or [])))
+                                                        publishedCards=published or [], **reviews)))
             return builder.build(path / 'cards.json', path / 'groups.json', path, evidence_path)
+
+    def test_held_product_stays_out_of_browse_until_approved_and_fails_when_it_changes(self):
+        def add(source, products):
+            products['results'].append(dict(productId=77, name='New Promo', groupId=1, categoryId=71,
+                imageUrl='https://example.com/promo.jpg', presaleInfo={},
+                extendedData=[dict(name='Rarity', value='Promo'), dict(name='Number', value='9')]))
+            products['totalItems'] = 2
+        held = dict(productID=77, expectedName='New Promo', reason='waiting')
+        self.assertEqual(len(self.build_fixture(add)['cards']), 2)
+        result = self.build_fixture(add, heldProducts=[held])
+        self.assertEqual(len(result['cards']), 1)
+        self.assertEqual(result['coverage']['excludedProducts'], [dict(productID=77, reason='waiting')])
+        for wrong in ([dict(held, expectedName='Old Name')], [dict(held, productID=78)], [held, held]):
+            with self.assertRaises(ValueError):
+                self.build_fixture(add, heldProducts=wrong)
+
+    def test_image_replacement_must_match_the_exact_source_card(self):
+        proof = dict(sourceCardID='lorcanajson:en:1', printedIdentifier='1/204 • EN • 1', approval='fixture',
+                     previousImageURL='https://example.com/old.jpg', imageURL='https://example.com/ariel.jpg')
+        self.assertNotIn('imageReplacements', self.build_fixture()['coverage'])
+        self.assertEqual(self.build_fixture(imageReplacements=[proof])['coverage']['imageReplacements'], [proof])
+        for change in (dict(imageURL='https://example.com/other.jpg'), dict(approval=''),
+                       dict(previousImageURL='https://example.com/ariel.jpg'), dict(sourceCardID='lorcanajson:en:2')):
+            with self.assertRaisesRegex(ValueError, 'Invalid Lorcana image replacement'):
+                self.build_fixture(imageReplacements=[dict(proof, **change)])
 
     def test_source_count_mismatch_and_duplicate_cards_fail(self):
         def mismatch(source, products):

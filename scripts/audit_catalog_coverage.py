@@ -615,7 +615,8 @@ def lorcana(audit, baseline_ref=None, publisher_gallery=None, market_capture=Non
     if baseline_ref is not None:
         previous = subprocess.run(['git', 'show', f"{baseline_ref}:{(root / 'market.json').as_posix()}"],
                                   cwd=audit.repo, capture_output=True, check=True).stdout
-        validate_previous(market, decode_json(previous, 'previous Lorcana market catalog'))
+        validate_previous(market, decode_json(previous, 'previous Lorcana market catalog'),
+                          discovery['coverage'].get('imageReplacements', []))
     require(market['discoverySHA256'] == audit.sources[(root / 'discovery.json').as_posix()]['sha256'],
         'Lorcana physical catalog is bound to different discovery bytes')
     validate_source_universes(discovery['cards'], market)
