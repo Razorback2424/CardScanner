@@ -123,6 +123,48 @@ class PokemonFinishCoverageTests(unittest.TestCase):
         }
         coverage.write_json(self.historical_path, self.historical)
 
+    def signed_only(self, *finishes):
+        """Move the fixture to a set only the signed catalog carries, with one card sold as Normal."""
+        coverage.write_json(self.snapshot / "manifest.json", {"entries": [
+            {"providerID": "other", "resource": "sets/opaque.json", "set": {"name": "Other"}}]})
+        self.signed_path = self.root / coverage.SIGNED_SNAPSHOT
+        coverage.write_json(self.signed_path, {
+            "entries": [{"providerSetID": "sample", "displayName": "Signed Promos", "officialCount": None}],
+            "checklistInputs": {"sample": {"cards": [
+                {"id": "sample-001", "localId": "001", "name": "Alpha", "setID": "sample",
+                 "variants": dict.fromkeys(finishes, True)}]}},
+            "checklists": {"sample": [{"providerCardID": "sample-001", "localID": "001", "name": "Alpha"}]}})
+        self.fixture["products"]["results"] = [{"productId": 1, "categoryId": 3, "groupId": 55, "name": "Alpha",
+                                                "extendedData": [{"name": "Number", "value": "001"}]}]
+        self.fixture["prices"]["results"] = [{"productId": 1, "subTypeName": "Normal", "marketPrice": 1}]
+
+    def test_signed_only_set_certifies_from_its_retained_catalog_slice(self):
+        self.signed_only("normal")
+        report = self.report()
+        self.assertEqual(report["setName"], "Signed Promos")
+        self.assertEqual([path.name for path in (self.capture / "checklist").iterdir()], [coverage.SIGNED_CHECKLIST])
+        retained = coverage.read_json(self.capture / "checklist" / coverage.SIGNED_CHECKLIST)
+        self.assertEqual(list(retained["checklists"]), ["sample"])
+        self.assertEqual(coverage.certify(self.root, "sample"), 1)
+        certificate = coverage.read_json(self.snapshot / "finish-coverage.json")["sets"]["sample"]
+        self.assertEqual(certificate["cards"], {"sample-001": ["normal"]})
+        self.assertNotIn("slotChanges", certificate)
+        replayed = coverage.replay(self.root, self.capture)["sets"]
+        self.assertEqual([row["cardRows"]["sample-001"]["baseline"] for row in replayed.values()], ["agree"])
+
+    def test_signed_only_certificate_refuses_a_changed_catalog_and_an_unsold_finish(self):
+        self.signed_only("normal")
+        self.report()
+        document = coverage.read_json(self.signed_path)
+        document["checklistInputs"]["sample"]["cards"][0]["variants"] = {"normal": True, "holo": True}
+        coverage.write_json(self.signed_path, document)
+        with self.assertRaisesRegex(ValueError, "checklist bytes"):
+            coverage.certify(self.root, "sample")
+        # The market omitting Holo never certifies the card without it.
+        self.report("second")
+        with self.assertRaisesRegex(ValueError, "unresolved cards: sample-001"):
+            coverage.certify(self.root, "sample", revision="second")
+
     def test_report_matches_numbers_and_preserves_named_parallels(self):
         result = self.report()
         self.assertEqual(result["resolutions"], {})
