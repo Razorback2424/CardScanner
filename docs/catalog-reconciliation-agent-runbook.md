@@ -160,6 +160,11 @@ Decisions in prose go in [collector conventions](research/pokemon-finish-coverag
 1. Capture: `python3 scripts/capture_pokemon_tcgcsv.py --root <SSD>/capture`.
 2. Measure (writes nothing):
    `python3 scripts/certify_pokemon_finish_coverage.py report-all --source <capture> --ledger <SSD>/ledger-N.json`.
+   `report-all` reads only the bundled checklist snapshot. Signed sets outside it
+   (Black Star promos, POP, McDonald's, trainer kits, `si1`, `30th`, `30th-c`,
+   `me06`) have their own read-only ledger, so "0 open rows" from `report-all`
+   says nothing about them:
+   `python3 scripts/audit_pokemon_signed_finishes.py --source <capture> --ledger <SSD>/signed-ledger-N.json`.
 3. Apply: `certify-all --source <capture> --ledger <SSD>/ledger-N.json --revision <YYYY-MM-DD>`.
    It rewrites `TradingCardScanner/PokemonChecklistSnapshot/finish-coverage.json`
    and adds evidence under `docs/research/pokemon-finish-coverage/captures/<set>/<revision>/`.

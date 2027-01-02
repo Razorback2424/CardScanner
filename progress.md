@@ -1,3 +1,10 @@
+# 2027-01-02 — First finish ledger for Pokémon sets outside the checklist snapshot
+
+- `report-all` reads only the bundled checklist snapshot, so its "0 open rows" never covered 54 signed sets (2,510 cards): Black Star promos, POP, McDonald's, trainer kits, Southern Islands, both 30th Celebration sets and Delta Reign. `scripts/audit_pokemon_signed_finishes.py` now measures them offline and read-only.
+- Against the 2027-01-01 TCGCSV build: 1,059 cards agree and 1,451 are open, in 1,559 ledger rows. Thirteen sets (191 cards) have no open row.
+- No set was certified and no finish changed. `report-all` output is byte-identical to before.
+- Open: the certifier cannot yet certify a set that exists only in the signed catalog.
+
 # 2026-12-27 — Centering finds the card edge more precisely
 
 - Each card edge is now found as one straight line, the strongest color edge near Vision's outline. The old code compared the edge with pixels inside the artwork and often moved a good edge to a worse place. An inner frame that falls outside the card is no longer suggested.
