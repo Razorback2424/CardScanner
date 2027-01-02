@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2027-01-02-signed",
+  "setID": "pop1",
+  "setName": "POP Series 1",
+  "tcgplayerGroupID": 1422,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2027-01-02T15:25:05+00:00",
+  "sourceBuild": "2027-01-01T20:05:48+0000",
+  "checklistSources": {
+    "signed-checklist.json": "61c458917a13f5564c85e1066da11ec3337a9804d14490f0d8869dac8b620bab"
+  },
+  "finishEvidenceSHA256": "57d05ed9cea7e51fe1eedc348fb54e011470d3ef755d2e97b644607fc630cdbe",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1422/products",
+      "sha256": "f0fd07d01624041925090fe3f28e53f543eea900b029ce2c735d31b3bcaae0fd"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1422/prices",
+      "sha256": "cd5bbf2159a6da3afaefcfbfd05c5477b902e4412f8c2bfb85f9d6114643e6fa"
+    }
+  },
+  "cards": {
+    "pop1-1": {
+      "number": "1",
+      "name": "Blaziken",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 83905,
+          "name": "Blaziken",
+          "number": "001/017",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-2": {
+      "number": "2",
+      "name": "Metagross",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 87336,
+          "name": "Metagross",
+          "number": "002/017",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-3": {
+      "number": "3",
+      "name": "Rayquaza",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 88624,
+          "name": "Rayquaza",
+          "number": "003/017",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-4": {
+      "number": "4",
+      "name": "Sceptile",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 88946,
+          "name": "Sceptile",
+          "number": "004/017",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-5": {
+      "number": "5",
+      "name": "Swampert",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 89677,
+          "name": "Swampert",
+          "number": "005/017",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-6": {
+      "number": "6",
+      "name": "Beautifly",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 83756,
+          "name": "Beautifly",
+          "number": "006/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-7": {
+      "number": "7",
+      "name": "Masquerain",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 87245,
+          "name": "Masquerain",
+          "number": "007/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-8": {
+      "number": "8",
+      "name": "Murkrow",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 87650,
+          "name": "Murkrow",
+          "number": "008/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-9": {
+      "number": "9",
+      "name": "Pupitar",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 88448,
+          "name": "Pupitar",
+          "number": "009/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-10": {
+      "number": "10",
+      "name": "Torkoal",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 89967,
+          "name": "Torkoal",
+          "number": "010/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-11": {
+      "number": "11",
+      "name": "Larvitar",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 86636,
+          "name": "Larvitar",
+          "number": "011/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-12": {
+      "number": "12",
+      "name": "Minun",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 87483,
+          "name": "Minun",
+          "number": "012/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-13": {
+      "number": "13",
+      "name": "Plusle",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 88163,
+          "name": "Plusle",
+          "number": "013/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-14": {
+      "number": "14",
+      "name": "Surskit",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 89647,
+          "name": "Surskit",
+          "number": "014/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-15": {
+      "number": "15",
+      "name": "Swellow",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 89690,
+          "name": "Swellow",
+          "number": "015/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-16": {
+      "number": "16",
+      "name": "Armaldo ex",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 83623,
+          "name": "Armaldo ex (Non-Holo)",
+          "number": "016/017",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 97806,
+          "name": "Armaldo ex (Holo)",
+          "number": "016/017",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop1-17": {
+      "number": "17",
+      "name": "Tyranitar ex",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 90124,
+          "name": "Tyranitar ex (Holo)",
+          "number": "017/017",
+          "subtypes": [
+            "Holofoil"
+          ]
+        },
+        {
+          "productId": 97807,
+          "name": "Tyranitar ex (Non-Holo)",
+          "number": "017/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "resolutions": {}
+}

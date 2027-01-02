@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2027-01-02-signed",
+  "setID": "2017sm",
+  "setName": "McDonald's Collection 2017",
+  "tcgplayerGroupID": 2148,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2027-01-02T15:25:00+00:00",
+  "sourceBuild": "2027-01-01T20:05:48+0000",
+  "checklistSources": {
+    "signed-checklist.json": "28ce28c2e7d162c16ea68f5804d5209af25321a0a3dd5657272ae1254a6b5725"
+  },
+  "finishEvidenceSHA256": "57d05ed9cea7e51fe1eedc348fb54e011470d3ef755d2e97b644607fc630cdbe",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2148/products",
+      "sha256": "5a0da8d406bdbea1882f52bfd6e5c8ea4024866b3a5dbe2d1b80122160447c6e"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/2148/prices",
+      "sha256": "42760f0ae777ac9d3538415d8c398058602c0aeb125fb5f7892b7808e12f2275"
+    }
+  },
+  "cards": {
+    "2017sm-1": {
+      "number": "1",
+      "name": "Rowlet",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 152681,
+          "name": "Rowlet - 1/12",
+          "number": "001/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2017sm-2": {
+      "number": "2",
+      "name": "Grubbin",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 152682,
+          "name": "Grubbin - 2/12",
+          "number": "002/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2017sm-3": {
+      "number": "3",
+      "name": "Litten",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 152683,
+          "name": "Litten - 3/12",
+          "number": "003/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2017sm-4": {
+      "number": "4",
+      "name": "Popplio",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 152684,
+          "name": "Popplio - 4/12",
+          "number": "004/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2017sm-5": {
+      "number": "5",
+      "name": "Pikachu",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 152685,
+          "name": "Pikachu - 5/12",
+          "number": "005/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2017sm-6": {
+      "number": "6",
+      "name": "Cosmog",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 152686,
+          "name": "Cosmog - 6/12",
+          "number": "006/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2017sm-7": {
+      "number": "7",
+      "name": "Crabrawler",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 152687,
+          "name": "Crabrawler - 7/12",
+          "number": "007/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2017sm-8": {
+      "number": "8",
+      "name": "Alolan Meowth",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 152688,
+          "name": "Alolan Meowth - 8/12",
+          "number": "008/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2017sm-9": {
+      "number": "9",
+      "name": "Alolan Diglett",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 152689,
+          "name": "Alolan Diglett - 9/12",
+          "number": "009/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2017sm-10": {
+      "number": "10",
+      "name": "Cutiefly",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 152690,
+          "name": "Cutiefly - 10/12",
+          "number": "010/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2017sm-11": {
+      "number": "11",
+      "name": "Pikipek",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 152692,
+          "name": "Pikipek - 11/12",
+          "number": "011/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2017sm-12": {
+      "number": "12",
+      "name": "Yungoos",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 152693,
+          "name": "Yungoos - 12/12",
+          "number": "012/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "resolutions": {}
+}

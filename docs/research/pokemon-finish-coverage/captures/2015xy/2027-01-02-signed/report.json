@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2027-01-02-signed",
+  "setID": "2015xy",
+  "setName": "McDonald's Collection 2015",
+  "tcgplayerGroupID": 1694,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2027-01-02T15:24:59+00:00",
+  "sourceBuild": "2027-01-01T20:05:48+0000",
+  "checklistSources": {
+    "signed-checklist.json": "24ab9e5d3b95db07b42c0571e44ddff1c0ef27c6a6a1c7726befd5213e2d9ecb"
+  },
+  "finishEvidenceSHA256": "57d05ed9cea7e51fe1eedc348fb54e011470d3ef755d2e97b644607fc630cdbe",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1694/products",
+      "sha256": "08376bd906ec5bd0f45db7ebfc89dee3ee229da0ccbeb8083e62f3bf2f3ed6d7"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1694/prices",
+      "sha256": "9e3eeed9c1a3633370887a1d72004bea760eca2616c394c463e1daebf0644913"
+    }
+  },
+  "cards": {
+    "2015xy-1": {
+      "number": "1",
+      "name": "Treecko",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 110429,
+          "name": "Treecko - 1/12",
+          "number": "001/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2015xy-2": {
+      "number": "2",
+      "name": "Lotad",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 110422,
+          "name": "Lotad - 2/12",
+          "number": "002/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2015xy-3": {
+      "number": "3",
+      "name": "Torchic",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 110433,
+          "name": "Torchic - 3/12",
+          "number": "003/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2015xy-4": {
+      "number": "4",
+      "name": "Staryu",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 110431,
+          "name": "Staryu - 4/12",
+          "number": "004/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2015xy-5": {
+      "number": "5",
+      "name": "Mudkip",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 110427,
+          "name": "Mudkip - 5/12",
+          "number": "005/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2015xy-6": {
+      "number": "6",
+      "name": "Pikachu",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 110424,
+          "name": "Pikachu - 6/12",
+          "number": "006/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2015xy-7": {
+      "number": "7",
+      "name": "Electrike",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 110428,
+          "name": "Electrike - 7/12",
+          "number": "007/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2015xy-8": {
+      "number": "8",
+      "name": "Rhyhorn",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 110426,
+          "name": "Rhyhorn - 8/12",
+          "number": "008/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2015xy-9": {
+      "number": "9",
+      "name": "Meditite",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 110425,
+          "name": "Meditite - 9/12",
+          "number": "009/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2015xy-10": {
+      "number": "10",
+      "name": "Marill",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 110430,
+          "name": "Marill - 10/12",
+          "number": "010/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2015xy-11": {
+      "number": "11",
+      "name": "Zigzagoon",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 110423,
+          "name": "Zigzagoon - 11/12",
+          "number": "011/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "2015xy-12": {
+      "number": "12",
+      "name": "Skitty",
+      "checklist": [
+        "holo"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo"
+      ],
+      "market": [
+        "holo"
+      ],
+      "products": [
+        {
+          "productId": 110432,
+          "name": "Skitty - 12/12",
+          "number": "012/012",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "resolutions": {}
+}

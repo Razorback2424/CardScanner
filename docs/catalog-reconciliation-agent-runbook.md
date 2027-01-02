@@ -165,6 +165,10 @@ Decisions in prose go in [collector conventions](research/pokemon-finish-coverag
    `me06`) have their own read-only ledger, so "0 open rows" from `report-all`
    says nothing about them:
    `python3 scripts/audit_pokemon_signed_finishes.py --source <capture> --ledger <SSD>/signed-ledger-N.json`.
+   Certify one of these sets by itself, and only when that ledger shows it with no open rows:
+   `certify_pokemon_finish_coverage.py report <set> --group <id> --source <capture> --revision <name>`,
+   then `certify <set> --revision <name>`. Its checklist is its slice of the
+   signed catalog, which the capture keeps as `checklist/signed-checklist.json`.
 3. Apply: `certify-all --source <capture> --ledger <SSD>/ledger-N.json --revision <YYYY-MM-DD>`.
    It rewrites `TradingCardScanner/PokemonChecklistSnapshot/finish-coverage.json`
    and adds evidence under `docs/research/pokemon-finish-coverage/captures/<set>/<revision>/`.

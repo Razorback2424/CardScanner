@@ -21,6 +21,11 @@ complete capture_pokemon_tcgcsv.py snapshot offline against every bundled set
 and writes a reason-coded ledger. certify-all also captures and certifies, with
 the unchanged single-set report and certify rules, each set whose every card
 is a mechanical agree with no set-level blocker. It never writes resolutions.
+
+Signed-only sets (Black Star promos, POP, McDonald's and others the bundled
+checklist directory does not carry) are certified one at a time with report and
+certify. Their checklist is the set's slice of the signed catalog snapshot, and
+the capture retains that slice. report-all still measures bundled sets only.
 """
 from __future__ import annotations
 
@@ -50,6 +55,7 @@ GROUP_LINKS = Path("publisher/pokemon-finish-coverage-groups.json")
 CONVENTIONS = Path("publisher/pokemon-finish-conventions.json")
 REVIEWED_OBJECTS = Path("publisher/pokemon-reviewed-physical-objects.json")
 SIGNED_SNAPSHOT = Path("TradingCardScanner/PokemonCatalogRelease/pokemon-catalog-snapshot.json")
+SIGNED_CHECKLIST = "signed-checklist.json"
 REPORT_VERSION = 2
 FIRST_REVISION = "initial"
 STANDARD = (
@@ -122,16 +128,42 @@ def write_json(path, value):
             temp.unlink(missing_ok=True)
 
 
+def bundled_entries(snapshot, set_id):
+    path = snapshot / "manifest.json"
+    return [entry for entry in read_json(path)["entries"] if entry["providerID"] == set_id] if path.is_file() else []
+
+
+def signed_only_document(snapshot, set_id):
+    """The signed catalog's slice for a set the bundled checklist directory does not carry, or None.
+
+    The live directory reads the signed snapshot beside it. A capture reads the slice it retained.
+    """
+    if bundled_entries(snapshot, set_id):
+        return None
+    retained = snapshot / SIGNED_CHECKLIST
+    path = retained if retained.is_file() else snapshot.parent / SIGNED_SNAPSHOT.relative_to(SNAPSHOT.parent)
+    document = read_json(path) if path.is_file() else {"checklists": {}}
+    if set_id not in document["checklists"]:
+        return None
+    return {"entries": [entry for entry in document["entries"] if entry["providerSetID"] == set_id],
+            "checklistInputs": {set_id: document["checklistInputs"][set_id]},
+            "checklists": {set_id: document["checklists"][set_id]}}
+
+
 def checklist_entries(snapshot, set_id):
-    manifest = read_json(snapshot / "manifest.json")
-    entries = [entry for entry in manifest["entries"] if entry["providerID"] == set_id]
-    if not entries:
-        raise ValueError(f"Set {set_id} is absent from the bundled manifest")
-    return entries
+    if entries := bundled_entries(snapshot, set_id):
+        return entries
+    if document := signed_only_document(snapshot, set_id):
+        return [{"providerID": set_id, "set": {"name": entry["displayName"]}, "officialCount": entry.get("officialCount")}
+                for entry in document["entries"]]
+    raise ValueError(f"Set {set_id} is absent from the bundled manifest and the signed catalog")
 
 
 def checklist(root, set_id, *, aggregate_evidence=None, snapshot=None):
     snapshot = snapshot or root / SNAPSHOT
+    if document := signed_only_document(snapshot, set_id):
+        cards, name, _ = signed_checklist(document, set_id)
+        return cards, {SIGNED_CHECKLIST: digest(packed(document))}, name
     entries = checklist_entries(snapshot, set_id)
     cards, sources = {}, {}
     for entry in entries:
@@ -1012,10 +1044,11 @@ def report(root, set_id, group_id, fetch=read_http, *, revision=None, consulted=
     with tempfile.TemporaryDirectory(prefix=".capture-", dir=capture.parent) as temp:
         stage = Path(temp) / "capture"
         archived = stage / "checklist"
-        for resource in ("manifest.json", *sources):
+        signed_document = signed_only_document(root / SNAPSHOT, set_id)
+        for resource in ((SIGNED_CHECKLIST,) if signed_document else ("manifest.json", *sources)):
             dest = archived / resource
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes((root / SNAPSHOT / resource).read_bytes())
+            dest.write_bytes(packed(signed_document) if signed_document else (root / SNAPSHOT / resource).read_bytes())
         _, archived_sources, _ = checklist(root, set_id, snapshot=archived)
         if archived_sources != sources:
             raise ValueError("Bundled checklist changed during capture")
@@ -1339,7 +1372,9 @@ def slot_variants(snapshot, entries):
 def slot_changes(snapshot, set_id, cards, certified):
     """Per card: aggregate placeholders removed by the checklist reader, then
     finishes the certificate adds to or removes from the remaining slots."""
-    raw = slot_variants(snapshot, checklist_entries(snapshot, set_id))
+    signed_only = not bundled_entries(snapshot, set_id)
+    raw = ({card_id: set(card["checklist"]) for card_id, card in cards.items()} if signed_only
+           else slot_variants(snapshot, checklist_entries(snapshot, set_id)))
     changes = {}
     for card_id, finishes in sorted(certified.items()):
         slots, base, finishes = raw.get(card_id, set()), set(cards[card_id]["checklist"]), set(finishes)
@@ -2233,7 +2268,8 @@ def batch(root, source, ledger_path, *, certify_revision=None, fetch_market=None
         return {family["providerSetID"] for family in read_json(path)["families"]} if path.is_file() else set()
 
     artwork_sets, energy_sets = families("reviewed-artwork-printings.json"), families("reviewed-unnumbered-energy.json")
-    before = sorted(read_json(snapshot / "finish-coverage.json")["sets"])
+    # Certified signed-only sets are outside this measurement, so they are not in its counts.
+    before = sorted(set(read_json(snapshot / "finish-coverage.json")["sets"]) & set(set_ids))
     require_reviewed_objects(root, read_json(snapshot / "finish-coverage.json")["sets"])
     newly_certified, statuses, rows, resolved = [], {}, [], 0
     audited_minimums = minimum_table(ledger(), set())
@@ -2257,7 +2293,7 @@ def batch(root, source, ledger_path, *, certify_revision=None, fetch_market=None
             resolved += len(resolutions)
         statuses[set_id] = status
         rows.extend(set_rows)
-    after = sorted(read_json(snapshot / "finish-coverage.json")["sets"])
+    after = sorted(set(read_json(snapshot / "finish-coverage.json")["sets"]) & set(set_ids))
     source_pin = {"tcgcsvBuild": market.build, "tcgcsvCapture": market.directory.name,
                   "checklistFingerprint": manifest.get("directoryFingerprint"), "reconcilers": reconcile,
                   "certifiedSetsBefore": len(before), "certifiedSetsAfter": len(after),
@@ -2371,6 +2407,8 @@ def main():
     report_parser.add_argument("set_id")
     report_parser.add_argument("--group", required=True, type=int)
     report_parser.add_argument("--revision", help="Name for a new capture directory")
+    report_parser.add_argument("--source", type=Path,
+                               help="Read a completed capture_pokemon_tcgcsv.py snapshot instead of the network")
     replay_parser = commands.add_parser("replay")
     replay_parser.add_argument("--reports", required=True, type=Path)
     replay_parser.add_argument("--market-cache", type=Path, help="Retained market files for legacy reports")
@@ -2391,7 +2429,8 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "report":
-            evidence = report(ROOT, args.set_id, args.group, revision=args.revision)
+            fetch = SnapshotMarket(args.source).fetch if args.source else read_http
+            evidence = report(ROOT, args.set_id, args.group, fetch, revision=args.revision)
             counts = {status: sum(card["status"] == status for card in evidence["cards"].values())
                       for status in ("agree", "conflict", "unmatched")}
             print(f"{args.set_id}: {counts}")

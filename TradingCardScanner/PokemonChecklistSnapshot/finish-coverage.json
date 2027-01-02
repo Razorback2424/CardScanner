@@ -106670,6 +106670,709 @@
         }
       },
       "reviewedAt": "2026-12-18"
+    },
+    "2011bw": {
+      "tcgplayerGroupID": 1401,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/2011bw/2027-01-02-signed/report.json",
+      "cards": {
+        "2011bw-1": [
+          "holo"
+        ],
+        "2011bw-2": [
+          "holo"
+        ],
+        "2011bw-3": [
+          "holo"
+        ],
+        "2011bw-4": [
+          "holo"
+        ],
+        "2011bw-5": [
+          "holo"
+        ],
+        "2011bw-6": [
+          "holo"
+        ],
+        "2011bw-7": [
+          "holo"
+        ],
+        "2011bw-8": [
+          "holo"
+        ],
+        "2011bw-9": [
+          "holo"
+        ],
+        "2011bw-10": [
+          "holo"
+        ],
+        "2011bw-11": [
+          "holo"
+        ],
+        "2011bw-12": [
+          "holo"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    "2012bw": {
+      "tcgplayerGroupID": 1427,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/2012bw/2027-01-02-signed/report.json",
+      "cards": {
+        "2012bw-1": [
+          "holo"
+        ],
+        "2012bw-2": [
+          "holo"
+        ],
+        "2012bw-3": [
+          "holo"
+        ],
+        "2012bw-4": [
+          "holo"
+        ],
+        "2012bw-5": [
+          "holo"
+        ],
+        "2012bw-6": [
+          "holo"
+        ],
+        "2012bw-7": [
+          "holo"
+        ],
+        "2012bw-8": [
+          "holo"
+        ],
+        "2012bw-9": [
+          "holo"
+        ],
+        "2012bw-10": [
+          "holo"
+        ],
+        "2012bw-11": [
+          "holo"
+        ],
+        "2012bw-12": [
+          "holo"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    "2014xy": {
+      "tcgplayerGroupID": 1692,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/2014xy/2027-01-02-signed/report.json",
+      "cards": {
+        "2014xy-1": [
+          "holo"
+        ],
+        "2014xy-2": [
+          "holo"
+        ],
+        "2014xy-3": [
+          "holo"
+        ],
+        "2014xy-4": [
+          "holo"
+        ],
+        "2014xy-5": [
+          "holo"
+        ],
+        "2014xy-6": [
+          "holo"
+        ],
+        "2014xy-7": [
+          "holo"
+        ],
+        "2014xy-8": [
+          "holo"
+        ],
+        "2014xy-9": [
+          "holo"
+        ],
+        "2014xy-10": [
+          "holo"
+        ],
+        "2014xy-11": [
+          "holo"
+        ],
+        "2014xy-12": [
+          "holo"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    "2015xy": {
+      "tcgplayerGroupID": 1694,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/2015xy/2027-01-02-signed/report.json",
+      "cards": {
+        "2015xy-1": [
+          "holo"
+        ],
+        "2015xy-2": [
+          "holo"
+        ],
+        "2015xy-3": [
+          "holo"
+        ],
+        "2015xy-4": [
+          "holo"
+        ],
+        "2015xy-5": [
+          "holo"
+        ],
+        "2015xy-6": [
+          "holo"
+        ],
+        "2015xy-7": [
+          "holo"
+        ],
+        "2015xy-8": [
+          "holo"
+        ],
+        "2015xy-9": [
+          "holo"
+        ],
+        "2015xy-10": [
+          "holo"
+        ],
+        "2015xy-11": [
+          "holo"
+        ],
+        "2015xy-12": [
+          "holo"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    "2017sm": {
+      "tcgplayerGroupID": 2148,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/2017sm/2027-01-02-signed/report.json",
+      "cards": {
+        "2017sm-1": [
+          "holo"
+        ],
+        "2017sm-2": [
+          "holo"
+        ],
+        "2017sm-3": [
+          "holo"
+        ],
+        "2017sm-4": [
+          "holo"
+        ],
+        "2017sm-5": [
+          "holo"
+        ],
+        "2017sm-6": [
+          "holo"
+        ],
+        "2017sm-7": [
+          "holo"
+        ],
+        "2017sm-8": [
+          "holo"
+        ],
+        "2017sm-9": [
+          "holo"
+        ],
+        "2017sm-10": [
+          "holo"
+        ],
+        "2017sm-11": [
+          "holo"
+        ],
+        "2017sm-12": [
+          "holo"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    "2018sm": {
+      "tcgplayerGroupID": 2364,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/2018sm/2027-01-02-signed/report.json",
+      "cards": {
+        "2018sm-1": [
+          "holo"
+        ],
+        "2018sm-2": [
+          "holo"
+        ],
+        "2018sm-3": [
+          "holo"
+        ],
+        "2018sm-4": [
+          "holo"
+        ],
+        "2018sm-5": [
+          "holo"
+        ],
+        "2018sm-6": [
+          "holo"
+        ],
+        "2018sm-7": [
+          "holo"
+        ],
+        "2018sm-8": [
+          "holo"
+        ],
+        "2018sm-9": [
+          "holo"
+        ],
+        "2018sm-10": [
+          "holo"
+        ],
+        "2018sm-11": [
+          "holo"
+        ],
+        "2018sm-12": [
+          "holo"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    "2019sm": {
+      "tcgplayerGroupID": 2555,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/2019sm/2027-01-02-signed/report.json",
+      "cards": {
+        "2019sm-1": [
+          "holo"
+        ],
+        "2019sm-2": [
+          "holo"
+        ],
+        "2019sm-3": [
+          "holo"
+        ],
+        "2019sm-4": [
+          "holo"
+        ],
+        "2019sm-5": [
+          "holo"
+        ],
+        "2019sm-6": [
+          "holo"
+        ],
+        "2019sm-7": [
+          "holo"
+        ],
+        "2019sm-8": [
+          "holo"
+        ],
+        "2019sm-9": [
+          "holo"
+        ],
+        "2019sm-10": [
+          "holo"
+        ],
+        "2019sm-11": [
+          "holo"
+        ],
+        "2019sm-12": [
+          "holo"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    "2021swsh": {
+      "tcgplayerGroupID": 2782,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/2021swsh/2027-01-02-signed/report.json",
+      "cards": {
+        "2021swsh-1": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-2": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-3": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-4": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-5": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-6": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-7": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-8": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-9": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-10": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-11": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-12": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-13": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-14": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-15": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-16": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-17": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-18": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-19": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-20": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-21": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-22": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-23": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-24": [
+          "holo",
+          "normal"
+        ],
+        "2021swsh-25": [
+          "holo",
+          "normal"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    "2023sv": {
+      "tcgplayerGroupID": 23306,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/2023sv/2027-01-02-signed/report.json",
+      "cards": {
+        "2023sv-1": [
+          "holo"
+        ],
+        "2023sv-2": [
+          "holo"
+        ],
+        "2023sv-3": [
+          "holo"
+        ],
+        "2023sv-4": [
+          "normal"
+        ],
+        "2023sv-5": [
+          "holo"
+        ],
+        "2023sv-6": [
+          "holo"
+        ],
+        "2023sv-7": [
+          "normal"
+        ],
+        "2023sv-8": [
+          "normal"
+        ],
+        "2023sv-9": [
+          "normal"
+        ],
+        "2023sv-10": [
+          "normal"
+        ],
+        "2023sv-11": [
+          "holo"
+        ],
+        "2023sv-12": [
+          "normal"
+        ],
+        "2023sv-13": [
+          "normal"
+        ],
+        "2023sv-14": [
+          "normal"
+        ],
+        "2023sv-15": [
+          "normal"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    "2024sv": {
+      "tcgplayerGroupID": 24163,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/2024sv/2027-01-02-signed/report.json",
+      "cards": {
+        "2024sv-1": [
+          "normal"
+        ],
+        "2024sv-2": [
+          "holo"
+        ],
+        "2024sv-3": [
+          "holo"
+        ],
+        "2024sv-4": [
+          "normal"
+        ],
+        "2024sv-5": [
+          "normal"
+        ],
+        "2024sv-6": [
+          "normal"
+        ],
+        "2024sv-7": [
+          "normal"
+        ],
+        "2024sv-8": [
+          "holo"
+        ],
+        "2024sv-9": [
+          "normal"
+        ],
+        "2024sv-10": [
+          "holo"
+        ],
+        "2024sv-11": [
+          "holo"
+        ],
+        "2024sv-12": [
+          "holo"
+        ],
+        "2024sv-13": [
+          "normal"
+        ],
+        "2024sv-14": [
+          "normal"
+        ],
+        "2024sv-15": [
+          "holo"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    "pop1": {
+      "tcgplayerGroupID": 1422,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/pop1/2027-01-02-signed/report.json",
+      "cards": {
+        "pop1-1": [
+          "holo",
+          "normal"
+        ],
+        "pop1-2": [
+          "holo",
+          "normal"
+        ],
+        "pop1-3": [
+          "holo",
+          "normal"
+        ],
+        "pop1-4": [
+          "holo",
+          "normal"
+        ],
+        "pop1-5": [
+          "holo",
+          "normal"
+        ],
+        "pop1-6": [
+          "normal"
+        ],
+        "pop1-7": [
+          "normal"
+        ],
+        "pop1-8": [
+          "normal"
+        ],
+        "pop1-9": [
+          "normal"
+        ],
+        "pop1-10": [
+          "normal"
+        ],
+        "pop1-11": [
+          "normal"
+        ],
+        "pop1-12": [
+          "normal"
+        ],
+        "pop1-13": [
+          "normal"
+        ],
+        "pop1-14": [
+          "normal"
+        ],
+        "pop1-15": [
+          "normal"
+        ],
+        "pop1-16": [
+          "holo",
+          "normal"
+        ],
+        "pop1-17": [
+          "holo",
+          "normal"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    "pop2": {
+      "tcgplayerGroupID": 1447,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/pop2/2027-01-02-signed/report.json",
+      "cards": {
+        "pop2-1": [
+          "holo",
+          "normal"
+        ],
+        "pop2-2": [
+          "holo",
+          "normal"
+        ],
+        "pop2-3": [
+          "holo",
+          "normal"
+        ],
+        "pop2-4": [
+          "holo",
+          "normal"
+        ],
+        "pop2-5": [
+          "holo",
+          "normal"
+        ],
+        "pop2-6": [
+          "holo",
+          "normal"
+        ],
+        "pop2-7": [
+          "normal"
+        ],
+        "pop2-8": [
+          "normal"
+        ],
+        "pop2-9": [
+          "normal"
+        ],
+        "pop2-10": [
+          "normal"
+        ],
+        "pop2-11": [
+          "normal"
+        ],
+        "pop2-12": [
+          "normal"
+        ],
+        "pop2-13": [
+          "normal"
+        ],
+        "pop2-14": [
+          "normal"
+        ],
+        "pop2-15": [
+          "normal"
+        ],
+        "pop2-16": [
+          "normal"
+        ],
+        "pop2-17": [
+          "holo",
+          "normal"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
+    },
+    "si1": {
+      "tcgplayerGroupID": 648,
+      "evidence": "docs/research/pokemon-finish-coverage/captures/si1/2027-01-02-signed/report.json",
+      "cards": {
+        "si1-1": [
+          "reverse"
+        ],
+        "si1-2": [
+          "normal"
+        ],
+        "si1-3": [
+          "normal"
+        ],
+        "si1-4": [
+          "reverse"
+        ],
+        "si1-5": [
+          "normal"
+        ],
+        "si1-6": [
+          "normal"
+        ],
+        "si1-7": [
+          "reverse"
+        ],
+        "si1-8": [
+          "normal"
+        ],
+        "si1-9": [
+          "normal"
+        ],
+        "si1-10": [
+          "normal"
+        ],
+        "si1-11": [
+          "reverse"
+        ],
+        "si1-12": [
+          "normal"
+        ],
+        "si1-13": [
+          "normal"
+        ],
+        "si1-14": [
+          "reverse"
+        ],
+        "si1-15": [
+          "normal"
+        ],
+        "si1-16": [
+          "normal"
+        ],
+        "si1-17": [
+          "reverse"
+        ],
+        "si1-18": [
+          "normal"
+        ]
+      },
+      "reviewedAt": "2027-01-02"
     }
   },
   "printRunSets": {

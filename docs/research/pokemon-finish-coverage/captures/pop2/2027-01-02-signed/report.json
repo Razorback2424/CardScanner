@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 2,
+  "captureRevision": "2027-01-02-signed",
+  "setID": "pop2",
+  "setName": "POP Series 2",
+  "tcgplayerGroupID": 1447,
+  "standard": "Each numbered checklist card must agree with the matching TCGplayer products on exact finishes, or have a cited resolution. Every conflict, unmatched number and Normal review must be resolved. Market listings are evidence of membership. Physical or retail evidence resolves disagreements.",
+  "capturedAt": "2027-01-02T15:25:06+00:00",
+  "sourceBuild": "2027-01-01T20:05:48+0000",
+  "checklistSources": {
+    "signed-checklist.json": "c33ad94d4cca7b43a71582ad30ecd0a679fb434a246aaf471649f656e936bd53"
+  },
+  "finishEvidenceSHA256": "57d05ed9cea7e51fe1eedc348fb54e011470d3ef755d2e97b644607fc630cdbe",
+  "marketSources": {
+    "products": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1447/products",
+      "sha256": "83000e7d3b7990c291cf815b6e27657be228abcee9918eb34c8dda8c1be9bf08"
+    },
+    "prices": {
+      "url": "https://tcgcsv.com/tcgplayer/3/1447/prices",
+      "sha256": "5cb861d6b895b26b92a4ca6103fb67c8b39c4de0f8d120642e16c8e66beb274d"
+    }
+  },
+  "cards": {
+    "pop2-1": {
+      "number": "1",
+      "name": "Entei",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 85271,
+          "name": "Entei",
+          "number": "001/017",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-2": {
+      "number": "2",
+      "name": "Pidgeot",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 88032,
+          "name": "Pidgeot",
+          "number": "002/017",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-3": {
+      "number": "3",
+      "name": "Raikou",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 88533,
+          "name": "Raikou",
+          "number": "003/017",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-4": {
+      "number": "4",
+      "name": "Suicune",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 89602,
+          "name": "Suicune",
+          "number": "004/017",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-5": {
+      "number": "5",
+      "name": "Tauros",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 89762,
+          "name": "Tauros",
+          "number": "005/017",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-6": {
+      "number": "6",
+      "name": "Venusaur",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 90317,
+          "name": "Venusaur",
+          "number": "006/017",
+          "subtypes": [
+            "Holofoil",
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-7": {
+      "number": "7",
+      "name": "Ivysaur",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 86298,
+          "name": "Ivysaur",
+          "number": "007/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-8": {
+      "number": "8",
+      "name": "Mr. Briney's Compassion",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 87586,
+          "name": "Mr. Briney's Compassion",
+          "number": "008/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-9": {
+      "number": "9",
+      "name": "Multi Technical Machine 01",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 87636,
+          "name": "Multi Technical Machine 01",
+          "number": "009/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-10": {
+      "number": "10",
+      "name": "Pokémon Park",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 88231,
+          "name": "Pokemon Park",
+          "number": "010/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-11": {
+      "number": "11",
+      "name": "TV Reporter",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 90084,
+          "name": "TV Reporter",
+          "number": "011/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-12": {
+      "number": "12",
+      "name": "Bulbasaur",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 84031,
+          "name": "Bulbasaur",
+          "number": "012/17",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-13": {
+      "number": "13",
+      "name": "Cacnea",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 84072,
+          "name": "Cacnea",
+          "number": "013/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-14": {
+      "number": "14",
+      "name": "Luvdisc",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 86934,
+          "name": "Luvdisc",
+          "number": "014/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-15": {
+      "number": "15",
+      "name": "Phanpy",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 88000,
+          "name": "Phanpy",
+          "number": "015/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-16": {
+      "number": "16",
+      "name": "Pikachu",
+      "checklist": [
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "normal"
+      ],
+      "market": [
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 88081,
+          "name": "Pikachu",
+          "number": "016/017",
+          "subtypes": [
+            "Normal"
+          ]
+        }
+      ],
+      "status": "agree"
+    },
+    "pop2-17": {
+      "number": "17",
+      "name": "Celebi ex",
+      "checklist": [
+        "holo",
+        "normal"
+      ],
+      "minimum": [],
+      "normalNeedsReview": false,
+      "required": [
+        "holo",
+        "normal"
+      ],
+      "market": [
+        "holo",
+        "normal"
+      ],
+      "products": [
+        {
+          "productId": 84151,
+          "name": "Celebi ex (Non-Holo)",
+          "number": "017/017",
+          "subtypes": [
+            "Normal"
+          ]
+        },
+        {
+          "productId": 97808,
+          "name": "Celebi ex (Holo)",
+          "number": "017/017",
+          "subtypes": [
+            "Holofoil"
+          ]
+        }
+      ],
+      "status": "agree"
+    }
+  },
+  "resolutions": {}
+}

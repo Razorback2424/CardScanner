@@ -1389,6 +1389,11 @@ final class VariantResolverTests: XCTestCase {
         let minimums = try decoder.decode([String: PokemonFinishMinimumCatalog.Entry].self,
             from: Data(contentsOf: bundle.appendingPathComponent("finish-minimums.json")))
         let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        // Sets only the signed catalog carries have no bundled checklist file. Their certificate must equal what
+        // the app projects from the signed cards on its own, so it never adds or removes a finish.
+        let signed = try PokemonCatalogV2.bundledContents(keys: PokemonCatalogV2Bootstrap.keys(
+            Bundle.main.object(forInfoDictionaryKey: "POKEMON_CATALOG_V2_PINNED_KEYS") as? String, forbidden: []))
+        let signedInputs = try signed.checklistInputs()
         for (setID, certificate) in PokemonFinishCoverage.sets {
             let evidenceURL = repo.appendingPathComponent(certificate.evidence)
             XCTAssertTrue(FileManager.default.fileExists(atPath: evidenceURL.path), certificate.evidence)
@@ -1398,7 +1403,18 @@ final class VariantResolverTests: XCTestCase {
             let resolutions = report["resolutions"] as? [String: [String: Any]] ?? [:]
             XCTAssertTrue(Set((certificate.slotChanges ?? [:]).keys).isSubset(of: certificate.cards.keys), setID)
             let entries = manifest.entries.filter { $0.providerID == setID }
-            XCTAssertFalse(entries.isEmpty, setID)
+            if entries.isEmpty {
+                let input = try XCTUnwrap(signedInputs[setID], setID)
+                let projected = try PokemonFinishCoverage.$certifiedForTesting.withValue([:]) {
+                    try PokemonMasterSetChecklistBuilder.buildSigned([setID: input], registry: signed.registry(),
+                                                                     generatedAt: signed.release.generatedAt)
+                }
+                let slots = Dictionary(grouping: projected.checklists.values.joined(), by: \.providerID)
+                    .mapValues { Set($0.compactMap { $0.masterSetVariant?.id }) }
+                XCTAssertEqual(slots, certificate.cards.mapValues(Set.init), setID)
+                XCTAssertNil(certificate.slotChanges, setID)
+                continue
+            }
             var seen = Set<String>()
             for entry in entries {
                 // Read the bundled slots before read-time projections can mask drift.

@@ -13,13 +13,13 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
         let staff = try XCTUnwrap(PokemonCatalogStampVariant.make(base: .holo, stamps: ["set-logo", "staff"]))
         let center = try XCTUnwrap(PokemonCatalogStampVariant.make(base: .holo, stamps: ["pokemon-center"]))
         let cosmos = PhysicalVariant.pokemonFoilPattern("cosmos")
-        let expected: [(id: String, name: String, number: String, choices: [(PhysicalVariant, Int?, String?)])] = [
+        let expected: [(id: String, name: String, number: String, choices: [(PhysicalVariant, Int, String)])] = [
             ("me06-021", "Magmortar", "021/103", [(.normal, 732417, "Magmortar - 021/103")]),
             ("me06-075", "Kommo-o", "075/103", [(.normal, 732418, "Kommo-o")]),
             ("mep-111", "Masquerain", "111", [(prerelease, 730455, "Masquerain - 111"), (staff, 730456, "Masquerain - 111 [Staff]")]),
             ("mep-112", "Magmortar", "112", [(prerelease, 730453, "Magmortar - 112"), (staff, 730454, "Magmortar - 112 [Staff]")]),
             ("mep-113", "Enamorus", "113", [(prerelease, 730451, "Enamorus - 113"), (staff, 730452, "Enamorus - 113 [Staff]")]),
-            ("mep-114", "Kommo-o", "114", [(prerelease, 730130, "Kommo-o - 114"), (staff, nil, nil)]),
+            ("mep-114", "Kommo-o", "114", [(prerelease, 730130, "Kommo-o - 114"), (staff, 734563, "Kommo-o - 114 [Staff]")]),
             ("mep-115", "Spritzee", "115", [(cosmos, 732591, "Spritzee - 115 (Cosmos Holo)")]),
             ("mep-116", "Seel", "116", [(cosmos, 731807, "Seel - 116 (Cosmos Holo)")]),
             ("mep-117", "Kyogre", "117", [(.holo, 731799, "Kyogre - 117"), (center, 732872, "Kyogre - 117 (Pokemon Center Exclusive)")]),
@@ -32,7 +32,6 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
             var prices: [[String: Any]] = []
             for card in expected where card.id.hasPrefix(prefix) {
                 for (_, productID, marketName) in card.choices {
-                    guard let productID, let marketName else { continue }
                     let fields = productID == 732872 ? [] : [["name": "Number", "value": card.number]]
                     products.append(["productId": productID, "categoryId": 3, "groupId": group, "name": marketName,
                                      "extendedData": fields])
@@ -106,29 +105,20 @@ final class PokemonTCGCSVPriceTests: XCTestCase {
                 XCTAssertTrue(PokemonVariantPolicy.allowsAcquisition(of: scanned, finish: variant, printRun: nil))
                 XCTAssertEqual(CardPricing.tcgplayerProductID(for: scanned, variant: variant, printRun: nil), productID)
                 let collected = CollectedCard(card: scanned, resolved: .init(variant: variant, resolution: .userConfirmed))
-                XCTAssertEqual(collected.tcgplayerProductID, productID.map(String.init))
+                XCTAssertEqual(collected.tcgplayerProductID, String(productID))
                 let quote = try await browse.price(for: summary, variant: variant)
                 let refreshed = try await adapter.refresh(.init(identity: .legacy(scanned), variant: variant,
                     pokemonPrintRun: nil, catalogRefreshOverride: { throw PriceQuoteError.identityMismatch }))
                 XCTAssertEqual(refreshed, quote)
-                if let productID {
-                    let lane = isDeck ? "Normal" : "Holofoil"
-                    let url = "https://www.tcgplayer.com/product/\(productID)?Printing=\(lane)"
-                    XCTAssertEqual(TCGplayerLinkBuilder.destination(for: detailed, summary: summary)?.url.absoluteString, url)
-                    XCTAssertEqual(CardMarketHistoryRequest(card: collected).providerPrinting, lane)
-                    if productID == 732872 { XCTAssertEqual(quote, .unavailable(.tcgCSV)) }
-                    else {
-                        guard case let .price(amount) = quote else { return XCTFail("Missing exact quote \(productID)") }
-                        XCTAssertEqual(amount.sourceVariantID, "tcgplayer:\(productID):\(lane)")
-                        XCTAssertEqual(amount.unitMarketPriceUSD, Double(productID) / 1000)
-                    }
-                } else {
-                    XCTAssertEqual(quote, .unavailable(nil))
-                    XCTAssertNil(summary.imageURL)
-                    XCTAssertEqual(summary.limitlessArtworkAuthorized, false)
-                    XCTAssertNil(TCGplayerLinkBuilder.destination(for: detailed, summary: summary))
-                    collected.tcgplayerProductID = "730130"
-                    XCTAssertNil(TCGplayerLinkBuilder.destination(for: collected))
+                let lane = isDeck ? "Normal" : "Holofoil"
+                let url = "https://www.tcgplayer.com/product/\(productID)?Printing=\(lane)"
+                XCTAssertEqual(TCGplayerLinkBuilder.destination(for: detailed, summary: summary)?.url.absoluteString, url)
+                XCTAssertEqual(CardMarketHistoryRequest(card: collected).providerPrinting, lane)
+                if productID == 732872 { XCTAssertEqual(quote, .unavailable(.tcgCSV)) }
+                else {
+                    guard case let .price(amount) = quote else { return XCTFail("Missing exact quote \(productID)") }
+                    XCTAssertEqual(amount.sourceVariantID, "tcgplayer:\(productID):\(lane)")
+                    XCTAssertEqual(amount.unitMarketPriceUSD, Double(productID) / 1000)
                 }
             }
         }
