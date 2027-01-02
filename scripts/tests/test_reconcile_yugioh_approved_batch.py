@@ -59,9 +59,9 @@ class ApprovedBatchTests(unittest.TestCase):
         batches = [json.loads(path.read_bytes()) for path in REBUILD_APPROVALS]
         closed = [{(code, reason) for codes in batch["closureRules"].values()
                    for code, reasons in codes.items() for reason in reasons} for batch in batches]
-        self.assertEqual([batch["approvalDate"] for batch in batches], ["2026-12-29", "2027-01-01"])
-        self.assertEqual([len(rows) for rows in closed], [1146, 470])
-        self.assertFalse(closed[0] & closed[1])
+        self.assertEqual([batch["approvalDate"] for batch in batches], ["2026-12-29", "2027-01-01", "2027-01-02"])
+        self.assertEqual([len(rows) for rows in closed], [1146, 470, 71])
+        self.assertEqual(len(set().union(*closed)), sum(map(len, closed)))
         for batch, rows in zip(batches, closed, strict=True):
             self.assertLessEqual({code for code, _ in rows}, batch["codeEvidenceSHA256"].keys())
 

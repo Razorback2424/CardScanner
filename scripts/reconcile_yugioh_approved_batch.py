@@ -13,7 +13,8 @@ import catalog_exceptions
 
 APPROVAL = Path(__file__).with_name("yugioh_20270101_approved_rows.json")
 # Every approved batch a rebuild must keep. A closure recorded only in a signed seed reopens on the next rebuild.
-REBUILD_APPROVALS = (Path(__file__).with_name("yugioh_20261229_approved_rows.json"), APPROVAL)
+REBUILD_APPROVALS = (Path(__file__).with_name("yugioh_20261229_approved_rows.json"), APPROVAL,
+                     Path(__file__).with_name("yugioh_20270102_approved_rows.json"))
 
 
 def evidence_fingerprints(codes, seed, products, cards, reference_inventory):
