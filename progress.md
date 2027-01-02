@@ -1,3 +1,11 @@
+# 2027-01-02 — Unsigned candidate: proven foils for 266 Black Star promos
+
+- Owner-approved. 260 XY, SM and BW promos gain Holo, `BW39`, `BW41`, `BW42` and `BW52` gain Reverse Holo, and `SM65` and `SM86` list Normal and Holo. Sources are in `docs/research/pokemon-finish-coverage/promo-foil-evidence-20270102.json`.
+- Normal is not removed anywhere. It is flagged for review on the 173 XY and BW cards. The 91 other SM promos stay unflagged, because a flag would stop price updates on saved Normal copies ([RF-15](docs/plans/release_followups.md#rf-15--keep-a-saved-normal-cards-price-while-its-finish-is-under-review)).
+- New scans: XY and BW cards ask with the foil as the only choice. SM cards ask Normal or Holo. Before, all 266 saved Normal without asking.
+- Only these 266 of 6,943 signed cards change. No promo set is certified, and the 37 unproven promos are untouched. `report-all` and `revalidate-all` are byte-identical to before.
+- Waiting: app tests, until the Mac is free. Not mergeable alone; like the candidate below it needs a signed revision 5. Nothing was signed or published.
+
 # 2027-01-02 — Unsigned candidate: 13 Pokémon sets certified, Kommo-o Staff linked
 
 - The certifier now reads sets that exist only in the signed catalog. It certified the 13 that had no open rows (191 cards): ten McDonald's sets, POP Series 1 and 2, and Southern Islands. Every certificate equals the finishes the app already shows, so no finish was added or removed.
