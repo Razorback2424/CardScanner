@@ -287,7 +287,11 @@ def reconcile(rows, market, rules_document, evidence, source_links=None):
         gaps.append(entry)
     unused = sorted(set(no_market) - {row['id'] for _, row in accepted_without_market})
     computed = {(h['sourceCardID'], h['reason']) for h in holds.values()}
-    reviewed = {(h['sourceCardID'], h['reason']) for h in declared.values()}
+    # An owner deferral names a marketplace listing that no rule evaluates. It is only
+    # an annotation, so it stays valid while discovery still lists that card.
+    deferred = {row['id'] for row in rows if row['id'].startswith('tcgcsv:') and row['id'] not in owner}
+    reviewed = {(h['sourceCardID'], h['reason']) for h in declared.values()
+                if h['reason'] != 'heldSerialized' or h['sourceCardID'] not in deferred}
     report = dict(schemaVersion=1, rules=summary,
                   reconciled=sorted(row['id'] for _, row, _, _, _ in accepted),
                   holds=sorted(holds.values(), key=lambda h: h['sourceCardID']),

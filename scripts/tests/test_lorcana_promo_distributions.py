@@ -68,6 +68,15 @@ class PromoDistributionTests(unittest.TestCase):
         self.assertEqual(records['lorcanajson:en:3']['distributionID'], 'promo-p2-organized-play')
         self.assertTrue(all(r['physicalReleaseEvidence'] == 'https://example.com/gallery' for r in records.values()))
 
+    def test_owner_deferral_of_an_unruled_listing_is_not_stale(self):
+        deferral = dict(sourceCardID='tcgcsv:71:729853', reason='heldSerialized', detail='Deferred by the owner')
+        self.rules['holds'] = [deferral]
+        _, report = self.run_pass()
+        self.assertEqual(report['staleReviewedHolds'], [('tcgcsv:71:729853', 'heldSerialized')])
+        self.rows.append(dict(card(4, '28', 'Hades - Dark Usurper (Serial Numbered)'), id='tcgcsv:71:729853', setCode='market'))
+        _, report = self.run_pass()
+        self.assertEqual((report['staleReviewedHolds'], report['unreviewedHolds']), ([], []))
+
     def test_replay_is_idempotent(self):
         first, _ = self.run_pass()
         second, _ = self.run_pass(evidence=copy.deepcopy(first))
