@@ -39,6 +39,16 @@ class PrintingFamilyTests(unittest.TestCase):
         rows[0]["extendedData"][0]["value"] = "MP24-EN999"
         self.assertEqual(builder.reviewed_inventories([self.inventory], scope, {23481: "changed-product"}, []), [])
 
+    def test_inventory_whose_two_pins_disagree_is_refused_at_review_time(self):
+        rows = self.fixture["products"]
+        scope = {23481: rows}
+        reviewed = {23481: self.inventory["productsSHA256"]}
+        self.inventory["productIdentitySHA256"] = "0" * 64
+        with self.assertRaisesRegex(AssertionError, "inventory pins disagree: 23481"):
+            builder.reviewed_inventories([self.inventory], scope, reviewed, [])
+        self.inventory["productIdentitySHA256"] = builder.product_identity_digest(rows)
+        self.assertEqual(builder.reviewed_inventories([self.inventory], scope, reviewed, []), [self.inventory])
+
     def test_fractional_capture_is_normalized_in_seed_only(self):
         stamp = '2026-10-23T03:52:27.727390+00:00'
         self.inventory['capturedAt'] = stamp

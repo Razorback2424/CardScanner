@@ -6,7 +6,9 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import catalog_exceptions
-from reconcile_yugioh_approved_batch import APPROVAL, apply_to_rebuild, evidence_fingerprints, pinned_bytes, reconcile
+from reconcile_yugioh_approved_batch import (
+    APPROVAL, REBUILD_APPROVALS, apply_to_rebuild, evidence_fingerprints, pinned_bytes, reconcile,
+)
 
 
 class ApprovedBatchTests(unittest.TestCase):
@@ -52,6 +54,16 @@ class ApprovedBatchTests(unittest.TestCase):
             self.assertEqual(deferred["reason"], original["reason"])
             self.assertEqual(deferred["evidence"]["proof"], original["evidence"]["proof"])
             self.assertEqual(deferred["evidence"]["storageDeferral"]["status"], "deferredUntilAfterLaunch")
+
+    def test_every_approved_batch_survives_a_rebuild(self):
+        batches = [json.loads(path.read_bytes()) for path in REBUILD_APPROVALS]
+        closed = [{(code, reason) for codes in batch["closureRules"].values()
+                   for code, reasons in codes.items() for reason in reasons} for batch in batches]
+        self.assertEqual([batch["approvalDate"] for batch in batches], ["2026-12-29", "2027-01-01"])
+        self.assertEqual([len(rows) for rows in closed], [1146, 470])
+        self.assertFalse(closed[0] & closed[1])
+        for batch, rows in zip(batches, closed, strict=True):
+            self.assertLessEqual({code for code, _ in rows}, batch["codeEvidenceSHA256"].keys())
 
     def test_unapproved_reason_cannot_disappear(self):
         self.rows[-1] = {**self.closed[0], "reason": "nameMismatch"}
