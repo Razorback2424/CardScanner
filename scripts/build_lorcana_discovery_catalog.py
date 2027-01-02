@@ -63,6 +63,11 @@ def build(cards_path, groups_path, products_directory, evidence_path=None):
             raise ValueError('Product evidence requires a public reference and exact name')
         evidence_by_id[row['productID']] = row
     used_evidence = set()
+    # New listings wait here until the owner approves adding them to Browse.
+    held_products = {row['productID']: row for row in evidence.get('heldProducts', [])}
+    if held_products.keys() & evidence_by_id.keys() or len(held_products) != len(evidence.get('heldProducts', [])):
+        raise ValueError('A held product is duplicated or already has reviewed evidence')
+    used_holds = set()
     cards_by_product = collections.defaultdict(list)
     ids = set()
     for card in source['cards']:
@@ -163,6 +168,12 @@ def build(cards_path, groups_path, products_directory, evidence_path=None):
                 if product['productId'] == 652646:
                     excluded_products.append(dict(productID=652646, reason='Five-card marketplace bundle, not an individual card'))
                     continue
+                if held := held_products.get(product['productId']):
+                    if held['expectedName'] != product['name']:
+                        raise ValueError(f"Held product name changed: {product['productId']}")
+                    used_holds.add(product['productId'])
+                    excluded_products.append(dict(productID=product['productId'], reason=held['reason']))
+                    continue
                 explicit = reviewed.get('sourceCardID') if reviewed else None
                 if explicit:
                     matches = [c for c in cards if c['id'] == explicit]
@@ -224,6 +235,14 @@ def build(cards_path, groups_path, products_directory, evidence_path=None):
     assert len({p['id'] for p in sealed}) == len(sealed)
     if set(evidence_by_id) != used_evidence:
         raise ValueError('Product evidence is no longer represented by captured products')
+    if held_products.keys() != used_holds:
+        raise ValueError(f'Held products are no longer separate listings: {sorted(held_products.keys() - used_holds)}')
+    image_replacements = evidence.get('imageReplacements', [])
+    for proof in image_replacements:
+        row = rows_by_id.get(proof['sourceCardID'])
+        if (not row or row['printedIdentifier'] != proof['printedIdentifier'] or row['imageURL'] != proof['imageURL']
+                or proof['previousImageURL'] == proof['imageURL'] or not proof.get('approval')):
+            raise ValueError(f"Invalid Lorcana image replacement: {proof['sourceCardID']}")
     published = evidence.get('publishedCards', [])
     for proof in published:
         identity = proof['sourceID']
@@ -264,6 +283,7 @@ def build(cards_path, groups_path, products_directory, evidence_path=None):
                               supplementalCardCount=len(supplemental), joinedProductIDs=joined_products,
                               productJoins=product_joins, excludedProducts=excluded_products, productEvidence=evidence['records'],
                               publishedCards=published, noMarketPrintings=no_market,
+                              **({'imageReplacements': image_replacements} if image_replacements else {}),
                               sealedCount=len(sealed)))
 
 

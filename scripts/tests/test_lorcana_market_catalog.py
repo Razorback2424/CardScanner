@@ -24,10 +24,10 @@ class MarketCatalogTests(unittest.TestCase):
         self.groupID = 22937
     def tearDown(self):
         self.tmp.cleanup()
-    def run_build(self, ledger=None, review_later=False, review_disney100=False):
+    def run_build(self, ledger=None, review_later=False, review_disney100=False, replacements=()):
         def write(name,obj):
             p=self.root/name;p.write_text(json.dumps(obj));return p
-        discovery=write('discovery.json',dict(cards=self.rows))
+        discovery=write('discovery.json',dict(cards=self.rows,coverage=dict(imageReplacements=list(replacements))))
         baseline=write('base.json',dict(schemaVersion=2,reviewedAt=1,canonicalCards=[],physicalPrintings=[],printFamilies=[],universes=[],corrections=[]))
         write('groups-selected.json',[dict(code=self.row['setCode'],name='Fixture',groupID=self.groupID)])
         write(f'{self.groupID}-products.json',dict(success=True,errors=[],results=self.products,totalItems=len(self.products)))
@@ -160,6 +160,27 @@ class MarketCatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError): validate_previous(changed,m)
         changed=copy.deepcopy(m);changed['physicalPrintings']=[]
         with self.assertRaises(ValueError): validate_previous(changed,m)
+
+    def testReviewedImageReplacementKeepsPublishedEvidence(self):
+        previous, ledger, _ = self.run_build()
+        old, new = self.row['imageURL'], 'https://api.lorcana.ravensburger.com/images/en/set1/1_moved.jpg'
+        self.row['imageURL'] = new
+        proof = dict(sourceCardID=self.row['id'], previousImageURL=old, imageURL=new)
+        with self.assertRaises(ValueError):
+            validate_previous(self.run_build(ledger)[0], previous)
+        current = self.run_build(ledger, replacements=[proof])[0]
+        validate_previous(current, previous, [proof])
+        with self.assertRaises(ValueError):
+            validate_previous(current, previous)
+        printing = current['physicalPrintings'][0]
+        self.assertEqual(printing['imageURL'], new)
+        self.assertEqual({e['reference'] for e in printing['identityEvidence'] if e['kind'] == 'artwork'}, {old, new})
+        self.assertEqual(printing['finishes'], previous['physicalPrintings'][0]['finishes'])
+
+    def testReviewDateCannotMoveBackwards(self):
+        previous = self.run_build()[0]
+        with self.assertRaisesRegex(ValueError, 'review date'):
+            validate_previous(dict(previous, reviewedAt=previous['reviewedAt'] - 1), previous)
 
     def enchanted(self):
         self.row.update(name='Hades - King of Olympus', rarity='Enchanted', number='205', foilTypes=['Lava'],

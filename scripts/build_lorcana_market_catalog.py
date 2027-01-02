@@ -251,6 +251,7 @@ def build(discovery, sources, baseline, assignments, review_later_expansions=Fal
     reviewed_products.update({r['sourceID']: r for r in payload.get('coverage', {}).get('publishedCards', [])})
     # Reviewed real printings that TCGplayer does not list yet: addable, never priced.
     reviewed_products.update({r['sourceCardID']: r for r in payload.get('coverage', {}).get('noMarketPrintings', [])})
+    image_replacements = {r['sourceCardID']: r for r in payload.get('coverage', {}).get('imageReplacements', [])}
     by_footer = collections.defaultdict(list)
     for row in rows:
         if row['footer']:
@@ -468,6 +469,18 @@ def build(discovery, sources, baseline, assignments, review_later_expansions=Fal
                 for k,lane in finishes if lane is not None and k in products_by_finish
                 and products_by_finish[k]['productId'] in usable_price_products
                 and price_lanes[products_by_finish[k]['productId']][lane] == 1])
+        if replaced := image_replacements.get(row['id']):
+            if image != replaced['imageURL']:
+                raise ValueError(f"Reviewed image replacement differs from discovery: {row['id']}")
+            # The app refuses an update that drops published evidence, so the
+            # replaced image stays on record as evidence but is never displayed.
+            previous = replaced['previousImageURL']
+            printing_row['identityEvidence'] += [dict(kind=e['kind'], reference=previous)
+                                                 for e in printing_row['identityEvidence'] if e['reference'] == image]
+            for finish in printing_row['finishes']:
+                if image in finish['evidenceReferences']:
+                    finish['evidenceReferences'].append(previous)
+            refs.append(previous)
         prepared[key].append((row, printing_row, refs, dict(sourceID=row['id'], printingID=printing,
             productID=product['productId'] if product else None, groupID=group['groupID'],
             status='mapped' if printing_row['marketMappings'] else 'verifiedUnpriced')))
@@ -495,14 +508,26 @@ def build(discovery, sources, baseline, assignments, review_later_expansions=Fal
     return manifest, ledger, report
 
 
-def validate_previous(current, previous):
+def validate_previous(current, previous, image_replacements=()):
+    """Refuse a rebuild the app would refuse (LorcanaPhysicalCatalog.validateTransition)."""
+    replaced = {(r['previousImageURL'], r['imageURL']) for r in image_replacements}
+    if current['reviewedAt'] < previous['reviewedAt']:
+        raise ValueError('The review date cannot move backwards; pass --reviewed-at')
+    canonical = {c['id']: set(c['relationshipEvidenceReferences']) for c in current['canonicalCards']}
+    for card in previous['canonicalCards']:
+        if not set(card['relationshipEvidenceReferences']) <= canonical.get(card['id'], set()):
+            raise ValueError(f"Existing card lost relationship evidence: {card['id']}")
     old = {p['id']: p for p in previous['physicalPrintings']}
     new = {p['id']: p for p in current['physicalPrintings']}
     if not old.keys() <= new.keys():
         raise ValueError('Existing physical IDs cannot disappear; explicit withdrawal/held transition required')
     for key, p in old.items():
-        if p['identity'] != new[key]['identity'] or p['imageURL'] != new[key]['imageURL']:
+        images = p['imageURL'], new[key]['imageURL']
+        if p['identity'] != new[key]['identity'] or (images[0] != images[1] and images not in replaced):
             raise ValueError('Physical identity/artwork changed; explicit supersession review required')
+        evidence = [{(e['kind'], e['reference']) for e in row['identityEvidence']} for row in (p, new[key])]
+        if not evidence[0] <= evidence[1]:
+            raise ValueError(f'Existing physical printing lost identity evidence: {key}')
         old_finishes = {f['finish'] for f in p['finishes']}
         new_finishes = {f['finish'] for f in new[key]['finishes']}
         old_aliases = {(a['provider'], a['id']) for a in p['sourceAliases']}
@@ -529,7 +554,8 @@ def main():
         manifest['reviewedAt'] = args.reviewed_at
         report['reviewedAt'] = args.reviewed_at
     if args.output.exists():
-        validate_previous(manifest, json.loads(args.output.read_bytes()))
+        validate_previous(manifest, json.loads(args.output.read_bytes()),
+                          json.loads(args.discovery.read_bytes())['coverage'].get('imageReplacements', []))
     for path,value in [(args.output,manifest),(args.assignments,ledger),(args.report,report)]:
         path.write_text(json.dumps(value,sort_keys=True,separators=(',',':'))+'\n')
     print(report['mappedPrintingCount'], 'mapped printings;',report['mappingCount'],'finish mappings')
