@@ -28,7 +28,9 @@ import sys
 import tempfile
 import zlib
 
-from build_magic_catalog import bulk_rows, capture_receipt, directory_rows, scope_exclusion
+from build_magic_catalog import (
+    bulk_rows, capture_receipt, directory_rows, reviewed_card_exclusion, scope_exclusion,
+)
 import catalog_exceptions
 from magic_approved_bindings import approved_bindings, matches_printing, matches_product
 from magic_double_sided_tokens import vendor_numbers
@@ -1523,6 +1525,7 @@ def assess_all(
     policy_path = review_policy_path or (root / DEFAULT_REVIEW_POLICY)
     policy = read_json(policy_path) if policy_path.is_file() else {}
     exclusions = {entry["identity"]: entry for entry in policy.get("exclusions", [])}
+    card_exclusions = {entry["identity"]: entry for entry in policy.get("cardExclusions", [])}
     group_reviews = {
         entry["identity"]: entry
         for entry in policy.get("groups", [])
@@ -1552,7 +1555,7 @@ def assess_all(
 
     in_scope_printings: list[dict] = []
     for printing in bulk_rows(scryfall_dir):
-        if reason := scope_exclusion(printing):
+        if reason := scope_exclusion(printing) or reviewed_card_exclusion(printing, card_exclusions):
             excluded[reason] += 1
             continue
         code = printing["set"].lower()

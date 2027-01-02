@@ -71,6 +71,22 @@ def scope_exclusion(row):
     return None
 
 
+def reviewed_card_exclusion(row, reviews):
+    """The reviewed reason one exact printing is left out of the ledgers, if any.
+
+    `reviews` maps card IDs to the policy's `cardExclusions`. A review binds the
+    set, number and name, and an oversized review holds only while Scryfall still
+    marks the card oversized. Otherwise the card stays counted.
+    """
+    review = reviews.get(row["id"])
+    if review is None:
+        return None
+    if review["type"] != "oversized":
+        raise ValueError(f"Unsupported Magic card exclusion: {review['type']!r}")
+    bound = (row["set"], row["collector_number"], row["name"]) == (review["set"], review["number"], review["name"])
+    return "oversized" if bound and row["oversized"] is True else None
+
+
 def bulk_rows(path):
     archive = path / SOURCES[2]
     opening = gzip.open if archive.exists() else open

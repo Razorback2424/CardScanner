@@ -12,7 +12,9 @@ import unicodedata
 
 from audit_magic_set_products import numbers_agree
 from audit_set_pricing import capture, digest, validate_feed
-from build_magic_catalog import bulk_rows, capture_receipt, directory_rows, scope_exclusion
+from build_magic_catalog import (
+    bulk_rows, capture_receipt, directory_rows, reviewed_card_exclusion, scope_exclusion,
+)
 from catalog_exceptions import read_ledger, row, write_ledger
 from magic_double_sided_tokens import link_entry, match_pairs, vendor_numbers
 
@@ -184,6 +186,7 @@ def reconcile(source, groups, products, derived=None, policy=None):
     sets_with_cards = set()
     policy = policy or {}
     exclusions = {entry["identity"]: entry for entry in policy.get("exclusions", [])}
+    card_exclusions = {entry["identity"]: entry for entry in policy.get("cardExclusions", [])}
     group_reviews = {entry["identity"]: entry for entry in policy.get("groups", [])
                      if groups.get(entry["group"]["id"], {}).get("name") == entry["group"]["name"]}
     witnesses = defaultdict(set)
@@ -196,7 +199,7 @@ def reconcile(source, groups, products, derived=None, policy=None):
         and derived.get(entry["pairedPrinting"]) == proven_pairs[entry["pairedPrinting"]]
     }
     for printing in bulk_rows(source):
-        if reason := scope_exclusion(printing):
+        if reason := scope_exclusion(printing) or reviewed_card_exclusion(printing, card_exclusions):
             excluded[reason] += 1
             continue
         code = printing["set"]

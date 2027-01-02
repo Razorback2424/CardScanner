@@ -1,0 +1,178 @@
+{
+ "approvalDate": "2027-01-02",
+ "approvedBy": "Sean",
+ "ledgerRowsBefore": 923,
+ "ledgerRowsAfter": 852,
+ "ruleEvidence": {
+  "Two cards filed under one code": "YGOPRODeck files two different cards under each code. TCGplayer and Yugipedia agree on one card for each.",
+  "Secret Rare label": "TCGplayer says Secret Rare where YGOPRODeck and Yugipedia say Prismatic Secret Rare. Each code has one product and one printing.",
+  "Single printed rarity": "YGOPRODeck adds a second rarity. TCGplayer has one product and Yugipedia one rarity for each code, and they agree."
+ },
+ "sources": [
+  "https://yugipedia.com/wiki/Set_Card_Lists:Battles_of_Legend:_Crystal_Revenge_(TCG-EN)",
+  "https://yugipedia.com/wiki/Set_Card_Lists:Duel_Terminal_5a_(TCG-EN)",
+  "https://yugipedia.com/wiki/Set_Card_Lists:Duel_Terminal_-_Preview_Wave_1_(TCG-EN)",
+  "https://yugipedia.com/wiki/Set_Card_Lists:Legendary_Collection_2:_The_Duel_Academy_Years_Mega_Pack_(TCG-EN)",
+  "https://yugipedia.com/wiki/Set_Card_Lists:Maze_of_Memories_(TCG-EN)",
+  "https://yugipedia.com/wiki/Set_Card_Lists:2022_Tin_of_the_Pharaoh's_Gods_(TCG-EN)",
+  "https://yugipedia.com/wiki/Set_Card_Lists:Maze_of_Millennia_(TCG-EN)",
+  "https://yugipedia.com/wiki/Set_Card_Lists:Yu-Gi-Oh!_The_Duelists_of_the_Roses_promotional_cards_(TCG-NA)",
+  "https://yugipedia.com/wiki/Set_Card_Lists:Yu-Gi-Oh!_The_Eternal_Duelist_Soul_promotional_cards_(TCG-NA)"
+ ],
+ "closureRules": {
+  "Secret Rare label": {
+   "DOR-001": [
+    "printingCorrespondenceGap",
+    "unreviewedCorrespondence"
+   ],
+   "DOR-002": [
+    "printingCorrespondenceGap",
+    "unreviewedCorrespondence"
+   ],
+   "DOR-003": [
+    "printingCorrespondenceGap",
+    "unreviewedCorrespondence"
+   ],
+   "EDS-001": [
+    "printingCorrespondenceGap",
+    "unreviewedCorrespondence"
+   ],
+   "EDS-002": [
+    "printingCorrespondenceGap",
+    "unreviewedCorrespondence"
+   ],
+   "EDS-003": [
+    "printingCorrespondenceGap",
+    "unreviewedCorrespondence"
+   ]
+  },
+  "Single printed rarity": {
+   "DT05-EN024": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall",
+    "unreviewedCorrespondence"
+   ],
+   "DT05-EN032": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall"
+   ],
+   "DTP1-EN001": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall",
+    "unreviewedCorrespondence"
+   ],
+   "DTP1-EN002": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall",
+    "unreviewedCorrespondence"
+   ],
+   "DTP1-EN005": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall",
+    "unreviewedCorrespondence"
+   ],
+   "DTP1-EN009": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall",
+    "unreviewedCorrespondence"
+   ],
+   "DTP1-EN015": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall",
+    "unreviewedCorrespondence"
+   ],
+   "LCGX-EN001": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall"
+   ],
+   "LCGX-EN003": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall"
+   ],
+   "LCGX-EN006": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall"
+   ],
+   "MAZE-EN040": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall"
+   ],
+   "MAZE-EN041": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall"
+   ],
+   "MP22-EN066": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall"
+   ],
+   "MP22-EN081": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall"
+   ],
+   "MZMI-EN022": [
+    "printingCorrespondenceGap",
+    "printingShortfall",
+    "rarityShortfall"
+   ]
+  },
+  "Two cards filed under one code": {
+   "BLCR-EN012": [
+    "printingCorrespondenceGap",
+    "printingShortfall"
+   ],
+   "BLCR-EN013": [
+    "printingCorrespondenceGap",
+    "printingShortfall"
+   ],
+   "BLCR-EN015": [
+    "printingCorrespondenceGap",
+    "printingShortfall"
+   ],
+   "BLCR-EN016": [
+    "printingCorrespondenceGap",
+    "printingShortfall"
+   ]
+  }
+ },
+ "codeEvidenceSHA256": {
+  "BLCR-EN012": "34a5b1b5cd5ce28a93204972183045a01eebd85a0a2ca48e6047991eb05cd518",
+  "BLCR-EN013": "0fe70ee4178ca0bbdc2b0cf312b6010b63ee46f17cba818060744ce852b42aa4",
+  "BLCR-EN015": "897bf81dd81569006688da54c2062b61d5ac1b4685935c6e53fb6836a1f0d0c3",
+  "BLCR-EN016": "b9cd9c76e141fa64b411d932a35e1d8b1a2cffd8d69b88090eb4f0d1fb369afe",
+  "DOR-001": "2cf0386ce2cac87f90d533201e9808443974d6972c507aac947926607211f8e2",
+  "DOR-002": "f7ae30279804831e04889ea549fdb0e7f9aafd2c21a903a3f8e5efffe7eb312b",
+  "DOR-003": "5326d31605c01d672e9f875f2ec587b21e9b41b19acaee50d2d0dbda17f1668a",
+  "DT05-EN024": "b7ab13e8c5a37d1641f452c821446db730245365cea7860d7a7832f0838ba26f",
+  "DT05-EN032": "947a5dbc6d3b6e353dbafbbf086689628871c0494368454f13d9102362b2a458",
+  "DTP1-EN001": "a9134c627f10dfcc9709b141f11b0354074d279b11b8f1166fceca4eed0de63b",
+  "DTP1-EN002": "26081177b3f84317a2b1d497a52dec884232bcea390411735a0e977894d0554a",
+  "DTP1-EN005": "2e5e5f77259d73d7f37b0b27abd2e7f1fc22f0fe5f4d0caa250529b9381f7397",
+  "DTP1-EN009": "82327609c33598c7431722af86161f78ff7e88f6971771339bba04da4701e1fe",
+  "DTP1-EN015": "02dd314724c9ffef989d697d4839e3982a300d1cbb860c734d0fe43f825b684d",
+  "EDS-001": "7c90655f0446f82a8dd79bccd36bd96eff4280c6ed8ecbf695ffe63644ed4be5",
+  "EDS-002": "961d902ce5e87d7ccca31867ed87d1206741a401df8a746634c2c8af8cbbb8d0",
+  "EDS-003": "07165b7a4e32ffde58c9f5cb0896f2f2c84d0103b0850fecaea2e5b49692634c",
+  "LCGX-EN001": "6cf866915c1ecec3cb6d51aaa2533502432f18e4b950667bd0a4b659b0dc8c1d",
+  "LCGX-EN003": "20a2de107c5bde2de59a570645da6e718a39f82d6f28828f8e39d47b82d62df0",
+  "LCGX-EN006": "57e74afc8209042f0860651c647fbe209209c1a2e150b58d5de8d643b2c90040",
+  "MAZE-EN040": "2ba998b40f3f0d334fb1f415b2b53b26a3b7439db67940d80167c63270ccbd6a",
+  "MAZE-EN041": "59adf00c20e5d6aff3c301ffc9f9de6485666c5ff38a2696659a917302054a6e",
+  "MP22-EN066": "f93c85c29e60fdffcf2f95ee02976fe18d55cebb56cabd5b3d9b2e3e370f6f0b",
+  "MP22-EN081": "6bd99f676ad1deab109c1644638ccec42a19b23e043b914c8061e8691dd9fc63",
+  "MZMI-EN022": "870beeb7b8fb3a442c35cb175748f76fb6a511866c92a150f6a89a8ea8bdb1ff"
+ }
+}

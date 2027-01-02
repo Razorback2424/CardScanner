@@ -57,6 +57,8 @@ catalog less accurate or less stable.
    - `python3 scripts/catalog_exceptions.py summarize <ledger>` ranks reasons.
    - `python3 scripts/catalog_exceptions.py diff OLD NEW` shows what a pass
      closed and opened.
+   - A ledger counts only rows its catalog already knows, as of its capture.
+     Before trusting a low count, run the [blind-spot checks](#blind-spots-a-ledger-cannot-show).
 3. **Pick the next cause by the set it unblocks, not only by raw count.**
    Many reasons are set-level blockers copied onto every card of the set.
    Group rows by set and look for sets whose *only* remaining reason is one
@@ -441,6 +443,40 @@ printings, they need the same ledger and gates as the other games.
    other games. The Stage 4 gate (parity against Scryfall's live sets and
    printings for the same day) must pass before `legacy-live` is removed.
 
+## Blind spots a ledger cannot show
+
+Added 2027-01-02, after every game's ledger was compared with one fresh capture.
+Run these at the start of a pass, even when the ledger says zero.
+
+1. **Compare the new capture with the last one:**
+   `python3 scripts/audit_market_drift.py --before <old capture> --after <new capture>`.
+   Look at every `added`, `renamed` and `renumbered` product. The app matches the
+   stored product name exactly, so a rename alone stops a price: two Lorcana promos
+   lost theirs when TCGplayer added "(Gift Box Promo)".
+2. **A price lane is inventory, not a fact about the card.** TCGCSV lists a lane only
+   while someone sells that finish. Between December 11 and January 1, lanes
+   disappeared for real cards (Garchomp LV.X, Torchic ☆) and wrong ones appeared
+   (a "Normal" Rocket's Mewtwo ex). A lane that disappears never removes a finish,
+   and a new lane alone never adds one. Check an earlier capture before opening,
+   closing or withdrawing anything on a lane.
+3. **Count verified printings that have no price link.** An unlinked printing holds
+   nothing open, so no ledger showed it. One Piece had 3,683 of 6,749; see
+   [`link_one_piece_verified_products.py`](../scripts/link_one_piece_verified_products.py).
+4. **Rebuild from fresh sources, not only from the retained ones.** Replaying the
+   reviewed bytes hides a wrong pin. MP25's identity digest never matched its own
+   capture, so any fresh rebuild withdrew 446 of Yu-Gi-Oh!'s 720 automatic codes.
+5. **Put every approved closure where the next rebuild reads it.** A closure recorded
+   only in a signed seed reopens on the next build. For Yu-Gi-Oh!, add the approval
+   file to `REBUILD_APPROVALS` in `reconcile_yugioh_approved_batch.py`.
+6. **Check what the ledger's mode covers.** Pokémon's zero comes from
+   `revalidate-all`, which reads only certified sets. 54 signed sets (promos, trainer
+   kits, McDonald's, `me06`, `30th`) have no finish certificate and are in no count.
+7. **Expect a source to change its own IDs.** YGOPRODeck moved Dark Magician,
+   Stardust Dragon and others to another main passcode. Keep the published
+   identity, and compare printing IDs against the live release before building.
+8. **Run each game's producer after editing its rule file.** A note added to
+   Lorcana's holds on December 29 stopped its reconciler from writing at all.
+
 ## Mistakes already made (do not repeat)
 
 - **"No product anywhere" true-gap rule (Pokémon): reverted.** It searched
@@ -501,4 +537,5 @@ All under `/Volumes/Keller Family Photos/CodexBuilds/`:
 | Pokémon | `PokemonReconciliation-20261118/`, `-20261120/`, `-20261121/`, `PokemonDeltaReconciliation-20261121/`, `PokemonECardHoloReconciliation-20261121/`, `PokemonNextBatchReview-20261121/` (combined ledger, Unified Minds checklist), `PokemonLateSMReconciliation-20261211/` (fresh capture, ledgers 0–12, unsigned revision 3 candidates) |
 | Lorcana | `LorcanaReconciliation-20261118/` |
 | Yu-Gi-Oh! | `YuGiOhReconciliation-20261119/`, `-20261120/`, `-20261121/` (provider captures, receipts, numbered ledgers, `konami/`), `YuGiOhRarityReconciliation-20261121/`, `YuGiOhReferenceReconciliation-20261121/`, `YuGiOhStarfoilReconciliation-20261121/` |
-| Magic | None yet |
+| Magic | `MagicFinishCertification-20261219/` |
+| All five | `CatalogReconciliation-20270102/` (one fresh capture of every game, ledgers, drift reports, unsigned One Piece and Lorcana candidates, and the December 29 to January 1 evidence copied out of `/private/tmp`) |

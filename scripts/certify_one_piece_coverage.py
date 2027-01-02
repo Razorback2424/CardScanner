@@ -70,6 +70,10 @@ def load_market(directory):
     for group in groups:
         document = market.fetch_json(f"https://tcgcsv.com/tcgplayer/68/{group['groupId']}/products")
         if document.get("sourceInventoryComplete") is False:
+            # A product that is not out yet has no physical cards, so its empty presale group
+            # cannot hide a printing of an existing card. Any other empty export still stops.
+            if group["publishedOn"][:10] > market.upstream_build[:10]:
+                continue
             raise ValueError("TCGCSV group export is incomplete: " + str(group["groupId"]))
         for row in document["results"]:
             numbers = [field["value"] for field in row.get("extendedData", []) if field["name"] == "Number"]

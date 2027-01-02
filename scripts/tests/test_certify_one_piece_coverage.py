@@ -2,10 +2,12 @@ import copy
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from audit_one_piece_coverage import BROWSE_DISCOVERY, apply_coverage_certifications
-from certify_one_piece_coverage import compare_cards, resolved, status
+import certify_one_piece_coverage
+from certify_one_piece_coverage import compare_cards, load_market, resolved, status
 
 
 def observation(oid, provider, source, number, **fields):
@@ -60,6 +62,29 @@ class CertifyOnePieceCoverageTests(unittest.TestCase):
         card = compare_cards(release, coverage, market)["one-piece:en:OP01-001"]
         self.assertEqual(card["accountedMarketProducts"], {"100": "AAAA"})
         self.assertEqual([row["productID"] for row in card["unaccountedMarketProducts"]], ["101"])
+
+    def test_only_an_unreleased_empty_group_may_lack_an_inventory(self):
+        class Snapshot:
+            upstream_build = "2027-01-01T20:05:48+0000"
+            manifest = {"complete": True, "upstreamBuild": upstream_build}
+            published = "2027-03-05T00:00:00"
+
+            def __init__(self, *_args, **_options):
+                pass
+
+            def finish(self):
+                pass
+
+            def fetch_json(self, url):
+                if url.endswith("/groups"):
+                    return {"results": [{"groupId": 1, "name": "Event", "publishedOn": self.published}]}
+                return {"results": [], "sourceInventoryComplete": False}
+
+        with patch.object(certify_one_piece_coverage, "TCGCSVSnapshot", Snapshot):
+            self.assertEqual(load_market(Path("unused")), (Snapshot.upstream_build, {}))
+            Snapshot.published = "2027-01-01T00:00:00"
+            with self.assertRaisesRegex(ValueError, "group export is incomplete: 1"):
+                load_market(Path("unused"))
 
     def test_unexplained_marketplace_product_needs_a_cited_resolution(self):
         release, coverage, market = fixture()

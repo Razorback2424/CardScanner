@@ -354,6 +354,18 @@ class BuilderTests(unittest.TestCase):
         display = self.build(rarity_corrections=correction)[0]["referencePrintings"][0]
         self.assertEqual(display["r"], "Platinum-colored silver")
         self.assertEqual(display["id"], row["id"])
+        # The source promotes another passcode and keeps the reviewed one only as an artwork.
+        reviewed_id, card = f["cards"][0]["id"], f["cards"][0]
+        published = self.build(rarity_corrections=correction)[0]
+        published_card = published["cards"][published["referencePrintings"][0]["k"]]["id"]
+        card["id"], images = reviewed_id + 5, card.get("card_images", [])
+        card["card_images"] = [{"id": reviewed_id}]
+        moved = self.build(rarity_corrections=correction)[0]
+        self.assertEqual(moved["referencePrintings"][0]["id"], row["id"])
+        self.assertEqual(moved["cards"][moved["referencePrintings"][0]["k"]]["id"], published_card)
+        card["card_images"] = []
+        self.assertNotIn("referencePrintings", self.build(rarity_corrections=correction)[0])
+        card["id"], card["card_images"] = reviewed_id, images
         product["name"] += " different product"
         self.assertNotIn("referencePrintings", self.build(rarity_corrections=correction)[0])
 

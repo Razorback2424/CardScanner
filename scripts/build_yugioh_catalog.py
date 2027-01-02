@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 from yugioh_edition_galleries import inventory_hash
 from yugioh_official_inventory import RULE as FAMILY_RULE, extract as extract_inventory, extract_release_calendar, norm
 import catalog_exceptions
-from reconcile_yugioh_approved_batch import APPROVAL as RECONCILIATION_APPROVAL, apply_to_rebuild
+from reconcile_yugioh_approved_batch import REBUILD_APPROVALS, apply_to_rebuild
 LANES = {"1st Edition": "yugioh1stEdition", "Unlimited": "yugiohUnlimited", "Limited": "yugiohLimited"}
 RARITIES = set("UR SR SCR SE UTR ULR PUR PCR PSR QCSR QCR GR STR CR R C SP SSP MSR ESR GSR PGR".split())
 # Exact numbered releases from the Konami redemption program.
@@ -274,8 +274,13 @@ def reviewed_inventories(profiles, products, product_hashes, official_html):
         gid = profile["groupID"]
         if gid not in products:
             continue
-        if (profile["productsSHA256"] == product_hashes[gid]
-                or profile.get("productIdentitySHA256") == product_identity_digest(products[gid])):
+        pinned_bytes = profile["productsSHA256"] == product_hashes[gid]
+        pinned_identity = profile.get("productIdentitySHA256")
+        same_identity = pinned_identity == product_identity_digest(products[gid])
+        # Both pins describe one reviewed listing. A wrong identity pin stays hidden while the
+        # reviewed bytes are replayed, then withdraws the whole release on the next capture.
+        assert not (pinned_bytes and pinned_identity and not same_identity), f"inventory pins disagree: {gid}"
+        if pinned_bytes or same_identity:
             admitted.append(profile)
     assert requested <= {profile["groupID"] for profile in admitted}, "product identity changed; review required"
     return admitted
@@ -454,6 +459,11 @@ def build(groups, products, prices, cards, aliases, reviews, captured_at, floor=
             identity_entries[row['set_code']].add(cid)
             if row["set_rarity"].lower() in INVALID_RARITIES: continue
             entries[row["set_code"]].append((cid, row["set_name"], row["set_rarity"]))
+    artwork_owners = collections.defaultdict(list)
+    for card in cards:
+        for image in card.get("card_images", []):
+            artwork_owners[image["id"]].append(card)
+    by_artwork = {image: owners[0] for image, owners in artwork_owners.items() if len(owners) == 1}
     placeholder_rarities = reviewed_placeholder_rarities(groups, products, cards, product_hashes or {}, PLACEHOLDER_RULES)
     for code, entry in placeholder_rarities.items():
         entries[code].append(entry)
@@ -491,8 +501,11 @@ def build(groups, products, prices, cards, aliases, reviews, captured_at, floor=
                     exceptions["foreignLanguage"].append(pid)
                     continue
                 display_rarity = rarity or correction.get("physicalRarity")
-                if not code and display_rarity and (display_id := correction.get("unnumberedDisplayCardID")) in by_id:
-                    source = by_id[display_id]
+                display_id = correction.get("unnumberedDisplayCardID") if not code and display_rarity else None
+                # YGOPRODeck sometimes promotes an alternate passcode to a card's main ID. The
+                # reviewed ID then survives as one of its artworks and keeps the published identity.
+                source = by_id.get(display_id) or by_artwork.get(display_id)
+                if display_id is not None and source:
                     card_id = stable("yugioh-card:", f"ygoprodeck:{display_id}")
                     canonical[card_id] = {"id": card_id, "n": source["name"], "pc": [display_id],
                         "sourceID": display_id, "imageIDs": [i["id"] for i in source.get("card_images", [])]}
@@ -738,9 +751,9 @@ def build(groups, products, prices, cards, aliases, reviews, captured_at, floor=
         seed["referencePrintings"] = references
     if reference_inventory:
         seed["referenceInventory"] = {"url": reference_inventory["url"], "sha256": reference_inventory["sha256"]}
-    reviewed_codes = apply_to_rebuild(
-        seed, incomplete, products, cards, reference_inventory, json.loads(RECONCILIATION_APPROVAL.read_bytes())
-    )
+    reviewed_codes = set().union(*(
+        apply_to_rebuild(seed, incomplete, products, cards, reference_inventory, json.loads(approval.read_bytes()))
+        for approval in REBUILD_APPROVALS))
     seed["generation"] = "yugioh-en-" + hashlib.sha256(packed(seed)).hexdigest()[:12]
     validate_output(seed)
     stats = {"groups": len(groups), "products": sum(map(len, products.values())), "printings": len(rows), "codes": len(families),
