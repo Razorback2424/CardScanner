@@ -316,7 +316,7 @@ class MarketPriceFeedTests(unittest.TestCase):
         for product in (732417, 732418):
             self.assertEqual(scope[(3, 1840)][product], {"Normal"})
         self.assertEqual(scope[(3, 24451)], {pid: {"Holofoil"} for pid in
-                         (730455, 730456, 730453, 730454, 730451, 730452, 730130, 732591, 731807, 731799, 732872)})
+                         (730455, 730456, 730453, 730454, 730451, 730452, 730130, 734563, 732591, 731807, 731799, 732872)})
 
     def test_deck_exclusives_scope_only_the_verified_normal_products(self):
         scope = feeds.scope_from_repo(Path(__file__).resolve().parents[2])

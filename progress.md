@@ -1,3 +1,11 @@
+# 2027-01-02 — Unsigned candidate: 13 Pokémon sets certified, Kommo-o Staff linked
+
+- The certifier now reads sets that exist only in the signed catalog. It certified the 13 that had no open rows (191 cards): ten McDonald's sets, POP Series 1 and 2, and Southern Islands. Every certificate equals the finishes the app already shows, so no finish was added or removed.
+- `mep-114` Kommo-o Staff now links to TCGplayer product `734563`. Its finish ID is unchanged.
+- `report-all` is byte-identical to before. `revalidate-all` shows the same 35 drift rows. Parity shows only these two changes.
+- App tests: 185 passed and 1 skipped, on an unsigned local seed with the signed manifest set aside.
+- Not mergeable alone: the app build refuses these inputs until the owner signs Pokémon v2 revision 5 and its `hosted-manifest.json` is bundled in the same merge. Nothing was signed or published.
+
 # 2027-01-02 — First finish ledger for Pokémon sets outside the checklist snapshot
 
 - `report-all` reads only the bundled checklist snapshot, so its "0 open rows" never covered 54 signed sets (2,510 cards): Black Star promos, POP, McDonald's, trainer kits, Southern Islands, both 30th Celebration sets and Delta Reign. `scripts/audit_pokemon_signed_finishes.py` now measures them offline and read-only.

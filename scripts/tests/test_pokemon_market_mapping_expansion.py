@@ -206,7 +206,7 @@ class CandidateExpansionTests(unittest.TestCase):
     def test_expansion_adds_signed_checklist_rows_after_the_reviewed_bindings(self):
         self.write()
         rows = pk.expanded_market_mappings(REPO, self.inputs, self.path)
-        self.assertEqual(len(rows), 302)
+        self.assertEqual(len(rows), 303)
         self.assertIn(self.card_id, {row["cardID"] for row in rows})
 
     def test_effective_slots_apply_certificate_slot_changes(self):

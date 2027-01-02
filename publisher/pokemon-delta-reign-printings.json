@@ -21,7 +21,7 @@
     ]},
     {"cardID": "mep-114", "name": "Kommo-o", "number": "114", "printings": [
       {"finish": "prerelease", "productID": 730130, "marketName": "Kommo-o - 114"},
-      {"finish": "staff"}
+      {"finish": "staff", "productID": 734563, "marketName": "Kommo-o - 114 [Staff]"}
     ]},
     {"cardID": "mep-115", "name": "Spritzee", "number": "115", "printings": [
       {"finish": "cosmos", "productID": 732591, "marketName": "Spritzee - 115 (Cosmos Holo)"}

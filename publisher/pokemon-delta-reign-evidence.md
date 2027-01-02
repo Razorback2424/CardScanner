@@ -17,7 +17,7 @@ Pokémon Center stamp. [Official product showcase](https://www.pokemon.com/us/ne
 | `MEP 111` Masquerain | [730455](https://www.tcgplayer.com/product/730455), logo · [730456](https://www.tcgplayer.com/product/730456), Staff |
 | `MEP 112` Magmortar | [730453](https://www.tcgplayer.com/product/730453), logo · [730454](https://www.tcgplayer.com/product/730454), Staff |
 | `MEP 113` Enamorus | [730451](https://www.tcgplayer.com/product/730451), logo · [730452](https://www.tcgplayer.com/product/730452), Staff |
-| `MEP 114` Kommo-o | [730130](https://www.tcgplayer.com/product/730130), logo · [physical Staff specimen](https://www.ebay.com/itm/820328933011), marketplace ID pending |
+| `MEP 114` Kommo-o | [730130](https://www.tcgplayer.com/product/730130), logo · [734563](https://www.tcgplayer.com/product/734563), Staff |
 | `MEP 115` Spritzee | [732591](https://www.tcgplayer.com/product/732591), Cosmos |
 | `MEP 116` Seel | [731807](https://www.tcgplayer.com/product/731807), Cosmos |
 | `MEP 117` Kyogre | [731799](https://www.tcgplayer.com/product/731799), Holo · [732872](https://www.tcgplayer.com/product/732872), Pokémon Center |
@@ -30,8 +30,10 @@ price row. The app checks its exact product ID, group, name and Holofoil lane,
 and accepts a missing number on that product. Its ordinary counterpart
 continues to use its own ID. [Shared printing table](pokemon-delta-reign-printings.json)
 
-The `MEP 114` Staff specimen shows the English footer and both stamps. The
-full Pokémon capture and direct marketplace checks found only the ordinary
-prerelease TCGplayer product for `MEP 114`. The daily catalog comparison can
-surface a separate Staff listing when it appears. Keep the existing finish ID
-when adding a future binding. [TCGCSV Mega Evolution promo products](https://tcgcsv.com/tcgplayer/3/24451/products)
+In November only a [physical `MEP 114` Staff specimen](https://www.ebay.com/itm/820328933011)
+proved that printing; no marketplace product existed for it. The January 1, 2027
+`20:05:48 UTC` TCGCSV build lists product `734563` in group `24451`: title
+`Kommo-o - 114 [Staff]`, number `114`, Holofoil lane. Its product photo shows the
+`STAFF` stamp, the Delta Reign logo and the `MEP EN 114` footer. The binding was
+added January 2, 2027 and keeps the existing finish ID.
+[TCGCSV Mega Evolution promo products](https://tcgcsv.com/tcgplayer/3/24451/products)
